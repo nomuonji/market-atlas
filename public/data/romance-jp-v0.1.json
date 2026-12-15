@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "market": {
+    "id": "jp-romance",
+    "name": "日本の恋愛・婚活",
+    "region": "JP",
+    "description": "関係形成の意向・行動と、恋愛コンテンツやサービスに関する選好の仮説を区別する。"
+  },
+  "sources": [
+    {
+      "id": "ipss-nfs17",
+      "publisher": "国立社会保障・人口問題研究所",
+      "title": "第17回出生動向基本調査 結果の概要",
+      "url": "https://www.ipss.go.jp/ps-doukou/j/doukou17/doukou17_gaiyo.html",
+      "tablesUrl": "https://www.ipss.go.jp/ps-doukou/j/db_17/db_17GaiyoBaseData.html",
+      "surveyPeriod": "2025年6月",
+      "publishedAt": "2026-09-11",
+      "checkedAt": "2026-12-16",
+      "method": "無作為抽出された全国1,000調査区。独身者調査有効6,756票、夫婦調査有効5,024票。",
+      "rights": "出典明記による引用許可申請不要。公共データ利用規約1.0準拠（特記・第三者権利を除く）。本データはMarket Atlasによる選択・再構成。",
+      "termsUrl": "https://www.ipss.go.jp/site-ad/link/anlink.html",
+      "limitations": "自己申告調査。個別設問の分母は未確認。全調査有効票を比率の分母としない。"
+    }
+  ],
+  "axes": [
+    {
+      "id": "relationship_intent",
+      "label": "関係形成の意向"
+    },
+    {
+      "id": "channel_choice",
+      "label": "出会いの経路"
+    },
+    {
+      "id": "content_motive",
+      "label": "コンテンツを読む動機"
+    },
+    {
+      "id": "expression_preference",
+      "label": "表現・センスの選好"
+    },
+    {
+      "id": "willingness_to_pay",
+      "label": "支払い意向"
+    }
+  ],
+  "observations": [
+    {
+      "id": "nfs17-marriage-intent-men",
+      "axis": "relationship_intent",
+      "status": "OBSERVED",
+      "label": "将来結婚する意向（男性）",
+      "population": "18〜34歳の未婚男性",
+      "period": "2025年6月",
+      "value": 75.1,
+      "unit": "%",
+      "n": null,
+      "sourceId": "ipss-nfs17",
+      "locator": "概要 独身者調査／図表1-1",
+      "limit": "結婚意思。サービス登録・支払いではない。",
+      "previousValue": 81.4,
+      "previousPeriod": "2021年"
+    },
+    {
+      "id": "nfs17-marriage-intent-women",
+      "axis": "relationship_intent",
+      "status": "OBSERVED",
+      "label": "将来結婚する意向（女性）",
+      "population": "18〜34歳の未婚女性",
+      "period": "2025年6月",
+      "value": 77.8,
+      "unit": "%",
+      "n": null,
+      "sourceId": "ipss-nfs17",
+      "locator": "概要 独身者調査／図表1-1",
+      "limit": "結婚意思。サービス登録・支払いではない。",
+      "previousValue": 84.3,
+      "previousPeriod": "2021年"
+    },
+    {
+      "id": "nfs17-partner-men",
+      "axis": "relationship_intent",
+      "status": "OBSERVED",
+      "label": "恋人がいる割合（男性）",
+      "population": "未婚男性（概要の集計対象）",
+      "period": "2025年6月",
+      "value": 19.6,
+      "unit": "%",
+      "n": null,
+      "sourceId": "ipss-nfs17",
+      "locator": "概要 独身者調査／図表2-1",
+      "limit": "年齢別・設問別分母は詳細表で追加確認が必要。"
+    },
+    {
+      "id": "nfs17-partner-women",
+      "axis": "relationship_intent",
+      "status": "OBSERVED",
+      "label": "恋人がいる割合（女性）",
+      "population": "未婚女性（概要の集計対象）",
+      "period": "2025年6月",
+      "value": 27.8,
+      "unit": "%",
+      "n": null,
+      "sourceId": "ipss-nfs17",
+      "locator": "概要 独身者調査／図表2-1",
+      "limit": "年齢別・設問別分母は詳細表で追加確認が必要。"
+    },
+    {
+      "id": "nfs17-online-meeting",
+      "axis": "channel_choice",
+      "status": "OBSERVED",
+      "label": "アプリ等で知り合った夫婦",
+      "population": "夫婦調査の該当結婚コホート（詳細集計未確認）",
+      "period": "2025年6月",
+      "value": 20.2,
+      "unit": "%",
+      "n": null,
+      "sourceId": "ipss-nfs17",
+      "locator": "概要 夫婦調査／図表5-3（関連表）",
+      "limit": "結婚に至った夫婦の出会い方。アプリ利用者の成婚率・一般人口利用率ではない。",
+      "previousValue": 11,
+      "previousPeriod": "2021年"
+    },
+    {
+      "id": "jp-romance-content-motive",
+      "axis": "content_motive",
+      "status": "UNKNOWN",
+      "label": "恋愛コンテンツの閲覧動機分布",
+      "population": "対象未確定",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "n": null,
+      "sourceId": null,
+      "limit": "閲覧動機の直接観測なし。"
+    },
+    {
+      "id": "jp-romance-expression-preference",
+      "axis": "expression_preference",
+      "status": "UNKNOWN",
+      "label": "表現・センスの選好分布",
+      "population": "対象未確定",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "n": null,
+      "sourceId": null,
+      "limit": "同一対象・場面における読者の比較評価が必要。"
+    },
+    {
+      "id": "jp-romance-wtp",
+      "axis": "willingness_to_pay",
+      "status": "UNKNOWN",
+      "label": "コンテンツ・サービスの支払意向分布",
+      "population": "対象未確定",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "n": null,
+      "sourceId": null,
+      "limit": "金額・商品・状況を特定した選択または支払い観測が必要。"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-observer",
+      "title": "恋愛を観察する読み物",
+      "status": "HYPOTHESIS",
+      "audience": "人間関係の具体例や別視点を読みたい人",
+      "content": "同じ出来事の受け取り方の違いを描く。創作は創作と明示。",
+      "route": "閲覧 → 再訪 → 読み物・広告（任意）",
+      "payer": "広告主または自ら有料読み物を選ぶ読者",
+      "metrics": [
+        "再訪率",
+        "読了率",
+        "実収益・制作費"
+      ],
+      "evidenceIds": [],
+      "limits": "閲覧から結婚意向・相談希望を推定しない。未検証。"
+    },
+    {
+      "id": "app-comparison",
+      "title": "婚活の選択肢比較",
+      "status": "HYPOTHESIS",
+      "audience": "自ら出会いの手段を比較している成人",
+      "content": "料金・利用条件・退会方法・安全機能・向き不向きの比較。",
+      "route": "検索 → 比較記事 → 本人の選択 → 承認済み紹介先（候補）",
+      "payer": "適合する紹介先または利用者",
+      "metrics": [
+        "比較完了率",
+        "外部遷移率",
+        "承認成約",
+        "純利益"
+      ],
+      "evidenceIds": [
+        "nfs17-marriage-intent-men",
+        "nfs17-marriage-intent-women",
+        "nfs17-online-meeting"
+      ],
+      "limits": "観測は市場背景のみ。紹介契約・購買・収益の証明ではない。"
+    },
+    {
+      "id": "app-communication",
+      "title": "関係の整理と会話の教材",
+      "status": "HYPOTHESIS",
+      "audience": "会話や考えの整理を自ら望む人",
+      "content": "双方の視点、話せる範囲、距離を置く選択も含む練習。",
+      "route": "無料教材 → 必要な人だけ有料教材・相談を検討",
+      "payer": "購入を自ら選ぶ読者",
+      "metrics": [
+        "教材利用率",
+        "購入・返金率",
+        "純利益"
+      ],
+      "evidenceIds": [],
+      "limits": "不安の増幅・復縁保証なし。支払意思・効果は未検証。"
+    }
+  ]
+}
