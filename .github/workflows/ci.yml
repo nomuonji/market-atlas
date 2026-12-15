@@ -1,0 +1,31 @@
+name: Market Atlas CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - name: Browser render smoke check
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --directory dist > /tmp/atlas-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8000/ > /dev/null && break; sleep 1; done
+          for width in 1280 390; do
+            google-chrome --headless --no-sandbox --disable-gpu --window-size=${width},900 --virtual-time-budget=3000 --dump-dom http://localhost:8000/ > "/tmp/atlas-${width}.html"
+            grep -q '8 件 / 観測 5 件' "/tmp/atlas-${width}.html"
+            grep -q 'nfs17-marriage-intent-men' "/tmp/atlas-${width}.html"
+            grep -q '恋愛を観察する読み物' "/tmp/atlas-${width}.html"
+          done
