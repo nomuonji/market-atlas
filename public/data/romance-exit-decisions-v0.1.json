@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "jp-romance-exit-decisions",
+  "release": "0.1.0",
+  "marketId": "jp-romance",
+  "checkedOn": "2026-12-16",
+  "question": "アプリ疲れ・退会の話題を、具体的な行動と契約の違いに接続できるか",
+  "sources": [
+    {
+      "id": "pairs-pause",
+      "url": "https://support.pairs.lv/hc/ja/articles/39081696743705",
+      "publisher": "Pairs",
+      "locator": "おやすみモードとは何ですか？／利用可能・不可機能、契約継続の説明",
+      "checkedOn": "2026-12-16",
+      "retrieval": "公式ヘルプ本文のウェブキャッシュを閲覧。更新日と実機挙動は未確認。",
+      "kind": "provider_documentation",
+      "reuse": "仕様上の事実を独自の比較に再構成。原文・画像の転載なし。原典リンク参照。"
+    },
+    {
+      "id": "pairs-private",
+      "url": "https://support.pairs.lv/hc/ja/articles/115000237831",
+      "publisher": "Pairs",
+      "locator": "プライベートモードとは何ですか？／公開範囲・有料登録",
+      "checkedOn": "2026-12-16",
+      "retrieval": "公式ヘルプ本文のウェブキャッシュを閲覧。更新日と実機挙動は未確認。",
+      "kind": "provider_documentation",
+      "reuse": "仕様上の事実を独自の比較に再構成。原文・画像の転載なし。原典リンク参照。"
+    },
+    {
+      "id": "with-pause",
+      "url": "https://support.with.is/hc/ja/articles/4908276864537",
+      "publisher": "with",
+      "locator": "休憩モードについて教えて／履歴保持、表示例外、課金",
+      "checkedOn": "2026-12-16",
+      "retrieval": "公式ヘルプ本文のウェブキャッシュを閲覧。更新日と実機挙動は未確認。",
+      "kind": "provider_documentation",
+      "reuse": "仕様上の事実を独自の比較に再構成。原文・画像の転載なし。原典リンク参照。"
+    },
+    {
+      "id": "with-withdraw",
+      "url": "https://support.with.is/hc/ja/articles/5326411640089",
+      "publisher": "with",
+      "locator": "有料プランでの退会の流れを教えて／決済方法別の無料会員への切替",
+      "checkedOn": "2026-12-16",
+      "retrieval": "公式ヘルプ本文のウェブキャッシュを閲覧。更新日と実機挙動は未確認。",
+      "kind": "provider_documentation",
+      "reuse": "仕様上の事実を独自の比較に再構成。原文・画像の転載なし。原典リンク参照。"
+    },
+    {
+      "id": "with-mode-contrast",
+      "url": "https://support.with.is/hc/ja/articles/4703973854745",
+      "publisher": "with",
+      "locator": "休憩モードとプライベートモードの違い",
+      "checkedOn": "2026-12-16",
+      "retrieval": "公式ヘルプ本文のウェブキャッシュを閲覧。更新日と実機挙動は未確認。",
+      "kind": "provider_documentation",
+      "reuse": "仕様上の事実を独自の比較に再構成。原文・画像の転載なし。原典リンク参照。"
+    }
+  ],
+  "facts": [
+    {
+      "id": "pairs-pausing-not-cancelling",
+      "sourceId": "pairs-pause",
+      "kind": "DOCUMENTED_MECHANISM",
+      "scope": "Pairs おやすみモード",
+      "observation": "新規の相手探しを停止しても既にマッチした相手との連絡は可能。有料契約は継続。",
+      "decisionDelta": "新規探索の負担、既存関係の継続、支出停止を別々に扱う。休止を解約と案内しない。"
+    },
+    {
+      "id": "pairs-privacy-not-pause",
+      "sourceId": "pairs-private",
+      "kind": "DOCUMENTED_MECHANISM",
+      "scope": "Pairs プライベートモード",
+      "observation": "追加有料サービス。プロフィールの公開先を自分が反応した相手と成立済みの相手に絞る。",
+      "decisionDelta": "活動を休みたい人と、人目を避けつつ活動したい人を同一の需要と扱わない。"
+    },
+    {
+      "id": "with-pausing-retains-history",
+      "sourceId": "with-pause",
+      "kind": "DOCUMENTED_MECHANISM",
+      "scope": "with 休憩モード",
+      "observation": "登録情報・履歴を保持して新規表示を制限。既存マッチやいいね送受信には表示例外があり、課金は継続。",
+      "decisionDelta": "プロフィールが見えることと、新たに相手を探していることを同一視しない。"
+    },
+    {
+      "id": "with-withdrawal-payment-rail",
+      "sourceId": "with-withdraw",
+      "kind": "DOCUMENTED_MECHANISM",
+      "scope": "with 有料会員の退会",
+      "observation": "退会前に無料会員への移行が必要。ストア決済の更新停止後も契約期間中は有料状態が残る一方、カード決済では解約完了時に無料会員へ移行する。",
+      "decisionDelta": "退会できていないという外形のみで、継続意思や誠実さを決めつけない。決済経路と契約状態を区別する。"
+    },
+    {
+      "id": "with-privacy-purpose",
+      "sourceId": "with-mode-contrast",
+      "kind": "DOCUMENTED_MECHANISM",
+      "scope": "with 休憩・プライベートモード",
+      "observation": "休憩は活動の一時停止を目的とし、プライベートは知人への露出を抑えた利用を目的とする別の機能。",
+      "decisionDelta": "離脱を考えている人に別サービスを推す前に、休止・公開範囲の変更・解約のどれが目的かを分ける。"
+    }
+  ],
+  "limits": [
+    "提供企業の仕様説明。利用頻度・実際の課金件数・意図・購買率を測定していない。",
+    "個人の体験記は原文転載・本人の識別を避け、本公開投影には含めない。",
+    "利用規約・機能・決済条件は変更され得る。利用者の個別状況は推定しない。"
+  ],
+  "applications": [
+    {
+      "id": "exit-not-one-action",
+      "status": "HYPOTHESIS",
+      "evidenceIds": [
+        "pairs-pausing-not-cancelling",
+        "with-pausing-retains-history",
+        "with-withdrawal-payment-rail"
+      ],
+      "decision": "一般的なアプリ疲れあるあるより、休止・自動更新停止・退会という別の操作が一つの意思表示として扱われる矛盾に焦点を置く。",
+      "controlDraft": "マッチングアプリ、出会うために始めたのに、疲れてやめる人がいる。恋愛する前に恋愛が面倒になる。",
+      "assistedDraft": "マチアプの『もうやめた』、相手探しを止めたのか、自動更新を止めたのか、退会したのかで全然違う。恋愛の話してるのに、最後はサブスクの契約確認になる。",
+      "evaluation": "同一条件での編集比較案。参照案は契約と活動のずれを具体化するが、通常案の短さ・普遍性を損ねる可能性。読者反応、クリック、購買は未測定。",
+      "route": "状況別の休止・解約・退会比較資料へ。新規登録訴求は本人が別の手段を探す場合に限って検討。収益化は未検証。"
+    }
+  ],
+  "unknown": [
+    "読者がこの切り口を好む割合",
+    "既存投稿との差・再訪・成約",
+    "休止機能を使う人の契約継続理由"
+  ]
+}
