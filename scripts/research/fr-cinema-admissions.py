@@ -11,7 +11,18 @@ def get(url,limit):
     return raw,hashlib.sha256(raw).hexdigest()
 m,ms=get(BASE+'/api/1/datasets/'+slug+'/',2_000_000)
 meta=json.loads(m)
-assert meta.get('license') in ('lov2','lo','etalab-2.0','etalab'), 'license requires review'
+license=meta.get('license')
+print('CNC_LICENSE_ID='+json.dumps(license,ensure_ascii=False))
+# Dataset's official page links to the original Licence Ouverte, not an assumed v2.
+registry_raw,registry_sha=get(BASE+'/api/1/datasets/licenses/',2_000_000)
+registry=json.loads(registry_raw)
+if isinstance(registry,dict):registry=registry.get('data',[])
+assert isinstance(registry,list),'licence registry shape'
+matches=[x for x in registry if isinstance(x,dict) and x.get('id')==license]
+assert len(matches)==1,'licence not in official registry'
+entry=matches[0]
+print('CNC_LICENSE_REGISTRY='+json.dumps({'id':entry.get('id'),'title':entry.get('title'),'url':entry.get('url'),'sha256':registry_sha},ensure_ascii=False))
+assert license in ('fr-lo','lov2','lo','etalab-2.0','etalab') and 'licence ouverte' in str(entry.get('title','')).lower(),'license requires review'
 r=next(r for r in meta['resources'] if r['id']==rid)
 assert r.get('format','').lower()=='xlsx','format changed'
 raw,sha=get(BASE+'/api/1/datasets/r/'+rid,300_000)
