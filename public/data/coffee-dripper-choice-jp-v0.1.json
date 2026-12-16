@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "coffee-dripper-choice-jp",
+  "region": "JP",
+  "checkedAt": "2026-12-16",
+  "evidenceKind": "manufacturer_specification",
+  "scope": "メーカーが公表した商品仕様の比較。消費者行動・市場分布ではない。",
+  "sources": [
+    {
+      "id": "hario-v60",
+      "publisher": "HARIO NETSHOP",
+      "url": "https://shop.hariocorp.co.jp/products/vd-01t",
+      "locator": "サイズ・素材・取り扱い（品番、杯数、材質）",
+      "reuse": "2026-12-16 利用規約確認。事実項目のみ独自整理、画像・原文・利用者投稿の再配布なし。包括的な再利用許諾を確認したものではない。",
+      "limit": "メーカー掲載値。独立測定なし。"
+    },
+    {
+      "id": "hario-switch",
+      "publisher": "HARIO NETSHOP",
+      "url": "https://shop.hariocorp.co.jp/products/ssd-200-b",
+      "locator": "サイズ・素材・取り扱い（実用容量）および販売元回答（ドリッパーサイズ、360の対応フィルター）",
+      "reuse": "2026-12-16 利用規約確認。事実項目のみ独自整理、画像・原文・利用者投稿の再配布なし。包括的な再利用許諾を確認したものではない。",
+      "limit": "メーカー回答。使用感・耐久性は独立検証なし。"
+    },
+    {
+      "id": "hario-filter",
+      "publisher": "HARIO NETSHOP",
+      "url": "https://shop.hariocorp.co.jp/products/vcf-01-100m",
+      "locator": "V60用ペーパーフィルターの品番・杯数別サイズ",
+      "reuse": "製品識別子と規格のみ独自整理。原文・画像・レビュー転載なし。",
+      "limit": "各器具の全対応フィルターを網羅していない。"
+    }
+  ],
+  "entities": [
+    {
+      "id": "vdr-01-t",
+      "name": "HARIO V60透過ドリッパー 01 クリア",
+      "type": "product",
+      "sourceId": "hario-v60",
+      "method": "透過",
+      "capacity": {
+        "value": "1–2",
+        "unit": "杯（メーカー基準1杯120ml）"
+      },
+      "material": "AS樹脂",
+      "filterSize": "01（同規格のV60用）",
+      "filterSourceId": "hario-filter"
+    },
+    {
+      "id": "ssd-200-b",
+      "name": "HARIO 浸漬式ドリッパー スイッチ 200",
+      "type": "product",
+      "sourceId": "hario-switch",
+      "method": "浸漬後に排出",
+      "capacity": {
+        "value": 200,
+        "unit": "mL（実用容量）"
+      },
+      "filterSize": "02（販売元回答のドリッパーサイズ）",
+      "filterSourceId": "hario-switch"
+    },
+    {
+      "id": "ssd-360-b",
+      "name": "HARIO 浸漬式ドリッパー スイッチ 360",
+      "type": "product",
+      "sourceId": "hario-switch",
+      "method": "浸漬後に排出",
+      "capacity": {
+        "value": 360,
+        "unit": "mL（実用容量）"
+      },
+      "filterSize": "03（販売元回答で対応確認）",
+      "filterSourceId": "hario-switch"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "keep-existing",
+      "label": "今の器具で問題を解決できる",
+      "optionIds": [],
+      "next": "買い替えず、同じ豆・粉量・湯量で淹れ方を比較する。",
+      "status": "HYPOTHESIS"
+    },
+    {
+      "id": "choose-method",
+      "label": "注ぎ方を調整したい／浸す工程を試したい",
+      "optionIds": [
+        "vdr-01-t",
+        "ssd-200-b",
+        "ssd-360-b"
+      ],
+      "next": "抽出方式を先に決め、容量表記の単位・フィルター・収納を確認する。",
+      "status": "HYPOTHESIS"
+    }
+  ],
+  "unknown": {
+    "purchaseRate": null,
+    "preferenceDistribution": null,
+    "sourceToPurchaseConversion": null,
+    "independentTasteRanking": null
+  },
+  "limit": "杯数と実用容量mLは同一指標ではない。3製品・1メーカーのみの仕様比較であり、市場代表性、購入・選好・販売実績の証拠ではない。推薦順位・実売・成約は不明。広告なし。"
+}
