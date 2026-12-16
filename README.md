@@ -20,3 +20,8 @@ The initial Cloudflare Pages deployment uses the explicit dist allowlist. Run `n
 
 ## Next
 Check detailed tables, expand evidence for content taste and payment, test real marketing application, publish and connect agents. No invented distributions, personal targeting, or private database export.
+
+Named media comparison: 2024 IICP survey overview chapter 5-1, six adult age bands and seven named services (42 self-reported rates with cohort n). Historical snapshot, not 2025 or actual channel-follow overlap. Primary published table text verified; screenshot and newer primary report inaccessible. Numeric facts independently displayed with source attribution, no original charts or prose.
+
+### Cache policy
+The Pages prototype uses a project-local `_headers` file with `Cache-Control: no-store` for mutable routes/assets. This is a conservative freshness policy, not a purge of previously cached responses. Production checks retain strict 404 for excluded URLs, verify the header on successful public pages and JSON, and record diagnostics if an obsolete URL is cached. The pages.dev zone is not owned by this account; do not purge unrelated zones or mistake the Pages build-cache API for CDN invalidation. Existing CDN entries may survive a deploy; diagnose rather than treating a cache-busted success as an ordinary URL success. See https://developers.cloudflare.com/pages/configuration/serving-pages/ and https://developers.cloudflare.com/pages/configuration/headers/ .

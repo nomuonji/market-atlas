@@ -73,6 +73,16 @@
       "evidence": "interested_company_report",
       "limitations": "企業公表2事例。販売と出荷、応募条件と実行動は別。購入者数・併用・転換率なし。",
       "usage": "実名の製品・店舗・イベント・媒体への展開の確認。個人購買予測には使用しない。"
+    },
+    {
+      "id": "jp-named-media-2024",
+      "version": "0.1.0",
+      "title": "実名媒体の年代別利用率（2024年度）",
+      "path": "jp-named-media-2024-v0.1.json",
+      "page": "../#named-media",
+      "evidence": "official_survey_summary",
+      "limitations": "成人6年代・7サービスの自己申告利用率。歴史的な調査であり2025年度原典は取得不能。併用・フォロー・購入・嗜好は不明。",
+      "usage": "媒体選択の基礎比較。実名媒体の利用率の違いと調査標本数の確認。個人予測・成約率には使用しない。"
     }
   ]
 }

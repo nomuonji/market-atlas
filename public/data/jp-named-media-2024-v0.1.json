@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-named-media-2024",
+  "evidence": "official_survey_summary",
+  "source": {
+    "publisher": "総務省情報通信政策研究所",
+    "title": "令和6年度情報通信メディアの利用時間と情報行動に関する調査報告書（概要）",
+    "url": "https://200.180.31.150.static.iijgio.jp/main_content/001017159.pdf",
+    "locator": "第5章5-1 年代別利用率表、調査趣旨・概要、アンケート調査の用語定義",
+    "publishedAt": "2025-06",
+    "period": "2024-12-02〜2024-12-08",
+    "checkedAt": "2026-12-16",
+    "method": "全国125地点・ランダムロケーションクォータサンプリング・訪問留置調査。13〜79歳の1,800人（原調査全体）。本投影は20代〜70代のみ選択。アンケート自己申告利用率。",
+    "fullN": 1800,
+    "rights": "公表された数値事実・媒体名称を選択し、独自の比較表示に加工。原図・原文は転載しない。総務省サイト固有利用規約ページは取得できていない。"
+  },
+  "scope": "2024年度の20代〜70代の各年代別回答者・7実名サービス。",
+  "limitations": "2025年度版は原典取得不能のため不採用。2024年12月時点の自己申告利用率であり、現在値・利用頻度・フォロー・購買を意味しない。各項目の同時利用率・視聴チャンネル・嗜好・成約は不明。複数回答を合算しない。公開表本文を確認したがPDF画像取得は失敗。",
+  "services": [
+    {
+      "id": "line",
+      "label": "LINE"
+    },
+    {
+      "id": "x",
+      "label": "X（旧Twitter）"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube"
+    },
+    {
+      "id": "niconico",
+      "label": "ニコニコ動画"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "20s",
+      "label": "20代",
+      "n": 218,
+      "rates": {
+        "line": 97.7,
+        "x": 78,
+        "facebook": 22.9,
+        "instagram": 78,
+        "youtube": 97.2,
+        "niconico": 24.3,
+        "tiktok": 58.7
+      }
+    },
+    {
+      "id": "30s",
+      "label": "30代",
+      "n": 237,
+      "rates": {
+        "line": 97.9,
+        "x": 61,
+        "facebook": 39.9,
+        "instagram": 70.5,
+        "youtube": 97.9,
+        "niconico": 13.1,
+        "tiktok": 39.7
+      }
+    },
+    {
+      "id": "40s",
+      "label": "40代",
+      "n": 306,
+      "rates": {
+        "line": 94.8,
+        "x": 48.7,
+        "facebook": 38.6,
+        "instagram": 67,
+        "youtube": 91.8,
+        "niconico": 7.2,
+        "tiktok": 39.9
+      }
+    },
+    {
+      "id": "50s",
+      "label": "50代",
+      "n": 330,
+      "rates": {
+        "line": 94.5,
+        "x": 43.6,
+        "facebook": 32.1,
+        "instagram": 52.7,
+        "youtube": 83,
+        "niconico": 7.9,
+        "tiktok": 25.5
+      }
+    },
+    {
+      "id": "60s",
+      "label": "60代",
+      "n": 271,
+      "rates": {
+        "line": 91.1,
+        "x": 22.1,
+        "facebook": 26.6,
+        "instagram": 34.7,
+        "youtube": 71.2,
+        "niconico": 8.1,
+        "tiktok": 18.8
+      }
+    },
+    {
+      "id": "70s",
+      "label": "70代",
+      "n": 298,
+      "rates": {
+        "line": 71.8,
+        "x": 8.1,
+        "facebook": 8.1,
+        "instagram": 10.4,
+        "youtube": 43.3,
+        "niconico": 4,
+        "tiktok": 8.7
+      }
+    }
+  ],
+  "unknown": {
+    "jointUse": null,
+    "followOverlap": null,
+    "conversion": null,
+    "tasteDistribution": null
+  }
+}
