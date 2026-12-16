@@ -10,7 +10,23 @@ def get(url,limit=2_000_000):
     return json.loads(raw),hashlib.sha256(raw).hexdigest()
 files,sha=get(URL)
 # Metadata only: do not fetch transaction rows, identifiers, or customer data.
-if isinstance(files,dict): files=files.get('files',files.get('data',[]))
+# Diagnose envelope shapes without logging values or credentials.
+def shape(obj,depth=0):
+    if depth>3: return type(obj).__name__
+    if isinstance(obj,dict): return {k:shape(v,depth+1) for k,v in list(obj.items())[:30]}
+    if isinstance(obj,list): return {'length':len(obj),'first':shape(obj[0],depth+1) if obj else None}
+    return type(obj).__name__
+print('POS_METADATA_SHAPE='+json.dumps(shape(files),separators=(',',':')))
+def locate(obj,depth=0):
+    if depth>4:return []
+    if isinstance(obj,list):
+        if obj and all(isinstance(x,dict) and (x.get('filename') or x.get('name')) for x in obj):return [obj]
+        return []
+    if isinstance(obj,dict):return [v for x in obj.values() if isinstance(x,(list,dict)) for v in locate(x,depth+1)]
+    return []
+candidates=locate(files)
+if len(candidates)!=1:raise ValueError('no unique file-list envelope')
+files=candidates[0]
 assert isinstance(files,list) and 0<len(files)<=30,'unexpected files schema'
 out=[]
 for f in files:
