@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "id": "gb-rail-authority-flows-2025-26",
+  "release": "0.1.0",
+  "source": {
+    "title": "ORR Table 1595: Passenger journeys between local authorities",
+    "author": "Office of Rail and Road",
+    "url": "https://dataportal.orr.gov.uk/statistics/usage/regional-rail-usage/table-1595-passenger-journeys-between-local-authorities/",
+    "csv": "https://dataportal.orr.gov.uk/media/wawd1yvk/table-1595-passenger-journeys-between-local-authorities.csv?cb=feb8b168-85e5-4bfc-a7ee-619ad1b066f9",
+    "sha256": "320646a802cb790c57ebe104f6c7668a7b245afae8710e470bb8f3dcdd37a4a8",
+    "bytes": 8818079,
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49867717238",
+    "attribution": "Contains public sector information published by the Office of Rail and Road, licensed under the Open Government Licence v3.0. Independent selection and presentation by Market Atlas.",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "terms": "https://www.orr.gov.uk/terms-and-conditions",
+    "rightsNote": "ORR general Crown copyright reuse terms, subject to identified third-party exceptions; no separate CSV-specific notice was found on the table page. Only the published aggregate table is used, not underlying third-party ticket records."
+  },
+  "coverage": {
+    "period": "Apr 2025 to Mar 2026",
+    "periodRows": 19353,
+    "crossAuthorityRows": 19154,
+    "withinAuthorityRows": 190,
+    "excludedNegativeRows": 9,
+    "negativeValues": {
+      "-2": 4,
+      "-4": 2,
+      "-38": 1,
+      "-200": 1,
+      "-876": 1
+    },
+    "selectedPairs": 56,
+    "selection": "Top 25 nonnegative cross-authority estimates plus top 5 for each of 7 exact-name matched authorities, deduplicated by unordered authority codes. Cardiff exact label was not matched; unknown, not zero."
+  },
+  "limitations": "英国の自治体間鉄道移動回数の年間推計（両方向合計）。乗客数・購入・観光目的・方向別需要・嗜好ではない。自治体内移動・意味未確認の負値9行を除外。掲載56組は選定部分集合であり、全市場構成比を示さない。未掲載は不明。",
+  "pairs": [
+    {
+      "id": "E09000001|E10000012",
+      "a": "City of London",
+      "aCode": "E09000001",
+      "b": "Essex",
+      "bCode": "E10000012",
+      "journeys": 26481730
+    },
+    {
+      "id": "E09000022|E10000030",
+      "a": "Lambeth",
+      "aCode": "E09000022",
+      "b": "Surrey",
+      "bCode": "E10000030",
+      "journeys": 22767352
+    },
+    {
+      "id": "E09000007|E10000015",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Hertfordshire",
+      "bCode": "E10000015",
+      "journeys": 20463144
+    },
+    {
+      "id": "E09000023|E09000028",
+      "a": "Lewisham",
+      "aCode": "E09000023",
+      "b": "Southwark",
+      "bCode": "E09000028",
+      "journeys": 16712674
+    },
+    {
+      "id": "E09000022|E09000032",
+      "a": "Lambeth",
+      "aCode": "E09000022",
+      "b": "Wandsworth",
+      "bCode": "E09000032",
+      "journeys": 15836520
+    },
+    {
+      "id": "E09000007|E09000033",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 12741356
+    },
+    {
+      "id": "E09000022|E09000027",
+      "a": "Lambeth",
+      "aCode": "E09000022",
+      "b": "Richmond upon Thames",
+      "bCode": "E09000027",
+      "journeys": 11463284
+    },
+    {
+      "id": "E09000017|E09000033",
+      "a": "Hillingdon",
+      "aCode": "E09000017",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 11418748
+    },
+    {
+      "id": "E09000021|E09000022",
+      "a": "Kingston upon Thames",
+      "aCode": "E09000021",
+      "b": "Lambeth",
+      "bCode": "E09000022",
+      "journeys": 11236978
+    },
+    {
+      "id": "E09000007|E09000025",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Newham",
+      "bCode": "E09000025",
+      "journeys": 10908036
+    },
+    {
+      "id": "E09000001|E09000007",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "City of London",
+      "bCode": "E09000001",
+      "journeys": 10615678
+    },
+    {
+      "id": "E09000006|E09000033",
+      "a": "Bromley",
+      "aCode": "E09000006",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 10361746
+    },
+    {
+      "id": "E09000033|E10000032",
+      "a": "West Sussex",
+      "aCode": "E10000032",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 10287092
+    },
+    {
+      "id": "E09000001|E09000019",
+      "a": "City of London",
+      "aCode": "E09000001",
+      "b": "Islington",
+      "bCode": "E09000019",
+      "journeys": 10268524
+    },
+    {
+      "id": "E09000012|E09000019",
+      "a": "Hackney",
+      "aCode": "E09000012",
+      "b": "Islington",
+      "bCode": "E09000019",
+      "journeys": 10038592
+    },
+    {
+      "id": "E09000022|E10000014",
+      "a": "Hampshire",
+      "aCode": "E10000014",
+      "b": "Lambeth",
+      "bCode": "E09000022",
+      "journeys": 9975722
+    },
+    {
+      "id": "E09000001|E09000025",
+      "a": "City of London",
+      "aCode": "E09000001",
+      "b": "Newham",
+      "bCode": "E09000025",
+      "journeys": 9746388
+    },
+    {
+      "id": "E09000009|E09000033",
+      "a": "Ealing",
+      "aCode": "E09000009",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 9710580
+    },
+    {
+      "id": "E08000012|E08000014",
+      "a": "Liverpool",
+      "aCode": "E08000012",
+      "b": "Sefton",
+      "bCode": "E08000014",
+      "journeys": 9504886
+    },
+    {
+      "id": "E09000001|E09000033",
+      "a": "City of London",
+      "aCode": "E09000001",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 9473002
+    },
+    {
+      "id": "E09000001|E10000015",
+      "a": "City of London",
+      "aCode": "E09000001",
+      "b": "Hertfordshire",
+      "bCode": "E10000015",
+      "journeys": 9460390
+    },
+    {
+      "id": "E09000007|E09000019",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Islington",
+      "bCode": "E09000019",
+      "journeys": 9079122
+    },
+    {
+      "id": "E09000008|E09000028",
+      "a": "Croydon",
+      "aCode": "E09000008",
+      "b": "Southwark",
+      "bCode": "E09000028",
+      "journeys": 8899224
+    },
+    {
+      "id": "E08000012|E08000015",
+      "a": "Liverpool",
+      "aCode": "E08000012",
+      "b": "Wirral",
+      "bCode": "E08000015",
+      "journeys": 8861686
+    },
+    {
+      "id": "E09000007|E10000016",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Kent",
+      "bCode": "E10000016",
+      "journeys": 8680752
+    },
+    {
+      "id": "E08000025|E08000029",
+      "a": "Birmingham",
+      "aCode": "E08000025",
+      "b": "Solihull",
+      "bCode": "E08000029",
+      "journeys": 5890634
+    },
+    {
+      "id": "E08000025|E08000028",
+      "a": "Birmingham",
+      "aCode": "E08000025",
+      "b": "Sandwell",
+      "bCode": "E08000028",
+      "journeys": 4393764
+    },
+    {
+      "id": "E08000025|E10000034",
+      "a": "Birmingham",
+      "aCode": "E08000025",
+      "b": "Worcestershire",
+      "bCode": "E10000034",
+      "journeys": 3715056
+    },
+    {
+      "id": "E08000025|E10000028",
+      "a": "Birmingham",
+      "aCode": "E08000025",
+      "b": "Staffordshire",
+      "bCode": "E10000028",
+      "journeys": 3530828
+    },
+    {
+      "id": "E08000025|E08000026",
+      "a": "Birmingham",
+      "aCode": "E08000025",
+      "b": "Coventry",
+      "bCode": "E08000026",
+      "journeys": 3305594
+    },
+    {
+      "id": "E08000003|E08000007",
+      "a": "Manchester",
+      "aCode": "E08000003",
+      "b": "Stockport",
+      "bCode": "E08000007",
+      "journeys": 4873148
+    },
+    {
+      "id": "E08000003|E09000007",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Manchester",
+      "bCode": "E08000003",
+      "journeys": 3585314
+    },
+    {
+      "id": "E08000003|E10000017",
+      "a": "Lancashire",
+      "aCode": "E10000017",
+      "b": "Manchester",
+      "bCode": "E08000003",
+      "journeys": 3148640
+    },
+    {
+      "id": "E08000003|E08000012",
+      "a": "Liverpool",
+      "aCode": "E08000012",
+      "b": "Manchester",
+      "bCode": "E08000003",
+      "journeys": 3141108
+    },
+    {
+      "id": "E08000001|E08000003",
+      "a": "Bolton",
+      "aCode": "E08000001",
+      "b": "Manchester",
+      "bCode": "E08000003",
+      "journeys": 3009466
+    },
+    {
+      "id": "E08000032|E08000035",
+      "a": "Bradford",
+      "aCode": "E08000032",
+      "b": "Leeds",
+      "bCode": "E08000035",
+      "journeys": 6359720
+    },
+    {
+      "id": "E06000065|E08000035",
+      "a": "Leeds",
+      "aCode": "E08000035",
+      "b": "North Yorkshire",
+      "bCode": "E06000065",
+      "journeys": 2688314
+    },
+    {
+      "id": "E08000035|E08000036",
+      "a": "Leeds",
+      "aCode": "E08000035",
+      "b": "Wakefield",
+      "bCode": "E08000036",
+      "journeys": 2614152
+    },
+    {
+      "id": "E08000035|E09000007",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "Leeds",
+      "bCode": "E08000035",
+      "journeys": 2219492
+    },
+    {
+      "id": "E08000034|E08000035",
+      "a": "Kirklees",
+      "aCode": "E08000034",
+      "b": "Leeds",
+      "bCode": "E08000035",
+      "journeys": 1930476
+    },
+    {
+      "id": "S12000029|S12000049",
+      "a": "Glasgow City",
+      "aCode": "S12000049",
+      "b": "South Lanarkshire",
+      "bCode": "S12000029",
+      "journeys": 5543848
+    },
+    {
+      "id": "S12000049|S12000050",
+      "a": "Glasgow City",
+      "aCode": "S12000049",
+      "b": "North Lanarkshire",
+      "bCode": "S12000050",
+      "journeys": 5315316
+    },
+    {
+      "id": "S12000036|S12000049",
+      "a": "City of Edinburgh",
+      "aCode": "S12000036",
+      "b": "Glasgow City",
+      "bCode": "S12000049",
+      "journeys": 4076974
+    },
+    {
+      "id": "S12000038|S12000049",
+      "a": "Glasgow City",
+      "aCode": "S12000049",
+      "b": "Renfrewshire",
+      "bCode": "S12000038",
+      "journeys": 3988136
+    },
+    {
+      "id": "S12000045|S12000049",
+      "a": "East Dunbartonshire",
+      "aCode": "S12000045",
+      "b": "Glasgow City",
+      "bCode": "S12000049",
+      "journeys": 2989622
+    },
+    {
+      "id": "S12000036|S12000047",
+      "a": "City of Edinburgh",
+      "aCode": "S12000036",
+      "b": "Fife",
+      "bCode": "S12000047",
+      "journeys": 3465020
+    },
+    {
+      "id": "S12000036|S12000040",
+      "a": "City of Edinburgh",
+      "aCode": "S12000036",
+      "b": "West Lothian",
+      "bCode": "S12000040",
+      "journeys": 3193080
+    },
+    {
+      "id": "E09000007|S12000036",
+      "a": "Camden",
+      "aCode": "E09000007",
+      "b": "City of Edinburgh",
+      "bCode": "S12000036",
+      "journeys": 2545446
+    },
+    {
+      "id": "S12000010|S12000036",
+      "a": "City of Edinburgh",
+      "aCode": "S12000036",
+      "b": "East Lothian",
+      "bCode": "S12000010",
+      "journeys": 2125688
+    },
+    {
+      "id": "E06000022|E06000023",
+      "a": "Bath And North East Somerset",
+      "aCode": "E06000022",
+      "b": "Bristol, City of",
+      "bCode": "E06000023",
+      "journeys": 1904978
+    },
+    {
+      "id": "E06000023|E09000033",
+      "a": "Bristol, City of",
+      "aCode": "E06000023",
+      "b": "Westminster",
+      "bCode": "E09000033",
+      "journeys": 1577940
+    },
+    {
+      "id": "E06000023|E06000024",
+      "a": "Bristol, City of",
+      "aCode": "E06000023",
+      "b": "North Somerset",
+      "bCode": "E06000024",
+      "journeys": 953354
+    },
+    {
+      "id": "E06000023|E10000013",
+      "a": "Bristol, City of",
+      "aCode": "E06000023",
+      "b": "Gloucestershire",
+      "bCode": "E10000013",
+      "journeys": 797968
+    },
+    {
+      "id": "E06000023|E06000054",
+      "a": "Bristol, City of",
+      "aCode": "E06000023",
+      "b": "Wiltshire",
+      "bCode": "E06000054",
+      "journeys": 776438
+    },
+    {
+      "id": "E08000011|E08000012",
+      "a": "Knowsley",
+      "aCode": "E08000011",
+      "b": "Liverpool",
+      "bCode": "E08000012",
+      "journeys": 3786448
+    },
+    {
+      "id": "E06000050|E08000012",
+      "a": "Cheshire West and Chester",
+      "aCode": "E06000050",
+      "b": "Liverpool",
+      "bCode": "E08000012",
+      "journeys": 2879564
+    }
+  ],
+  "globalTop25": [
+    "E09000001|E10000012",
+    "E09000022|E10000030",
+    "E09000007|E10000015",
+    "E09000023|E09000028",
+    "E09000022|E09000032",
+    "E09000007|E09000033",
+    "E09000022|E09000027",
+    "E09000017|E09000033",
+    "E09000021|E09000022",
+    "E09000007|E09000025",
+    "E09000001|E09000007",
+    "E09000006|E09000033",
+    "E09000033|E10000032",
+    "E09000001|E09000019",
+    "E09000012|E09000019",
+    "E09000022|E10000014",
+    "E09000001|E09000025",
+    "E09000009|E09000033",
+    "E08000012|E08000014",
+    "E09000001|E09000033",
+    "E09000001|E10000015",
+    "E09000007|E09000019",
+    "E09000008|E09000028",
+    "E08000012|E08000015",
+    "E09000007|E10000016"
+  ],
+  "anchors": [
+    {
+      "name": "Birmingham",
+      "observedPairs": 199,
+      "pairs": [
+        "E08000025|E08000029",
+        "E08000025|E08000028",
+        "E08000025|E10000034",
+        "E08000025|E10000028",
+        "E08000025|E08000026"
+      ]
+    },
+    {
+      "name": "Manchester",
+      "observedPairs": 200,
+      "pairs": [
+        "E08000003|E08000007",
+        "E08000003|E09000007",
+        "E08000003|E10000017",
+        "E08000003|E08000012",
+        "E08000001|E08000003"
+      ]
+    },
+    {
+      "name": "Leeds",
+      "observedPairs": 200,
+      "pairs": [
+        "E08000032|E08000035",
+        "E06000065|E08000035",
+        "E08000035|E08000036",
+        "E08000035|E09000007",
+        "E08000034|E08000035"
+      ]
+    },
+    {
+      "name": "Glasgow City",
+      "observedPairs": 200,
+      "pairs": [
+        "S12000029|S12000049",
+        "S12000049|S12000050",
+        "S12000036|S12000049",
+        "S12000038|S12000049",
+        "S12000045|S12000049"
+      ]
+    },
+    {
+      "name": "City of Edinburgh",
+      "observedPairs": 200,
+      "pairs": [
+        "S12000036|S12000049",
+        "S12000036|S12000047",
+        "S12000036|S12000040",
+        "E09000007|S12000036",
+        "S12000010|S12000036"
+      ]
+    },
+    {
+      "name": "Bristol, City of",
+      "observedPairs": 198,
+      "pairs": [
+        "E06000022|E06000023",
+        "E06000023|E09000033",
+        "E06000023|E06000024",
+        "E06000023|E10000013",
+        "E06000023|E06000054"
+      ]
+    },
+    {
+      "name": "Liverpool",
+      "observedPairs": 199,
+      "pairs": [
+        "E08000012|E08000014",
+        "E08000012|E08000015",
+        "E08000011|E08000012",
+        "E08000003|E08000012",
+        "E06000050|E08000012"
+      ]
+    }
+  ],
+  "unmatchedAnchors": [
+    "Cardiff"
+  ]
+}
