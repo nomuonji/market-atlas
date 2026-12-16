@@ -1,0 +1,21 @@
+import {readFile,mkdir,copyFile,rm,lstat,readdir} from 'node:fs/promises';
+import {join,dirname} from 'node:path';
+export const publicFiles=Object.freeze(["index.html","style.css","app.mjs","model.mjs","brief-model.mjs","coffee/index.html","coffee/brief.mjs","data/romance-jp-v0.1.json","data/coffee-dripper-choice-jp-v0.1.json","data/catalog.json"]);
+export function validateCatalog(c){
+ const errors=[];
+ if(c.schemaVersion!==1||c.status!=='research_prototype'||!Array.isArray(c.datasets))return ['invalid catalog'];
+ const ids=new Set(),paths=new Set();
+ for(const d of c.datasets){
+  if(!d.id||ids.has(d.id)||paths.has(d.path)||!d.version||!d.title||!d.usage||!d.limitations||!['official_survey_summary','manufacturer_specification'].includes(d.evidence)||!publicFiles.includes('data/'+d.path)||d.path==='catalog.json')errors.push('invalid dataset '+d.id);
+  ids.add(d.id);paths.add(d.path);
+ }
+ const expected=publicFiles.filter(p=>p.startsWith('data/')&&p!=='data/catalog.json').map(p=>p.slice(5));
+ if(expected.some(p=>!paths.has(p))||paths.size!==expected.length)errors.push('catalog coverage mismatch');
+ return errors;
+}
+export async function assemblePublic(source,dest){
+ // Check inputs before touching the current build. Reject symlink inputs/parents.
+ for(const path of publicFiles){const seg=path.split('/');let at=source;for(let i=0;i<seg.length;i++){at=join(at,seg[i]);const st=await lstat(at);if(st.isSymbolicLink()||(i===seg.length-1?!st.isFile():!st.isDirectory()))throw Error('invalid public input '+path);}}
+ await rm(dest,{recursive:true,force:true});await mkdir(dest,{recursive:true});
+ for(const path of publicFiles){const out=join(dest,path);await mkdir(dirname(out),{recursive:true});await copyFile(join(source,path),out);}
+}

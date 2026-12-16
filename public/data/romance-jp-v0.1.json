@@ -20,7 +20,7 @@
       "method": "無作為抽出された全国1,000調査区。独身者調査有効6,756票、夫婦調査有効5,024票。",
       "rights": "出典明記による引用許可申請不要。公共データ利用規約1.0準拠（特記・第三者権利を除く）。本データはMarket Atlasによる選択・再構成。",
       "termsUrl": "https://www.ipss.go.jp/site-ad/link/anlink.html",
-      "limitations": "自己申告調査。個別設問の分母は未確認。全調査有効票を比率の分母としない。"
+      "limitations": "自己申告調査。ウェブ概要の集計値を確認済み。個別設問の分母・婚姻コホート詳細は未確認。全調査有効票を比率の分母としない。"
     }
   ],
   "axes": [
@@ -57,7 +57,7 @@
       "unit": "%",
       "n": null,
       "sourceId": "ipss-nfs17",
-      "locator": "概要 独身者調査／図表1-1",
+      "locator": "公式ウェブ概要／主な集計結果・独身者調査",
       "limit": "結婚意思。サービス登録・支払いではない。",
       "previousValue": 81.4,
       "previousPeriod": "2021年"
@@ -73,7 +73,7 @@
       "unit": "%",
       "n": null,
       "sourceId": "ipss-nfs17",
-      "locator": "概要 独身者調査／図表1-1",
+      "locator": "公式ウェブ概要／主な集計結果・独身者調査",
       "limit": "結婚意思。サービス登録・支払いではない。",
       "previousValue": 84.3,
       "previousPeriod": "2021年"
@@ -89,7 +89,7 @@
       "unit": "%",
       "n": null,
       "sourceId": "ipss-nfs17",
-      "locator": "概要 独身者調査／図表2-1",
+      "locator": "公式ウェブ概要／主な集計結果・独身者調査",
       "limit": "年齢別・設問別分母は詳細表で追加確認が必要。"
     },
     {
@@ -103,22 +103,22 @@
       "unit": "%",
       "n": null,
       "sourceId": "ipss-nfs17",
-      "locator": "概要 独身者調査／図表2-1",
+      "locator": "公式ウェブ概要／主な集計結果・独身者調査",
       "limit": "年齢別・設問別分母は詳細表で追加確認が必要。"
     },
     {
       "id": "nfs17-online-meeting",
       "axis": "channel_choice",
       "status": "OBSERVED",
-      "label": "アプリ等で知り合った夫婦",
+      "label": "ネット経由（アプリ等）で知り合った夫婦",
       "population": "夫婦調査の該当結婚コホート（詳細集計未確認）",
       "period": "2025年6月",
       "value": 20.2,
       "unit": "%",
       "n": null,
       "sourceId": "ipss-nfs17",
-      "locator": "概要 夫婦調査／図表5-3（関連表）",
-      "limit": "結婚に至った夫婦の出会い方。アプリ利用者の成婚率・一般人口利用率ではない。",
+      "locator": "公式ウェブ概要／主な集計結果・夫婦調査",
+      "limit": "結婚に至った夫婦の出会い方。アプリ単独の利用率・成婚率ではない。概要に記載された前回値11.0%を採用し、別の集計値とは比較しない。分母・コホート詳細は未確認。",
       "previousValue": 11,
       "previousPeriod": "2021年"
     },
