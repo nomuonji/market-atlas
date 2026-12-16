@@ -1,0 +1,21 @@
+name: UCI temporal holdout research
+on:
+  push:
+    branches: [research-uci-temporal-holdout]
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression tests before source acquisition
+        run: python scripts/research/retail-temporal-holdout.py --test
+      - name: Retrieve pinned CC BY 4.0 source and evaluate
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --location --connect-timeout 15 --max-time 120 --max-filesize 30000000 'https://archive.ics.uci.edu/static/public/352/online+retail.zip' -o "$tmp/original.zip"
+          python scripts/research/retail-temporal-holdout.py "$tmp/original.zip"
