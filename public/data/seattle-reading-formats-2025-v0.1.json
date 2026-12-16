@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "id": "seattle-reading-formats-2025",
+  "release": "0.1.0",
+  "source": {
+    "title": "Seattle Public Library Checkouts by Title",
+    "author": "Seattle Public Library / City of Seattle",
+    "url": "https://data.seattle.gov/Community-and-Culture/Checkouts-by-Title/tmmm-ytt6",
+    "license": "Public Domain",
+    "datasetId": "tmmm-ytt6",
+    "metadataSHA256": "5c4c2d1916ae6406f036542539dbefb4743cebaf16926ece0b2b33e6a6dd4d60",
+    "responseSHA256": "d534993369d1caafd1a5995ac62b3366d4e892d7936ca8900e2ee2a4cde4d4e5",
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49865145624",
+    "method": "Independent Market Atlas aggregation of public title/creator/usageclass/materialtype checkout counts."
+  },
+  "coverage": {
+    "year": 2025,
+    "candidateRows": 159,
+    "selectedWorks": 8,
+    "selectedRows": 48,
+    "totalCheckouts": 24713,
+    "formats": {
+      "paper": "Physical BOOK / LARGEPRINT",
+      "ebook": "Digital EBOOK (case-insensitive)",
+      "audio": "Digital AUDIOBOOK (case-insensitive)"
+    },
+    "excluded": "Other works, unreviewed title variants, adaptations, sequels, physical audio discs and kits. No claim of complete bibliography."
+  },
+  "limitations": "選定書誌表記の2025年の貸出回数、3媒体内の構成比。貸出イベントは読者数・購入・読了・同一人物の共同選好ではない。蔵書・供給・貸出条件の違いを調整していない。未掲載作品・媒体を0と扱わない。",
+  "works": [
+    {
+      "title": "The Women",
+      "author": "Kristin Hannah",
+      "counts": {
+        "paper": 1436,
+        "ebook": 5355,
+        "audio": 4288
+      },
+      "total": 11079,
+      "rows": [
+        {
+          "title": "The Women: A Novel",
+          "creator": "Kristin Hannah",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 4910,
+          "format": "ebook"
+        },
+        {
+          "title": "The Women: A Novel (unabridged)",
+          "creator": "Kristin Hannah",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 3920,
+          "format": "audio"
+        },
+        {
+          "title": "The women / Kristin Hannah.",
+          "creator": "Hannah, Kristin",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 1093,
+          "format": "paper"
+        },
+        {
+          "title": "The Women: A Novel",
+          "creator": "Kristin Hannah",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 445,
+          "format": "ebook"
+        },
+        {
+          "title": "The Women: A Novel (unabridged)",
+          "creator": "Kristin Hannah",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 368,
+          "format": "audio"
+        },
+        {
+          "title": "The women : a novel / Kristin Hannah.",
+          "creator": "Hannah, Kristin",
+          "usageclass": "Physical",
+          "materialtype": "LARGEPRINT",
+          "n": 343,
+          "format": "paper"
+        }
+      ]
+    },
+    {
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "counts": {
+        "paper": 478,
+        "ebook": 810,
+        "audio": 833
+      },
+      "total": 2121,
+      "rows": [
+        {
+          "title": "The Midnight Library",
+          "creator": "Matt Haig",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 749,
+          "format": "ebook"
+        },
+        {
+          "title": "The midnight library / Matt Haig.",
+          "creator": "Haig, Matt, 1975-",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 478,
+          "format": "paper"
+        },
+        {
+          "title": "The Midnight Library:  (unabridged)",
+          "creator": "Matt Haig",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 417,
+          "format": "audio"
+        },
+        {
+          "title": "The Midnight Library (unabridged)",
+          "creator": "Matt Haig",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 355,
+          "format": "audio"
+        },
+        {
+          "title": "The Midnight Library",
+          "creator": "Matt Haig",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 61,
+          "format": "ebook"
+        },
+        {
+          "title": "The Midnight Library:  (unabridged)",
+          "creator": "Matt Haig",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 61,
+          "format": "audio"
+        }
+      ]
+    },
+    {
+      "title": "Convenience Store Woman",
+      "author": "Sayaka Murata",
+      "counts": {
+        "paper": 152,
+        "ebook": 494,
+        "audio": 768
+      },
+      "total": 1414,
+      "rows": [
+        {
+          "title": "Convenience Store Woman: A Novel",
+          "creator": "Sayaka Murata",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 452,
+          "format": "ebook"
+        },
+        {
+          "title": "Convenience Store Woman (unabridged)",
+          "creator": "Sayaka Murata",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 354,
+          "format": "audio"
+        },
+        {
+          "title": "Convenience Store Woman:  (unabridged)",
+          "creator": "Sayaka Murata",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 351,
+          "format": "audio"
+        },
+        {
+          "title": "Convenience store woman / Sayaka Murata ; translated from the Japanese by Ginny Tapley Takemori.",
+          "creator": "Murata, Sayaka, 1979-",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 152,
+          "format": "paper"
+        },
+        {
+          "title": "Convenience Store Woman:  (unabridged)",
+          "creator": "Sayaka Murata",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 63,
+          "format": "audio"
+        },
+        {
+          "title": "Convenience Store Woman: A Novel",
+          "creator": "Sayaka Murata",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 42,
+          "format": "ebook"
+        }
+      ]
+    },
+    {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami",
+      "counts": {
+        "paper": 92,
+        "ebook": 204,
+        "audio": 173
+      },
+      "total": 469,
+      "rows": [
+        {
+          "title": "Norwegian Wood",
+          "creator": "Haruki Murakami",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 190,
+          "format": "ebook"
+        },
+        {
+          "title": "Norwegian wood / Haruki Murakami ; translated from the Japanese by Jay Rubin.",
+          "creator": "Murakami, Haruki, 1949-",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 92,
+          "format": "paper"
+        },
+        {
+          "title": "Norwegian Wood:  (unabridged)",
+          "creator": "Haruki Murakami",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 87,
+          "format": "audio"
+        },
+        {
+          "title": "Norwegian Wood (unabridged)",
+          "creator": "Haruki Murakami",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 72,
+          "format": "audio"
+        },
+        {
+          "title": "Norwegian Wood",
+          "creator": "Haruki Murakami",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 14,
+          "format": "ebook"
+        },
+        {
+          "title": "Norwegian Wood:  (unabridged)",
+          "creator": "Haruki Murakami",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 14,
+          "format": "audio"
+        }
+      ]
+    },
+    {
+      "title": "The Vegetarian",
+      "author": "Han Kang",
+      "counts": {
+        "paper": 501,
+        "ebook": 1243,
+        "audio": 789
+      },
+      "total": 2533,
+      "rows": [
+        {
+          "title": "The Vegetarian: A Novel",
+          "creator": "Han Kang",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 1129,
+          "format": "ebook"
+        },
+        {
+          "title": "The Vegetarian: A Novel (unabridged)",
+          "creator": "Han Kang",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 726,
+          "format": "audio"
+        },
+        {
+          "title": "The vegetarian : a novel / Han Kang ; translated from the Korean by Deborah Smith",
+          "creator": "Han, Kang, 1970-",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 434,
+          "format": "paper"
+        },
+        {
+          "title": "The Vegetarian: A Novel",
+          "creator": "Han Kang",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 114,
+          "format": "ebook"
+        },
+        {
+          "title": "The vegetarian : a novel / Han Kang ; translated from the Korean by Deborah Smith.",
+          "creator": "Han, Kang, 1970-",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 67,
+          "format": "paper"
+        },
+        {
+          "title": "The Vegetarian: A Novel (unabridged)",
+          "creator": "Han Kang",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 63,
+          "format": "audio"
+        }
+      ]
+    },
+    {
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "author": "Gabrielle Zevin",
+      "counts": {
+        "paper": 657,
+        "ebook": 785,
+        "audio": 782
+      },
+      "total": 2224,
+      "rows": [
+        {
+          "title": "Tomorrow, and Tomorrow, and Tomorrow: A novel (unabridged)",
+          "creator": "Gabrielle Zevin",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 726,
+          "format": "audio"
+        },
+        {
+          "title": "Tomorrow, and Tomorrow, and Tomorrow: A novel",
+          "creator": "Gabrielle Zevin",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 723,
+          "format": "ebook"
+        },
+        {
+          "title": "Tomorrow, and tomorrow, and tomorrow / Gabrielle Zevin.",
+          "creator": "Zevin, Gabrielle",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 599,
+          "format": "paper"
+        },
+        {
+          "title": "Tomorrow, and Tomorrow, and Tomorrow: A novel",
+          "creator": "Gabrielle Zevin",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 62,
+          "format": "ebook"
+        },
+        {
+          "title": "Tomorrow, and tomorrow, and tomorrow / Gabrielle Zevin.",
+          "creator": "Zevin, Gabrielle",
+          "usageclass": "Physical",
+          "materialtype": "LARGEPRINT",
+          "n": 58,
+          "format": "paper"
+        },
+        {
+          "title": "Tomorrow, and Tomorrow, and Tomorrow: A novel (unabridged)",
+          "creator": "Gabrielle Zevin",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 56,
+          "format": "audio"
+        }
+      ]
+    },
+    {
+      "title": "The Seven Husbands of Evelyn Hugo",
+      "author": "Taylor Jenkins Reid",
+      "counts": {
+        "paper": 155,
+        "ebook": 1116,
+        "audio": 942
+      },
+      "total": 2213,
+      "rows": [
+        {
+          "title": "The Seven Husbands of Evelyn Hugo: A Novel",
+          "creator": "Taylor Jenkins Reid",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 1025,
+          "format": "ebook"
+        },
+        {
+          "title": "The Seven Husbands of Evelyn Hugo: A Novel (unabridged)",
+          "creator": "Taylor Jenkins Reid",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 867,
+          "format": "audio"
+        },
+        {
+          "title": "The seven husbands of Evelyn Hugo : a novel / Taylor Jenkins Reid.",
+          "creator": "Reid, Taylor Jenkins",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 155,
+          "format": "paper"
+        },
+        {
+          "title": "The Seven Husbands of Evelyn Hugo: A Novel",
+          "creator": "Taylor Jenkins Reid",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 91,
+          "format": "ebook"
+        },
+        {
+          "title": "The Seven Husbands of Evelyn Hugo: A Novel (unabridged)",
+          "creator": "Taylor Jenkins Reid",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 75,
+          "format": "audio"
+        }
+      ]
+    },
+    {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune",
+      "counts": {
+        "paper": 395,
+        "ebook": 943,
+        "audio": 1322
+      },
+      "total": 2660,
+      "rows": [
+        {
+          "title": "The House in the Cerulean Sea",
+          "creator": "TJ Klune",
+          "usageclass": "Digital",
+          "materialtype": "EBOOK",
+          "n": 854,
+          "format": "ebook"
+        },
+        {
+          "title": "The House in the Cerulean Sea:  (unabridged)",
+          "creator": "TJ Klune",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 664,
+          "format": "audio"
+        },
+        {
+          "title": "The House in the Cerulean Sea (unabridged)",
+          "creator": "TJ Klune",
+          "usageclass": "Digital",
+          "materialtype": "AUDIOBOOK",
+          "n": 547,
+          "format": "audio"
+        },
+        {
+          "title": "The house in the Cerulean Sea / TJ Klune.",
+          "creator": "Klune, TJ",
+          "usageclass": "Physical",
+          "materialtype": "BOOK",
+          "n": 362,
+          "format": "paper"
+        },
+        {
+          "title": "The House in the Cerulean Sea:  (unabridged)",
+          "creator": "TJ Klune",
+          "usageclass": "Digital",
+          "materialtype": "Audiobook",
+          "n": 111,
+          "format": "audio"
+        },
+        {
+          "title": "The House in the Cerulean Sea",
+          "creator": "TJ Klune",
+          "usageclass": "Digital",
+          "materialtype": "Ebook",
+          "n": 89,
+          "format": "ebook"
+        },
+        {
+          "title": "The house in the Cerulean Sea / TJ Klune.",
+          "creator": "Klune, TJ",
+          "usageclass": "Physical",
+          "materialtype": "LARGEPRINT",
+          "n": 33,
+          "format": "paper"
+        }
+      ]
+    }
+  ]
+}
