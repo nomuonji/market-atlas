@@ -67,3 +67,12 @@ export function searchNamedEvidence(rows,query='',status='all'){
  const terms=norm(query).split(/\s+/).filter(Boolean);
  return rows.filter(r=>(status==='all'||r.status===status)&&terms.every(q=>norm([r.from,r.to,r.action,r.caseLabel].join(' ')).includes(q)));
 }
+
+// Exact title identity, not a match on publisher, franchise, genre or assumed motivation.
+export function sameTitleObservation(profile,gameplay){
+ const norm=s=>s.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+ const title=gameplay.titles.find(t=>norm(t.name)===norm(profile.anchor.name));
+ if(!title)return null;
+ const cohorts=gameplay.cohorts.map(c=>({id:c.id,label:c.label,n:c.n,rate:c.reported.find(r=>r.titleId===title.id)?.rate??null}));
+ return {titleId:title.id,title:title.name,cohorts,sourceUrl:gameplay.source.url,observedMotivation:null};
+}
