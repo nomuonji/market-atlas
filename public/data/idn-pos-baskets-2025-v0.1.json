@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "idn-pos-baskets-2025",
+  "release": "0.1.0",
+  "source": {
+    "title": "Anonymous Transactional Dataset, Version 2",
+    "url": "https://data.mendeley.com/datasets/kcgf45y24m/2",
+    "doi": "10.17632/kcgf45y24m.2",
+    "attribution": "Mychael Maoeretz Engel, Ford Lumban Gaol, Aditya Kurniawan, Widodo Budiharto (2026), Anonymous Transactional Dataset, Mendeley Data, V2. Market Atlasによる独立集計・加工。",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "hashes": {
+      "Products.csv": "09e3d91530797fb0c2c5a214f5660a6e2235521b1cf332382343c75e7708d047",
+      "Transactions.csv": "36f2412969f8241e72b5f3eb395e5af13a7ba042de1e6ecdbe32bee23723ef90"
+    },
+    "metadataSHA256": "0267f30171de2a3debeb98ae0af22a5e393505af1a4b50018b94b0be8116d499",
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49883549189"
+  },
+  "coverage": {
+    "region": "Indonesia",
+    "period": "2025-01–09",
+    "outlets": 3,
+    "allReceipts": 53820,
+    "eligibleReceipts": 52087,
+    "excludedNonpositive": 1733,
+    "excludedUnmatched": 0,
+    "oneItem": 43934,
+    "twoItems": 8153,
+    "sameNameTwice": 75,
+    "distinctPairReceipts": 8078,
+    "masterNames": 70,
+    "observedNames": 68,
+    "observedPairs": 2058,
+    "minimumReceipts": 30,
+    "omittedPairs": 2056
+  },
+  "limitations": "原典が実POSと説明する単一事業者3店舗の歴史データ。正額・完全照合レシートのみ。返品・取消は完全に確認できず、商品名単位でバリアントを統合（マスター上別名は別扱い）。同一名2点は異なる商品の併買に含めない。30件未満のペアは非掲載。人数・因果・市場代表性・推薦効果は不明。独立性比較は記述的で、注文点数・店舗・時期等を調整しない。",
+  "marginals": [
+    {
+      "name": "Americano",
+      "receipts": 2656
+    },
+    {
+      "name": "Friendly Coffee",
+      "receipts": 2594
+    },
+    {
+      "name": "Basic Latte",
+      "receipts": 2444
+    },
+    {
+      "name": "Cappuccino",
+      "receipts": 2422
+    },
+    {
+      "name": "BLACK",
+      "receipts": 1976
+    },
+    {
+      "name": "WHITE",
+      "receipts": 1932
+    },
+    {
+      "name": "Jasmine",
+      "receipts": 1392
+    },
+    {
+      "name": "Chocolate",
+      "receipts": 1326
+    },
+    {
+      "name": "Extra Shot",
+      "receipts": 1302
+    },
+    {
+      "name": "Banana Bread",
+      "receipts": 1301
+    },
+    {
+      "name": "Espresso Houseblend",
+      "receipts": 1301
+    },
+    {
+      "name": "Happy Moca",
+      "receipts": 1299
+    },
+    {
+      "name": "Lemon Tea",
+      "receipts": 1299
+    },
+    {
+      "name": "Espresso Arabica",
+      "receipts": 1293
+    },
+    {
+      "name": "Black Rice",
+      "receipts": 1271
+    },
+    {
+      "name": "Matcha Latte",
+      "receipts": 1235
+    },
+    {
+      "name": "Lemons",
+      "receipts": 702
+    },
+    {
+      "name": "Shakencano",
+      "receipts": 699
+    },
+    {
+      "name": "Upgrade Beans (Arabica)",
+      "receipts": 698
+    },
+    {
+      "name": "Green Apple",
+      "receipts": 685
+    },
+    {
+      "name": "Air Mineral",
+      "receipts": 683
+    },
+    {
+      "name": "Butterscotch",
+      "receipts": 668
+    },
+    {
+      "name": "Chocolate (Gedhe)",
+      "receipts": 668
+    },
+    {
+      "name": "Green Thai Tea (Gedhe)",
+      "receipts": 666
+    },
+    {
+      "name": "Hazelnut Latte (Gedhe)",
+      "receipts": 666
+    },
+    {
+      "name": "Not Tiramisu Latte (Gedhe)",
+      "receipts": 666
+    },
+    {
+      "name": "Pisang Coklat",
+      "receipts": 660
+    },
+    {
+      "name": "Donat Polos",
+      "receipts": 658
+    },
+    {
+      "name": "Green Thai Tea",
+      "receipts": 655
+    },
+    {
+      "name": "Red Apple",
+      "receipts": 655
+    },
+    {
+      "name": "Creamy Klepon",
+      "receipts": 654
+    },
+    {
+      "name": "Nostaltea",
+      "receipts": 654
+    },
+    {
+      "name": "Gula Gula",
+      "receipts": 652
+    },
+    {
+      "name": "Jus Semangka",
+      "receipts": 648
+    },
+    {
+      "name": "Susu Oat",
+      "receipts": 648
+    },
+    {
+      "name": "Waffle",
+      "receipts": 647
+    },
+    {
+      "name": "Sitrus Cafe",
+      "receipts": 646
+    },
+    {
+      "name": "Matcha Espresso",
+      "receipts": 643
+    },
+    {
+      "name": "Vanilla Latte",
+      "receipts": 643
+    },
+    {
+      "name": "Thai Tea",
+      "receipts": 641
+    },
+    {
+      "name": "Apple Pie Latte",
+      "receipts": 640
+    },
+    {
+      "name": "Sunset",
+      "receipts": 638
+    },
+    {
+      "name": "Summer",
+      "receipts": 637
+    },
+    {
+      "name": "Soft Tea",
+      "receipts": 635
+    },
+    {
+      "name": "Matchapresso",
+      "receipts": 630
+    },
+    {
+      "name": "Burnt Sugar",
+      "receipts": 629
+    },
+    {
+      "name": "Red Liquid",
+      "receipts": 627
+    },
+    {
+      "name": "Apple Pie Latte (Gedhe)",
+      "receipts": 626
+    },
+    {
+      "name": "Berry Cake",
+      "receipts": 626
+    },
+    {
+      "name": "Candy Latte",
+      "receipts": 626
+    },
+    {
+      "name": "Friendly Coffee (Gedhe)",
+      "receipts": 623
+    },
+    {
+      "name": "Vanilla Latte (Gedhe)",
+      "receipts": 623
+    },
+    {
+      "name": "Hazelnut Latte",
+      "receipts": 622
+    },
+    {
+      "name": "Chamomile",
+      "receipts": 621
+    },
+    {
+      "name": "Nutella Meses",
+      "receipts": 621
+    },
+    {
+      "name": "Biru (Gedhe)",
+      "receipts": 619
+    },
+    {
+      "name": "Candy Latte (Gedhe)",
+      "receipts": 618
+    },
+    {
+      "name": "Not Tiramisu Latte",
+      "receipts": 618
+    },
+    {
+      "name": "Forbidden Berry",
+      "receipts": 608
+    },
+    {
+      "name": "Matcha Latte (Gedhe)",
+      "receipts": 606
+    },
+    {
+      "name": "Creamy Chocolate Cake",
+      "receipts": 605
+    },
+    {
+      "name": "Thai Tea (Gedhe)",
+      "receipts": 601
+    },
+    {
+      "name": "Cold Brew",
+      "receipts": 600
+    },
+    {
+      "name": "Butterscotch Latte (Gedhe)",
+      "receipts": 597
+    },
+    {
+      "name": "Matchapresso (Gedhe)",
+      "receipts": 594
+    },
+    {
+      "name": "Biru",
+      "receipts": 591
+    },
+    {
+      "name": "Croffle",
+      "receipts": 576
+    },
+    {
+      "name": "Moody",
+      "receipts": 560
+    }
+  ],
+  "pairs": [
+    {
+      "a": "Americano",
+      "b": "Basic Latte",
+      "joint": 36,
+      "aReceipts": 2656,
+      "bReceipts": 2444
+    },
+    {
+      "a": "Americano",
+      "b": "Friendly Coffee",
+      "joint": 35,
+      "aReceipts": 2656,
+      "bReceipts": 2594
+    }
+  ]
+}
