@@ -1,4 +1,6 @@
-import {readFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {validate} from '../public/model.mjs';import {validateBrief} from '../public/brief-model.mjs';import {assemblePublic,validateCatalog} from './public-release.mjs';
+import {readFile,writeFile} from 'node:fs/promises';
+import {sources,rowsFor,encodeObservedIndex,decodeObservedIndex,observedIndexPath} from '../public/observed-search-model.mjs';
+import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {validate} from '../public/model.mjs';import {validateBrief} from '../public/brief-model.mjs';import {assemblePublic,validateCatalog} from './public-release.mjs';
 import {validateOutcomes} from '../public/outcomes-model.mjs';
 import {validateLeisure} from '../public/leisure-model.mjs';
 import {validateTaste} from '../public/taste-model.mjs';
@@ -32,5 +34,10 @@ const ev=await read('wa-new-ev-title-models-2026-v0.1.json');errors.push(...vali
 const pos=await read('idn-pos-baskets-2025-v0.1.json');errors.push(...validatePos(pos));if(catalog.datasets.find(d=>d.id===pos.id)?.version!==pos.release)errors.push('POS catalog mismatch');
 const cinema=await read('fr-cinema-admissions-2023-25-v0.1.json');errors.push(...validateCinema(cinema));if(catalog.datasets.find(d=>d.id===cinema.id)?.version!==cinema.release)errors.push('cinema catalog mismatch');
 if(errors.length)throw Error(errors.join('\n'));
+const rawInputs=await Promise.all(sources.map(s=>readFile(new URL('../public/data/'+s.file,import.meta.url))));
+const observedRows=rawInputs.flatMap((buf,i)=>rowsFor(sources[i],JSON.parse(buf.toString('utf8'))));
+const index=encodeObservedIndex(observedRows);const encoded=JSON.stringify(index);assert.deepEqual(decodeObservedIndex(JSON.parse(encoded)),observedRows);
 await assemblePublic(fileURLToPath(new URL('../public',import.meta.url)),fileURLToPath(new URL('../dist',import.meta.url)));
+await writeFile(new URL('../dist/'+observedIndexPath,import.meta.url),encoded);
+console.log('OBSERVED_INDEX_METRICS='+JSON.stringify({observations:observedRows.length,sources:sources.length,oldRequests:sources.length,newRequests:1,rawBytes:rawInputs.reduce((n,b)=>n+b.length,0),indexBytes:Buffer.byteLength(encoded)}));
 console.log('Built research prototype '+catalog.release);

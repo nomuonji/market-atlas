@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "dev": "python3 -m http.server 8000 --directory public"
+    "dev": "npm run build && python3 -m http.server 8000 --directory dist"
   },
   "engines": {
     "node": ">=20"
