@@ -55,3 +55,39 @@ export function relationNeighbors(rows,source,anchor){return directRelationRows(
  const index=r.names.indexOf(anchor);if(index<0)return [];
  return [{other:r.names[1-index],direction:relationKinds[source]==='undirected'?'undirected':index===0?'outgoing':'incoming',observation:r}];
 })}
+
+/* Public search projection: one source-group header and compact tuples.
+   Only existing public rows are encoded; no internal models or inferred relations. */
+export const observedIndexPath='data/observed-search-index-v1.json';
+export function encodeObservedIndex(rows){
+ const groups=sources.map(s=>{
+  const list=rows.filter(r=>r.source===s.key);
+  if(!list.length)throw Error('missing public source '+s.key);
+  const keys=[...new Set(list.flatMap(r=>Object.keys(r)))];
+  const common={},columns=[];
+  for(const k of keys){if(list.every(r=>Object.hasOwn(r,k)&&JSON.stringify(r[k])===JSON.stringify(list[0][k])))common[k]=list[0][k];else columns.push(k)}
+  return {source:s.key,common,columns,rows:list.map(r=>columns.map(k=>Object.hasOwn(r,k)?r[k]:null))};
+ });
+ if(groups.reduce((n,g)=>n+g.rows.length,0)!==rows.length)throw Error('unknown public source');
+ return {schemaVersion:1,observationCount:rows.length,groups};
+}
+export function decodeObservedIndex(index){
+ if(index?.schemaVersion!==1||!Array.isArray(index.groups)||index.groups.length!==sources.length)throw Error('invalid search index');
+ const allowed=new Set(['source','section','sourceLabel','period','market','names','metric','value','base','extra','limitations','sourceUrl','attribution','licenseUrl','licenseLabel','contentsLicenseUrl','datasetFile','observationYear']);
+ const seen=new Set(),rows=[];
+ for(const g of index.groups){
+  const s=sources.find(s=>s.key===g?.source);
+  if(!s||seen.has(g.source)||!g.common||typeof g.common!=='object'||Array.isArray(g.common)||!Array.isArray(g.columns)||!Array.isArray(g.rows)||!g.rows.length)throw Error('invalid source group');
+  const keys=[...Object.keys(g.common),...g.columns];
+  if(new Set(keys).size!==keys.length||keys.some(k=>!allowed.has(k)))throw Error('invalid index columns');
+  seen.add(g.source);
+  for(const tuple of g.rows){
+   if(!Array.isArray(tuple)||tuple.length!==g.columns.length)throw Error('invalid index tuple');
+   const row={...g.common};g.columns.forEach((k,i)=>{if(tuple[i]!==null)row[k]=tuple[i]});
+   if(row.source!==s.key||row.market!==s.market||row.section!==s.section||!Array.isArray(row.names)||!row.names.length||row.names.some(n=>typeof n!=='string'||!n)||['period','metric','value','base','limitations','sourceUrl'].some(k=>typeof row[k]!=='string'||!row[k]))throw Error('invalid observation');
+   rows.push(row);
+  }
+ }
+ if(rows.length!==index.observationCount)throw Error('index count mismatch');
+ return rows;
+}
