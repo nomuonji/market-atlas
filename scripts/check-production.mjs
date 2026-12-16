@@ -9,6 +9,7 @@ import {validateDigital} from '../public/digital-model.mjs';
 import {validatePaths} from '../public/hobby-path-model.mjs';
 import {validateMedia} from '../public/media-model.mjs';
 import {validateRoutes} from '../public/purchase-route-model.mjs';
+import {validateHhkb} from '../public/hhkb-evidence-model.mjs';
 import {validateCatalog} from './public-release.mjs';
 
 const origin='https://market-atlas-eam.pages.dev';
@@ -19,7 +20,7 @@ async function get(path){const url=new URL(path,origin);assert.equal(url.origin,
 async function diagnoseExcluded(path,res){const meta=r=>({status:r.status,contentType:r.headers.get('content-type'),age:r.headers.get('age'),cacheStatus:r.headers.get('cf-cache-status'),etag:r.headers.get('etag')});const result={normal:meta(res)};try{const fresh=new URL(path,origin);fresh.searchParams.set('atlas_probe',process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT);const probe=await get(fresh.href);result.cacheBusted=meta(probe);await probe.body?.cancel();}catch(e){result.probeError=e.message}return JSON.stringify(result)}
 const catalog=await readLocal('data/catalog.json');
 function assertFreshPolicy(res){assert.match(res.headers.get('cache-control')||'',/(?:^|,\s*)no-store(?:\s*,|$)/i,'expected project no-store header');}
-const validators={'jp-romance':validate,'coffee-dripper-choice-jp':validateBrief,'creator-commercial-outcomes-jp':validateOutcomes,'jp-leisure-participation':validateLeisure,'public-taste-space-jp':validateTaste,'jp-digital-behavior-2025':validateDigital,'named-hobby-paths-jp':validatePaths,'jp-named-media-2024':validateMedia,'jp-short-video-purchase-routes-2026':validateRoutes};
+const validators={'jp-romance':validate,'coffee-dripper-choice-jp':validateBrief,'creator-commercial-outcomes-jp':validateOutcomes,'jp-leisure-participation':validateLeisure,'public-taste-space-jp':validateTaste,'jp-digital-behavior-2025':validateDigital,'named-hobby-paths-jp':validatePaths,'jp-named-media-2024':validateMedia,'jp-short-video-purchase-routes-2026':validateRoutes,'hhkb-choice-evidence-jp':validateHhkb};
 await Promise.all([
  ...['/','/coffee/','/outcomes/'].map(path=>check(path,async()=>{const res=await get(path);assert.equal(res.status,200);assertFreshPolicy(res);assert.match(res.headers.get('content-type')||'',/text\/html/i);const html=await res.text();assert.match(html,/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i);assert.match(html,/Market Atlas/i);if(path==='/'){assert.match(html,/data\/catalog\.json/);assert.match(html,/id="taste-space"/);assert.match(html,/src="taste\.mjs"/);assert.match(html,/id="digital-behavior"/);assert.match(html,/src="digital\.mjs"/);assert.match(html,/id="named-media"/);assert.match(html,/src="media\.mjs"/);assert.match(html,/id="purchase-routes"/);assert.match(html,/id="taste-topology"/);}if(path==='/outcomes/')assert.match(html,/creator-commercial-outcomes-jp-v0\.2\.json/);})),
  ...['catalog.json',...catalog.datasets.map(d=>d.path)].map(name=>check('/data/'+name,async()=>{const res=await get('/data/'+name);assert.equal(res.status,200);assert.match(res.headers.get('content-type')||'',/application\/json/i);const data=await res.json();assert.deepEqual(data,await readLocal('data/'+name));const entry=catalog.datasets.find(d=>d.path===name);assert.deepEqual(name==='catalog.json'?validateCatalog(data):validators[entry.id](data),[]);})),
