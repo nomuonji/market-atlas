@@ -163,6 +163,16 @@
       "evidence": "observed_transaction_aggregate",
       "limitations": "単一小売店の歴史的注文、卸売客多数。上位12組のみ、返品未相殺、個人嗜好・現市場は不明。",
       "usage": "商品別の併買条件率と全注文基準率を比較し、セット購入やデザイン展開の調査仮説を作る。現在の需要・個人嗜好の推定には使わない。"
+    },
+    {
+      "id": "jp-culture-navigation-2026-06",
+      "version": "0.1.0",
+      "title": "文化横断の閲覧遷移（日本語Wikipedia 2026年6月）",
+      "path": "jp-culture-navigation-2026-06-v0.1.json",
+      "page": "../#culture-navigation",
+      "evidence": "observed_navigation_aggregate",
+      "limitations": "事前選択46タイトルの公開link遷移15関係。人数・共同選好・購買ではない。",
+      "usage": "文化間の情報導線を調べる候補発見。消費者の嗜好や人口分布の推定には使用しない。"
     }
   ]
 }
