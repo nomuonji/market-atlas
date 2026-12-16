@@ -2,7 +2,9 @@ import {validateDeveloperOverlap,groupNames} from './developer-overlap-model.mjs
 import {validateRailFlows} from './rail-flow-model.mjs';
 import {validateReadingFormats,formats,labels,formatShare} from './reading-formats-model.mjs';
 import {validateEvModels} from './ev-models-model.mjs';
+import {validatePos,posPair} from './pos-baskets-model.mjs';
 export const sources=Object.freeze([
+ {key:'pos',file:'idn-pos-baskets-2025-v0.1.json',section:'pos-baskets',label:'飲食店POSの注文・併買',period:'2025-01–09',market:'food-beverage'},
  {key:'ev',file:'wa-new-ev-title-models-2026-v0.1.json',section:'ev-models',label:'新車EV名義取引',period:'2026-01–10',market:'automotive'},
  {key:'rail',file:'gb-rail-authority-flows-2025-26-v0.1.json',section:'rail-flows',label:'地域間鉄道移動',period:'2025–26',market:'mobility'},
  {key:'reading',file:'seattle-reading-formats-2025-v0.1.json',section:'reading-formats',label:'書籍の媒体別貸出',period:'2025',market:'books'},
@@ -19,6 +21,7 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'pos':{if(validatePos(d).length)throw Error('invalid POS baskets');const n=d.coverage.eligibleReceipts,meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:'CC BY 4.0',datasetFile:s.file},base=n+'正額レシート（インドネシア3店舗）';return [...d.marginals.map(r=>({...make([r.name],'商品別注文頻度',r.receipts+'件',base,(100*r.receipts/n).toFixed(2)+'%・購入者数ではない'),...meta})),...d.pairs.map(r=>{const x=posPair(d,r);return {...make([r.a,r.b],'同一レシート内併買',r.joint+'件',base,r.a+'→'+r.b+' '+(100*x.aToB).toFixed(2)+'%（'+r.aReceipts+'件）／'+r.b+'→'+r.a+' '+(100*x.bToA).toFixed(2)+'%（'+r.bReceipts+'件）／lift '+x.lift.toFixed(2)+'（独立性比較、推薦効果は不明）'),...meta}})];}
  case 'ev':{if(validateEvModels(d).length)throw Error('invalid EV title models');return d.models.map(r=>({...make([r.make+' '+r.model],r.type+'の新車初回名義取引',r.count+'件',r.type+'全対象 '+d.coverage.totals[r.type]+'件（米国ワシントン州）',p(100*r.count/d.coverage.totals[r.type])+'・30件未満の車種グループは非掲載。購入者数・販売・共同選好ではない'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,datasetFile:s.file}));}
  case 'rail':{if(validateRailFlows(d).length)throw Error('invalid rail flows');return d.pairs.map(r=>({...make([r.a,r.b],'両方向合計の鉄道移動推計',r.journeys+'回','2025–26年間・自治体間の選定56組（非負19,154組中）','方向・人数・観光目的・購入・構成比は不明'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,datasetFile:s.file}));}
  case 'reading':{if(validateReadingFormats(d).length)throw Error('invalid reading formats');return d.works.flatMap(w=>formats.map(k=>({...make([w.title,w.author],labels[k]+'の貸出構成比',p(100*formatShare(w,k)),w.total+'回（選定3媒体）',labels[k]+' '+w.counts[k]+'回・人数や共同選好ではない'),attribution:'Seattle Public Library / City of Seattle — Public Domain',datasetFile:s.file})));}
@@ -41,7 +44,7 @@ export function searchRows(rows,q='',market='all'){const tokens=normalize(q).spl
 
 // Each edge is a single reported pair from one source. No cross-study join,
 // inferred reverse rate, similarity metric, or clique expansion.
-export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed',developer:'undirected',rail:'undirected'});
+export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',pos:'undirected',navigation:'directed',developer:'undirected',rail:'undirected'});
 export function directRelationRows(rows,source){if(!Object.hasOwn(relationKinds,source))return [];return rows.filter(r=>r.source===source&&r.names.length===2&&r.names[0]!==r.names[1])}
 export function relationAnchors(rows,source){return [...new Set(directRelationRows(rows,source).flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b,'ja'))}
 export function relationNeighbors(rows,source,anchor){return directRelationRows(rows,source).flatMap(r=>{
