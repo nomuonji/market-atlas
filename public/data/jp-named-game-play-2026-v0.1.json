@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-named-game-play-2026",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "クロス・マーケティング",
+    "url": "https://www.cross-m.co.jp/report/20260714game",
+    "locator": "図3：直近1年間でプレイしたコンシューマーゲームのタイトル／性年代別TOP3（複数回答）",
+    "period": "2026-06-24〜2026-06-28",
+    "population": "全国15〜69歳の月1回以上コンシューマーゲームをプレイする男女",
+    "method": "インターネット調査、100タイトルを提示",
+    "n": 1200,
+    "rights": "公開リリースのクレジット明記条件に従い、選択した数値事実を独自表示。原図・原文・フォーム先の詳細レポートは転載しない。",
+    "checkedAt": "2026-12-16"
+  },
+  "titles": [
+    {
+      "id": "ac",
+      "name": "あつまれ どうぶつの森"
+    },
+    {
+      "id": "mc",
+      "name": "Minecraft"
+    },
+    {
+      "id": "spl",
+      "name": "スプラトゥーン3"
+    },
+    {
+      "id": "ssb",
+      "name": "大乱闘スマッシュブラザーズ SPECIAL"
+    },
+    {
+      "id": "mkw",
+      "name": "マリオカート ワールド"
+    },
+    {
+      "id": "mk8",
+      "name": "マリオカート8 デラックス"
+    },
+    {
+      "id": "dq12",
+      "name": "ドラゴンクエスト I＆II"
+    },
+    {
+      "id": "dq7",
+      "name": "ドラゴンクエストVII Reimagined"
+    },
+    {
+      "id": "re",
+      "name": "バイオハザード レクイエム"
+    },
+    {
+      "id": "botw",
+      "name": "ゼルダの伝説 ブレス オブ ザ ワイルド"
+    },
+    {
+      "id": "tc",
+      "name": "トモダチコレクション わくわく生活"
+    },
+    {
+      "id": "pk",
+      "name": "ポケモン スカーレット・バイオレット"
+    },
+    {
+      "id": "poko",
+      "name": "ぽこ あ ポケモン"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "m15",
+      "label": "男性15〜19歳",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "mc",
+          "rate": 23,
+          "rank": 1
+        },
+        {
+          "titleId": "spl",
+          "rate": 20,
+          "rank": 2
+        },
+        {
+          "titleId": "ssb",
+          "rate": 20,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "id": "m20",
+      "label": "男性20代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "mkw",
+          "rate": 15,
+          "rank": 1
+        },
+        {
+          "titleId": "ssb",
+          "rate": 15,
+          "rank": 1
+        },
+        {
+          "titleId": "mc",
+          "rate": 12,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "m30",
+      "label": "男性30代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "mkw",
+          "rate": 17,
+          "rank": 1
+        },
+        {
+          "titleId": "mk8",
+          "rate": 16,
+          "rank": 2
+        },
+        {
+          "titleId": "ac",
+          "rate": 15,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "m40",
+      "label": "男性40代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "dq12",
+          "rate": 18,
+          "rank": 1
+        },
+        {
+          "titleId": "dq7",
+          "rate": 17,
+          "rank": 2
+        },
+        {
+          "titleId": "mkw",
+          "rate": 16,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "m50",
+      "label": "男性50代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "mkw",
+          "rate": 13,
+          "rank": 1
+        },
+        {
+          "titleId": "dq7",
+          "rate": 11,
+          "rank": 2
+        },
+        {
+          "titleId": "dq12",
+          "rate": 9,
+          "rank": 3
+        },
+        {
+          "titleId": "re",
+          "rate": 9,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "m60",
+      "label": "男性60代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 12,
+          "rank": 1
+        },
+        {
+          "titleId": "mkw",
+          "rate": 10,
+          "rank": 2
+        },
+        {
+          "titleId": "botw",
+          "rate": 8,
+          "rank": 3
+        },
+        {
+          "titleId": "dq12",
+          "rate": 8,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "f15",
+      "label": "女性15〜19歳",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 45,
+          "rank": 1
+        },
+        {
+          "titleId": "spl",
+          "rate": 28,
+          "rank": 2
+        },
+        {
+          "titleId": "tc",
+          "rate": 18,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "f20",
+      "label": "女性20代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 29,
+          "rank": 1
+        },
+        {
+          "titleId": "tc",
+          "rate": 13,
+          "rank": 2
+        },
+        {
+          "titleId": "mk8",
+          "rate": 13,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "id": "f30",
+      "label": "女性30代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 29,
+          "rank": 1
+        },
+        {
+          "titleId": "pk",
+          "rate": 17,
+          "rank": 2
+        },
+        {
+          "titleId": "poko",
+          "rate": 17,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "id": "f40",
+      "label": "女性40代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 18,
+          "rank": 1
+        },
+        {
+          "titleId": "mkw",
+          "rate": 14,
+          "rank": 2
+        },
+        {
+          "titleId": "mk8",
+          "rate": 12,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "f50",
+      "label": "女性50代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 24,
+          "rank": 1
+        },
+        {
+          "titleId": "mk8",
+          "rate": 15,
+          "rank": 2
+        },
+        {
+          "titleId": "mkw",
+          "rate": 10,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "f60",
+      "label": "女性60代",
+      "n": 100,
+      "reported": [
+        {
+          "titleId": "ac",
+          "rate": 25,
+          "rank": 1
+        },
+        {
+          "titleId": "botw",
+          "rate": 8,
+          "rank": 2
+        },
+        {
+          "titleId": "dq7",
+          "rate": 8,
+          "rank": 2
+        },
+        {
+          "titleId": "mkw",
+          "rate": 8,
+          "rank": 2
+        }
+      ]
+    }
+  ],
+  "limitations": "性年代別上位3位（同率を含む）の公開図だけを利用。非掲載は0%ではなく不明。回答者は月1回以上のコンシューマーゲームプレイ者に限定され、一般人口の比率ではない。複数回答であり併用・購入・嗜好・人口分布・因果は不明。標本抽出・重み付け詳細は未確認。",
+  "unknown": {
+    "jointPlay": null,
+    "purchaseRate": null,
+    "tasteDistribution": null,
+    "generalPopulationRate": null
+  }
+}

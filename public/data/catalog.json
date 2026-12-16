@@ -113,6 +113,16 @@
       "evidence": "interested_company_report",
       "limitations": "企業調査n=1111。認知率は購入率・実プレイ率ではない。共同分布なし。",
       "usage": "同一調査で具体的な作品の認知差を比較する。購入や嗜好を推定しない。"
+    },
+    {
+      "id": "jp-named-game-play-2026",
+      "version": "0.1.0",
+      "title": "実名ゲームのプレイ率（2026）",
+      "path": "jp-named-game-play-2026-v0.1.json",
+      "page": "../#named-game-play",
+      "evidence": "interested_company_report",
+      "limitations": "月1回以上プレイする回答者1200人、性年代別上位3位のみ。未掲載は不明。複数回答、購入・併用なし。",
+      "usage": "実名作品のプレイ行動の違いを同一調査内で比較。一般人口や購買予測に使わない。"
     }
   ]
 }
