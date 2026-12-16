@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "id": "fr-cinema-admissions-2023-25",
+  "release": "0.1.0",
+  "source": {
+    "title": "Films ayant réalisé plus d’un million d’entrées",
+    "url": "https://www.data.gouv.fr/datasets/films-ayant-realise-plus-dun-million-dentrees",
+    "resourceUrl": "https://www.data.gouv.fr/api/1/datasets/r/8e92a471-00a9-445c-ad41-56fe484605b0",
+    "attribution": "Centre national du cinéma et de l’image animée (CNC), Films ayant réalisé plus d’un million d’entrées, 原本2026年5月11日更新・掲載2026年5月13日更新。Market Atlasが2023–2025年を抽出・加工。",
+    "license": "Licence Ouverte / Open Licence",
+    "licenseId": "fr-lo",
+    "licenseUrl": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+    "workbookSHA256": "cbc2ecf23d684c89a8c678c908b390c5de7de1799b1802ab7c55deb53c470cd5",
+    "metadataSHA256": "02b4e1be7b3fd8ee0a899e8bb796cccf5e099f70b57e96d483f0d1929405f099",
+    "lastModified": "2026-05-13T09:59:48+00:00",
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49885866629"
+  },
+  "coverage": {
+    "country": "France",
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "thresholdExclusive": 1000000,
+    "observations": 115,
+    "unit": "admissions"
+  },
+  "limitations": "フランスの各年の100万入場回超の掲載映画のみ。分母は当該年の掲載作品の入場回数合計で、全映画市場ではない。公開日は観測年と異なる場合があり、年をまたぐ同一作品は別観測。国籍は原典表記を維持し、表記差や共同製作を統合しない。入場回数は人数・売上・共同鑑賞・嗜好・推薦効果ではない。未掲載は0ではない。原本の数値セルは整数の入場回数として扱う。",
+  "years": [
+    {
+      "year": 2025,
+      "listedFilms": 36,
+      "listedAdmissions": 71268508,
+      "priorYearRelease": 4,
+      "rows": [
+        {
+          "rank": 1,
+          "title": "ZOOTOPIE 2",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-11-26",
+          "admissions": 6549396
+        },
+        {
+          "rank": 2,
+          "title": "AVATAR : DE FEU ET DE CENDRES",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-12-17",
+          "admissions": 5097884
+        },
+        {
+          "rank": 3,
+          "title": "LILO & STITCH",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-05-21",
+          "admissions": 4966362
+        },
+        {
+          "rank": 4,
+          "title": "F1 LE FILM",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-06-25",
+          "admissions": 3319123
+        },
+        {
+          "rank": 5,
+          "title": "GOD SAVE THE TUCHE",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2025-02-05",
+          "admissions": 3004664
+        },
+        {
+          "rank": 6,
+          "title": "JURASSIC WORLD : RENAISSANCE",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-07-04",
+          "admissions": 2911740
+        },
+        {
+          "rank": 7,
+          "title": "MINECRAFT LE FILM",
+          "nationalitySource": "NOUVELLE ZELANDE",
+          "releaseDate": "2025-04-02",
+          "admissions": 2637070
+        },
+        {
+          "rank": 8,
+          "title": "MUFASA : LE ROI LION",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-12-18",
+          "admissions": 2592277
+        },
+        {
+          "rank": 9,
+          "title": "DRAGONS",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-06-11",
+          "admissions": 2530791
+        },
+        {
+          "rank": 10,
+          "title": "MISSION IMPOSSIBLE THE FINAL RECKONING",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-05-21",
+          "admissions": 2421341
+        },
+        {
+          "rank": 11,
+          "title": "CONJURING : L'HEURE DU JUGEMENT",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-09-10",
+          "admissions": 2308665
+        },
+        {
+          "rank": 12,
+          "title": "PADDINGTON AU PEROU",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-02-05",
+          "admissions": 1848843
+        },
+        {
+          "rank": 13,
+          "title": "DEMON SLAYER : KIMETSU NO YAIBA - LA FORTERESSE INFINIE",
+          "nationalitySource": "JAPON",
+          "releaseDate": "2025-09-17",
+          "admissions": 1688505
+        },
+        {
+          "rank": 14,
+          "title": "SCHTROUMPFS LE FILM (LES)",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-07-16",
+          "admissions": 1603779
+        },
+        {
+          "rank": 15,
+          "title": "SUPERMAN",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-07-09",
+          "admissions": 1591102
+        },
+        {
+          "rank": 16,
+          "title": "4 FANTASTIQUES : PREMIERS PAS (LES)",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-07-23",
+          "admissions": 1574097
+        },
+        {
+          "rank": 17,
+          "title": "CAPTAIN AMERICA : BRAVE NEW WORLD",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-02-12",
+          "admissions": 1524687
+        },
+        {
+          "rank": 18,
+          "title": "MA MERE, DIEU ET SYLVIE VARTAN",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2025-03-19",
+          "admissions": 1511995
+        },
+        {
+          "rank": 19,
+          "title": "UNE BATAILLE APRES L AUTRE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-09-24",
+          "admissions": 1498522
+        },
+        {
+          "rank": 20,
+          "title": "UN OURS DANS LE JURA",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2025-01-01",
+          "admissions": 1458558
+        },
+        {
+          "rank": 21,
+          "title": "BAD GUYS 2 (LES)",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-07-30",
+          "admissions": 1445457
+        },
+        {
+          "rank": 22,
+          "title": "FEMME DE MENAGE (LA)",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-12-24",
+          "admissions": 1399216
+        },
+        {
+          "rank": 23,
+          "title": "SONIC 3 - LE FILM",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-12-25",
+          "admissions": 1380669
+        },
+        {
+          "rank": 24,
+          "title": "CHIEN 51",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2025-10-15",
+          "admissions": 1377969
+        },
+        {
+          "rank": 25,
+          "title": "ELIO",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-06-18",
+          "admissions": 1223344
+        },
+        {
+          "rank": 26,
+          "title": "MICKEY 17",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2025-03-05",
+          "admissions": 1181137
+        },
+        {
+          "rank": 27,
+          "title": "BLANCHE NEIGE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-03-19",
+          "admissions": 1154272
+        },
+        {
+          "rank": 28,
+          "title": "VAIANA 2",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-11-27",
+          "admissions": 1138862
+        },
+        {
+          "rank": 29,
+          "title": "THUNDERBOLTS*",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-04-30",
+          "admissions": 1074541
+        },
+        {
+          "rank": 30,
+          "title": "EN FANFARE",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-11-27",
+          "admissions": 1054704
+        },
+        {
+          "rank": 31,
+          "title": "DESTINATION FINALE BLOODLINES",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-05-14",
+          "admissions": 1053199
+        },
+        {
+          "rank": 32,
+          "title": "SINNERS",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-04-16",
+          "admissions": 1042856
+        },
+        {
+          "rank": 33,
+          "title": "UN PARFAIT INCONNU",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-01-29",
+          "admissions": 1037314
+        },
+        {
+          "rank": 34,
+          "title": "INSAISISSABLES 3",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-11-12",
+          "admissions": 1036278
+        },
+        {
+          "rank": 35,
+          "title": "KAAMELOTT - DEUXIÈME VOLET - PREMIÈRE PARTIE",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2025-10-22",
+          "admissions": 1018449
+        },
+        {
+          "rank": 36,
+          "title": "EVANOUIS",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2025-08-06",
+          "admissions": 1010840
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "listedFilms": 36,
+      "listedAdmissions": 96124719,
+      "priorYearRelease": 3,
+      "rows": [
+        {
+          "rank": 1,
+          "title": "UN P'TIT TRUC EN PLUS",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-05-01",
+          "admissions": 10716771
+        },
+        {
+          "rank": 2,
+          "title": "LE COMTE DE MONTE-CRISTO",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-06-28",
+          "admissions": 9388552
+        },
+        {
+          "rank": 3,
+          "title": "VICE-VERSA 2",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-06-19",
+          "admissions": 8286655
+        },
+        {
+          "rank": 4,
+          "title": "VAIANA 2",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-11-27",
+          "admissions": 6678856
+        },
+        {
+          "rank": 5,
+          "title": "L'AMOUR OUF",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-10-16",
+          "admissions": 4832551
+        },
+        {
+          "rank": 6,
+          "title": "MOI, MOCHE ET MECHANT 4",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-07-10",
+          "admissions": 4379935
+        },
+        {
+          "rank": 7,
+          "title": "DUNE : DEUXIEME PARTIE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-02-28",
+          "admissions": 4139950
+        },
+        {
+          "rank": 8,
+          "title": "DEADPOOL & WOLVERINE",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-07-24",
+          "admissions": 3627091
+        },
+        {
+          "rank": 9,
+          "title": "GLADIATOR II",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-11-13",
+          "admissions": 2905394
+        },
+        {
+          "rank": 10,
+          "title": "MUFASA : LE ROI LION",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-12-18",
+          "admissions": 2536223
+        },
+        {
+          "rank": 11,
+          "title": "LA PLANETE DES SINGES : LE NOUVEAU ROYAUME",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-05-08",
+          "admissions": 2469333
+        },
+        {
+          "rank": 12,
+          "title": "KUNG FU PANDA 4",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-03-27",
+          "admissions": 2358995
+        },
+        {
+          "rank": 13,
+          "title": "MONSIEUR AZNAVOUR",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-10-23",
+          "admissions": 2043035
+        },
+        {
+          "rank": 14,
+          "title": "COCORICO",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-02-07",
+          "admissions": 1982184
+        },
+        {
+          "rank": 15,
+          "title": "BOB MARLEY : ONE LOVE",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-02-14",
+          "admissions": 1903849
+        },
+        {
+          "rank": 16,
+          "title": "LE ROBOT SAUVAGE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-10-09",
+          "admissions": 1802116
+        },
+        {
+          "rank": 17,
+          "title": "BEETLEJUICE BEETLEJUICE",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-09-11",
+          "admissions": 1717044
+        },
+        {
+          "rank": 18,
+          "title": "WONKA",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2023-12-13",
+          "admissions": 1648062
+        },
+        {
+          "rank": 19,
+          "title": "UNE VIE",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-02-21",
+          "admissions": 1613884
+        },
+        {
+          "rank": 20,
+          "title": "JURÉ N°2",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-10-30",
+          "admissions": 1609118
+        },
+        {
+          "rank": 21,
+          "title": "EN FANFARE",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-11-27",
+          "admissions": 1604074
+        },
+        {
+          "rank": 22,
+          "title": "MAISON DE RETRAITE 2",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-02-14",
+          "admissions": 1544012
+        },
+        {
+          "rank": 23,
+          "title": "VENOM THE LAST DANCE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-10-30",
+          "admissions": 1476339
+        },
+        {
+          "rank": 24,
+          "title": "JAMAIS PLUS - IT ENDS WITH US",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-08-14",
+          "admissions": 1323559
+        },
+        {
+          "rank": 25,
+          "title": "BAD BOYS : RIDE OR DIE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-06-05",
+          "admissions": 1248453
+        },
+        {
+          "rank": 26,
+          "title": "CHASSE GARDEE",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2023-12-20",
+          "admissions": 1216630
+        },
+        {
+          "rank": 27,
+          "title": "SONIC 3 - LE FILM",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-12-25",
+          "admissions": 1215342
+        },
+        {
+          "rank": 28,
+          "title": "GODZILLA X KONG : LE NOUVEL EMPIRE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-04-03",
+          "admissions": 1195794
+        },
+        {
+          "rank": 29,
+          "title": "BLUE & COMPAGNIE",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-05-08",
+          "admissions": 1195775
+        },
+        {
+          "rank": 30,
+          "title": "CHIEN ET CHAT",
+          "nationalitySource": "FRANCE / CANADA",
+          "releaseDate": "2024-02-14",
+          "admissions": 1126821
+        },
+        {
+          "rank": 31,
+          "title": "ALIEN : ROMULUS",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-08-14",
+          "admissions": 1115105
+        },
+        {
+          "rank": 32,
+          "title": "BACK TO BLACK",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2024-04-24",
+          "admissions": 1100237
+        },
+        {
+          "rank": 33,
+          "title": "EMILIA PEREZ",
+          "nationalitySource": "FRANCE",
+          "releaseDate": "2024-08-21",
+          "admissions": 1083748
+        },
+        {
+          "rank": 34,
+          "title": "JOKER : FOLIE A DEUX",
+          "nationalitySource": "ETATS UNIS",
+          "releaseDate": "2024-10-02",
+          "admissions": 1022171
+        },
+        {
+          "rank": 35,
+          "title": "AQUAMAN ET LE ROYAUME PERDU",
+          "nationalitySource": "GRANDE BRETAGNE",
+          "releaseDate": "2023-12-20",
+          "admissions": 1014559
+        },
+        {
+          "rank": 36,
+          "title": "LE DERNIER JAGUAR",
+          "nationalitySource": "FRANCE / CANADA",
+          "releaseDate": "2024-02-07",
+          "admissions": 1002502
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "listedFilms": 43,
+      "listedAdmissions": 95578833,
+      "priorYearRelease": 2,
+      "rows": [
+        {
+          "rank": 1,
+          "title": "SUPER MARIO BROS. LE FILM",
+          "nationalitySource": "US",
+          "releaseDate": "2023-04-05",
+          "admissions": 7249542
+        },
+        {
+          "rank": 2,
+          "title": "BARBIE",
+          "nationalitySource": "GB",
+          "releaseDate": "2023-07-19",
+          "admissions": 5871888
+        },
+        {
+          "rank": 3,
+          "title": "AVATAR : LA VOIE DE L'EAU",
+          "nationalitySource": "US",
+          "releaseDate": "2022-12-14",
+          "admissions": 5219000
+        },
+        {
+          "rank": 4,
+          "title": "ASTERIX ET OBELIX ET L'EMPIRE DU MILIEU",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-02-01",
+          "admissions": 4605168
+        },
+        {
+          "rank": 5,
+          "title": "OPPENHEIMER",
+          "nationalitySource": "US",
+          "releaseDate": "2023-07-19",
+          "admissions": 4461566
+        },
+        {
+          "rank": 6,
+          "title": "ALIBI.COM 2",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-02-08",
+          "admissions": 4282780
+        },
+        {
+          "rank": 7,
+          "title": "LES GARDIENS DE LA GALAXIE : VOLUME 3",
+          "nationalitySource": "US",
+          "releaseDate": "2023-05-03",
+          "admissions": 3447513
+        },
+        {
+          "rank": 8,
+          "title": "LES TROIS MOUSQUETAIRES - D'ARTAGNAN",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-04-05",
+          "admissions": 3435876
+        },
+        {
+          "rank": 9,
+          "title": "ELEMENTAIRE",
+          "nationalitySource": "US",
+          "releaseDate": "2023-06-21",
+          "admissions": 3204072
+        },
+        {
+          "rank": 10,
+          "title": "INDIANA JONES ET LE CADRAN DE LA DESTINEE",
+          "nationalitySource": "US",
+          "releaseDate": "2023-06-28",
+          "admissions": 2955006
+        },
+        {
+          "rank": 11,
+          "title": "MISSION IMPOSSIBLE DEAD RECKONING PARTIE 1",
+          "nationalitySource": "US",
+          "releaseDate": "2023-07-12",
+          "admissions": 2618065
+        },
+        {
+          "rank": 12,
+          "title": "PAW PATROL : LA SUPER PATROUILLE - LE FILM",
+          "nationalitySource": "US",
+          "releaseDate": "2023-10-11",
+          "admissions": 2312845
+        },
+        {
+          "rank": 13,
+          "title": "CREED III",
+          "nationalitySource": "US",
+          "releaseDate": "2023-03-01",
+          "admissions": 2298291
+        },
+        {
+          "rank": 14,
+          "title": "FAST & FURIOUS X",
+          "nationalitySource": "GB",
+          "releaseDate": "2023-05-17",
+          "admissions": 2270508
+        },
+        {
+          "rank": 15,
+          "title": "WONKA",
+          "nationalitySource": "GB",
+          "releaseDate": "2023-12-13",
+          "admissions": 2153203
+        },
+        {
+          "rank": 16,
+          "title": "WISH, ASHA ET LA BONNE ETOILE",
+          "nationalitySource": "US",
+          "releaseDate": "2023-11-29",
+          "admissions": 2131826
+        },
+        {
+          "rank": 17,
+          "title": "SPIDER-MAN : ACROSS THE SPIDER-VERSE",
+          "nationalitySource": "US",
+          "releaseDate": "2023-05-31",
+          "admissions": 1935229
+        },
+        {
+          "rank": 18,
+          "title": "3 JOURS MAX",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-10-25",
+          "admissions": 1886955
+        },
+        {
+          "rank": 19,
+          "title": "LA PETITE SIRENE",
+          "nationalitySource": "US",
+          "releaseDate": "2023-05-24",
+          "admissions": 1725558
+        },
+        {
+          "rank": 20,
+          "title": "LES TROIS MOUSQUETAIRES - MILADY",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-12-13",
+          "admissions": 1681163
+        },
+        {
+          "rank": 21,
+          "title": "EN EAUX TRES TROUBLES",
+          "nationalitySource": "CN",
+          "releaseDate": "2023-08-02",
+          "admissions": 1652599
+        },
+        {
+          "rank": 22,
+          "title": "MIRACULOUS LE FILM",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-07-05",
+          "admissions": 1645127
+        },
+        {
+          "rank": 23,
+          "title": "HUNGER GAMES : LA BALLADE DU SERPENT ET DE L'OISEAU CHANTEUR",
+          "nationalitySource": "US",
+          "releaseDate": "2023-11-15",
+          "admissions": 1644265
+        },
+        {
+          "rank": 24,
+          "title": "NAPOLEON",
+          "nationalitySource": "US",
+          "releaseDate": "2023-11-22",
+          "admissions": 1603947
+        },
+        {
+          "rank": 25,
+          "title": "ANT-MAN ET LA GUEPE : QUANTUMANIA",
+          "nationalitySource": "US",
+          "releaseDate": "2023-02-15",
+          "admissions": 1574000
+        },
+        {
+          "rank": 26,
+          "title": "LE GARCON ET LE HERON",
+          "nationalitySource": "JP",
+          "releaseDate": "2023-11-01",
+          "admissions": 1552271
+        },
+        {
+          "rank": 27,
+          "title": "BABYLON",
+          "nationalitySource": "US",
+          "releaseDate": "2023-01-18",
+          "admissions": 1511359
+        },
+        {
+          "rank": 28,
+          "title": "LES TROLLS 3",
+          "nationalitySource": "US",
+          "releaseDate": "2023-10-18",
+          "admissions": 1463921
+        },
+        {
+          "rank": 29,
+          "title": "ANATOMIE D'UNE CHUTE",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-08-23",
+          "admissions": 1299741
+        },
+        {
+          "rank": 30,
+          "title": "KILLERS OF THE FLOWER MOON",
+          "nationalitySource": "US",
+          "releaseDate": "2023-10-18",
+          "admissions": 1270406
+        },
+        {
+          "rank": 31,
+          "title": "TIRAILLEURS",
+          "nationalitySource": "FR / SN",
+          "releaseDate": "2023-01-04",
+          "admissions": 1187848
+        },
+        {
+          "rank": 32,
+          "title": "SCREAM VI",
+          "nationalitySource": "US",
+          "releaseDate": "2023-03-08",
+          "admissions": 1187506
+        },
+        {
+          "rank": 33,
+          "title": "DONJONS & DRAGONS : L'HONNEUR DES VOLEURS",
+          "nationalitySource": "US",
+          "releaseDate": "2023-04-12",
+          "admissions": 1186733
+        },
+        {
+          "rank": 34,
+          "title": "JE VERRAI TOUJOURS VOS VISAGES",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-03-29",
+          "admissions": 1177718
+        },
+        {
+          "rank": 35,
+          "title": "GRAN TURISMO",
+          "nationalitySource": "US",
+          "releaseDate": "2023-08-09",
+          "admissions": 1175436
+        },
+        {
+          "rank": 36,
+          "title": "LA NONNE 2",
+          "nationalitySource": "US",
+          "releaseDate": "2023-09-13",
+          "admissions": 1153116
+        },
+        {
+          "rank": 37,
+          "title": "TRANSFORMERS : RISE OF THE BEASTS",
+          "nationalitySource": "US",
+          "releaseDate": "2023-06-07",
+          "admissions": 1137001
+        },
+        {
+          "rank": 38,
+          "title": "AQUAMAN ET LE ROYAUME PERDU",
+          "nationalitySource": "GB",
+          "releaseDate": "2023-12-20",
+          "admissions": 1114895
+        },
+        {
+          "rank": 39,
+          "title": "MON CRIME",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-03-08",
+          "admissions": 1104070
+        },
+        {
+          "rank": 40,
+          "title": "LE REGNE ANIMAL",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-10-04",
+          "admissions": 1061162
+        },
+        {
+          "rank": 41,
+          "title": "SUR LES CHEMINS NOIRS",
+          "nationalitySource": "FR",
+          "releaseDate": "2023-03-22",
+          "admissions": 1057394
+        },
+        {
+          "rank": 42,
+          "title": "JOHN WICK : CHAPITRE 4",
+          "nationalitySource": "US",
+          "releaseDate": "2023-03-22",
+          "admissions": 1053885
+        },
+        {
+          "rank": 43,
+          "title": "LE CHAT POTTE 2 : LA DERNIERE QUETE",
+          "nationalitySource": "US",
+          "releaseDate": "2022-12-07",
+          "admissions": 1018379
+        }
+      ]
+    }
+  ]
+}
