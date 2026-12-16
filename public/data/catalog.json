@@ -133,6 +133,16 @@
       "evidence": "interested_company_report",
       "limitations": "支出者n567複数回答と全回答者n1200単一回答は分母別。作品別購入・金額・共同分布は不明。",
       "usage": "支払先の種類と購入形態を分けて比較する。作品別成約予測には使わない。"
+    },
+    {
+      "id": "jp-pokemon-cross-use-2021",
+      "version": "0.1.0",
+      "title": "作品・媒体の併用率（2021年ポケモン3作品）",
+      "path": "jp-pokemon-cross-use-2021-v0.1.json",
+      "page": "../#cross-use",
+      "evidence": "interested_company_report",
+      "limitations": "歴史的なログ公表集計。起点作品ごとに分母が異なる。分母人数・厳密な期間・非掲載値・逆方向・購買は不明。",
+      "usage": "作品別に利用される媒体や他ゲームを比較し、追加調査や媒体選択の仮説を立てる。現在の到達率・個人予測に使わない。"
     }
   ]
 }
