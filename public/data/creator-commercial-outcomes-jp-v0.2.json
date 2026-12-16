@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "release": "0.2.0",
+  "id": "creator-commercial-outcomes-jp",
+  "region": "JP",
+  "checkedAt": "2026-12-16",
+  "scope": "企業公表の施策・導線・成果。各行は同一事例内の報告で、行動間の因果関係を独立検証したものではない。",
+  "records": [
+    {
+      "id": "r-coffee-bottle-2022",
+      "creator": "東海オンエア・りょう",
+      "product": "R COFFEE BOTTLE",
+      "organization": "P2C Studio",
+      "campaignType": "creator_supervised_product",
+      "start": "2022-07-26",
+      "end": "2022-08-04",
+      "metric": "shipment_units",
+      "comparison": "greater_than",
+      "value": 200000,
+      "unit": "本",
+      "sourceUrl": "https://p2cstudio.com/news/1167/",
+      "sourceLocator": "2022年8月9日発表・冒頭数値の注記1",
+      "sourceKind": "interested_company_announcement",
+      "limit": "自社出荷数。小売実売、購入者数、動画経由の売上、費用・利益は不明。",
+      "conversionRate": null,
+      "incrementalSales": null,
+      "actions": [
+        {
+          "actor": "りょう",
+          "action": "operates",
+          "target": "R COFFEE STAND",
+          "status": "COMPANY_REPORTED",
+          "locator": "活動紹介：2020年7月開店"
+        },
+        {
+          "actor": "ブラーボりょうのボンサバドゥ!チャンネル",
+          "action": "publishes_about",
+          "target": "R COFFEE STAND",
+          "status": "COMPANY_REPORTED",
+          "locator": "活動紹介：店舗関連の発信"
+        },
+        {
+          "actor": "りょう",
+          "action": "supervises_product",
+          "target": "R COFFEE BOTTLE",
+          "status": "COMPANY_REPORTED",
+          "locator": "商品発表"
+        }
+      ],
+      "viewBenchmark": null
+    },
+    {
+      "id": "cococoro-shimikomi-chef-2021",
+      "creator": "COCOCOROチャンネル",
+      "product": "京セラ しみこみシェフ",
+      "organization": "京セラ・NTTぷらら・エビリー",
+      "campaignType": "sponsored_demonstration",
+      "start": null,
+      "end": null,
+      "metric": "reported_sales_units",
+      "comparison": "greater_than",
+      "value": 200,
+      "unit": "個",
+      "sourceUrl": "https://kamuitracker.com/casestudy/nttplala-kyocera",
+      "sourceLocator": "2021年12月実施の施策に関する成果節",
+      "sourceKind": "interested_company_interview",
+      "limit": "計測期間内の販売数として企業担当者が報告。期間の正確な日付、個別導線への帰属、広告実施の有無、費用・利益の実数は不明。",
+      "conversionRate": null,
+      "incrementalSales": null,
+      "actions": [
+        {
+          "actor": "京セラ・ひかりＴＶショッピング",
+          "action": "commissions_demonstration",
+          "target": "COCOCOROチャンネル",
+          "status": "COMPANY_REPORTED",
+          "locator": "2021年12月の施策概要"
+        },
+        {
+          "actor": "COCOCOROチャンネル",
+          "action": "explains_tradeoffs",
+          "target": "しみこみシェフ",
+          "status": "COMPANY_REPORTED",
+          "locator": "動画企画：担当者による短所を含む説明の報告"
+        },
+        {
+          "actor": "ひかりＴＶショッピング",
+          "action": "links_purchase_page_and_coupon",
+          "target": "しみこみシェフ",
+          "status": "COMPANY_REPORTED",
+          "locator": "成果節：動画概要欄の購入先とクーポン"
+        },
+        {
+          "actor": "エビリー",
+          "action": "proposes_ad_reuse",
+          "target": "タイアップ動画のYouTube広告利用",
+          "status": "PROPOSED",
+          "locator": "選定節：広告プランの提案"
+        }
+      ],
+      "viewBenchmark": {
+        "value": 1.8,
+        "unit": "ratio",
+        "daysAfterPosting": 30,
+        "denominator": "tool_estimated_views_at_posting",
+        "sourceLocator": "成果節：kamui trackerの視聴評価",
+        "limit": "推定視聴数に対する倍率。実視聴数、成約率、広告の効果は不明。"
+      }
+    }
+  ],
+  "reuse": {
+    "basis": "fact_only_independent_structure",
+    "guidanceUrl": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/",
+    "limit": "名称・数値・日付・業務上の関係などの事実のみ独自整理。原文・画像・動画・会員向けデータなし。包括的利用許諾・個別法的判断を得たものではない。"
+  },
+  "decision": "商品監修型は、発信者の既存活動と商品の関係を確認する。商品紹介型は、使い方・短所の説明と購入先を確認する。出荷、販売、視聴評価、増分効果を別々に扱い、発信者の順位付けや売上予測には使わない。"
+}

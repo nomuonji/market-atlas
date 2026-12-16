@@ -26,13 +26,13 @@
     },
     {
       "id": "creator-commercial-outcomes-jp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "発信者と商材の公表成果",
-      "path": "creator-commercial-outcomes-jp-v0.1.json",
+      "path": "creator-commercial-outcomes-jp-v0.2.json",
       "page": "../outcomes/",
       "evidence": "interested_company_report",
-      "limitations": "成功事例2件の企業公表値。出荷と販売は別指標。独立検証・成約率・増分効果なし。",
-      "usage": "施策形態・測定指標の設計。発信者のランキング・予測には使わない。"
+      "limitations": "企業公表の成功事例2件。出荷と販売は別指標。広告実施・帰属・成約率・増分効果は不明。",
+      "usage": "実名の施策形態・購入導線・報告指標の確認。提案と実施報告を区別。発信者のランキング・予測には使わない。"
     }
   ]
 }
