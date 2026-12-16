@@ -173,6 +173,16 @@
       "evidence": "observed_navigation_aggregate",
       "limitations": "事前選択46タイトルの公開link遷移15関係。人数・共同選好・購買ではない。",
       "usage": "文化間の情報導線を調べる候補発見。消費者の嗜好や人口分布の推定には使用しない。"
+    },
+    {
+      "id": "fi-library-coloan-2016-17",
+      "version": "0.1.0",
+      "title": "共同貸出に基づく書籍クラスタ（フィンランド2016〜17）",
+      "path": "fi-library-coloan-2016-17-v0.1.json",
+      "page": "../#library-coloan",
+      "evidence": "observed_colending_cluster",
+      "limitations": "論文本文のクラスタ例・著者表。個別併貸数・率・読者数・購買は不明。",
+      "usage": "同一シリーズ内と異なる著者間の選択の広がりを区別する調査仮説。日本市場には外挿しない。"
     }
   ]
 }

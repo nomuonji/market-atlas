@@ -1,4 +1,5 @@
 export const sources=Object.freeze([
+ {key:'coloan',file:'fi-library-coloan-2016-17-v0.1.json',section:'library-coloan',label:'共同貸出クラスタ',period:'2016–17',market:'books'},
  {key:'navigation',file:'jp-culture-navigation-2026-06-v0.1.json',section:'culture-navigation',label:'文化横断の閲覧遷移',period:'2026-06',market:'culture-navigation'},
  {key:'pokemon',file:'jp-pokemon-cross-use-2021-v0.1.json',section:'cross-use',label:'作品・媒体の併用',period:'2021',market:'game-media'},
  {key:'svod',file:'jp-svod-combinations-2023-v0.1.json',section:'svod-combinations',label:'有料動画サービス',period:'2023',market:'video'},
@@ -10,6 +11,8 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'coloan':return [...d.clusters,...d.authorLists].flatMap(c=>c.members.map(n=>make([n],'公表クラスタ・著者表の所属',c.label,'ヴァンター市立図書館の研究（個別分母不明）','直接の併貸相手・人数・率は不明')));
+
  case 'navigation':return d.pairs.map(r=>make([r.from.replaceAll('_',' '),r.to.replaceAll('_',' ')],'方向付きリンク遷移',r.transitions+'回',r.publishedOutgoingLinkTransitions+'公開出リンク遷移','閲覧遷移のみ・嗜好や共同選好ではない'));
 
  case 'pokemon':return d.observations.map(o=>{const a=d.cohorts.find(c=>c.id===o.base),b=d.targets.find(t=>t.id===o.target);return make([a.label,b.label],'方向付き媒体・作品併用',p(o.rate),a.label+' 利用者（人数不明）','逆方向未観測')});
