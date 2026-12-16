@@ -14,41 +14,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/lb"
-          python - <<'PY'
-          import os, re, urllib.request, urllib.parse
-          from html.parser import HTMLParser
-          from pathlib import Path
-          root=Path(os.environ['RUNNER_TEMP'])/'lb'
-          base='https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/'
-          class Links(HTMLParser):
-              def __init__(self): super().__init__(); self.links=[]
-              def handle_starttag(self,tag,attrs):
-                  if tag=='a': self.links.extend(v for k,v in attrs if k=='href' and v)
-          def links(url):
-              with urllib.request.urlopen(url,timeout=20) as r:
-                  assert urllib.parse.urlparse(r.geturl()).hostname=='data.metabrainz.org'
-                  p=Links(); p.feed(r.read(2_000_000).decode('utf-8')); return p.links
-          dirs=[x.rstrip('/') for x in links(base) if re.fullmatch(r'listenbrainz-dump-\d+-202612\d{2}-\d{6}-incremental/?',x)]
-          assert dirs, 'no December 2026 official incremental directory'
-          # Latest available on or before December 15 UTC; avoid partial current day.
-          dirs=[d for d in dirs if d.split('-')[3]<='20261215']
-          assert dirs, 'no closed eligible dump'
-          directory=max(dirs,key=lambda d:(d.split('-')[3],d.split('-')[4],int(d.split('-')[2])))
-          url=base+directory+'/'
-          files=[x for x in links(url) if re.fullmatch(r'listenbrainz-listens-dump-\d+-\d{8}-\d{6}-incremental\.tar\.zst',x)]
-          assert len(files)==1, 'expected one core listens archive'
-          (root/'url').write_text(url+files[0])
-          (root/'date').write_text(directory.split('-')[3])
-          print('SOURCE_URL='+url+files[0])
-          PY
+          printf '%s' 'https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2850-20261215-000003-incremental/listenbrainz-listens-dump-2850-20261215-000003-incremental.tar.zst' > "$RUNNER_TEMP/lb/url"
+          printf '%s' '20261215' > "$RUNNER_TEMP/lb/date"
           curl --fail --location --connect-timeout 15 --max-time 120 --max-filesize 150000000 "$(cat "$RUNNER_TEMP/lb/url")" -o "$RUNNER_TEMP/lb/listens.tar.zst"
-          sha256sum "$RUNNER_TEMP/lb/listens.tar.zst"
+          printf '%s  %s\n' 'ce0141e95f6996f1679d9024d9dd75d3152915053d47f66df49ee0fbfe559c03' "$RUNNER_TEMP/lb/listens.tar.zst" | sha256sum -c -
       - name: Aggregate exact credited-name overlaps and activity-adjusted expectations
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import os, json, tarfile, subprocess, datetime, collections, itertools, unicodedata, hashlib
+          import os, json, tarfile, subprocess, datetime, collections, itertools, unicodedata, hashlib, secrets
           from pathlib import Path
           root=Path(os.environ['RUNNER_TEMP'])/'lb'
           day=datetime.datetime.strptime((root/'date').read_text(),'%Y%m%d').replace(tzinfo=datetime.timezone.utc)
@@ -64,17 +39,29 @@ jobs:
           # Alias variants are not summed or assumed to be verified artist identities.
           keys={norm(name):(name,g) for g,names in groups.items() for name in names}
           assert len(keys)==sum(map(len,groups.values()))
-          users={}; seen=set(); rows=eligible=invalid=0; user_fields=set(); members=0; extensions=collections.Counter(); schema=collections.Counter(); day_counts=collections.Counter()
+          users={}; seen=set(); salt=secrets.token_bytes(32); rows=eligible=invalid=0; user_fields=set(); members=0; extensions=collections.Counter(); schema=collections.Counter(); day_counts=collections.Counter()
           p=subprocess.Popen(['zstd','-dc',str(root/'listens.tar.zst')],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
           try:
               with tarfile.open(fileobj=p.stdout,mode='r|') as tar:
                   for m in tar:
                       if not m.isfile(): continue
                       extensions[Path(m.name).suffix.lower()]+=1
-                      if not m.name.endswith(('.listens','.jsonl','.json')): continue
-                      members+=1
                       assert m.size<=2_000_000_000,'oversized member'
-                      for line in tar.extractfile(m):
+                      # Actual archive has extensionless members. Inspect content, not filenames.
+                      stream=tar.extractfile(m)
+                      first=stream.readline(1_048_577)
+                      assert len(first)<=1_048_576,'oversized line'
+                      if not first.strip(): continue
+                      try:
+                          preview=json.loads(first)
+                      except (ValueError,TypeError):
+                          assert m.size<=1_048_576,'unrecognized large member'
+                          continue
+                      if not isinstance(preview,dict) or not {'listened_at','track_metadata'}<=preview.keys():
+                          assert m.size<=1_048_576,'unrecognized large JSON member'
+                          continue
+                      members+=1
+                      for line in itertools.chain([first],stream):
                           rows+=1
                           assert rows<=3_000_000,'row cap'
                           try:
@@ -97,8 +84,8 @@ jobs:
                                   invalid+=1; continue
                               if not start<=ts<end: continue
                               user_fields.add(field)
-                              uid=hashlib.blake2b(str(user).encode(),digest_size=16).digest()
-                              event=hashlib.blake2b(json.dumps([str(user),ts,norm(artist),norm(track)],ensure_ascii=False,separators=(',',':')).encode(),digest_size=16).digest()
+                              uid=hashlib.blake2b(str(user).encode(),key=salt,digest_size=16).digest()
+                              event=hashlib.blake2b(json.dumps([str(user),ts,norm(artist),norm(track)],ensure_ascii=False,separators=(',',':')).encode(),key=salt,digest_size=16).digest()
                               if event in seen: continue
                               seen.add(event); eligible+=1
                               count,names=users.get(uid,(0,set()))
