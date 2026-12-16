@@ -20,6 +20,7 @@ import {validateReadingFormats} from '../public/reading-formats-model.mjs';
 import {validateRailFlows} from '../public/rail-flow-model.mjs';
 import {validateEvModels} from '../public/ev-models-model.mjs';
 import {validatePos} from '../public/pos-baskets-model.mjs';
+import {validateCinema} from '../public/cinema-admissions-model.mjs';
 const read=async name=>JSON.parse(await readFile(new URL('../public/data/'+name,import.meta.url),'utf8'));
 const [data,brief,catalog,outcomes,leisure,taste,digital,hobby,media,routes,hhkb,boardgame,gameplay,spending,crossUse,svod,retail,navigation,coloan]=await Promise.all(['romance-jp-v0.1.json','coffee-dripper-choice-jp-v0.1.json','catalog.json','creator-commercial-outcomes-jp-v0.2.json','jp-leisure-participation-v0.1.json','public-taste-space-jp-v0.4.json','jp-digital-behavior-2025-v0.1.json','named-hobby-paths-jp-v0.2.json','jp-named-media-2024-v0.1.json','jp-short-video-purchase-routes-2026-v0.1.json','hhkb-choice-evidence-jp-v0.1.json','jp-boardgame-awareness-2025-v0.1.json','jp-named-game-play-2026-v0.1.json','jp-game-spending-choice-2026-v0.1.json','jp-pokemon-cross-use-2021-v0.1.json','jp-svod-combinations-2023-v0.1.json','uk-retail-copurchase-2010-11-v0.1.json','jp-culture-navigation-2026-06-v0.1.json','fi-library-coloan-2016-17-v0.1.json'].map(read));
 const errors=[...validate(data),...validateBrief(brief),...validateCatalog(catalog),...validateOutcomes(outcomes),...validateLeisure(leisure),...validateTaste(taste,outcomes),...validateDigital(digital),...validatePaths(hobby,taste),...validateMedia(media),...validateRoutes(routes),...validateHhkb(hhkb,taste),...validateBoardgameAwareness(boardgame),...validateGamePlay(gameplay),...validateGameSpending(spending),...validateCrossUse(crossUse),...validateSvod(svod),...validateRetail(retail),...validateNavigation(navigation),...validateColoan(coloan)];
@@ -29,6 +30,7 @@ const readingFormats=await read('seattle-reading-formats-2025-v0.1.json');errors
 const rail=await read('gb-rail-authority-flows-2025-26-v0.1.json');errors.push(...validateRailFlows(rail));if(catalog.datasets.find(d=>d.id===rail.id)?.version!==rail.release)errors.push('rail flow catalog mismatch');
 const ev=await read('wa-new-ev-title-models-2026-v0.1.json');errors.push(...validateEvModels(ev));if(catalog.datasets.find(d=>d.id===ev.id)?.version!==ev.release)errors.push('EV catalog mismatch');
 const pos=await read('idn-pos-baskets-2025-v0.1.json');errors.push(...validatePos(pos));if(catalog.datasets.find(d=>d.id===pos.id)?.version!==pos.release)errors.push('POS catalog mismatch');
+const cinema=await read('fr-cinema-admissions-2023-25-v0.1.json');errors.push(...validateCinema(cinema));if(catalog.datasets.find(d=>d.id===cinema.id)?.version!==cinema.release)errors.push('cinema catalog mismatch');
 if(errors.length)throw Error(errors.join('\n'));
 await assemblePublic(fileURLToPath(new URL('../public',import.meta.url)),fileURLToPath(new URL('../dist',import.meta.url)));
 console.log('Built research prototype '+catalog.release);
