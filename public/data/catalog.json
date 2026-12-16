@@ -103,6 +103,16 @@
       "evidence": "interested_company_report",
       "limitations": "企業公表の出荷、シリーズ内構成、ダウンロード、提供拠点。分母詳細・購入者数・嗜好重複・CVRは不明。",
       "usage": "入力機器の配列選択、試用、制作参加の接点を区別して比較する。市場全体のシェアに使わない。"
+    },
+    {
+      "id": "jp-boardgame-awareness-2025",
+      "version": "0.1.0",
+      "title": "実名ボードゲームの認知率（2025）",
+      "path": "jp-boardgame-awareness-2025-v0.1.json",
+      "page": "../#boardgame-awareness",
+      "evidence": "interested_company_report",
+      "limitations": "企業調査n=1111。認知率は購入率・実プレイ率ではない。共同分布なし。",
+      "usage": "同一調査で具体的な作品の認知差を比較する。購入や嗜好を推定しない。"
     }
   ]
 }

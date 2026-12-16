@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-boardgame-awareness-2025",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "マテル・インターナショナル株式会社",
+    "url": "https://prtimes.jp/main/html/rd/p/000000572.000012996.html",
+    "locator": "ウノとブロックスの認知度調査を実施",
+    "period": "2024-12-25〜2025-01-02",
+    "method": "インターネット調査",
+    "population": "全国20〜69歳男女",
+    "n": 1111,
+    "rights": "原典のクレジット明記条件に従い、数値事実のみ独自表示。原図・原文転載なし。",
+    "checkedAt": "2026-12-16"
+  },
+  "observations": [
+    {
+      "id": "uno",
+      "name": "ウノ",
+      "awareness": 88.8
+    },
+    {
+      "id": "blokus",
+      "name": "ブロックス",
+      "awareness": 23
+    }
+  ],
+  "limitations": "自社のインターネット調査。認知率は知っているが興味なし、購入未検討、購入検討、所有・購入などを含む。購入率、実プレイ率、両作品の認知重複、標本抽出・重み付け詳細は不明。センス空間のitoモデルの実測値ではない。",
+  "unknown": {
+    "purchaseRate": null,
+    "playRate": null,
+    "jointAwareness": null,
+    "tasteDistribution": null
+  }
+}
