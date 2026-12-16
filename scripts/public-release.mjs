@@ -1,12 +1,12 @@
 import {readFile,mkdir,copyFile,rm,lstat,readdir} from 'node:fs/promises';
 import {join,dirname} from 'node:path';
-export const publicFiles=Object.freeze(["index.html","style.css","app.mjs","model.mjs","brief-model.mjs","coffee/index.html","coffee/brief.mjs","data/romance-jp-v0.1.json","data/coffee-dripper-choice-jp-v0.1.json","data/catalog.json"]);
+export const publicFiles=Object.freeze(["index.html","style.css","app.mjs","model.mjs","brief-model.mjs","coffee/index.html","coffee/brief.mjs","data/romance-jp-v0.1.json","data/coffee-dripper-choice-jp-v0.1.json","data/catalog.json","outcomes/index.html","outcomes/outcomes.mjs","outcomes-model.mjs","data/creator-commercial-outcomes-jp-v0.1.json"]);
 export function validateCatalog(c){
  const errors=[];
  if(c.schemaVersion!==1||c.status!=='research_prototype'||!Array.isArray(c.datasets))return ['invalid catalog'];
  const ids=new Set(),paths=new Set();
  for(const d of c.datasets){
-  if(!d.id||ids.has(d.id)||paths.has(d.path)||!d.version||!d.title||!d.usage||!d.limitations||!['official_survey_summary','manufacturer_specification'].includes(d.evidence)||!publicFiles.includes('data/'+d.path)||d.path==='catalog.json')errors.push('invalid dataset '+d.id);
+  if(!d.id||ids.has(d.id)||paths.has(d.path)||!d.version||!d.title||!d.usage||!d.limitations||!['official_survey_summary','manufacturer_specification','interested_company_report'].includes(d.evidence)||!publicFiles.includes('data/'+d.path)||d.path==='catalog.json')errors.push('invalid dataset '+d.id);
   ids.add(d.id);paths.add(d.path);
  }
  const expected=publicFiles.filter(p=>p.startsWith('data/')&&p!=='data/catalog.json').map(p=>p.slice(5));
