@@ -1,0 +1,16 @@
+name: Seattle title format distribution (one-off)
+on:
+  push:
+    branches: [research-seattle-title-format]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Query only aggregated public title format counts
+        run: python scripts/research/seattle-title-format.py
