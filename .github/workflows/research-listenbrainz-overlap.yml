@@ -64,12 +64,14 @@ jobs:
           # Alias variants are not summed or assumed to be verified artist identities.
           keys={norm(name):(name,g) for g,names in groups.items() for name in names}
           assert len(keys)==sum(map(len,groups.values()))
-          users={}; seen=set(); rows=eligible=invalid=0; user_fields=set(); members=0
+          users={}; seen=set(); rows=eligible=invalid=0; user_fields=set(); members=0; extensions=collections.Counter(); schema=collections.Counter(); day_counts=collections.Counter()
           p=subprocess.Popen(['zstd','-dc',str(root/'listens.tar.zst')],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
           try:
               with tarfile.open(fileobj=p.stdout,mode='r|') as tar:
                   for m in tar:
-                      if not m.isfile() or not m.name.endswith(('.listens','.jsonl','.json')): continue
+                      if not m.isfile(): continue
+                      extensions[Path(m.name).suffix.lower()]+=1
+                      if not m.name.endswith(('.listens','.jsonl','.json')): continue
                       members+=1
                       assert m.size<=2_000_000_000,'oversized member'
                       for line in tar.extractfile(m):
@@ -79,6 +81,13 @@ jobs:
                               r=json.loads(line)
                               if not isinstance(r,dict): invalid+=1; continue
                               ts=r.get('listened_at'); meta=r.get('track_metadata') or {}
+                              schema['has_listened_at_int']+=int(isinstance(ts,int))
+                              schema['has_user_name']+=int(isinstance(r.get('user_name'),str))
+                              schema['has_user_id']+=int(isinstance(r.get('user_id'),(str,int)))
+                              schema['has_track_metadata']+=int(isinstance(meta,dict) and bool(meta))
+                              if isinstance(ts,int) and 0<ts<4102444800:
+                                  schema['timestamp_in_target_day']+=int(start<=ts<end)
+                                  if start-7*86400<=ts<end+86400: day_counts[datetime.datetime.fromtimestamp(ts,datetime.timezone.utc).date().isoformat()]+=1
                               user=r.get('user_name'); field='user_name'
                               if not isinstance(user,str) or not user:
                                   user=r.get('user_id'); field='user_id'
@@ -101,6 +110,7 @@ jobs:
               assert p.wait()==0,'archive decompression failed'
           finally:
               if p.poll() is None: p.kill();p.wait()
+          print('DUMP_DIAGNOSTICS='+json.dumps({'fileExtensions':{k:v for k,v in extensions.items() if k in {'.listens','.jsonl','.json','.txt','.gz','.zst','.parquet',''}},'otherExtensionFiles':sum(v for k,v in extensions.items() if k not in {'.listens','.jsonl','.json','.txt','.gz','.zst','.parquet',''}),'members':members,'rows':rows,'invalid':invalid,'knownFieldCounts':schema,'nearTargetDayCounts':day_counts,'eligibleDeduplicated':eligible,'activeAccounts':len(users),'userFieldKinds':len(user_fields)},separators=(',',':')))
           assert members>0 and rows>0 and len(users)>=100 and len(user_fields)==1,'insufficient or inconsistent dump schema'
           assert invalid/rows<0.05,'invalid record fraction'
           def band(n): return 0 if n<20 else 1 if n<50 else 2
