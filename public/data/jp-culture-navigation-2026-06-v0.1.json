@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-culture-navigation-2026-06",
+  "evidence": "observed_navigation_aggregate",
+  "source": {
+    "publisher": "Wikimedia",
+    "url": "https://dumps.wikimedia.org/other/clickstream/2026-06/clickstream-jawiki-2026-06.tsv.gz",
+    "documentation": "https://dumps.wikimedia.org/other/clickstream/readme.html",
+    "license": "CC0",
+    "month": "2026-06",
+    "sha256": "d6f854dc011a8148a4c033e6377ebda3b2a5ecac6611b8524aad02f2133d205d",
+    "transformation": "事前選択した46タイトルの異領域間link遷移を抽出。タイトルの完全一致、領域は編集分類。出リンク分母は公開済みの全link遷移のみ。"
+  },
+  "coverage": {
+    "fileRows": 6044807,
+    "selectedTitles": 46,
+    "titlesWithPublishedOutgoingLinks": 45,
+    "observedCrossGroupPairs": 15
+  },
+  "pairs": [
+    {
+      "from": "三島由紀夫",
+      "to": "米津玄師",
+      "fromGroup": "literature",
+      "toGroup": "music",
+      "transitions": 241,
+      "publishedOutgoingLinkTransitions": 93235
+    },
+    {
+      "from": "君たちはどう生きるか_(映画)",
+      "to": "吉野源三郎",
+      "fromGroup": "film",
+      "toGroup": "literature",
+      "transitions": 139,
+      "publishedOutgoingLinkTransitions": 3821
+    },
+    {
+      "from": "宮沢賢治",
+      "to": "米津玄師",
+      "fromGroup": "literature",
+      "toGroup": "music",
+      "transitions": 84,
+      "publishedOutgoingLinkTransitions": 17731
+    },
+    {
+      "from": "米津玄師",
+      "to": "君たちはどう生きるか_(映画)",
+      "fromGroup": "music",
+      "toGroup": "film",
+      "transitions": 81,
+      "publishedOutgoingLinkTransitions": 27898
+    },
+    {
+      "from": "君たちはどう生きるか_(映画)",
+      "to": "あいみょん",
+      "fromGroup": "film",
+      "toGroup": "music",
+      "transitions": 78,
+      "publishedOutgoingLinkTransitions": 3821
+    },
+    {
+      "from": "宮沢賢治",
+      "to": "宮崎駿",
+      "fromGroup": "literature",
+      "toGroup": "film",
+      "transitions": 45,
+      "publishedOutgoingLinkTransitions": 17731
+    },
+    {
+      "from": "君たちはどう生きるか_(映画)",
+      "to": "米津玄師",
+      "fromGroup": "film",
+      "toGroup": "music",
+      "transitions": 43,
+      "publishedOutgoingLinkTransitions": 3821
+    },
+    {
+      "from": "米津玄師",
+      "to": "宮崎駿",
+      "fromGroup": "music",
+      "toGroup": "film",
+      "transitions": 43,
+      "publishedOutgoingLinkTransitions": 27898
+    },
+    {
+      "from": "米津玄師",
+      "to": "宮沢賢治",
+      "fromGroup": "music",
+      "toGroup": "literature",
+      "transitions": 28,
+      "publishedOutgoingLinkTransitions": 27898
+    },
+    {
+      "from": "新海誠",
+      "to": "村上春樹",
+      "fromGroup": "film",
+      "toGroup": "literature",
+      "transitions": 21,
+      "publishedOutgoingLinkTransitions": 9870
+    },
+    {
+      "from": "村上春樹",
+      "to": "新海誠",
+      "fromGroup": "literature",
+      "toGroup": "film",
+      "transitions": 21,
+      "publishedOutgoingLinkTransitions": 14272
+    },
+    {
+      "from": "米津玄師",
+      "to": "三島由紀夫",
+      "fromGroup": "music",
+      "toGroup": "literature",
+      "transitions": 21,
+      "publishedOutgoingLinkTransitions": 27898
+    },
+    {
+      "from": "あいみょん",
+      "to": "君たちはどう生きるか_(映画)",
+      "fromGroup": "music",
+      "toGroup": "film",
+      "transitions": 19,
+      "publishedOutgoingLinkTransitions": 9958
+    },
+    {
+      "from": "宇多田ヒカル",
+      "to": "又吉直樹",
+      "fromGroup": "music",
+      "toGroup": "literature",
+      "transitions": 15,
+      "publishedOutgoingLinkTransitions": 27641
+    },
+    {
+      "from": "藤井風",
+      "to": "シソンヌ_(お笑いコンビ)",
+      "fromGroup": "music",
+      "toGroup": "comedy",
+      "transitions": 13,
+      "publishedOutgoingLinkTransitions": 26031
+    }
+  ],
+  "limitations": "日本語Wikipediaの2026年6月の公開link遷移。リンク配置・作品関係・話題性に依存する。公開されない組合せ・抑制された遷移は不明。分母は公開済み出リンク遷移で全ページビューや人数ではない。共同選好・同一人物・購買・因果を示さない。46タイトルは代表標本ではない。",
+  "unknown": {
+    "uniqueUsers": null,
+    "jointPreference": null,
+    "purchase": null,
+    "populationShare": null,
+    "unpublishedTransitions": null
+  }
+}
