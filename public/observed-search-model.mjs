@@ -1,5 +1,9 @@
 import {validateDeveloperOverlap,groupNames} from './developer-overlap-model.mjs';
+import {validateRailFlows} from './rail-flow-model.mjs';
+import {validateReadingFormats,formats,labels,formatShare} from './reading-formats-model.mjs';
 export const sources=Object.freeze([
+ {key:'rail',file:'gb-rail-authority-flows-2025-26-v0.1.json',section:'rail-flows',label:'地域間鉄道移動',period:'2025–26',market:'mobility'},
+ {key:'reading',file:'seattle-reading-formats-2025-v0.1.json',section:'reading-formats',label:'書籍の媒体別貸出',period:'2025',market:'books'},
  {key:'developer',file:'developer-tool-overlap-2026-v0.1.json',section:'developer-overlap',label:'開発技術の共同利用',period:'2026',market:'developer'},
  {key:'coloan',file:'fi-library-coloan-2016-17-v0.1.json',section:'library-coloan',label:'共同貸出クラスタ',period:'2016–17',market:'books'},
  {key:'navigation',file:'jp-culture-navigation-2026-06-v0.1.json',section:'culture-navigation',label:'文化横断の閲覧遷移',period:'2026-06',market:'culture-navigation'},
@@ -13,6 +17,8 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'rail':{if(validateRailFlows(d).length)throw Error('invalid rail flows');return d.pairs.map(r=>({...make([r.a,r.b],'両方向合計の鉄道移動推計',r.journeys+'回','2025–26年間・自治体間の選定56組（非負19,154組中）','方向・人数・観光目的・購入・構成比は不明'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,datasetFile:s.file}));}
+ case 'reading':{if(validateReadingFormats(d).length)throw Error('invalid reading formats');return d.works.flatMap(w=>formats.map(k=>({...make([w.title,w.author],labels[k]+'の貸出構成比',p(100*formatShare(w,k)),w.total+'回（選定3媒体）',labels[k]+' '+w.counts[k]+'回・人数や共同選好ではない'),attribution:'Seattle Public Library / City of Seattle — Public Domain',datasetFile:s.file})));}
  case 'developer':{if(validateDeveloperOverlap(d).length)throw Error('invalid developer overlap');return d.groups.flatMap(g=>g.pairs.map(r=>({...make([r.a,r.b],'過去1年の同一回答内利用',r.joint+'人',groupNames[g.a]+'×'+groupNames[g.b]+' 両設問回答 '+g.n+'人',r.a+'→'+r.b+' '+p(100*r.joint/r.aCount)+'（'+r.aCount+'人）／'+r.b+'→'+r.a+' '+p(100*r.joint/r.bCount)+'（'+r.bCount+'人）'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,contentsLicenseUrl:d.source.contentsLicenseUrl,datasetFile:s.file})));}
 
  case 'coloan':return [...d.clusters,...d.authorLists].flatMap(c=>c.members.map(n=>make([n],'公表クラスタ・著者表の所属',c.label,'ヴァンター市立図書館の研究（個別分母不明）','直接の併貸相手・人数・率は不明')));
@@ -28,11 +34,11 @@ export function rowsFor(s,d){
  }
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
-export function searchRows(rows,q='',market='all'){const tokens=normalize(q).split(' ').filter(Boolean);return rows.filter(r=>(market==='all'||r.market===market)&&tokens.every(t=>normalize(r.names.join(' ')).includes(t)))}
+export function searchRows(rows,q='',market='all'){const tokens=normalize(q).split(' ').filter(Boolean);return rows.filter(r=>(market==='all'||r.market===market)&&tokens.every(t=>normalize(r.names.join(' ')+(r.source==='reading'?' '+r.metric:'')).includes(t)))}
 
 // Each edge is a single reported pair from one source. No cross-study join,
 // inferred reverse rate, similarity metric, or clique expansion.
-export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed',developer:'undirected'});
+export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed',developer:'undirected',rail:'undirected'});
 export function directRelationRows(rows,source){if(!Object.hasOwn(relationKinds,source))return [];return rows.filter(r=>r.source===source&&r.names.length===2&&r.names[0]!==r.names[1])}
 export function relationAnchors(rows,source){return [...new Set(directRelationRows(rows,source).flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b,'ja'))}
 export function relationNeighbors(rows,source,anchor){return directRelationRows(rows,source).flatMap(r=>{
