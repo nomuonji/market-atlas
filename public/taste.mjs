@@ -2,12 +2,12 @@ import {validateTaste,bands,selectProfiles,cellFor,featureFilter,contrastFeature
 import {validatePaths,pathsFor} from './hobby-path-model.mjs';
 import {validateOutcomes} from './outcomes-model.mjs';
 const $=id=>document.getElementById(id), E=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
-const colors={coffee:'#e4b574',food:'#eda3a3',games:'#91aef1',music:'#b6a2e7',culture:'#7ed6b8',modelmaking:'#e7b7e0'};
+const colors={coffee:'#e4b574',food:'#eda3a3',games:'#91aef1',music:'#b6a2e7',culture:'#7ed6b8',modelmaking:'#e7b7e0',desk:'#8bc5d9'};
 const labels={low:'弱',mid:'中',high:'強'};
 const load=async path=>{const r=await fetch(path);if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
 const actionLabels={operates:'運営',publishes_about:'関連情報を発信',supervises_product:'商品監修',commissions_demonstration:'紹介企画',explains_tradeoffs:'短所を含む解説',links_purchase_page_and_coupon:'購入先・クーポン',proposes_ad_reuse:'広告利用を提案'};
 try{
- const [d,outcomes,paths]=await Promise.all([load('data/public-taste-space-jp-v0.2.json'),load('data/creator-commercial-outcomes-jp-v0.2.json'),load('data/named-hobby-paths-jp-v0.1.json')]);if(validateOutcomes(outcomes).length||validateTaste(d,outcomes).length||validatePaths(paths,d).length)throw Error('invalid taste data');
+ const [d,outcomes,paths]=await Promise.all([load('data/public-taste-space-jp-v0.3.json'),load('data/creator-commercial-outcomes-jp-v0.2.json'),load('data/named-hobby-paths-jp-v0.1.json')]);if(validateOutcomes(outcomes).length||validateTaste(d,outcomes).length||validatePaths(paths,d).length)throw Error('invalid taste data');
  const axis=id=>d.axes.find(a=>a.id===id);let selected=d.profiles[0].id,pinned=null;
  const option=(label,value)=>{const o=E('option',label);o.value=value;return o};
  for(const a of d.axes){$('taste-x').append(option(a.label,a.id));$('taste-y').append(option(a.label,a.id));$('taste-feature').append(option(a.label,a.id))}
