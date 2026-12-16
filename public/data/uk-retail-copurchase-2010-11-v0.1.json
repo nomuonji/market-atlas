@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "uk-retail-copurchase-2010-11",
+  "evidence": "observed_transaction_aggregate",
+  "source": {
+    "title": "Online Retail",
+    "author": "Daqing Chen (2015)",
+    "url": "https://doi.org/10.24432/C5BW33",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "period": "2010-12-01–2011-12-09",
+    "archiveSha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "aggregateSha256": "bbdef0c98624e49283b096c761ba788f0e71450b2e1eb16bead56036fca4cebf",
+    "transformation": "Market Atlasによる英国・正価格数量・6桁注文番号・商品SKU条件の抽出、注文内SKU重複除去、併買回数集計。原データ・個人情報の転載なし。"
+  },
+  "coverage": {
+    "inputRows": 541909,
+    "filteredRows": 59880,
+    "boundaryInvoicesDropped": 0,
+    "eligibleInvoices": 17899,
+    "distinctSkus": 3783,
+    "reportedPairs": 100,
+    "visiblePairs": 12
+  },
+  "products": {
+    "20725": {
+      "label": "LUNCH BAG RED RETROSPOT",
+      "orders": 1392
+    },
+    "20727": {
+      "label": "LUNCH BAG  BLACK SKULL.",
+      "orders": 1216
+    },
+    "21931": {
+      "label": "JUMBO STORAGE BAG SUKI",
+      "orders": 1130
+    },
+    "22383": {
+      "label": "LUNCH BAG SUKI DESIGN",
+      "orders": 1200
+    },
+    "22384": {
+      "label": "LUNCH BAG PINK POLKADOT",
+      "orders": 1006
+    },
+    "22386": {
+      "label": "JUMBO BAG PINK POLKADOT",
+      "orders": 1159
+    },
+    "22411": {
+      "label": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+      "orders": 1133
+    },
+    "22697": {
+      "label": "GREEN REGENCY TEACUP AND SAUCER",
+      "orders": 932
+    },
+    "22698": {
+      "label": "PINK REGENCY TEACUP AND SAUCER",
+      "orders": 702
+    },
+    "22699": {
+      "label": "ROSES REGENCY TEACUP AND SAUCER",
+      "orders": 956
+    },
+    "22726": {
+      "label": "ALARM CLOCK BAKELIKE GREEN",
+      "orders": 876
+    },
+    "22727": {
+      "label": "ALARM CLOCK BAKELIKE RED",
+      "orders": 930
+    },
+    "85099B": {
+      "label": "JUMBO BAG RED RETROSPOT",
+      "orders": 1935
+    },
+    "85099C": {
+      "label": "JUMBO  BAG BAROQUE BLACK WHITE",
+      "orders": 910
+    }
+  },
+  "pairs": [
+    {
+      "a": "22386",
+      "b": "85099B",
+      "jointOrders": 785
+    },
+    {
+      "a": "22697",
+      "b": "22699",
+      "jointOrders": 700
+    },
+    {
+      "a": "21931",
+      "b": "85099B",
+      "jointOrders": 698
+    },
+    {
+      "a": "22411",
+      "b": "85099B",
+      "jointOrders": 657
+    },
+    {
+      "a": "20725",
+      "b": "20727",
+      "jointOrders": 607
+    },
+    {
+      "a": "20725",
+      "b": "22383",
+      "jointOrders": 602
+    },
+    {
+      "a": "22697",
+      "b": "22698",
+      "jointOrders": 576
+    },
+    {
+      "a": "85099B",
+      "b": "85099C",
+      "jointOrders": 570
+    },
+    {
+      "a": "20727",
+      "b": "22383",
+      "jointOrders": 565
+    },
+    {
+      "a": "22726",
+      "b": "22727",
+      "jointOrders": 563
+    },
+    {
+      "a": "20725",
+      "b": "22384",
+      "jointOrders": 554
+    },
+    {
+      "a": "22698",
+      "b": "22699",
+      "jointOrders": 545
+    }
+  ],
+  "limitations": "英国の単一オンライン小売店の歴史的取引。卸売客を多く含む。正価格・正数量の注文内商品共起であり、後日の返品は相殺していない。集計上位100組のうちログで確認した上位12組だけ表示。非掲載ペアは不明。個人の嗜好・買い手数・現市場・因果関係ではない。",
+  "unknown": {
+    "buyerCount": null,
+    "individualPreference": null,
+    "netReturnAdjusted": null,
+    "currentMarketShare": null,
+    "unreportedPairs": null
+  }
+}

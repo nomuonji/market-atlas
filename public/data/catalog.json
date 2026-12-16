@@ -153,6 +153,16 @@
       "evidence": "official_survey_summary",
       "limitations": "1種類利用者1310人と2種類利用者561人の上位10件。3種類以上・非掲載・視聴作品・支出額は不明。",
       "usage": "併用する動画サービスの組合せを比較。一般人口の比率や個人の契約予測には使わない。"
+    },
+    {
+      "id": "uk-retail-copurchase-2010-11",
+      "version": "0.1.0",
+      "title": "実取引からみる商品デザインの併買（英国2010〜11）",
+      "path": "uk-retail-copurchase-2010-11-v0.1.json",
+      "page": "../#retail-basket",
+      "evidence": "observed_transaction_aggregate",
+      "limitations": "単一小売店の歴史的注文、卸売客多数。上位12組のみ、返品未相殺、個人嗜好・現市場は不明。",
+      "usage": "商品別の併買条件率と全注文基準率を比較し、セット購入やデザイン展開の調査仮説を作る。現在の需要・個人嗜好の推定には使わない。"
     }
   ]
 }
