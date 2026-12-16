@@ -93,6 +93,16 @@
       "evidence": "interested_company_report",
       "limitations": "企業の自己申告調査。経路は購入経験者135名の複数回答。重複・転換率・個別媒体の効果は不明。",
       "usage": "認知と購入の接点の違いを調べる。リンク経由と再検索を別々に検討する。"
+    },
+    {
+      "id": "hhkb-choice-evidence-jp",
+      "version": "0.1.0",
+      "title": "HHKBの選択行動と事業接点",
+      "path": "hhkb-choice-evidence-jp-v0.1.json",
+      "page": "../#taste-network",
+      "evidence": "interested_company_report",
+      "limitations": "企業公表の出荷、シリーズ内構成、ダウンロード、提供拠点。分母詳細・購入者数・嗜好重複・CVRは不明。",
+      "usage": "入力機器の配列選択、試用、制作参加の接点を区別して比較する。市場全体のシェアに使わない。"
     }
   ]
 }

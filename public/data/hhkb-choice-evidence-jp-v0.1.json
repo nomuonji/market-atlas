@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "hhkb-choice-evidence-jp",
+  "evidence": "interested_company_report",
+  "scope": "PFUの2024年・2025年イベント報告と2026年4月発表に含まれる、HHKBシリーズの事業・選択行動に関する公表事実。入力機器市場全体の代表値ではない。",
+  "limitations": "企業の自社報告。販売構成の集計期間・地域・台数は本文では明示されない。ダウンロード件数は人数・制作完了数ではなく、試用拠点数は試用者数ではない。累計出荷は購入者数ではない。個人の共同選好・購入転換・因果は不明。",
+  "profileIds": [
+    "desk-layout"
+  ],
+  "sources": [
+    {
+      "id": "meetup8",
+      "publisher": "PFU",
+      "url": "https://happyhackingkb.com/jp/life/hhkb_life86.html",
+      "locator": "2024年オーバービュー／2024年の振り返り",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "meetup9",
+      "publisher": "PFU",
+      "url": "https://happyhackingkb.com/jp/life/hhkb_life125.html",
+      "locator": "累計75万台・シリーズ別販売比率",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "anniversary",
+      "publisher": "PFU",
+      "url": "https://www.pfu.ricoh.com/news/2026/news260423.html",
+      "locator": "本文・注釈1（1996年12月〜2026年3月集計）",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "observations": [
+    {
+      "id": "shipments",
+      "label": "HHKBシリーズ世界累計出荷",
+      "kind": "shipment_units",
+      "value": 770000,
+      "relation": "reported_rounded",
+      "unit": "台",
+      "period": "1996年12月〜2026年3月（2026年4月発表）",
+      "scope": "PFU・海外関係会社の販売データから集計した世界累計出荷",
+      "denominator": null,
+      "sourceId": "anniversary"
+    },
+    {
+      "id": "studio-share",
+      "label": "HHKB Studioのシリーズ別販売構成",
+      "kind": "sales_share",
+      "value": 34,
+      "relation": "reported",
+      "unit": "%",
+      "period": "2024年イベント報告",
+      "scope": "HHKBシリーズ内販売台数比率。本文で集計期間・地域の詳細は不明",
+      "denominator": null,
+      "sourceId": "meetup8"
+    },
+    {
+      "id": "jis-share",
+      "label": "HYBRID Type-S／HYBRIDの日本語配列比率",
+      "kind": "sales_share",
+      "value": 53,
+      "relation": "reported",
+      "unit": "%",
+      "period": "2024年イベント報告",
+      "scope": "HYBRID Type-S／HYBRIDの配列別販売比較。集計台数・期間詳細不明",
+      "denominator": null,
+      "sourceId": "meetup8"
+    },
+    {
+      "id": "3d-download",
+      "label": "Studio用キートップ3Dデータの国内ダウンロード",
+      "kind": "download_events",
+      "value": 700,
+      "relation": "at_least",
+      "unit": "件",
+      "period": "2024年2月公開後・2024年イベント報告時点",
+      "scope": "国内累計ダウンロード件数。利用者数・制作数は不明",
+      "denominator": null,
+      "sourceId": "meetup8"
+    },
+    {
+      "id": "trial-stores",
+      "label": "タッチ＆トライ実施店舗",
+      "kind": "available_locations",
+      "value": 26,
+      "relation": "reported",
+      "unit": "店舗",
+      "period": "2024年イベント報告時点",
+      "scope": "23施設26店舗。現在の拠点数・訪問実績ではない",
+      "denominator": null,
+      "sourceId": "meetup8"
+    }
+  ],
+  "connections": [
+    {
+      "from": "PFU",
+      "to": "HHKB Studio キートップ3Dデータ",
+      "action": "2024年2月に公開",
+      "kind": "offering",
+      "sourceId": "meetup8"
+    },
+    {
+      "from": "PFU",
+      "to": "HHKBカラーキートップ 桜",
+      "action": "2024年の限定販売分が完売と報告",
+      "kind": "reported_sellout",
+      "sourceId": "meetup8"
+    },
+    {
+      "from": "ゲオ",
+      "to": "HHKBレンタルサービス",
+      "action": "試用のためのレンタルを提供（2024年報告時点）",
+      "kind": "offering",
+      "sourceId": "meetup8"
+    },
+    {
+      "from": "HHKB",
+      "to": "HHKB Professional Classic／HYBRID",
+      "action": "2025年に販売構成が再び伸びたと報告（数値不明）",
+      "kind": "reported_direction",
+      "sourceId": "meetup9"
+    }
+  ],
+  "unknown": {
+    "uniqueBuyers": null,
+    "tasteDistribution": null,
+    "conversionRate": null,
+    "overlap": null
+  },
+  "decision": "配列の選択・完成品の試用・部品カスタマイズという別々の入口を検討できる。ダウンロードや店舗数を販売の代理指標にせず、次に観測する行動を分ける。"
+}
