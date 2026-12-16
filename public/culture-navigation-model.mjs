@@ -3,3 +3,11 @@ export function validateNavigation(d){if(!exact(d,['schemaVersion','release','id
 export function navigationPair(d,from,to){return d.pairs.find(p=>p.from===from&&p.to===to)??null}
 export function navigationFor(d,title,direction){return d.pairs.filter(p=>direction==='incoming'?p.to===title:p.from===title)}
 export function navigationRate(p){return p.transitions/p.publishedOutgoingLinkTransitions}
+
+// Fixed editorial group columns; neither geometry nor node size encodes taste or population.
+export function navigationGraph(d,title='',direction='outgoing'){
+ const by=new Map();for(const p of d.pairs){by.set(p.from,p.fromGroup);by.set(p.to,p.toGroup)}
+ const nodes=[];for(const [column,group] of groups.entries()){const names=[...by].filter(([,g])=>g===group).map(([n])=>n).sort((a,b)=>a.localeCompare(b,'ja'));for(const [row,name] of names.entries())nodes.push({name,group,column,row,x:110+240*column,y:82+88*row,selected:name===title})}
+ const edges=d.pairs.map(p=>({...p,active:direction==='incoming'?p.to===title:p.from===title}));
+ return {width:940,height:Math.max(230,Math.max(0,...nodes.map(n=>n.y))+60),nodes,edges};
+}
