@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "id": "wa-new-ev-title-models-2026",
+  "release": "0.1.0",
+  "source": {
+    "title": "Electric Vehicle Title and Registration Activity",
+    "author": "Washington State Department of Licensing",
+    "url": "https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data",
+    "api": "https://data.wa.gov/resource/rpr4-cgyd.json",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Washington State Department of Licensing, Electric Vehicle Title and Registration Activity, made available under ODbL 1.0. Independent aggregate by Market Atlas, also under ODbL 1.0.",
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49879570392",
+    "metadataSHA256": "03f73773efb84a5d8e639ca7bfb375c3d3a7c79e49c5212f92a8dec25d1eb4c9",
+    "modelSHA256": "b6afa9b744115ac7cd62b1063a227918905283fc2bcc7dd7e1b24d1d33d80e47",
+    "totalSHA256": "be11c3cc84b692e4980fb18c01e4c3a3b2797bf2c52a6693fd8292123ee84599",
+    "rowsUpdatedAt": 1795048283,
+    "totalQuery": {
+      "$select": "electric_vehicle_type,count(*) as n",
+      "$where": "transaction_date >= '2026-01-01T00:00:00' AND transaction_date < '2026-11-01T00:00:00' AND transaction_type = 'Original Title' AND new_or_used_vehicle = 'New'",
+      "$group": "electric_vehicle_type",
+      "$order": "n DESC,electric_vehicle_type",
+      "$limit": "20"
+    },
+    "modelQuery": {
+      "$select": "electric_vehicle_type,make,model,count(*) as n",
+      "$where": "transaction_date >= '2026-01-01T00:00:00' AND transaction_date < '2026-11-01T00:00:00' AND transaction_type = 'Original Title' AND new_or_used_vehicle = 'New'",
+      "$group": "electric_vehicle_type,make,model",
+      "$order": "n DESC,electric_vehicle_type,make,model",
+      "$limit": "3000"
+    }
+  },
+  "coverage": {
+    "region": "Washington State, USA",
+    "period": "2026-01-01 through 2026-10-31",
+    "transactionType": "Original Title",
+    "newOrUsed": "New",
+    "groupCount": 141,
+    "minimumCount": 30,
+    "missingMakeModel": 0,
+    "totals": {
+      "BEV": 30004,
+      "PHEV": 4650
+    },
+    "omitted": {
+      "BEV": 412,
+      "PHEV": 191
+    }
+  },
+  "limitations": "米国ワシントン州の2026年1〜10月のOriginal Title / New取引件数。車種×EV種別30件以上を表示。販売台数・購入者数・個人の嗜好・併買ではない。未掲載は0ではない。",
+  "models": [
+    {
+      "type": "BEV",
+      "make": "TESLA",
+      "model": "Model Y",
+      "count": 11265
+    },
+    {
+      "type": "BEV",
+      "make": "TESLA",
+      "model": "Model 3",
+      "count": 2555
+    },
+    {
+      "type": "BEV",
+      "make": "HYUNDAI",
+      "model": "IONIQ 5",
+      "count": 1894
+    },
+    {
+      "type": "BEV",
+      "make": "TOYOTA",
+      "model": "bZ",
+      "count": 1083
+    },
+    {
+      "type": "PHEV",
+      "make": "TOYOTA",
+      "model": "RAV4 Prime (PHEV)",
+      "count": 1054
+    },
+    {
+      "type": "BEV",
+      "make": "KIA",
+      "model": "EV9",
+      "count": 907
+    },
+    {
+      "type": "BEV",
+      "make": "RIVIAN",
+      "model": "R1S",
+      "count": 783
+    },
+    {
+      "type": "BEV",
+      "make": "FORD",
+      "model": "Mustang Mach-E",
+      "count": 739
+    },
+    {
+      "type": "BEV",
+      "make": "CHEVROLET",
+      "model": "Equinox",
+      "count": 666
+    },
+    {
+      "type": "BEV",
+      "make": "RIVIAN",
+      "model": "R2",
+      "count": 633
+    },
+    {
+      "type": "PHEV",
+      "make": "BMW",
+      "model": "X5",
+      "count": 553
+    },
+    {
+      "type": "BEV",
+      "make": "SUBARU",
+      "model": "Solterra",
+      "count": 518
+    },
+    {
+      "type": "BEV",
+      "make": "CHEVROLET",
+      "model": "Bolt",
+      "count": 512
+    },
+    {
+      "type": "PHEV",
+      "make": "TOYOTA",
+      "model": "Prius Prime (PHEV)",
+      "count": 451
+    },
+    {
+      "type": "BEV",
+      "make": "HONDA",
+      "model": "Prologue",
+      "count": 438
+    },
+    {
+      "type": "BEV",
+      "make": "CADILLAC",
+      "model": "Optiq",
+      "count": 412
+    },
+    {
+      "type": "BEV",
+      "make": "KIA",
+      "model": "EV6",
+      "count": 407
+    },
+    {
+      "type": "BEV",
+      "make": "TESLA",
+      "model": "Cybertruck",
+      "count": 377
+    },
+    {
+      "type": "BEV",
+      "make": "LEXUS",
+      "model": "RZ",
+      "count": 373
+    },
+    {
+      "type": "BEV",
+      "make": "SUBARU",
+      "model": "Trailseeker",
+      "count": 372
+    },
+    {
+      "type": "BEV",
+      "make": "HYUNDAI",
+      "model": "Ioniq 9",
+      "count": 353
+    },
+    {
+      "type": "BEV",
+      "make": "TESLA",
+      "model": "Model X",
+      "count": 332
+    },
+    {
+      "type": "BEV",
+      "make": "CADILLAC",
+      "model": "Lyriq",
+      "count": 327
+    },
+    {
+      "type": "BEV",
+      "make": "TOYOTA",
+      "model": "C-HR",
+      "count": 314
+    },
+    {
+      "type": "BEV",
+      "make": "FORD",
+      "model": "F-150",
+      "count": 310
+    },
+    {
+      "type": "PHEV",
+      "make": "KIA",
+      "model": "Sportage",
+      "count": 308
+    },
+    {
+      "type": "BEV",
+      "make": "BMW",
+      "model": "i4",
+      "count": 284
+    },
+    {
+      "type": "PHEV",
+      "make": "VOLVO",
+      "model": "XC90",
+      "count": 277
+    },
+    {
+      "type": "PHEV",
+      "make": "LEXUS",
+      "model": "NX",
+      "count": 259
+    },
+    {
+      "type": "BEV",
+      "make": "RIVIAN",
+      "model": "R1T",
+      "count": 252
+    },
+    {
+      "type": "BEV",
+      "make": "LUCID",
+      "model": "Gravity",
+      "count": 242
+    },
+    {
+      "type": "PHEV",
+      "make": "VOLVO",
+      "model": "XC60",
+      "count": 235
+    },
+    {
+      "type": "BEV",
+      "make": "NISSAN",
+      "model": "Leaf",
+      "count": 206
+    },
+    {
+      "type": "PHEV",
+      "make": "LEXUS",
+      "model": "RX",
+      "count": 197
+    },
+    {
+      "type": "BEV",
+      "make": "POLESTAR",
+      "model": "Polestar 4",
+      "count": 185
+    },
+    {
+      "type": "BEV",
+      "make": "CADILLAC",
+      "model": "Vistiq",
+      "count": 183
+    },
+    {
+      "type": "BEV",
+      "make": "SUBARU",
+      "model": "Uncharted",
+      "count": 176
+    },
+    {
+      "type": "PHEV",
+      "make": "MAZDA",
+      "model": "CX-90",
+      "count": 176
+    },
+    {
+      "type": "BEV",
+      "make": "TOYOTA",
+      "model": "bZ Woodland",
+      "count": 175
+    },
+    {
+      "type": "BEV",
+      "make": "RIVIAN",
+      "model": "EDV",
+      "count": 168
+    },
+    {
+      "type": "BEV",
+      "make": "TESLA",
+      "model": "Model S",
+      "count": 159
+    },
+    {
+      "type": "BEV",
+      "make": "VOLVO",
+      "model": "EX30",
+      "count": 158
+    },
+    {
+      "type": "BEV",
+      "make": "VOLKSWAGEN",
+      "model": "ID. Buzz",
+      "count": 152
+    },
+    {
+      "type": "BEV",
+      "make": "BMW",
+      "model": "iX",
+      "count": 151
+    },
+    {
+      "type": "BEV",
+      "make": "CHEVROLET",
+      "model": "Silverado",
+      "count": 148
+    },
+    {
+      "type": "BEV",
+      "make": "KIA",
+      "model": "Niro",
+      "count": 145
+    },
+    {
+      "type": "BEV",
+      "make": "CHEVROLET",
+      "model": "Blazer",
+      "count": 132
+    },
+    {
+      "type": "PHEV",
+      "make": "KIA",
+      "model": "Sorento",
+      "count": 131
+    },
+    {
+      "type": "PHEV",
+      "make": "HYUNDAI",
+      "model": "Tucson",
+      "count": 125
+    },
+    {
+      "type": "BEV",
+      "make": "VOLVO",
+      "model": "EX90",
+      "count": 116
+    },
+    {
+      "type": "BEV",
+      "make": "VOLKSWAGEN",
+      "model": "ID.4",
+      "count": 113
+    },
+    {
+      "type": "BEV",
+      "make": "FORD",
+      "model": "Transit",
+      "count": 104
+    },
+    {
+      "type": "PHEV",
+      "make": "FORD",
+      "model": "Escape",
+      "count": 93
+    },
+    {
+      "type": "PHEV",
+      "make": "LINCOLN",
+      "model": "Corsair",
+      "count": 92
+    },
+    {
+      "type": "BEV",
+      "make": "PORSCHE",
+      "model": "Macan",
+      "count": 88
+    },
+    {
+      "type": "BEV",
+      "make": "LUCID",
+      "model": "Air",
+      "count": 86
+    },
+    {
+      "type": "PHEV",
+      "make": "MAZDA",
+      "model": "CX-70",
+      "count": 81
+    },
+    {
+      "type": "PHEV",
+      "make": "MITSUBISHI",
+      "model": "Outlander",
+      "count": 80
+    },
+    {
+      "type": "BEV",
+      "make": "GMC",
+      "model": "Sierra",
+      "count": 77
+    },
+    {
+      "type": "PHEV",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC-Class",
+      "count": 70
+    },
+    {
+      "type": "BEV",
+      "make": "CHEVROLET",
+      "model": "BrightDrop",
+      "count": 68
+    },
+    {
+      "type": "BEV",
+      "make": "HYUNDAI",
+      "model": "Ioniq 6",
+      "count": 66
+    },
+    {
+      "type": "BEV",
+      "make": "POLESTAR",
+      "model": "Polestar 3",
+      "count": 63
+    },
+    {
+      "type": "BEV",
+      "make": "LEXUS",
+      "model": "ES",
+      "count": 55
+    },
+    {
+      "type": "PHEV",
+      "make": "PORSCHE",
+      "model": "Cayenne",
+      "count": 54
+    },
+    {
+      "type": "BEV",
+      "make": "BMW",
+      "model": "i5",
+      "count": 53
+    },
+    {
+      "type": "BEV",
+      "make": "PORSCHE",
+      "model": "Taycan",
+      "count": 53
+    },
+    {
+      "type": "BEV",
+      "make": "AUDI",
+      "model": "Q6",
+      "count": 49
+    },
+    {
+      "type": "BEV",
+      "make": "VOLVO",
+      "model": "EX30 CC",
+      "count": 49
+    },
+    {
+      "type": "PHEV",
+      "make": "NISSAN",
+      "model": "Rogue",
+      "count": 47
+    },
+    {
+      "type": "PHEV",
+      "make": "MERCEDES-BENZ",
+      "model": "GLE-Class",
+      "count": 41
+    },
+    {
+      "type": "PHEV",
+      "make": "BMW",
+      "model": "M5",
+      "count": 35
+    },
+    {
+      "type": "PHEV",
+      "make": "LEXUS",
+      "model": "TX",
+      "count": 35
+    },
+    {
+      "type": "BEV",
+      "make": "AUDI",
+      "model": "SQ6",
+      "count": 33
+    },
+    {
+      "type": "BEV",
+      "make": "KIA",
+      "model": "EV3",
+      "count": 33
+    },
+    {
+      "type": "PHEV",
+      "make": "MERCEDES-BENZ",
+      "model": "E-Class",
+      "count": 33
+    },
+    {
+      "type": "PHEV",
+      "make": "BMW",
+      "model": "550e",
+      "count": 32
+    }
+  ]
+}
