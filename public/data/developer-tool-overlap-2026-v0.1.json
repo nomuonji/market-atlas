@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "id": "developer-tool-overlap-2026",
+  "release": "0.1.0",
+  "evidence": "observed_survey_overlap",
+  "source": {
+    "title": "Stack Overflow Developer Survey 2026",
+    "author": "Stack Exchange, Inc.",
+    "url": "https://github.com/StackExchange/Survey/tree/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2026",
+    "commit": "9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "contentsLicense": "DbCL-1.0",
+    "contentsLicenseUrl": "https://opendatacommons.org/licenses/dbcl/1-0/",
+    "attribution": "Contains information from the Stack Overflow Developer Survey 2026, made available under the Open Database License (ODbL) 1.0. Adapted aggregate database released under ODbL 1.0; individual contents under DbCL 1.0.",
+    "method": "Market Atlas independent aggregation; no affiliation or endorsement.",
+    "run": "https://github.com/nomuonji/market-atlas/actions/runs/49861494236"
+  },
+  "coverage": {
+    "distributedRows": 30903,
+    "nonmissing": {
+      "database": 11852,
+      "language": 13924,
+      "web": 9957,
+      "cloud": 10759
+    },
+    "selectedNames": {
+      "language": [
+        "Go",
+        "JavaScript",
+        "PHP",
+        "Python",
+        "Rust",
+        "TypeScript"
+      ],
+      "web": [
+        "Astro",
+        "Django",
+        "FastAPI",
+        "Hono",
+        "Next.js",
+        "React",
+        "Vue.js",
+        "WordPress"
+      ],
+      "database": [
+        "MongoDB",
+        "MySQL",
+        "PostgreSQL",
+        "Redis",
+        "SQLite"
+      ],
+      "cloud": [
+        "Amazon Web Services (AWS)",
+        "Cloudflare",
+        "Google Cloud",
+        "Microsoft Azure",
+        "Netlify",
+        "Vercel"
+      ]
+    },
+    "columns": {
+      "language": "LanguagesHaveWorkedWith",
+      "web": "WebFrameworkHaveWorkedWith",
+      "database": "DatabasesHaveWorkedWith",
+      "cloud": "CloudPlatHaveWorkedWith"
+    },
+    "qualifyingPairs": 232,
+    "publishedPairs": 60
+  },
+  "groups": [
+    {
+      "a": "cloud",
+      "b": "database",
+      "n": 9408,
+      "qualifyingPairs": 30,
+      "pairs": [
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "PostgreSQL",
+          "joint": 2976,
+          "aCount": 4170,
+          "bCount": 5888,
+          "n": 9408
+        },
+        {
+          "a": "Cloudflare",
+          "b": "PostgreSQL",
+          "joint": 1852,
+          "aCount": 2490,
+          "bCount": 5888,
+          "n": 9408
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "SQLite",
+          "joint": 1787,
+          "aCount": 4170,
+          "bCount": 4061,
+          "n": 9408
+        },
+        {
+          "a": "Google Cloud",
+          "b": "PostgreSQL",
+          "joint": 1748,
+          "aCount": 2436,
+          "bCount": 5888,
+          "n": 9408
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "Redis",
+          "joint": 1735,
+          "aCount": 4170,
+          "bCount": 3051,
+          "n": 9408
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "MySQL",
+          "joint": 1729,
+          "aCount": 4170,
+          "bCount": 3339,
+          "n": 9408
+        },
+        {
+          "a": "Microsoft Azure",
+          "b": "PostgreSQL",
+          "joint": 1396,
+          "aCount": 2510,
+          "bCount": 5888,
+          "n": 9408
+        },
+        {
+          "a": "Cloudflare",
+          "b": "SQLite",
+          "joint": 1394,
+          "aCount": 2490,
+          "bCount": 4061,
+          "n": 9408
+        },
+        {
+          "a": "Cloudflare",
+          "b": "Redis",
+          "joint": 1221,
+          "aCount": 2490,
+          "bCount": 3051,
+          "n": 9408
+        },
+        {
+          "a": "Google Cloud",
+          "b": "SQLite",
+          "joint": 1212,
+          "aCount": 2436,
+          "bCount": 4061,
+          "n": 9408
+        }
+      ]
+    },
+    {
+      "a": "cloud",
+      "b": "language",
+      "n": 9919,
+      "qualifyingPairs": 36,
+      "pairs": [
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "JavaScript",
+          "joint": 3013,
+          "aCount": 4156,
+          "bCount": 6696,
+          "n": 9919
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "Python",
+          "joint": 2667,
+          "aCount": 4156,
+          "bCount": 5983,
+          "n": 9919
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "TypeScript",
+          "joint": 2425,
+          "aCount": 4156,
+          "bCount": 5067,
+          "n": 9919
+        },
+        {
+          "a": "Cloudflare",
+          "b": "JavaScript",
+          "joint": 2048,
+          "aCount": 2508,
+          "bCount": 6696,
+          "n": 9919
+        },
+        {
+          "a": "Google Cloud",
+          "b": "JavaScript",
+          "joint": 1793,
+          "aCount": 2438,
+          "bCount": 6696,
+          "n": 9919
+        },
+        {
+          "a": "Microsoft Azure",
+          "b": "JavaScript",
+          "joint": 1782,
+          "aCount": 2503,
+          "bCount": 6696,
+          "n": 9919
+        },
+        {
+          "a": "Cloudflare",
+          "b": "TypeScript",
+          "joint": 1681,
+          "aCount": 2508,
+          "bCount": 5067,
+          "n": 9919
+        },
+        {
+          "a": "Google Cloud",
+          "b": "Python",
+          "joint": 1672,
+          "aCount": 2438,
+          "bCount": 5983,
+          "n": 9919
+        },
+        {
+          "a": "Cloudflare",
+          "b": "Python",
+          "joint": 1641,
+          "aCount": 2508,
+          "bCount": 5983,
+          "n": 9919
+        },
+        {
+          "a": "Google Cloud",
+          "b": "TypeScript",
+          "joint": 1426,
+          "aCount": 2438,
+          "bCount": 5067,
+          "n": 9919
+        }
+      ]
+    },
+    {
+      "a": "cloud",
+      "b": "web",
+      "n": 8136,
+      "qualifyingPairs": 48,
+      "pairs": [
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "React",
+          "joint": 1955,
+          "aCount": 3605,
+          "bCount": 3701,
+          "n": 8136
+        },
+        {
+          "a": "Cloudflare",
+          "b": "React",
+          "joint": 1352,
+          "aCount": 2323,
+          "bCount": 3701,
+          "n": 8136
+        },
+        {
+          "a": "Google Cloud",
+          "b": "React",
+          "joint": 1188,
+          "aCount": 2107,
+          "bCount": 3701,
+          "n": 8136
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "Next.js",
+          "joint": 1034,
+          "aCount": 3605,
+          "bCount": 1862,
+          "n": 8136
+        },
+        {
+          "a": "Microsoft Azure",
+          "b": "React",
+          "joint": 1012,
+          "aCount": 2187,
+          "bCount": 3701,
+          "n": 8136
+        },
+        {
+          "a": "Amazon Web Services (AWS)",
+          "b": "FastAPI",
+          "joint": 895,
+          "aCount": 3605,
+          "bCount": 1692,
+          "n": 8136
+        },
+        {
+          "a": "Cloudflare",
+          "b": "Next.js",
+          "joint": 869,
+          "aCount": 2323,
+          "bCount": 1862,
+          "n": 8136
+        },
+        {
+          "a": "Vercel",
+          "b": "React",
+          "joint": 849,
+          "aCount": 1080,
+          "bCount": 3701,
+          "n": 8136
+        },
+        {
+          "a": "Vercel",
+          "b": "Next.js",
+          "joint": 778,
+          "aCount": 1080,
+          "bCount": 1862,
+          "n": 8136
+        },
+        {
+          "a": "Google Cloud",
+          "b": "Next.js",
+          "joint": 743,
+          "aCount": 2107,
+          "bCount": 1862,
+          "n": 8136
+        }
+      ]
+    },
+    {
+      "a": "database",
+      "b": "language",
+      "n": 10789,
+      "qualifyingPairs": 30,
+      "pairs": [
+        {
+          "a": "PostgreSQL",
+          "b": "JavaScript",
+          "joint": 4545,
+          "aCount": 6377,
+          "bCount": 7388,
+          "n": 10789
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "Python",
+          "joint": 4160,
+          "aCount": 6377,
+          "bCount": 6342,
+          "n": 10789
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "TypeScript",
+          "joint": 3699,
+          "aCount": 6377,
+          "bCount": 5387,
+          "n": 10789
+        },
+        {
+          "a": "SQLite",
+          "b": "JavaScript",
+          "joint": 3417,
+          "aCount": 4750,
+          "bCount": 7388,
+          "n": 10789
+        },
+        {
+          "a": "SQLite",
+          "b": "Python",
+          "joint": 3283,
+          "aCount": 4750,
+          "bCount": 6342,
+          "n": 10789
+        },
+        {
+          "a": "MySQL",
+          "b": "JavaScript",
+          "joint": 3091,
+          "aCount": 3940,
+          "bCount": 7388,
+          "n": 10789
+        },
+        {
+          "a": "SQLite",
+          "b": "TypeScript",
+          "joint": 2507,
+          "aCount": 4750,
+          "bCount": 5387,
+          "n": 10789
+        },
+        {
+          "a": "MySQL",
+          "b": "Python",
+          "joint": 2434,
+          "aCount": 3940,
+          "bCount": 6342,
+          "n": 10789
+        },
+        {
+          "a": "Redis",
+          "b": "JavaScript",
+          "joint": 2405,
+          "aCount": 3117,
+          "bCount": 7388,
+          "n": 10789
+        },
+        {
+          "a": "Redis",
+          "b": "TypeScript",
+          "joint": 2037,
+          "aCount": 3117,
+          "bCount": 5387,
+          "n": 10789
+        }
+      ]
+    },
+    {
+      "a": "database",
+      "b": "web",
+      "n": 8916,
+      "qualifyingPairs": 40,
+      "pairs": [
+        {
+          "a": "PostgreSQL",
+          "b": "React",
+          "joint": 2773,
+          "aCount": 5579,
+          "bCount": 3865,
+          "n": 8916
+        },
+        {
+          "a": "SQLite",
+          "b": "React",
+          "joint": 1827,
+          "aCount": 3939,
+          "bCount": 3865,
+          "n": 8916
+        },
+        {
+          "a": "MySQL",
+          "b": "React",
+          "joint": 1611,
+          "aCount": 3427,
+          "bCount": 3865,
+          "n": 8916
+        },
+        {
+          "a": "Redis",
+          "b": "React",
+          "joint": 1548,
+          "aCount": 2890,
+          "bCount": 3865,
+          "n": 8916
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "Next.js",
+          "joint": 1543,
+          "aCount": 5579,
+          "bCount": 1956,
+          "n": 8916
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "FastAPI",
+          "joint": 1459,
+          "aCount": 5579,
+          "bCount": 1802,
+          "n": 8916
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "Vue.js",
+          "joint": 1165,
+          "aCount": 5579,
+          "bCount": 1638,
+          "n": 8916
+        },
+        {
+          "a": "MongoDB",
+          "b": "React",
+          "joint": 1126,
+          "aCount": 1904,
+          "bCount": 3865,
+          "n": 8916
+        },
+        {
+          "a": "SQLite",
+          "b": "FastAPI",
+          "joint": 1066,
+          "aCount": 3939,
+          "bCount": 1802,
+          "n": 8916
+        },
+        {
+          "a": "SQLite",
+          "b": "Next.js",
+          "joint": 1030,
+          "aCount": 3939,
+          "bCount": 1956,
+          "n": 8916
+        }
+      ]
+    },
+    {
+      "a": "language",
+      "b": "web",
+      "n": 9259,
+      "qualifyingPairs": 48,
+      "pairs": [
+        {
+          "a": "JavaScript",
+          "b": "React",
+          "joint": 3449,
+          "aCount": 7106,
+          "bCount": 4041,
+          "n": 9259
+        },
+        {
+          "a": "TypeScript",
+          "b": "React",
+          "joint": 3156,
+          "aCount": 5352,
+          "bCount": 4041,
+          "n": 9259
+        },
+        {
+          "a": "Python",
+          "b": "React",
+          "joint": 2464,
+          "aCount": 5346,
+          "bCount": 4041,
+          "n": 9259
+        },
+        {
+          "a": "JavaScript",
+          "b": "Next.js",
+          "joint": 1750,
+          "aCount": 7106,
+          "bCount": 2019,
+          "n": 9259
+        },
+        {
+          "a": "TypeScript",
+          "b": "Next.js",
+          "joint": 1662,
+          "aCount": 5352,
+          "bCount": 2019,
+          "n": 9259
+        },
+        {
+          "a": "Python",
+          "b": "FastAPI",
+          "joint": 1641,
+          "aCount": 5346,
+          "bCount": 1791,
+          "n": 9259
+        },
+        {
+          "a": "JavaScript",
+          "b": "Vue.js",
+          "joint": 1478,
+          "aCount": 7106,
+          "bCount": 1678,
+          "n": 9259
+        },
+        {
+          "a": "JavaScript",
+          "b": "FastAPI",
+          "joint": 1330,
+          "aCount": 7106,
+          "bCount": 1791,
+          "n": 9259
+        },
+        {
+          "a": "Python",
+          "b": "Next.js",
+          "joint": 1290,
+          "aCount": 5346,
+          "bCount": 2019,
+          "n": 9259
+        },
+        {
+          "a": "TypeScript",
+          "b": "Vue.js",
+          "joint": 1206,
+          "aCount": 5352,
+          "bCount": 1678,
+          "n": 9259
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "過去1年に開発で使用したという自己申告。公式配布行に追加の有効回答フィルタなし。",
+    "分野ごとに両設問回答者の分母が異なる。選定25技術の分野間比較、共起30人以上の組のうち各分野上位10組。非掲載は不明。",
+    "同じ回答者による利用であり、同じ案件での使用・選好・購入・市場全体の比率・因果を示さない。"
+  ]
+}

@@ -183,6 +183,16 @@
       "evidence": "observed_colending_cluster",
       "limitations": "論文本文のクラスタ例・著者表。個別併貸数・率・読者数・購買は不明。",
       "usage": "同一シリーズ内と異なる著者間の選択の広がりを区別する調査仮説。日本市場には外挿しない。"
+    },
+    {
+      "id": "developer-tool-overlap-2026",
+      "version": "0.1.0",
+      "title": "開発技術の共同利用（Stack Overflow 2026）",
+      "path": "developer-tool-overlap-2026-v0.1.json",
+      "page": "../#developer-overlap",
+      "evidence": "observed_survey_overlap",
+      "limitations": "公式配布行の過去1年自己申告、両設問回答者、選定25技術の分野間上位60組。未掲載不明、同一案件・購入・嗜好なし。",
+      "usage": "開発技術間の利用の重なりを比較。個人属性や採用・購入予測に使わない。独立集計ODbL 1.0、内容DbCL 1.0。"
     }
   ]
 }
