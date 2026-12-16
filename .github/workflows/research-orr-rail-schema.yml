@@ -1,0 +1,15 @@
+name: ORR rail aggregate schema (one-off)
+on:
+  push:
+    branches: [research-orr-rail-flow]
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/research/orr-rail-schema.py
