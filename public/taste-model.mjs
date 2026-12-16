@@ -28,7 +28,7 @@ export function contrastFeatures(a,b,axes){return axes.map(({id,label})=>{const 
 
 // Cross-model source topology, not a person graph or a computed preference similarity.
 // Merge only exact publisher names and explicit public case IDs, never infer audience links.
-export function evidenceTopology(rows,outcomes,hobby){
+export function evidenceTopology(rows,outcomes,hobby,hhkb=null){
  const nodes=[],edges=[],known=new Set();
  const add=n=>{if(!known.has(n.id)){known.add(n.id);nodes.push(n)}};
  for(const p of rows){
@@ -39,7 +39,31 @@ export function evidenceTopology(rows,outcomes,hobby){
   edges.push({from:model,to:anchor,kind:'hypothesis',profileId:p.id},{from:anchor,to:publisher,kind:'source',profileId:p.id});
   const c=outcomes.records.find(r=>r.id===p.campaignId);
   if(c){const id='campaign:'+c.id;add({id,type:'report',label:c.product,reportType:'campaign'});edges.push({from:anchor,to:id,kind:'case_reference',profileId:p.id})}
+  if(hhkb?.profileIds.includes(p.id)){const id='evidence:'+hhkb.id;add({id,type:'report',label:'HHKBの公表販売・利用接点',reportType:'hhkb'});edges.push({from:anchor,to:id,kind:'case_reference',profileId:p.id})}
   for(const c of hobby.cases.filter(c=>c.profileIds.includes(p.id))){const id='hobby:'+c.id;add({id,type:'report',label:c.label,reportType:'hobby'});edges.push({from:anchor,to:id,kind:'case_reference',profileId:p.id})}
  }
  return {nodes,edges};
+}
+
+const evidenceActions={operates:'運営',publishes_about:'関連情報を発信',supervises_product:'商品監修',commissions_demonstration:'紹介企画',explains_tradeoffs:'短所を含む解説',links_purchase_page_and_coupon:'購入先・クーポン',proposes_ad_reuse:'広告利用を提案'};
+export function namedEvidenceIndex(taste,outcomes,hobby,hhkb){
+ const rows=[];
+ for(const c of outcomes.records){
+  const profileIds=taste.profiles.filter(p=>p.campaignId===c.id).map(p=>p.id);
+  for(const [i,a] of c.actions.entries())rows.push({id:'campaign:'+c.id+':'+i,caseId:c.id,caseLabel:c.product,profileIds,from:a.actor,to:a.target,action:evidenceActions[a.action]??a.action,status:a.status==='PROPOSED'?'proposed':'reported',sourceUrl:c.sourceUrl,locator:a.locator});
+ }
+ for(const c of hobby.cases)for(const [i,a] of c.edges.entries()){
+  const src=hobby.sources.find(s=>s.id===a.sourceId);
+  rows.push({id:'hobby:'+c.id+':'+i,caseId:c.id,caseLabel:c.label,profileIds:c.profileIds,from:c.nodes.find(n=>n.id===a.from).label,to:c.nodes.find(n=>n.id===a.to).label,action:a.action,status:a.status==='CONDITION'?'condition':'reported',sourceUrl:src.url,locator:src.locator});
+ }
+ for(const [i,a] of hhkb.connections.entries()){
+  const src=hhkb.sources.find(s=>s.id===a.sourceId);
+  rows.push({id:'hhkb:'+i,caseId:hhkb.id,caseLabel:'HHKBの公表販売・利用接点',profileIds:hhkb.profileIds,from:a.from,to:a.to,action:a.action,status:a.kind==='offering'?'offering':'reported',sourceUrl:src.url,locator:src.locator});
+ }
+ return rows;
+}
+export function searchNamedEvidence(rows,query='',status='all'){
+ const norm=s=>s.normalize('NFKC').toLowerCase().trim();
+ const terms=norm(query).split(/\s+/).filter(Boolean);
+ return rows.filter(r=>(status==='all'||r.status===status)&&terms.every(q=>norm([r.from,r.to,r.action,r.caseLabel].join(' ')).includes(q)));
 }
