@@ -21,3 +21,7 @@ export function validateTaste(d,outcomes){
 }
 export function selectProfiles(d,market='all',query=''){const q=query.trim().toLowerCase();return d.profiles.filter(p=>(market==='all'||p.market===market)&&(!q||[p.label,p.anchor.name,p.anchor.publisher,p.hypothesis].join(' ').toLowerCase().includes(q)))}
 export function cellFor(p,x,y){const a=p.positions[x]?.band,b=p.positions[y]?.band;return bands.includes(a)&&bands.includes(b)?a+'-'+b:null}
+
+// Independent ordinal feature comparisons. No aggregate distance, ranking or audience overlap.
+export function featureFilter(rows,axis,band){if(!axis)return rows;return rows.filter(p=>{const value=p.positions[axis]?.band;return band==='unknown'?!bands.includes(value):value===band})}
+export function contrastFeatures(a,b,axes){return axes.map(({id,label})=>{const left=a.positions[id]?.band??null,right=b.positions[id]?.band??null;return {id,label,left,right,status:!bands.includes(left)||!bands.includes(right)?'UNKNOWN':left===right?'SAME':'DIFFERENT'}})}
