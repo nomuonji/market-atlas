@@ -1,4 +1,4 @@
-import {validateTaste,bands,selectProfiles,cellFor,featureFilter,contrastFeatures,evidenceTopology} from './taste-model.mjs';
+import {validateTaste,bands,selectProfiles,cellFor,featureFilter,contrastFeatures,evidenceTopology,namedEvidenceIndex,searchNamedEvidence} from './taste-model.mjs';
 import {validatePaths,pathsFor} from './hobby-path-model.mjs';
 import {validateHhkb,hhkbFor} from './hhkb-evidence-model.mjs';
 import {validateOutcomes} from './outcomes-model.mjs';
@@ -28,11 +28,11 @@ try{
  let sharedOnly=false;
  const svgEl=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
  function topology(rows){
-  const all=evidenceTopology(rows,outcomes,paths),counts=new Map();
+  const all=evidenceTopology(rows,outcomes,paths,hhkb),counts=new Map();
   for(const e of all.edges.filter(e=>e.kind!=='hypothesis'))counts.set(e.to,(counts.get(e.to)??0)+1);
   const sharedIds=new Set(all.edges.filter(e=>e.kind!=='hypothesis'&&counts.get(e.to)>1).map(e=>e.profileId));
   const visible=sharedOnly?rows.filter(p=>sharedIds.has(p.id)):rows;
-  const g=evidenceTopology(visible,outcomes,paths),host=$('taste-topology');host.replaceChildren();
+  const g=evidenceTopology(visible,outcomes,paths,hhkb),host=$('taste-topology');host.replaceChildren();
   $('topology-shared').setAttribute('aria-pressed',String(sharedOnly));$('topology-count').textContent=visible.length+' モデル / '+g.nodes.filter(n=>n.type==='anchor').length+' 実名アンカー / '+g.nodes.filter(n=>n.type==='publisher').length+' 公表者 / '+g.nodes.filter(n=>n.type==='report').length+' 公表事例';
   if(!visible.length){host.style.height='100px';host.append(E('p','該当する接続はありません。絞り込みを解除してください。','topology-empty'));return}
   const positions=new Map(),rowY=new Map(visible.map((p,i)=>[p.id,45+i*66])),right=g.nodes.filter(n=>['publisher','report'].includes(n.type));
@@ -48,6 +48,23 @@ try{
  }
  function highlightTopology(){const p=d.profiles.find(p=>p.id===selected);$('topology-selection').textContent=p?'選択中：'+p.label+' — '+p.anchor.name:'';document.querySelectorAll('#taste-topology .topology-node').forEach(n=>n.setAttribute('aria-pressed',String((n.dataset.profiles??'').split(' ').includes(selected))));document.querySelectorAll('#taste-topology .topology-edge').forEach(n=>n.classList.toggle('active',n.dataset.profile===selected))}
  $('topology-shared').addEventListener('click',()=>{sharedOnly=!sharedOnly;topology(visibleRows());highlightTopology()});
+
+ const evidenceRows=namedEvidenceIndex(d,outcomes,paths,hhkb);
+ const evidenceStatus={reported:'企業公表',proposed:'提案のみ',condition:'応募条件',offering:'提供・実施拠点'};
+ function renderEvidence(){
+  const rows=searchNamedEvidence(evidenceRows,$('evidence-query').value,$('evidence-status').value),host=$('evidence-results');host.replaceChildren();
+  $('evidence-count').textContent=rows.length+' / '+evidenceRows.length+' 件の公表関係（人数ではありません）';
+  if(!rows.length){host.append(E('p','一致する関係はありません。','muted'));return}
+  for(const r of rows){const card=E('article',undefined,'evidence-result');card.dataset.evidenceId=r.id;card.dataset.status=r.status;
+   const head=E('div',undefined,'evidence-result-head');head.append(E('span',evidenceStatus[r.status],'evidence-kind'),E('span',r.caseLabel,'muted'));
+   const line=E('div',undefined,'evidence-relation');line.append(E('strong',r.from),E('span',r.action,'evidence-action'),E('strong',r.to));card.append(head,line);
+   const foot=E('div',undefined,'evidence-result-foot'),a=E('a','原典・'+r.locator);a.href=r.sourceUrl;a.rel='noopener noreferrer';foot.append(a);
+   for(const id of r.profileIds){const p=d.profiles.find(p=>p.id===id);if(!p)continue;const b=E('button','モデル：'+p.label);b.type='button';b.dataset.openModel=id;b.addEventListener('click',()=>{$('taste-market').value='all';$('taste-query').value='';$('taste-feature').value='';$('taste-band').disabled=true;sharedOnly=false;selected=id;render();$('taste-network-content').scrollIntoView({block:'start'});});foot.append(b)}
+   card.append(foot);host.append(card)
+  }
+ }
+ $('evidence-query').addEventListener('input',renderEvidence);$('evidence-status').addEventListener('change',renderEvidence);
+ $('evidence-reset').addEventListener('click',()=>{$('evidence-query').value='';$('evidence-status').value='all';renderEvidence()});renderEvidence();
  function matrix(rows){const host=$('taste-matrix'),table=E('table',undefined,'taste-matrix-table'),head=E('tr');table.setAttribute('aria-label','5軸のモデル比較');head.append(E('th','モデル・公開アンカー'));for(const a of d.axes){const th=E('th',a.label);th.scope='col';head.append(th)}const thead=E('thead');thead.append(head);table.append(thead);const body=E('tbody');for(const p of rows){const tr=E('tr');tr.dataset.model=p.id;tr.dataset.active=String(p.id===selected);const name=E('td');name.append(E('span',p.label,'taste-matrix-name'),E('span',p.anchor.name,'taste-matrix-anchor'));tr.append(name);for(const a of d.axes){const pos=p.positions[a.id],td=E('td'),b=E('button',labels[pos.band]??'不明','taste-band-cell');b.type='button';b.dataset.band=pos.band??'unknown';b.dataset.axis=a.id;b.setAttribute('aria-label',p.label+'・'+a.label+'：'+(labels[pos.band]??'不明'));b.title=pos.reason;b.addEventListener('click',()=>choose(p));td.append(b);tr.append(td)}body.append(tr)}table.append(body);host.replaceChildren(rows.length?table:E('p','一致するモデルはありません。','taste-desc'))}
  function contrast(p){const host=$('taste-contrast'),box=E('div',undefined,'taste-contrast');box.append(E('h4','市場をまたぐ比較：'+p.label),E('p','他市場のモデルとの共通・相違を軸別に表示。選択した提供物の特徴の比較であり、同じ客層を意味しません。','taste-desc'));for(const q of visibleRows().filter(q=>q.market!==p.market)){const row=E('div',undefined,'taste-contrast-row');const name=E('p',q.label);name.append(E('small',' / '+d.groups[q.market]));const features=E('div',undefined,'taste-contrast-axes');for(const a of contrastFeatures(p,q,d.axes)){const tag=E('span',a.label+' '+(a.status==='SAME'?'＝':a.status==='DIFFERENT'?'≠':'？'),a.status==='DIFFERENT'?'contrast-diff':a.status==='UNKNOWN'?'contrast-unknown':'');tag.title=(labels[a.left]??'不明')+' / '+(labels[a.right]??'不明');features.append(tag)}const b=E('button','比較','taste-contrast-btn');b.type='button';b.dataset.compare=q.id;b.addEventListener('click',()=>{pinned=p.id;choose(q);$('taste-comparison').scrollIntoView({block:'nearest'})});row.append(name,features,b);box.append(row)}host.replaceChildren(box)}
  function compare(p){const box=$('taste-comparison');if(!pinned){box.hidden=true;box.replaceChildren();return}const a=d.profiles.find(p=>p.id===pinned);box.hidden=false;box.replaceChildren(E('h3','2つのモデルを比較'));const clear=E('button','比較を解除');clear.type='button';clear.addEventListener('click',()=>{pinned=null;compare(p)});box.append(clear);const table=E('table'),head=E('tr');['特徴',a.label,p.label].forEach(t=>head.append(E('th',t)));table.append(head);for(const ax of d.axes){const tr=E('tr');tr.append(E('th',ax.label));for(const q of [a,p]){const pos=q.positions[ax.id];tr.append(E('td',(labels[pos.band]??'不明')+'：'+pos.reason))}table.append(tr)}box.append(table,E('p','特徴の編集比較です。人物の優劣や嗜好の類似度ではありません。','taste-desc'))}
