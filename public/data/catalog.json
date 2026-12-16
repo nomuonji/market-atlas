@@ -193,6 +193,16 @@
       "evidence": "observed_survey_overlap",
       "limitations": "公式配布行の過去1年自己申告、両設問回答者、選定25技術の分野間上位60組。未掲載不明、同一案件・購入・嗜好なし。",
       "usage": "開発技術間の利用の重なりを比較。個人属性や採用・購入予測に使わない。独立集計ODbL 1.0、内容DbCL 1.0。"
+    },
+    {
+      "id": "seattle-reading-formats-2025",
+      "version": "0.1.0",
+      "title": "書籍の紙・電子・音声貸出構成（Seattle 2025）",
+      "path": "seattle-reading-formats-2025-v0.1.json",
+      "page": "../#reading-formats",
+      "evidence": "observed_checkout_aggregate",
+      "limitations": "選定書誌表記の2025年の貸出回数、3媒体内の構成比。貸出イベントは読者数・購入・読了・同一人物の共同選好ではない。蔵書・供給・貸出条件の違いを調整していない。未掲載作品・媒体を0と扱わない。",
+      "usage": "選定作品の貸出媒体構成比較。読者数や購買・共同選好の推定に使わない。Public Domain。"
     }
   ]
 }
