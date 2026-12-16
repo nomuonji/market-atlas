@@ -23,6 +23,16 @@
       "evidence": "manufacturer_specification",
       "limitations": "1メーカー3製品。市場代表性・購入率・独立評価なし。",
       "usage": "抽出方式・容量表記・規格の確認。市場シェアや性能順位には使用しない。"
+    },
+    {
+      "id": "creator-commercial-outcomes-jp",
+      "version": "0.1.0",
+      "title": "発信者と商材の公表成果",
+      "path": "creator-commercial-outcomes-jp-v0.1.json",
+      "page": "../outcomes/",
+      "evidence": "interested_company_report",
+      "limitations": "成功事例2件の企業公表値。出荷と販売は別指標。独立検証・成約率・増分効果なし。",
+      "usage": "施策形態・測定指標の設計。発信者のランキング・予測には使わない。"
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "creator-commercial-outcomes-jp",
+  "region": "JP",
+  "checkedAt": "2026-12-16",
+  "scope": "企業が一般公開した施策と成果の事実項目。独立した効果測定ではない。",
+  "records": [
+    {
+      "id": "r-coffee-bottle-2022",
+      "creator": "東海オンエア・りょう",
+      "product": "R COFFEE BOTTLE",
+      "organization": "P2C Studio",
+      "campaignType": "creator_supervised_product",
+      "start": "2022-07-26",
+      "end": "2022-08-04",
+      "metric": "shipment_units",
+      "comparison": "greater_than",
+      "value": 200000,
+      "unit": "本",
+      "sourceUrl": "https://p2cstudio.com/news/1167/",
+      "sourceLocator": "2022年8月9日発表・冒頭数値の注記1",
+      "sourceKind": "interested_company_announcement",
+      "limit": "自社出荷数。小売実売、購入者数、動画経由の売上、費用・利益は不明。",
+      "conversionRate": null,
+      "incrementalSales": null
+    },
+    {
+      "id": "cococoro-shimikomi-chef-2021",
+      "creator": "COCOCOROチャンネル",
+      "product": "京セラ しみこみシェフ",
+      "organization": "京セラ・NTTぷらら・エビリー",
+      "campaignType": "sponsored_demonstration",
+      "start": null,
+      "end": null,
+      "metric": "reported_sales_units",
+      "comparison": "greater_than",
+      "value": 200,
+      "unit": "個",
+      "sourceUrl": "https://kamuitracker.com/casestudy/nttplala-kyocera",
+      "sourceLocator": "2021年12月実施の施策に関する成果節",
+      "sourceKind": "interested_company_interview",
+      "limit": "企業担当者が報告した計測期間内の販売数。期間の正確な日付、広告を除いた寄与、購入者数、費用・利益は不明。",
+      "conversionRate": null,
+      "incrementalSales": null
+    }
+  ],
+  "reuse": {
+    "basis": "fact_only_independent_structure",
+    "guidanceUrl": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/",
+    "limit": "名称・数値・日付・業務上の関係などの事実のみ独自整理。原文・画像・動画・会員向けデータなし。包括的利用許諾・個別法的判断を得たものではない。"
+  },
+  "decision": "監修商品と紹介施策を分け、出荷・販売・増分効果を別指標として計画する。数値の大小で発信者を順位付けしない。"
+}
