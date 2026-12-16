@@ -1,0 +1,126 @@
+name: One-off artist co-listening research
+on:
+  push:
+    branches: [research-listenbrainz-activity-adjusted]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Resolve official incremental dump
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lb"
+          python - <<'PY'
+          import os, re, urllib.request, urllib.parse
+          from html.parser import HTMLParser
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'lb'
+          base='https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/'
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a': self.links.extend(v for k,v in attrs if k=='href' and v)
+          def links(url):
+              with urllib.request.urlopen(url,timeout=20) as r:
+                  assert urllib.parse.urlparse(r.geturl()).hostname=='data.metabrainz.org'
+                  p=Links(); p.feed(r.read(2_000_000).decode('utf-8')); return p.links
+          dirs=[x.rstrip('/') for x in links(base) if re.fullmatch(r'listenbrainz-dump-\d+-202612\d{2}-\d{6}-incremental/?',x)]
+          assert dirs, 'no December 2026 official incremental directory'
+          # Latest available on or before December 15 UTC; avoid partial current day.
+          dirs=[d for d in dirs if d.split('-')[3]<='20261215']
+          assert dirs, 'no closed eligible dump'
+          directory=max(dirs,key=lambda d:(d.split('-')[3],d.split('-')[4],int(d.split('-')[2])))
+          url=base+directory+'/'
+          files=[x for x in links(url) if re.fullmatch(r'listenbrainz-listens-dump-\d+-\d{8}-\d{6}-incremental\.tar\.zst',x)]
+          assert len(files)==1, 'expected one core listens archive'
+          (root/'url').write_text(url+files[0])
+          (root/'date').write_text(directory.split('-')[3])
+          print('SOURCE_URL='+url+files[0])
+          PY
+          curl --fail --location --connect-timeout 15 --max-time 120 --max-filesize 150000000 "$(cat "$RUNNER_TEMP/lb/url")" -o "$RUNNER_TEMP/lb/listens.tar.zst"
+          sha256sum "$RUNNER_TEMP/lb/listens.tar.zst"
+      - name: Aggregate exact credited-name overlaps and activity-adjusted expectations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, json, tarfile, subprocess, datetime, collections, itertools, unicodedata, hashlib
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'lb'
+          day=datetime.datetime.strptime((root/'date').read_text(),'%Y%m%d').replace(tzinfo=datetime.timezone.utc)
+          start=int((day-datetime.timedelta(days=1)).timestamp()); end=int(day.timestamp())
+          groups={
+              'jp_pop':['米津玄師','Kenshi Yonezu','YOASOBI','Ado','藤井風','Fujii Kaze','星野源','宇多田ヒカル','Hikaru Utada','King Gnu','Vaundy','サカナクション'],
+              'alternative':['Radiohead','Nirvana','The Cure','Arctic Monkeys','The Smiths','Sonic Youth','Pixies','The Strokes'],
+              'electronic':['Daft Punk','Aphex Twin','Boards of Canada','Justice','Burial','Kraftwerk','Four Tet','The Chemical Brothers'],
+              'hiphop':['Kendrick Lamar','Tyler, The Creator','MF DOOM','Nas','A Tribe Called Quest','Outkast','J Dilla','Run the Jewels'],
+              'pop':['Taylor Swift','Billie Eilish','Lady Gaga','Charli XCX','Ariana Grande','The Weeknd','Lorde','Dua Lipa']
+          }
+          norm=lambda s: unicodedata.normalize('NFKC',s).strip().casefold()
+          # Alias variants are not summed or assumed to be verified artist identities.
+          keys={norm(name):(name,g) for g,names in groups.items() for name in names}
+          assert len(keys)==sum(map(len,groups.values()))
+          users={}; seen=set(); rows=eligible=invalid=0; user_fields=set(); members=0
+          p=subprocess.Popen(['zstd','-dc',str(root/'listens.tar.zst')],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+          try:
+              with tarfile.open(fileobj=p.stdout,mode='r|') as tar:
+                  for m in tar:
+                      if not m.isfile() or not m.name.endswith(('.listens','.jsonl','.json')): continue
+                      members+=1
+                      assert m.size<=2_000_000_000,'oversized member'
+                      for line in tar.extractfile(m):
+                          rows+=1
+                          assert rows<=3_000_000,'row cap'
+                          try:
+                              r=json.loads(line)
+                              if not isinstance(r,dict): invalid+=1; continue
+                              ts=r.get('listened_at'); meta=r.get('track_metadata') or {}
+                              user=r.get('user_name'); field='user_name'
+                              if not isinstance(user,str) or not user:
+                                  user=r.get('user_id'); field='user_id'
+                              artist=meta.get('artist_name') if isinstance(meta,dict) else None
+                              track=meta.get('track_name') if isinstance(meta,dict) else None
+                              if not isinstance(ts,int) or not isinstance(user,(str,int)) or user=='' or not isinstance(artist,str) or not artist or not isinstance(track,str) or not track:
+                                  invalid+=1; continue
+                              if not start<=ts<end: continue
+                              user_fields.add(field)
+                              uid=hashlib.blake2b(str(user).encode(),digest_size=16).digest()
+                              event=hashlib.blake2b(json.dumps([str(user),ts,norm(artist),norm(track)],ensure_ascii=False,separators=(',',':')).encode(),digest_size=16).digest()
+                              if event in seen: continue
+                              seen.add(event); eligible+=1
+                              count,names=users.get(uid,(0,set()))
+                              key=norm(artist)
+                              if key in keys: names.add(key)
+                              users[uid]=(count+1,names)
+                          except (ValueError,TypeError,AttributeError):
+                              invalid+=1
+              assert p.wait()==0,'archive decompression failed'
+          finally:
+              if p.poll() is None: p.kill();p.wait()
+          assert members>0 and rows>0 and len(users)>=100 and len(user_fields)==1,'insufficient or inconsistent dump schema'
+          assert invalid/rows<0.05,'invalid record fraction'
+          def band(n): return 0 if n<20 else 1 if n<50 else 2
+          n=[0,0,0]; marg=collections.defaultdict(lambda:[0,0,0]); joint=collections.defaultdict(lambda:[0,0,0])
+          for count,names in users.values():
+              s=band(count); n[s]+=1
+              for a in names: marg[a][s]+=1
+              for a,b in itertools.combinations(sorted(names),2):
+                  if keys[a][1]!=keys[b][1]: joint[a,b][s]+=1
+          out=[]
+          for (a,b),j in joint.items():
+              c=sum(j); aa=sum(marg[a]); bb=sum(marg[b])
+              if c<30 or min(aa,bb)<30: continue
+              exp=sum(marg[a][s]*marg[b][s]/n[s] for s in range(3) if n[s])
+              raw=aa*bb/len(users)
+              out.append({'a':keys[a][0],'b':keys[b][0],'aGroup':keys[a][1],'bGroup':keys[b][1],'aListeners':aa,'bListeners':bb,'jointListeners':c,'aToB':c/aa,'bToA':c/bb,'rawLift':c/raw,'activityAdjustedLift':c/exp,'activityAdjustedExpected':exp})
+          count_rank=sorted(out,key=lambda r:(-r['jointListeners'],r['a'],r['b']))
+          adj_rank=sorted(out,key=lambda r:(-r['activityAdjustedLift'],r['a'],r['b']))
+          print('ARTIST_OVERLAP='+json.dumps({'source':(root/'url').read_text(),'license':'CC0','utcListenDay':(day-datetime.timedelta(days=1)).date().isoformat(),'rows':rows,'invalidRows':invalid,'deduplicatedEligibleListens':eligible,'activeAccounts':len(users),'activityStrata':dict(zip(['1–19','20–49','50+'],n)),'preselectedCreditNames':len(keys),'observedCreditNames':sum(1 for k in keys if sum(marg[k])>0),'qualifyingCrossGroupPairs':len(out),'topCount':count_rank[:15],'topAdjusted':adj_rank[:15],'limitations':'One submitted incremental dump and previous UTC listen day, not a complete day of all listening; late submissions omitted, deletions may not be reflected. Public self-selected accounts, not unique people. Exact credited-name strings only, not reconciled artist IDs; same name may be ambiguous. Editorial groups. Activity-adjusted expected sums within three listen-count bands; residual exposure, recording and submission bias remain. Missing pairs unknown. No user identifiers, tracks or timestamps in output.'},ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Remove temporary data
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/lb"
