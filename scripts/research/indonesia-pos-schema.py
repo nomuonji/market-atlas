@@ -1,6 +1,6 @@
 import urllib.request,json,hashlib,urllib.parse
 BASE='https://data.mendeley.com'
-URL=BASE+'/public-api/datasets/kcgf45y24m/files?version=2'
+URL=BASE+'/public-api/datasets/kcgf45y24m/files?folder_id=root&version=2'
 def get(url,limit=2_000_000):
     req=urllib.request.Request(url,headers={'User-Agent':'Market Atlas aggregate research','Accept':'application/json'})
     with urllib.request.urlopen(req,timeout=30) as r:
@@ -9,6 +9,7 @@ def get(url,limit=2_000_000):
     if len(raw)>limit: raise ValueError('response limit')
     return json.loads(raw),hashlib.sha256(raw).hexdigest()
 files,sha=get(URL)
+if isinstance(files,dict) and isinstance(files.get('error'),int): raise ValueError('metadata API error code '+str(files['error']))
 # Metadata only: do not fetch transaction rows, identifiers, or customer data.
 # Diagnose envelope shapes without logging values or credentials.
 def shape(obj,depth=0):
