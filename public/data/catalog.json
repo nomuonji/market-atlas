@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "status": "research_prototype",
+  "description": "公開資料から独自整理した限定比較。内部モデル・個人事例・購買予測は含まない。",
+  "datasets": [
+    {
+      "id": "jp-romance",
+      "version": "0.1.0",
+      "title": "日本の恋愛・婚活",
+      "path": "romance-jp-v0.1.json",
+      "page": "../",
+      "evidence": "official_survey_summary",
+      "limitations": "設問別分母・婚姻コホート詳細未確認。閲覧動機・選好・支払意向未測定。",
+      "usage": "市場背景の確認。個人属性、サービス需要、成約予測には使用しない。"
+    },
+    {
+      "id": "coffee-dripper-choice-jp",
+      "version": "0.1.0",
+      "title": "コーヒー器具の選択",
+      "path": "coffee-dripper-choice-jp-v0.1.json",
+      "page": "../coffee/",
+      "evidence": "manufacturer_specification",
+      "limitations": "1メーカー3製品。市場代表性・購入率・独立評価なし。",
+      "usage": "抽出方式・容量表記・規格の確認。市場シェアや性能順位には使用しない。"
+    }
+  ]
+}
