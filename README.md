@@ -20,3 +20,5 @@ The initial Cloudflare Pages deployment uses the explicit dist allowlist. Run `n
 
 ## Next
 Check detailed tables, expand evidence for content taste and payment, test real marketing application, publish and connect agents. No invented distributions, personal targeting, or private database export.
+
+Named media comparison: 2024 IICP survey overview chapter 5-1, six adult age bands and seven named services (42 self-reported rates with cohort n). Historical snapshot, not 2025 or actual channel-follow overlap. Primary published table text verified; screenshot and newer primary report inaccessible. Numeric facts independently displayed with source attribution, no original charts or prose.
