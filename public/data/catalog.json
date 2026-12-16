@@ -33,6 +33,16 @@
       "evidence": "interested_company_report",
       "limitations": "企業公表の成功事例2件。出荷と販売は別指標。広告実施・帰属・成約率・増分効果は不明。",
       "usage": "実名の施策形態・購入導線・報告指標の確認。提案と実施報告を区別。発信者のランキング・予測には使わない。"
+    },
+    {
+      "id": "jp-leisure-participation",
+      "version": "0.1.0",
+      "title": "趣味・娯楽の行動分布",
+      "path": "jp-leisure-participation-v0.1.json",
+      "page": "../#atlas",
+      "evidence": "official_survey_summary",
+      "limitations": "2021年の全国10歳以上の推定行動者率。重複可、現在の嗜好・購買・クラスタ分布ではない。",
+      "usage": "活動の普及と変化を比較し、追加調査の問いを選ぶ。"
     }
   ]
 }
