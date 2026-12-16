@@ -6,3 +6,12 @@ export function relatedProducts(d,a){return Object.keys(d.products).flatMap(b=>{
 
 // Within the published count-selected twelve pairs only; never rank missing pairs.
 export function rankedPairs(d,metric='joint'){if(!['joint','lift'].includes(metric))throw Error('invalid ranking metric');return d.pairs.map(p=>{const r=pairDetails(d,p.a,p.b);return {...p,...r,expected:r.base*r.target/d.coverage.eligibleInvoices}}).sort((a,b)=>b[metric]-a[metric]||a.a.localeCompare(b.a)||a.b.localeCompare(b.b));}
+
+// Aggregate-only supplemental evaluation, not the 12-pair public dataset or a conversion experiment.
+export const holdoutEvidence=Object.freeze({
+ cutoff:'2011-10-01',trainOrders:12885,testOrders:5014,k:5,
+ designs:[
+ {id:'known',label:'既知商品に限定した比較',orders:4575,methods:['人気順','併買件数順（最低5件）'],hits:[1192,2017],run:'49858946834'},
+ {id:'all-multi',label:'未知商品も含む複数商品注文',orders:4663,methods:['人気順','併買件数順','lift順（最低5件）'],hits:[1214,2443,1261],run:'49850849744',strata:[{label:'2〜5商品',orders:689,hits:[48,190,88]},{label:'6〜20商品',orders:1993,hits:[338,949,466]},{label:'21商品以上',orders:1981,hits:[828,1304,707]}]}
+ ]});
+export function holdoutRates(design,group=design){if(!Number.isSafeInteger(group.orders)||group.orders<1||group.hits.length!==design.methods.length||group.hits.some(n=>!Number.isSafeInteger(n)||n<0||n>group.orders))throw Error('invalid holdout counts');return design.methods.map((label,i)=>({label,hits:group.hits[i],orders:group.orders,rate:group.hits[i]/group.orders}));}
