@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Taste explorer browser checks</title></head><body style="margin:0"><iframe id="atlas" src="/" style="display:block;border:0;width:100%;height:900px"></iframe><pre id="result">PENDING</pre><script type="module">
+const frame=document.getElementById('atlas'),output=document.getElementById('result');
+const assert=(value,label)=>{if(!value)throw Error(label)};
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){try{
+ let d;for(let i=0;i<60;i++){d=frame.contentDocument;if(d?.querySelectorAll('.taste-node').length===10)break;await delay(100)}
+ const $=id=>d.getElementById(id), count=()=>d.querySelectorAll('.taste-node').length;
+ assert(count()===10,'ten model nodes render');assert(d.querySelectorAll('.taste-cell').length===9,'nine ordinal cells');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'no horizontal overflow');
+ const change=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
+ const search=value=>{$('taste-query').value=value;$('taste-query').dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))};
+ change('taste-market','games');assert(count()===3,'market filter');search('COCOCORO');assert(count()===0,'empty intersection');
+ change('taste-market','all');assert(count()===1,'named search');d.querySelector('[data-model="cooking-demo"]').click();
+ assert($('taste-detail').textContent.includes('COCOCORO'),'selected source detail');
+ assert(d.querySelectorAll('.taste-link').length===4,'reported campaign graph');assert(d.querySelector('.taste-link .proposed'),'proposal differentiated');
+ $('taste-detail').querySelector('button').click();search('');d.querySelector('[data-model="coffee-brew"]').click();
+ assert(!$('taste-comparison').hidden&&$('taste-comparison').textContent.includes('自分で淹れる'),'pinned comparison');
+ change('taste-x',$('taste-y').value);assert($('taste-x').value!==$('taste-y').value,'different axes maintained');assert(count()===10,'axis switching preserves nodes');
+ output.textContent='TASTE_BROWSER_PASS';
+}catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
+run();
+</script></body></html>
