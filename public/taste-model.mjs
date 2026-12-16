@@ -25,3 +25,21 @@ export function cellFor(p,x,y){const a=p.positions[x]?.band,b=p.positions[y]?.ba
 // Independent ordinal feature comparisons. No aggregate distance, ranking or audience overlap.
 export function featureFilter(rows,axis,band){if(!axis)return rows;return rows.filter(p=>{const value=p.positions[axis]?.band;return band==='unknown'?!bands.includes(value):value===band})}
 export function contrastFeatures(a,b,axes){return axes.map(({id,label})=>{const left=a.positions[id]?.band??null,right=b.positions[id]?.band??null;return {id,label,left,right,status:!bands.includes(left)||!bands.includes(right)?'UNKNOWN':left===right?'SAME':'DIFFERENT'}})}
+
+// Cross-model source topology, not a person graph or a computed preference similarity.
+// Merge only exact publisher names and explicit public case IDs, never infer audience links.
+export function evidenceTopology(rows,outcomes,hobby){
+ const nodes=[],edges=[],known=new Set();
+ const add=n=>{if(!known.has(n.id)){known.add(n.id);nodes.push(n)}};
+ for(const p of rows){
+  const model='model:'+p.id,anchor='anchor:'+p.id,publisher='publisher:'+p.anchor.publisher;
+  add({id:model,type:'model',label:p.label,profileId:p.id,market:p.market});
+  add({id:anchor,type:'anchor',label:p.anchor.name,profileId:p.id,market:p.market});
+  add({id:publisher,type:'publisher',label:p.anchor.publisher});
+  edges.push({from:model,to:anchor,kind:'hypothesis',profileId:p.id},{from:anchor,to:publisher,kind:'source',profileId:p.id});
+  const c=outcomes.records.find(r=>r.id===p.campaignId);
+  if(c){const id='campaign:'+c.id;add({id,type:'report',label:c.product,reportType:'campaign'});edges.push({from:anchor,to:id,kind:'case_reference',profileId:p.id})}
+  for(const c of hobby.cases.filter(c=>c.profileIds.includes(p.id))){const id='hobby:'+c.id;add({id,type:'report',label:c.label,reportType:'hobby'});edges.push({from:anchor,to:id,kind:'case_reference',profileId:p.id})}
+ }
+ return {nodes,edges};
+}
