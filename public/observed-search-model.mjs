@@ -25,3 +25,13 @@ export function rowsFor(s,d){
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 export function searchRows(rows,q='',market='all'){const tokens=normalize(q).split(' ').filter(Boolean);return rows.filter(r=>(market==='all'||r.market===market)&&tokens.every(t=>normalize(r.names.join(' ')).includes(t)))}
+
+// Each edge is a single reported pair from one source. No cross-study join,
+// inferred reverse rate, similarity metric, or clique expansion.
+export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed'});
+export function directRelationRows(rows,source){if(!Object.hasOwn(relationKinds,source))return [];return rows.filter(r=>r.source===source&&r.names.length===2&&r.names[0]!==r.names[1])}
+export function relationAnchors(rows,source){return [...new Set(directRelationRows(rows,source).flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b,'ja'))}
+export function relationNeighbors(rows,source,anchor){return directRelationRows(rows,source).flatMap(r=>{
+ const index=r.names.indexOf(anchor);if(index<0)return [];
+ return [{other:r.names[1-index],direction:relationKinds[source]==='undirected'?'undirected':index===0?'outgoing':'incoming',observation:r}];
+})}
