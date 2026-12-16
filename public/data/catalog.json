@@ -213,6 +213,16 @@
       "evidence": "observed_mobility_estimate",
       "limitations": "英国の自治体間鉄道移動回数の年間推計（両方向合計）。乗客数・購入・観光目的・方向別需要・嗜好ではない。自治体内移動・意味未確認の負値9行を除外。掲載56組は選定部分集合であり、全市場構成比を示さない。未掲載は不明。",
       "usage": "地域別の移動規模比較。個人の購入・嗜好・方向別需要を推定しない。ORR一般OGL再利用条件に基づく独立集計。"
+    },
+    {
+      "id": "wa-new-ev-title-models-2026",
+      "version": "0.1.0",
+      "title": "ワシントン州の新車EV名義取引（2026年1〜10月）",
+      "path": "wa-new-ev-title-models-2026-v0.1.json",
+      "page": "../#ev-models",
+      "evidence": "observed_transaction_aggregate",
+      "limitations": "米国ワシントン州の2026年1〜10月のOriginal Title / New取引件数。車種×EV種別30件以上を表示。販売台数・購入者数・個人の嗜好・併買ではない。未掲載は0ではない。",
+      "usage": "同じ種別内の車種別取引規模比較。個人の購入予測や市場全体の販売シェアには使用しない。ODbL 1.0の独立集計。"
     }
   ]
 }
