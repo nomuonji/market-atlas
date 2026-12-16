@@ -1,0 +1,82 @@
+name: One-off book rating overlap research
+on:
+  push:
+    branches: [research-goodbooks-positive-overlap]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch pinned research dataset
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/goodbooks"
+          base='https://raw.githubusercontent.com/zygmuntz/goodbooks-10k/6dd165b555a7b47b2dd36743a425776e641ff50c'
+          for name in LICENSE books.csv ratings.csv; do
+            curl --fail --location --connect-timeout 15 --max-time 90 --max-filesize 100000000 "$base/$name" -o "$RUNNER_TEMP/goodbooks/$name"
+          done
+          grep -q 'Creative Commons Attribution-ShareAlike 4.0 International License' "$RUNNER_TEMP/goodbooks/LICENSE"
+          sha256sum "$RUNNER_TEMP/goodbooks/"*
+      - name: Aggregate positive co-ratings without individual output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv, os, json, itertools, collections, unicodedata
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP'])/'goodbooks'
+          # Editorial groups are deliberately preselected, not learned reader clusters.
+          selected = {
+              'classic': [('Pride and Prejudice','Austen'),('To Kill a Mockingbird','Lee'),('The Great Gatsby','Fitzgerald'),('Crime and Punishment','Dostoyevsky'),('The Catcher in the Rye','Salinger'),('Jane Eyre','Brontë')],
+              'speculative': [('The Hunger Games','Collins'),('Dune','Herbert'),('The Hobbit','Tolkien'),('1984','Orwell'),('The Martian','Weir'),('The Hitchhiker\'s Guide to the Galaxy','Adams')],
+              'mystery': [('Gone Girl','Flynn'),('The Girl on the Train','Hawkins'),('The Da Vinci Code','Brown'),('And Then There Were None','Christie'),('The Silent Patient','Michaelides'),('The Girl with the Dragon Tattoo','Larsson')],
+              'contemporary': [('Norwegian Wood','Murakami'),('The Kite Runner','Hosseini'),('A Thousand Splendid Suns','Hosseini'),('The Fault in Our Stars','Green'),('The Book Thief','Zusak'),('Life of Pi','Martel')],
+              'nonfiction': [('Thinking, Fast and Slow','Kahneman'),('Sapiens: A Brief History of Humankind','Harari'),('Outliers: The Story of Success','Gladwell'),('The Power of Habit','Duhigg'),('Quiet: The Power of Introverts in a World That Can\'t Stop Talking','Cain'),('Freakonomics','Levitt')]
+          }
+          norm=lambda s: ' '.join(unicodedata.normalize('NFKC',s).casefold().split())
+          with (root/'books.csv').open(encoding='utf-8-sig',newline='') as f:
+              books=list(csv.DictReader(f))
+          assert len(books)==10000
+          assert len({b['book_id'] for b in books})==10000
+          matched={}; missing=[]
+          for group, targets in selected.items():
+              for title, author in targets:
+                  hits=[b for b in books if norm(author) in norm(b['authors']) and norm(title) in {norm(b['title']),norm(b['original_title'])}]
+                  if len(hits)!=1:
+                      missing.append({'title':title,'author':author,'matches':len(hits)})
+                      continue
+                  b=hits[0]; bid=int(b['book_id'])
+                  assert bid not in matched
+                  matched[bid]={'title':b['title'],'author':b['authors'],'group':group}
+          assert len(matched)>=20
+          users=set(); positive=collections.defaultdict(set); negative=collections.defaultdict(set)
+          rows=0
+          with (root/'ratings.csv').open(encoding='utf-8-sig',newline='') as f:
+              rd=csv.DictReader(f)
+              assert rd.fieldnames==['user_id','book_id','rating']
+              for row in rd:
+                  uid,bid,rating=int(row['user_id']),int(row['book_id']),int(row['rating'])
+                  assert 1<=uid<=53424 and 1<=bid<=10000 and 1<=rating<=5
+                  rows+=1; users.add(uid)
+                  if bid in matched:
+                      (positive if rating>=4 else negative)[bid].add(uid)
+          assert len(users)==53424 and 5900000<=rows<=6100000
+          for bid in matched: positive[bid]-=negative[bid]
+          pairs=[]
+          for a,b in itertools.combinations(sorted(matched),2):
+              if matched[a]['group']==matched[b]['group']: continue
+              na,nb=len(positive[a]),len(positive[b])
+              joint=len(positive[a]&positive[b])
+              if joint<30: continue
+              assert joint<=min(na,nb)
+              pairs.append({'a':matched[a],'b':matched[b],'aPositiveUsers':na,'bPositiveUsers':nb,'jointPositiveUsers':joint,'aToB':joint/na,'bToA':joint/nb,'lift':joint*len(users)/(na*nb)})
+          by_joint=sorted(pairs,key=lambda x:(-x['jointPositiveUsers'],x['a']['title'],x['b']['title']))
+          by_lift=sorted(pairs,key=lambda x:(-x['lift'],x['a']['title'],x['b']['title']))
+          print('BOOK_OVERLAP='+json.dumps({'sourceCommit':'6dd165b555a7b47b2dd36743a425776e641ff50c','licenseDeclared':'CC BY-SA 4.0','status':'internal_research_only','ratingRows':rows,'datasetUsers':len(users),'books':len(books),'matchedTitles':len(matched),'unmatched':missing,'qualifyingCrossGroupPairs':len(pairs),'topJoint':by_joint[:15],'topLift':by_lift[:15],'limitations':'4–5 ratings recorded for both works, not all readers or contemporaneous behavior; missing rating is not dislike; conflicting ratings excluded from positives; popular-book selection and preselected titles; source-platform rights still to be checked; no individual profiles.'},ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Remove temporary data
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/goodbooks"
