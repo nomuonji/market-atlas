@@ -1,0 +1,15 @@
+name: Indonesia POS file metadata (one-off)
+on:
+  push:
+    branches: [research-indonesia-pos-schema]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/research/indonesia-pos-schema.py
