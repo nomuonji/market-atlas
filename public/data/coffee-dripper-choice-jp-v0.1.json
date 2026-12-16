@@ -11,17 +11,25 @@
       "id": "hario-v60",
       "publisher": "HARIO NETSHOP",
       "url": "https://shop.hariocorp.co.jp/products/vd-01t",
-      "locator": "サイズ・素材・取り扱い",
-      "reuse": "商品名・品番・数値などの事実のみ独自形式で整理。画像・レビュー・原文の転載なし。",
+      "locator": "サイズ・素材・取り扱い（品番、杯数、材質）",
+      "reuse": "2026-12-16 利用規約確認。事実項目のみ独自整理、画像・原文・利用者投稿の再配布なし。包括的な再利用許諾を確認したものではない。",
       "limit": "メーカー掲載値。独立測定なし。"
     },
     {
       "id": "hario-switch",
       "publisher": "HARIO NETSHOP",
       "url": "https://shop.hariocorp.co.jp/products/ssd-200-b",
-      "locator": "商品仕様・販売元によるサイズとフィルターの回答",
-      "reuse": "商品名・品番・仕様の事実のみ独自形式で整理。投稿者・レビュー本文・画像なし。",
+      "locator": "サイズ・素材・取り扱い（実用容量）および販売元回答（ドリッパーサイズ、360の対応フィルター）",
+      "reuse": "2026-12-16 利用規約確認。事実項目のみ独自整理、画像・原文・利用者投稿の再配布なし。包括的な再利用許諾を確認したものではない。",
       "limit": "メーカー回答。使用感・耐久性は独立検証なし。"
+    },
+    {
+      "id": "hario-filter",
+      "publisher": "HARIO NETSHOP",
+      "url": "https://shop.hariocorp.co.jp/products/vcf-01-100m",
+      "locator": "V60用ペーパーフィルターの品番・杯数別サイズ",
+      "reuse": "製品識別子と規格のみ独自整理。原文・画像・レビュー転載なし。",
+      "limit": "各器具の全対応フィルターを網羅していない。"
     }
   ],
   "entities": [
@@ -36,7 +44,8 @@
         "unit": "杯（メーカー基準1杯120ml）"
       },
       "material": "AS樹脂",
-      "filterSize": "01"
+      "filterSize": "01（同規格のV60用）",
+      "filterSourceId": "hario-filter"
     },
     {
       "id": "ssd-200-b",
@@ -46,9 +55,10 @@
       "method": "浸漬後に排出",
       "capacity": {
         "value": 200,
-        "unit": "ml（製品サイズ表記）"
+        "unit": "mL（実用容量）"
       },
-      "filterSize": "02"
+      "filterSize": "02（販売元回答のドリッパーサイズ）",
+      "filterSourceId": "hario-switch"
     },
     {
       "id": "ssd-360-b",
@@ -58,9 +68,10 @@
       "method": "浸漬後に排出",
       "capacity": {
         "value": 360,
-        "unit": "ml（製品サイズ表記）"
+        "unit": "mL（実用容量）"
       },
-      "filterSize": "03"
+      "filterSize": "03（販売元回答で対応確認）",
+      "filterSourceId": "hario-switch"
     }
   ],
   "decisions": [
@@ -89,5 +100,5 @@
     "sourceToPurchaseConversion": null,
     "independentTasteRanking": null
   },
-  "limit": "杯数とmlは同一指標ではない。販売元仕様は購入・選好の証拠ではない。推薦順位・実売・成約は不明。広告なし。"
+  "limit": "杯数と実用容量mLは同一指標ではない。3製品・1メーカーのみの仕様比較であり、市場代表性、購入・選好・販売実績の証拠ではない。推薦順位・実売・成約は不明。広告なし。"
 }
