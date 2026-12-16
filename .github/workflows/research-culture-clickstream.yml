@@ -1,0 +1,59 @@
+name: One-off culture navigation research
+on:
+  push:
+    branches: [research-culture-clickstream-jun2026]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch official monthly aggregate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --connect-timeout 15 --max-time 120 --max-filesize 110000000 'https://dumps.wikimedia.org/other/clickstream/2026-06/clickstream-jawiki-2026-06.tsv.gz' -o "$RUNNER_TEMP/culture-clickstream.tsv.gz"
+          test "$(stat -c %s "$RUNNER_TEMP/culture-clickstream.tsv.gz")" = 92345030
+          sha256sum "$RUNNER_TEMP/culture-clickstream.tsv.gz"
+      - name: Extract exact preselected cross-domain title pairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import gzip, os, json, collections
+          # Editorially selected page titles, not a sample of fans or ranked tastes.
+          # Categories are an analytical convenience, not exclusive artist attributes.
+          groups = {
+              'music': ['米津玄師','YOASOBI','Ado','星野源','藤井風','Vaundy','あいみょん','Official髭男dism','King_Gnu','椎名林檎','宇多田ヒカル','サカナクション'],
+              'literature': ['村上春樹','東野圭吾','辻村深月','川上未映子','又吉直樹','吉野源三郎','宮沢賢治','太宰治','三島由紀夫','芥川龍之介','夏目漱石','小川洋子'],
+              'film': ['宮崎駿','新海誠','細田守','庵野秀明','是枝裕和','岩井俊二','君たちはどう生きるか_(映画)','すずめの戸締まり','君の名は。','千と千尋の神隠し','ルックバック_(映画)','ゴジラ-1.0'],
+              'comedy': ['ダウ90000','真空ジェシカ','令和ロマン','サンドウィッチマン_(お笑いコンビ)','バナナマン','オードリー_(お笑いコンビ)','千鳥_(お笑いコンビ)','さらば青春の光_(お笑いコンビ)','東京03','シソンヌ_(お笑いコンビ)'],
+          }
+          category = {t:g for g, titles in groups.items() for t in titles}
+          assert len(category) == sum(map(len,groups.values()))
+          total = collections.Counter()
+          found = set()
+          pairs = []
+          rows = 0
+          seen = set()
+          with gzip.open(os.path.join(os.environ['RUNNER_TEMP'],'culture-clickstream.tsv.gz'),'rt',encoding='utf-8') as src:
+              for line in src:
+                  a,b,kind,n = line.rstrip('\n').split('\t')
+                  n = int(n)
+                  rows += 1
+                  if kind != 'link': continue
+                  if a in category:
+                      found.add(a)
+                      total[a] += n
+                  if a in category and b in category and category[a] != category[b]:
+                      assert (a,b) not in seen, 'duplicate pair'
+                      seen.add((a,b))
+                      pairs.append({'from':a,'to':b,'fromGroup':category[a],'toGroup':category[b],'transitions':n})
+          pairs.sort(key=lambda p:(-p['transitions'],p['from'],p['to']))
+          for p in pairs: p['publishedOutgoingLinkTransitions']=total[p['from']]
+          print('CULTURE_NAVIGATION='+json.dumps({'month':'2026-06','language':'jawiki','type':'link','fileRows':rows,'selectedTitles':len(category),'titlesWithPublishedOutgoingLinks':len(found),'observedCrossGroupPairs':len(pairs),'topPairs':pairs[:30],'unobservedTitleCount':len(category)-len(found),'license':'CC0','limitations':'Published aggregate referrer-resource link transitions, not people, fandom, purchase, co-listening, or total page views; suppressed/unlisted pairs unknown. Categories and titles selected before data access; exact title matching only; outgoing denominator excludes suppressed and non-link traffic.'},ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Clean temporary aggregate
+        if: always()
+        run: rm -f "$RUNNER_TEMP/culture-clickstream.tsv.gz"
