@@ -46,12 +46,12 @@
     },
     {
       "id": "public-taste-space-jp",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "title": "センス空間・消費者モデル仮説",
-      "path": "public-taste-space-jp-v0.3.json",
+      "path": "public-taste-space-jp-v0.4.json",
       "page": "../#taste-space",
       "evidence": "editorial_hypothesis",
-      "limitations": "公開作品・商品・サービスの特徴に基づく15場面の編集仮説。実測嗜好・共同分布・人口比なし。",
+      "limitations": "公開作品・商品・サービスの特徴に基づく16場面の編集仮説。実測嗜好・共同分布・人口比なし。",
       "usage": "作品・商材の選択条件や表現の違いを比較し、受け手の反応を調べる問いを作る。"
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "id": "named-hobby-paths-jp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "実名ホビー商業関係",
-      "path": "named-hobby-paths-jp-v0.1.json",
+      "path": "named-hobby-paths-jp-v0.2.json",
       "page": "../#taste-network",
       "evidence": "interested_company_report",
-      "limitations": "企業公表2事例。販売と出荷、応募条件と実行動は別。購入者数・併用・転換率なし。",
+      "limitations": "企業公表3事例。販売・出荷・DL、応募条件と実行動を区別。購入者数・併用・転換率なし。",
       "usage": "実名の製品・店舗・イベント・媒体への展開の確認。個人購買予測には使用しない。"
     },
     {
