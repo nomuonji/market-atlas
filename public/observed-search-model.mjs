@@ -84,7 +84,7 @@ export function decodeObservedIndex(index){
   for(const tuple of g.rows){
    if(!Array.isArray(tuple)||tuple.length!==g.columns.length)throw Error('invalid index tuple');
    const row={...g.common};g.columns.forEach((k,i)=>{if(tuple[i]!==null)row[k]=tuple[i]});
-   if(row.source!==s.key||row.market!==s.market||row.section!==s.section||!Array.isArray(row.names)||!row.names.length||row.names.some(n=>typeof n!=='string'||!n)||['period','metric','value','base','limitations','sourceUrl'].some(k=>typeof row[k]!=='string'||!row[k]))throw Error('invalid observation');
+   if(row.source!==s.key||row.market!==s.market||row.section!==s.section||!Array.isArray(row.names)||!row.names.length||row.names.some(n=>typeof n!=='string'||!n)||['period','metric','value','base','sourceUrl'].some(k=>typeof row[k]!=='string'||!row[k])||!(typeof row.limitations==='string'&&row.limitations.length>0||Array.isArray(row.limitations)&&row.limitations.length>0&&row.limitations.every(v=>typeof v==='string'&&v.length>0)))throw Error('invalid observation');
    rows.push(row);
   }
  }
