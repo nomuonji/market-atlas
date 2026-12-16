@@ -1,0 +1,23 @@
+const obj=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+const str=x=>typeof x==='string'&&x.trim().length>0;
+const url=x=>typeof x==='string'&&/^https:\/\//.test(x);
+export const bands=['low','mid','high'];
+export function validateTaste(d,outcomes){
+ const errors=[];
+ if(!obj(d,['schemaVersion','release','id','evidence','region','scope','method','limitations','distribution','axes','groups','profiles'])||d.schemaVersion!==1||d.id!=='public-taste-space-jp'||d.evidence!=='editorial_hypothesis'||![d.release,d.scope,d.method,d.limitations].every(str)||!Array.isArray(d.axes)||!Array.isArray(d.profiles)||!d.groups)return ['invalid taste data'];
+ const dist=d.distribution;
+ if(!obj(dist,['status','n','jointPatterns','marginals','populationShare'])||dist.status!=='UNKNOWN'||dist.n!==null||dist.populationShare!==null||!Array.isArray(dist.jointPatterns)||dist.jointPatterns.length||!Array.isArray(dist.marginals)||dist.marginals.length)errors.push('population distribution unmeasured');
+ const expected=['accessibility','specialist_depth','sensory_immediacy','playfulness','intellectual_depth'];
+ if(d.axes.length!==expected.length||d.axes.some((a,i)=>!obj(a,['id','label','low','mid','high'])||a.id!==expected[i]||![a.label,a.low,a.mid,a.high].every(str)))errors.push('invalid axes');
+ const seen=new Set();
+ for(const p of d.profiles){
+ if(!obj(p,['id','label','market','status','anchor','positions','hypothesis','alternative','route','campaignId','populationShare','observedPreference'])||![p.id,p.label,p.hypothesis,p.alternative,p.route].every(str)||seen.has(p.id)||!Object.hasOwn(d.groups,p.market)||p.status!=='HYPOTHESIS'||p.populationShare!==null||p.observedPreference!==null){errors.push('invalid model '+p.id);continue}seen.add(p.id);
+ const a=p.anchor;if(!obj(a,['name','publisher','url','locator','fact','kind','checkedAt','rights'])||![a.name,a.publisher,a.locator,a.fact,a.rights].every(str)||!url(a.url)||!/^\d{4}-\d{2}-\d{2}$/.test(a.checkedAt)||!['provider_description','interested_company_report'].includes(a.kind))errors.push('invalid anchor '+p.id);
+ if(!obj(p.positions,expected)||expected.some(id=>!obj(p.positions[id],['band','reason'])||!(bands.includes(p.positions[id].band)||p.positions[id].band===null)||!str(p.positions[id].reason)))errors.push('invalid position '+p.id);
+ if(p.campaignId!==null&&(!str(p.campaignId)||a.kind!=='interested_company_report'||(outcomes&&!outcomes.records.some(r=>r.id===p.campaignId&&r.sourceUrl===a.url))))errors.push('invalid campaign '+p.id);
+ if(p.campaignId===null&&a.kind==='interested_company_report')errors.push('campaign missing '+p.id);
+ }
+ return errors;
+}
+export function selectProfiles(d,market='all',query=''){const q=query.trim().toLowerCase();return d.profiles.filter(p=>(market==='all'||p.market===market)&&(!q||[p.label,p.anchor.name,p.anchor.publisher,p.hypothesis].join(' ').toLowerCase().includes(q)))}
+export function cellFor(p,x,y){const a=p.positions[x]?.band,b=p.positions[y]?.band;return bands.includes(a)&&bands.includes(b)?a+'-'+b:null}
