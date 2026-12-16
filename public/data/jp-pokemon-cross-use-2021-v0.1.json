@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-pokemon-cross-use-2021",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "ゲームエイジ総研",
+    "url": "https://prtimes.jp/main/html/rd/p/000000084.000039514.html",
+    "published": "2021-11-18",
+    "method": "iGageスマートデバイス利用ログに基づく公表集計。DAUの集計期間は2021-09-22〜2021-10-31。併用率の厳密な期間・分母人数・重み付けは本文で特定できない。",
+    "rights": "公開本文の数値事実を限定抽出し独自形式に整理。原文・図表・ロゴ・生ログの転載なし。包括的な再利用許諾は未確認。"
+  },
+  "metric": "reference_title_user_conditional_app_co_use_percent",
+  "cohorts": [
+    {
+      "id": "go",
+      "label": "Pokémon GO",
+      "n": null
+    },
+    {
+      "id": "masters",
+      "label": "Pokémon Masters EX",
+      "n": null
+    },
+    {
+      "id": "unite",
+      "label": "Pokémon UNITE（モバイル版）",
+      "n": null
+    }
+  ],
+  "targets": [
+    {
+      "id": "go",
+      "label": "Pokémon GO",
+      "kind": "game"
+    },
+    {
+      "id": "tsum",
+      "label": "LINE：ディズニー ツムツム",
+      "kind": "game"
+    },
+    {
+      "id": "monst",
+      "label": "モンスターストライク",
+      "kind": "game"
+    },
+    {
+      "id": "pad",
+      "label": "パズル＆ドラゴンズ",
+      "kind": "game"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "kind": "media"
+    },
+    {
+      "id": "twitter",
+      "label": "Twitter（当時の名称）",
+      "kind": "media"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "kind": "media"
+    },
+    {
+      "id": "pixiv",
+      "label": "pixiv",
+      "kind": "media"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "kind": "media"
+    }
+  ],
+  "observations": [
+    {
+      "base": "go",
+      "target": "tsum",
+      "rate": 12.2
+    },
+    {
+      "base": "go",
+      "target": "monst",
+      "rate": 12
+    },
+    {
+      "base": "go",
+      "target": "pad",
+      "rate": 7.9
+    },
+    {
+      "base": "masters",
+      "target": "go",
+      "rate": 27.3
+    },
+    {
+      "base": "unite",
+      "target": "go",
+      "rate": 20.3
+    },
+    {
+      "base": "go",
+      "target": "youtube",
+      "rate": 76.2
+    },
+    {
+      "base": "go",
+      "target": "twitter",
+      "rate": 49.2
+    },
+    {
+      "base": "go",
+      "target": "instagram",
+      "rate": 42.4
+    },
+    {
+      "base": "masters",
+      "target": "youtube",
+      "rate": 88.4
+    },
+    {
+      "base": "masters",
+      "target": "twitter",
+      "rate": 74.2
+    },
+    {
+      "base": "masters",
+      "target": "instagram",
+      "rate": 31.9
+    },
+    {
+      "base": "masters",
+      "target": "pixiv",
+      "rate": 15.9
+    },
+    {
+      "base": "unite",
+      "target": "youtube",
+      "rate": 92.9
+    },
+    {
+      "base": "unite",
+      "target": "twitter",
+      "rate": 70.2
+    },
+    {
+      "base": "unite",
+      "target": "instagram",
+      "rate": 47.9
+    },
+    {
+      "base": "unite",
+      "target": "tiktok",
+      "rate": 21
+    }
+  ],
+  "limitations": "2021年公表の選択的な本文数値。各作品を利用する人を基準とする方向付き併用率。SwitchのみのUNITE利用者はこのモバイル比較の対象外。母集団の構成、他の作品・媒体の非掲載数値は不明。横断観測であり、同時刻利用、嗜好、購入、因果を意味しない。",
+  "unknown": {
+    "cohortSampleSize": null,
+    "jointPopulationShare": null,
+    "reverseConditionalRate": null,
+    "purchaseRate": null,
+    "tasteDistribution": null,
+    "observationWindow": null
+  }
+}
