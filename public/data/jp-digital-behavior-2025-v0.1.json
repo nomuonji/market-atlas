@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-digital-behavior-2025",
+  "evidence": "official_survey_summary",
+  "region": "JP",
+  "source": {
+    "publisher": "総務省統計局",
+    "title": "第76回日本統計年鑑 第12章 表12-7（令和7年通信利用動向調査）",
+    "url": "https://www.stat.go.jp/data/nenkan/76nenkan/pdf/12.pdf#page=9",
+    "tablePage": 343,
+    "originalTable": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040458833",
+    "originalPublishedAt": "2026-05-29",
+    "checkedAt": "2026-12-16",
+    "termsUrl": "https://www.stat.go.jp/info/riyou.html",
+    "period": "2025年8月31日現在、過去1年間",
+    "method": "通信利用動向調査・世帯構成員編。男女計の公表表から20歳以上の9年齢階級、6項目を選択。複数回答。",
+    "denominator": null,
+    "n": null,
+    "rights": "公表された数値のみを独自に再構成。総務省統計局の利用規約に基づき出典・加工を明示。"
+  },
+  "scope": "日本の20歳以上・男女計、選択した9年齢階級の公表利用率（%）。",
+  "limitations": "年齢階級の構成比ではない。年鑑の表を確認したが元CSVの取得と設問別分母・無回答処理・標本数の確認は未完。全人口の利用率とみなさない。複数回答のため各率を足さない。同一人物の併用・媒体別購買・因果・選好は未測定。年齢階級の集計であり個人の特徴や嗜好を推定しない。",
+  "metrics": [
+    {
+      "id": "sns",
+      "label": "SNS",
+      "description": "無料通話機能を含む。特定サービス別ではない。"
+    },
+    {
+      "id": "video",
+      "label": "動画投稿・共有サイト",
+      "description": "YouTube、ニコニコ動画など（調査の例示）。"
+    },
+    {
+      "id": "stream",
+      "label": "無料動画配信",
+      "description": "TVer、NHKプラスなど（調査の例示）。"
+    },
+    {
+      "id": "search",
+      "label": "検索サービス",
+      "description": "Google検索、Yahoo!検索など（調査の例示）。"
+    },
+    {
+      "id": "news",
+      "label": "新聞社・テレビ局ニュースサイト",
+      "description": "新聞社・テレビ局のニュースサイト閲覧。"
+    },
+    {
+      "id": "trade",
+      "label": "商品・サービス購入・取引",
+      "description": "購入・取引の計。特定の媒体や商品に帰属しない。"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "20-29",
+      "label": "20〜29歳",
+      "rates": {
+        "sns": 90.2,
+        "video": 72.8,
+        "stream": 47.8,
+        "search": 78.8,
+        "news": 32.6,
+        "trade": 75.7
+      }
+    },
+    {
+      "id": "30-39",
+      "label": "30〜39歳",
+      "rates": {
+        "sns": 88.7,
+        "video": 76.8,
+        "stream": 47.7,
+        "search": 79.5,
+        "news": 45.1,
+        "trade": 78.2
+      }
+    },
+    {
+      "id": "40-49",
+      "label": "40〜49歳",
+      "rates": {
+        "sns": 89.5,
+        "video": 69.8,
+        "stream": 45.2,
+        "search": 83.2,
+        "news": 49.5,
+        "trade": 76.9
+      }
+    },
+    {
+      "id": "50-59",
+      "label": "50〜59歳",
+      "rates": {
+        "sns": 85,
+        "video": 64.6,
+        "stream": 44.1,
+        "search": 83.3,
+        "news": 52.1,
+        "trade": 73.8
+      }
+    },
+    {
+      "id": "60-64",
+      "label": "60〜64歳",
+      "rates": {
+        "sns": 78.8,
+        "video": 52.7,
+        "stream": 39.4,
+        "search": 77.6,
+        "news": 47.4,
+        "trade": 64.4
+      }
+    },
+    {
+      "id": "65-69",
+      "label": "65〜69歳",
+      "rates": {
+        "sns": 73.4,
+        "video": 46.2,
+        "stream": 32,
+        "search": 73.6,
+        "news": 46.6,
+        "trade": 57.2
+      }
+    },
+    {
+      "id": "70-74",
+      "label": "70〜74歳",
+      "rates": {
+        "sns": 66.4,
+        "video": 33.3,
+        "stream": 24.4,
+        "search": 69.3,
+        "news": 39.6,
+        "trade": 44
+      }
+    },
+    {
+      "id": "75-79",
+      "label": "75〜79歳",
+      "rates": {
+        "sns": 59.6,
+        "video": 23.8,
+        "stream": 18.1,
+        "search": 55.6,
+        "news": 36.3,
+        "trade": 35.9
+      }
+    },
+    {
+      "id": "80-plus",
+      "label": "80歳以上",
+      "rates": {
+        "sns": 45.2,
+        "video": 15.2,
+        "stream": 11.4,
+        "search": 38,
+        "news": 23.9,
+        "trade": 22.2
+      }
+    }
+  ],
+  "unknown": {
+    "jointUse": null,
+    "platformSpecificRates": null,
+    "attributedConversion": null,
+    "tasteDistribution": null
+  }
+}

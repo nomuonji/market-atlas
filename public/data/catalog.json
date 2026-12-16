@@ -53,6 +53,16 @@
       "evidence": "editorial_hypothesis",
       "limitations": "公開作品・商品等の特徴から構成した10場面の仮説。実測嗜好・共同分布・人口比なし。",
       "usage": "作品・商材の選択条件や表現の違いを比較し、受け手の反応を調べる問いを作る。"
+    },
+    {
+      "id": "jp-digital-behavior-2025",
+      "version": "0.1.0",
+      "title": "デジタル行動の実測分布（2025）",
+      "path": "jp-digital-behavior-2025-v0.1.json",
+      "page": "../#digital-behavior",
+      "evidence": "official_survey_summary",
+      "limitations": "成人9年齢階級×6項目の公表利用率。設問別分母・標本数未確認、併用・購買帰属・センス分布なし。",
+      "usage": "媒体類型ごとの利用と取引の違いを比較する。個人推定、特定サービス利用率、成約率には使用しない。"
     }
   ]
 }
