@@ -83,6 +83,16 @@
       "evidence": "official_survey_summary",
       "limitations": "成人6年代・7サービスの自己申告利用率。歴史的な調査であり2025年度原典は取得不能。併用・フォロー・購入・嗜好は不明。",
       "usage": "媒体選択の基礎比較。実名媒体の利用率の違いと調査標本数の確認。個人予測・成約率には使用しない。"
+    },
+    {
+      "id": "jp-short-video-purchase-routes-2026",
+      "version": "0.1.0",
+      "title": "ショート動画から購入への経路（2026）",
+      "path": "jp-short-video-purchase-routes-2026-v0.1.json",
+      "page": "../#purchase-routes",
+      "evidence": "interested_company_report",
+      "limitations": "企業の自己申告調査。経路は購入経験者135名の複数回答。重複・転換率・個別媒体の効果は不明。",
+      "usage": "認知と購入の接点の違いを調べる。リンク経由と再検索を別々に検討する。"
     }
   ]
 }

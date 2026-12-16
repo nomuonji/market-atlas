@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-short-video-purchase-routes-2026",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "株式会社TaTap",
+    "title": "TaTap SNS調査 第4回(2026年10月)",
+    "url": "https://tatap.jp/research/short-video-shopping-2026/",
+    "publishedAt": "2026-10-05",
+    "updatedAt": "2026-11-26",
+    "surveyDate": "2026-09-24",
+    "checkedAt": "2026-12-16",
+    "population": "全国20〜59歳男女342名",
+    "method": "自己申告アンケート。原典ページの検索取得本文を照合。直接openは取得不能。詳細な抽出・重み付けは未確認。",
+    "rights": "原典掲載の引用・転載条件：出典明記とレポートへのリンク設置。数値事実を独自に表示し、原図・本文を転載しない。"
+  },
+  "cohorts": [
+    {
+      "id": "all",
+      "n": 342,
+      "label": "全回答者",
+      "parent": null
+    },
+    {
+      "id": "viewers",
+      "n": 243,
+      "label": "ショート動画視聴者",
+      "parent": "all"
+    },
+    {
+      "id": "buyers",
+      "n": 135,
+      "label": "動画をきっかけに購入経験あり",
+      "parent": "viewers"
+    }
+  ],
+  "routes": [
+    {
+      "id": "mall",
+      "label": "Amazon・楽天等で検索して購入",
+      "rate": 55.6,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "search",
+      "label": "検索エンジンで調べて購入",
+      "rate": 37.8,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "direct",
+      "label": "動画内リンク・SNSショップで購入",
+      "rate": 35.6,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "reviews",
+      "label": "SNSの口コミ・投稿を確認",
+      "rate": 24.4,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "long",
+      "label": "長尺動画で確認（YouTube等）",
+      "rate": 23.7,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "store",
+      "label": "店頭で実物を確認",
+      "rate": 16.3,
+      "base": "buyers",
+      "response": "multiple"
+    },
+    {
+      "id": "save",
+      "label": "保存・いいね後に購入",
+      "rate": 14.8,
+      "base": "buyers",
+      "response": "multiple"
+    }
+  ],
+  "motives": [
+    {
+      "id": "use",
+      "label": "使用場面",
+      "rate": 45.3,
+      "base": "viewers"
+    },
+    {
+      "id": "popularity",
+      "label": "再生・いいね数",
+      "rate": 9.5,
+      "base": "viewers"
+    }
+  ],
+  "limitations": "企業による自己申告調査。購入経験者135名に限定した複数回答で、経路の排他性・順序・重複は不明。ショート動画の個別再生から購入へのCVRではない。SNS個別媒体の成約率、製品別、クラスタ別、因果、費用は未測定。",
+  "unknown": {
+    "routeOverlap": null,
+    "platformConversion": null,
+    "tasteDistribution": null,
+    "causalEffect": null
+  }
+}
