@@ -76,3 +76,14 @@ export function sameTitleObservation(profile,gameplay){
  const cohorts=gameplay.cohorts.map(c=>({id:c.id,label:c.label,n:c.n,rate:c.reported.find(r=>r.titleId===title.id)?.rate??null}));
  return {titleId:title.id,title:title.name,cohorts,sourceUrl:gameplay.source.url,observedMotivation:null};
 }
+
+// Coverage of evidence attached to the anchor, NOT evidence that validates a consumer type.
+export function evidenceCoverage(profiles,outcomes,hobby,hhkb,gameplay){
+ return profiles.map(p=>{
+  const campaign=outcomes.records.find(r=>r.id===p.campaignId);
+  const paths=hobby.cases.filter(c=>c.profileIds.includes(p.id));
+  const metrics=hhkb.profileIds.includes(p.id)?hhkb.observations.length:0;
+  const title=sameTitleObservation(p,gameplay);
+  return {id:p.id,label:p.label,anchor:p.anchor.name,market:p.market,anchorDocumented:Boolean(p.anchor.url),commercialReports:(campaign?1:0)+paths.length+(metrics?1:0),sameTitleRates:title?title.cohorts.filter(c=>c.rate!==null).length:0,missingTitleRates:title?title.cohorts.filter(c=>c.rate===null).length:null,measuredMotivation:null,measuredJointPreference:null,populationShare:null};
+ });
+}
