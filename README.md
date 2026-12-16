@@ -4,6 +4,9 @@ Evidence-linked market knowledge for humans and agents. Research prototypes: Jap
 
 Node 20+: npm test, npm run build, npm run dev (Python 3). Build output dist/. No runtime dependencies. Research prototype is noindex until release review.
 
+## Visual atlas
+The homepage maps measured leisure participation against its historical change, and displays named company-reported campaign connections. The 21 selected 2021 activities are not mutually exclusive consumer segments; two historical comparisons are deliberately missing. The four public datasets do not yet measure joint taste clusters or their population shares. Source: Statistics Bureau, 2021 Survey on Time Use and Leisure Activities, table 4-3. Editorial grouping is not statistical clustering.
+
 ## Data and interface
 public/data/romance-jp-v0.1.json is a curated public projection. Public aggregate facts from the official 2025 National Fertility Survey; source/terms linked. Data selected and restructured by Market Atlas. Individual question denominators and precise cohort details remain unverified. Five observations, three unknown dimensions, three marketing hypotheses. No private records or personal profiles. No revenue claims. model.mjs provides selection, validation and stable-ID retrieval; HTTP JSON is the initial read interface, not yet an MCP server.
 
