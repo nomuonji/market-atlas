@@ -30,61 +30,72 @@ for f in files:
     assert all(None not in row and all(v is not None for v in row.values()) for row in rows)
     tables[name]=rows
     del raw
-import ast,decimal,itertools
+import decimal,itertools
 products=tables['Products.csv']
 tx=tables['Transactions.csv']
-# Inspect only structural patterns, never receipt IDs, outlet names, dates/times or raw Items values.
-def parse(s):
-    for kind,fn in [('json',json.loads),('literal',ast.literal_eval)]:
-        try:
-            v=fn(s)
-            if isinstance(v,(dict,list,tuple)):return kind,v
-        except (ValueError,SyntaxError,TypeError,RecursionError):pass
-    return 'text',s
-def signature(v,depth=0):
-    if depth>=3:return type(v).__name__
-    if isinstance(v,dict):return {str(k) if isinstance(k,str) and k in {'id','name','productId','productName','ProductId','ProductName','variant','Variant','quantity','qty','price','Quantity','Price','product_id','product_name','item','items','Item','ItemName','count'} else '<other-key>':signature(x,depth+1) for k,x in list(v.items())[:20]}
-    if isinstance(v,(list,tuple)):return {'length':len(v),'first':signature(v[0],depth+1) if v else None}
-    return type(v).__name__
 norm=lambda s:' '.join(s.casefold().strip().split())
-ids={norm(r['ProductId']) for r in products}
-names={norm(r['ProductName']) for r in products}
-namevar={norm(r['ProductName']+' '+r['Variant']) for r in products}
-formats=collections.Counter()
-signatures=collections.Counter()
-delims=collections.Counter()
-total_items=collections.Counter()
-positive=collections.Counter()
-exact=collections.Counter()
-candidates=collections.Counter()
-def strings(v):
-    if isinstance(v,str):yield v
-    elif isinstance(v,dict):
-        for k,x in v.items():
-            if isinstance(k,str):yield k
-            yield from strings(x)
-    elif isinstance(v,(list,tuple)):
-        for x in v:yield from strings(x)
-def amount(v):
-    try:return decimal.Decimal(v.strip())
-    except decimal.InvalidOperation:return None
+# Map exact text labels to canonical product names; no fuzzy match or inference of variant.
+alias=collections.defaultdict(set)
+canonical=collections.defaultdict(set)
+for r in products:
+    name=r['ProductName'].strip()
+    var=r['Variant'].strip()
+    key=norm(name)
+    canonical[key].add(name)
+    alias[key].add(key)
+    if var:
+        alias[norm(name+' ('+var+')')].add(key)
+        alias[norm(name+'('+var+')')].add(key)
+assert all(len(v)==1 for v in canonical.values()),'ambiguous normalized canonical names'
+labels={k:next(iter(v)) for k,v in canonical.items()}
+def resolve(s):
+    found=alias.get(norm(s),set())
+    return next(iter(found)) if len(found)==1 else None
+def parse(s,n):
+    if n==1:
+        k=resolve(s)
+        return [k] if k is not None else None
+    if n!=2:return None
+    # Test each comma as a potential boundary; accept only unique exact interpretation.
+    found=set()
+    for i,c in enumerate(s):
+        if c!=',':continue
+        a,b=resolve(s[:i]),resolve(s[i+1:])
+        if a is not None and b is not None:found.add(tuple(sorted([a,b])))
+    return list(next(iter(found))) if len(found)==1 else None
+assert len({r['ReceiptNumber'] for r in tx})==len(tx),'receipt identifiers not unique'
+stats=collections.Counter()
+marginals=collections.Counter()
+pairs=collections.Counter()
+by_n=collections.Counter()
 for r in tx:
-    s=r['Items'];kind,val=parse(s)
-    formats[kind]+=1
-    signatures[json.dumps(signature(val),sort_keys=True)]+=1
-    for delim in [',',';', '|','\n',' + ',' / ', ' x ', 'X','(',')','[',']',':','{','}']:
-        if delim in s:delims[repr(delim)]+=1
-    ti=amount(r['TotalItem'])
-    total_items[str(ti) if ti in (0,1,2,3,4,5,6,7,8,9,10) else 'other']+=1
-    a,b,t=(amount(r[k]) for k in ['NetSales','Tax','TotalAmount'])
-    if all(x is not None and x.is_finite() for x in (a,b,t)):
-        positive['parseable']+=1
-        if a>0 and t>0:positive['positive_net_and_total']+=1
-        if a+b==t:positive['net_plus_tax_equals_total']+=1
-    for key,known in [('id',ids),('name',names),('name_variant_space',namevar)]:
-        if norm(s) in known:exact[key]+=1
-        if kind!='text' and any(norm(x) in known for x in strings(val)):exact['structured_'+key]+=1
-        for delim in [',',';', '|','\n',' + ',' / ']:
-            parts=[norm(x) for x in s.split(delim)]
-            if len(parts)>1 and all(x in known for x in parts):candidates[key+' split '+repr(delim)]+=1
-print('POS_ITEM_DIAGNOSTIC='+json.dumps({'source':'10.17632/kcgf45y24m.2','hashes':pinned,'receipts':len(tx),'uniqueReceipts':len({r['ReceiptNumber'] for r in tx}),'formats':dict(formats),'structuralSignatures':signatures.most_common(10),'delimiterPresence':dict(delims),'totalItemCounts':dict(total_items),'numericChecks':dict(positive),'exactMatches':dict(exact),'candidateSplitMatches':dict(candidates),'distinctProductNames':len(names)},ensure_ascii=False,separators=(',',':')))
+    a,b,t=(decimal.Decimal(r[k].strip()) for k in ['NetSales','Tax','TotalAmount'])
+    assert all(x.is_finite() for x in [a,b,t]) and a+b==t,'amount integrity'
+    n=int(r['TotalItem'])
+    assert n in (1,2)
+    stats['all']+=1
+    if not (a>0 and t>0):
+        stats['excluded_nonpositive']+=1
+        continue
+    stats['positive']+=1
+    items=parse(r['Items'],n)
+    if items is None:
+        stats['excluded_unmatched_or_ambiguous']+=1
+        by_n['unmatched_'+str(n)]+=1
+        continue
+    assert len(items)==n
+    stats['eligible']+=1
+    by_n['eligible_'+str(n)]+=1
+    distinct=set(items)
+    marginals.update(distinct)
+    if n==2 and len(distinct)==1:stats['same_name_twice']+=1
+    for p in itertools.combinations(sorted(distinct),2):pairs[p]+=1
+assert stats['all']==stats['excluded_nonpositive']+stats['excluded_unmatched_or_ambiguous']+stats['eligible']
+assert sum(pairs.values())+stats['same_name_twice']==by_n['eligible_2']
+assert sum(marginals.values())==by_n['eligible_1']+2*by_n['eligible_2']-stats['same_name_twice']
+assert all(v<=min(marginals[a],marginals[b]) for (a,b),v in pairs.items())
+# Only master product labels and aggregates at a minimum frequency of 30 receipts.
+N=stats['eligible'];threshold=30
+top_m=[{'name':labels[k],'receipts':v} for k,v in sorted(marginals.items(),key=lambda x:(-x[1],x[0])) if v>=threshold]
+top_p=[{'a':labels[a],'b':labels[b],'joint':v,'aReceipts':marginals[a],'bReceipts':marginals[b]} for (a,b),v in sorted(pairs.items(),key=lambda x:(-x[1],x[0])) if v>=threshold]
+print('POS_BASKET_AGGREGATE='+json.dumps({'source':'10.17632/kcgf45y24m.2','hashes':pinned,'metadataSHA256':meta_sha,'stats':dict(stats),'byItemCount':dict(by_n),'minimumReceipts':threshold,'masterNames':len(labels),'observedNames':len(marginals),'observedPairs':len(pairs),'allDistinctPairReceipts':sum(pairs.values()),'marginals':top_m,'pairs':top_p,'excludedMarginals':len(marginals)-len(top_m),'excludedPairs':len(pairs)-len(top_p)},ensure_ascii=False,separators=(',',':')))
