@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-game-spending-choice-2026",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "クロス・マーケティング",
+    "url": "https://www.cross-m.co.jp/report/20260714game",
+    "locator": "図5・6、調査概要",
+    "period": "2026-06-24〜2026-06-28",
+    "population": "全国15〜69歳の月1回以上家庭用ゲームを遊ぶ男女",
+    "method": "インターネット調査",
+    "checkedAt": "2026-12-16",
+    "rights": "公開リリースのクレジット明記条件に従い、原図・原文は転載せず数値を独自に表示。"
+  },
+  "spending": {
+    "n": 567,
+    "base": "直近1か月間に家庭用ゲーム関連支出をした人",
+    "response": "multiple",
+    "items": [
+      {
+        "id": "software",
+        "label": "買い切りソフト",
+        "rate": 52
+      },
+      {
+        "id": "items",
+        "label": "ゲーム内課金・ガチャ",
+        "rate": 31
+      },
+      {
+        "id": "dlc",
+        "label": "追加コンテンツ",
+        "rate": 25
+      },
+      {
+        "id": "subscription",
+        "label": "定額サービス",
+        "rate": 23
+      },
+      {
+        "id": "console",
+        "label": "ゲーム機本体",
+        "rate": 10
+      },
+      {
+        "id": "goods",
+        "label": "周辺機器・グッズ",
+        "rate": 8
+      }
+    ]
+  },
+  "purchaseFormat": {
+    "response": "single",
+    "base": "全調査回答者",
+    "categories": [
+      "ダウンロード版のみ",
+      "ダウンロード版が多い",
+      "両方同程度",
+      "パッケージ版が多い",
+      "パッケージ版のみ"
+    ],
+    "years": [
+      {
+        "year": 2022,
+        "n": 979,
+        "rates": [
+          12,
+          18,
+          26,
+          19,
+          26
+        ]
+      },
+      {
+        "year": 2023,
+        "n": 1070,
+        "rates": [
+          11,
+          17,
+          24,
+          18,
+          30
+        ]
+      },
+      {
+        "year": 2024,
+        "n": 1168,
+        "rates": [
+          17,
+          19,
+          22,
+          17,
+          26
+        ]
+      },
+      {
+        "year": 2025,
+        "n": 1159,
+        "rates": [
+          20,
+          23,
+          21,
+          17,
+          19
+        ]
+      },
+      {
+        "year": 2026,
+        "n": 1200,
+        "rates": [
+          20,
+          20,
+          19,
+          16,
+          25
+        ]
+      }
+    ]
+  },
+  "limitations": "ゲーム関連支出の内訳は支出者567人に限定した複数回答、購入形態は全回答者1200人の単一回答。割合は端数処理により合計が100%にならない場合がある。各年の標本は異なり、同一人物の変化ではない。作品別購入、支出額、商品単価、嗜好との対応、因果は不明。",
+  "unknown": {
+    "titlePurchaseRate": null,
+    "spendingAmount": null,
+    "jointPlayPurchase": null,
+    "tasteDistribution": null
+  }
+}
