@@ -19,13 +19,18 @@ jobs:
       - name: Browser render smoke check
         shell: bash
         run: |
-          python3 -m http.server 8000 --directory dist > /tmp/atlas-http.log 2>&1 &
+          testdir=$(mktemp -d)
+          cp -R dist/. "$testdir/"
+          cp tests/taste-browser.html "$testdir/taste-browser-test.html"
+          python3 -m http.server 8000 --directory "$testdir" > /tmp/atlas-http.log 2>&1 &
           server=$!
-          trap 'kill "$server" || true' EXIT
+          trap 'kill "$server" || true; rm -rf "$testdir"' EXIT
           for i in {1..20}; do curl -fsS http://localhost:8000/ > /dev/null && break; sleep 1; done
           for width in 1280 390; do
             google-chrome --headless --no-sandbox --disable-gpu --window-size=${width},900 --virtual-time-budget=3000 --dump-dom http://localhost:8000/ > "/tmp/atlas-${width}.html"
             grep -q '8 件 / 観測 5 件' "/tmp/atlas-${width}.html"
             grep -q 'nfs17-marriage-intent-men' "/tmp/atlas-${width}.html"
             grep -q '恋愛を観察する読み物' "/tmp/atlas-${width}.html"
+            google-chrome --headless --no-sandbox --disable-gpu --window-size=${width},900 --virtual-time-budget=8500 --dump-dom http://localhost:8000/taste-browser-test.html > "/tmp/taste-${width}.html"
+            grep -q '<pre id="result">TASTE_BROWSER_PASS</pre>' "/tmp/taste-${width}.html" || { cat "/tmp/taste-${width}.html"; exit 1; }
           done

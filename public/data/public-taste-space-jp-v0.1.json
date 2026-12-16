@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "public-taste-space-jp",
+  "evidence": "editorial_hypothesis",
+  "region": "JP",
+  "scope": "公開資料で確認できる作品・商品・サービスの特徴を基にした条件付き選好の仮説。点は消費者個人・実測集団ではなく利用場面のモデル。",
+  "method": "共通テイスト軸の5項目を独立に3段階の編集分類で表示。根拠はアンカーの機能や提供体験であり、観客の反応測定ではない。区画内の並びや点の距離・面積に数量的意味はない。",
+  "limitations": "集団の嗜好・共同分布・フォロー重複・購買率は未測定。市場を網羅していない。本人の嗜好・個別の内部モデル・原文・画像は含めない。",
+  "distribution": {
+    "status": "UNKNOWN",
+    "n": null,
+    "jointPatterns": [],
+    "marginals": [],
+    "populationShare": null
+  },
+  "axes": [
+    {
+      "id": "accessibility",
+      "label": "初見の入りやすさ",
+      "low": "前提知識・練習が必要",
+      "mid": "説明・準備が必要",
+      "high": "その場から始めやすい"
+    },
+    {
+      "id": "specialist_depth",
+      "label": "専門的な奥行き",
+      "low": "専門知識なしでも完結",
+      "mid": "手順やルールで深まる",
+      "high": "技法・知識を積み上げる"
+    },
+    {
+      "id": "sensory_immediacy",
+      "label": "感覚的な即時性",
+      "low": "理解・読解を先に要する",
+      "mid": "操作や解釈と感覚が共存",
+      "high": "味・音・光などを直接体験"
+    },
+    {
+      "id": "playfulness",
+      "label": "遊び・意外性",
+      "low": "練習・情報・機能が中心",
+      "mid": "選び方や試行に遊びがある",
+      "high": "遊び・発見が体験の中心"
+    },
+    {
+      "id": "intellectual_depth",
+      "label": "解釈・思考の奥行き",
+      "low": "直接の体験・機能が中心",
+      "mid": "比較・選択・手順を考える",
+      "high": "解釈・問題解決を深める"
+    }
+  ],
+  "groups": {
+    "coffee": "珈琲・飲料",
+    "food": "料理・道具",
+    "games": "ゲーム・遊び",
+    "music": "音楽・演奏",
+    "culture": "文学・アート"
+  },
+  "profiles": [
+    {
+      "id": "coffee-bottle",
+      "label": "日常の感覚・世界観",
+      "market": "coffee",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "東海オンエア・りょう／R COFFEE BOTTLE",
+        "publisher": "P2C Studio",
+        "url": "https://p2cstudio.com/news/1167/",
+        "locator": "2022年8月9日発表、商品コンセプト・活動紹介・出荷数注記",
+        "fact": "持ち運ぶボトル飲料。カフェを運営するりょうが監修し、企業が2022年8月4日までの出荷20万本超を公表。",
+        "kind": "interested_company_report",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "high",
+          "reason": "完成した飲料を飲むため抽出操作が不要"
+        },
+        "specialist_depth": {
+          "band": "low",
+          "reason": "飲用自体に抽出技術は不要"
+        },
+        "sensory_immediacy": {
+          "band": "high",
+          "reason": "飲用の味が直接の体験"
+        },
+        "playfulness": {
+          "band": "mid",
+          "reason": "日常で新しい味を試す提案"
+        },
+        "intellectual_depth": {
+          "band": "low",
+          "reason": "飲用が主で複雑な判断は前提ではない"
+        }
+      },
+      "hypothesis": "飲み物の味と日常に取り入れるブランドの世界観を重視する場面。",
+      "alternative": "発信者への関心なしで味や価格だけで選ぶ人もいる。",
+      "route": "パッケージ・味の具体性から比較へ。監修者の人気を購買率と扱わない。",
+      "campaignId": "r-coffee-bottle-2022",
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "coffee-brew",
+      "label": "自分で淹れる・手順比較",
+      "market": "coffee",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "HARIO 浸漬式ドリッパー スイッチ",
+        "publisher": "HARIO",
+        "url": "https://shop.hariocorp.co.jp/products/ssd-200-b",
+        "locator": "商品説明・抽出手順・仕様欄",
+        "fact": "粉を湯に浸した後にスイッチで抽出する器具。実用容量200mL・360mL。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "粉・湯・フィルターを用意して抽出"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "抽出条件の違いを比較できる"
+        },
+        "sensory_immediacy": {
+          "band": "high",
+          "reason": "抽出後の味や香りを確認する"
+        },
+        "playfulness": {
+          "band": "mid",
+          "reason": "条件を変えて試す余地がある"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "抽出方式・容量・手順を比較する"
+        }
+      },
+      "hypothesis": "手順を試して好みの味に近づけること自体が楽しみになる場面。",
+      "alternative": "完成飲料の方が時間や片付けの点で合う場面もある。",
+      "route": "同じ豆で手持ち器具との抽出・片付けを比較。買い替え不要も提示。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "cooking-demo",
+      "label": "実演で道具を選ぶ",
+      "market": "food",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "COCOCOROチャンネル／京セラ しみこみシェフ",
+        "publisher": "エビリー",
+        "url": "https://kamuitracker.com/casestudy/nttplala-kyocera",
+        "locator": "2021年12月施策の企業インタビュー・成果節",
+        "fact": "料理動画による減圧調理鍋の説明と購入先・クーポンの案内。計測期間に200個超販売との企業報告。",
+        "kind": "interested_company_report",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "解説は入口になるが道具の用途理解が必要"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "調理方法と機能を比較できる"
+        },
+        "sensory_immediacy": {
+          "band": "mid",
+          "reason": "映像で料理を確認し実使用は別"
+        },
+        "playfulness": {
+          "band": "low",
+          "reason": "機能と手順の説明が中心"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "道具の適合と手間を比較する"
+        }
+      },
+      "hypothesis": "料理の結果と手間を確認し、道具の必要性を比較したい場面。",
+      "alternative": "動画の視聴だけを楽しみ、道具を買わない可能性もある。",
+      "route": "実演で短所や手入れを見せる。購入先へ進んだ人数と販売数を区別。",
+      "campaignId": "cococoro-shimikomi-chef-2021",
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "island-design",
+      "label": "生活空間づくり",
+      "market": "games",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "あつまれ どうぶつの森",
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.com/jp/topics/article/abd3a11e-ae13-4553-b568-d978fe118c29",
+        "locator": "Ver.3.0案内・夢の島でみんなで遊ぶ",
+        "fact": "家具を飾る、崖や池を作るなど共同で島を整える遊びが紹介されている。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "ゲームの操作と環境が必要"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "家具配置や地形の組合せを試せる"
+        },
+        "sensory_immediacy": {
+          "band": "mid",
+          "reason": "見た目の変化と操作が共存"
+        },
+        "playfulness": {
+          "band": "high",
+          "reason": "自由な島づくりが遊びの一つ"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "配置や組合せを考える"
+        }
+      },
+      "hypothesis": "暮らしの雰囲気や自分の空間を少しずつ作ることを楽しむ場面。",
+      "alternative": "同じ作品でも収集や交流を目的にする人がいる。",
+      "route": "完成レイアウトだけでなく選び方や制作の過程を見せる。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "exploration",
+      "label": "試行錯誤・攻略探究",
+      "market": "games",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.com/jp/zelda/totk/guide/index.html",
+        "locator": "冒険の手引き・謎解き・素材の活用",
+        "fact": "周囲を観察し、能力や素材を変えながら謎や戦闘を解決する方法が案内されている。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "操作と冒険手帳による案内がある"
+        },
+        "specialist_depth": {
+          "band": "high",
+          "reason": "能力・素材・状況に応じた応用がある"
+        },
+        "sensory_immediacy": {
+          "band": "mid",
+          "reason": "操作と景観に問題解決が伴う"
+        },
+        "playfulness": {
+          "band": "high",
+          "reason": "試行と発見が中心"
+        },
+        "intellectual_depth": {
+          "band": "high",
+          "reason": "手段を組み合わせて問題を解く"
+        }
+      },
+      "hypothesis": "試行錯誤や発見、問題を自力で解くことに魅力を感じる場面。",
+      "alternative": "ストーリーや景観を中心に楽しむ選択もある。",
+      "route": "答えだけでなく別解を見せる。攻略閲覧とソフト購入を別に測る。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "social-wordplay",
+      "label": "会話・価値観のズレ",
+      "market": "games",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "ito／アークライト",
+        "publisher": "アークライト",
+        "url": "https://arclightgames.jp/product/ito/",
+        "locator": "商品説明・クモノイトのルール",
+        "fact": "数字を直接言わず、共通のお題を言葉で表現し合う会話ゲーム。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "high",
+          "reason": "共通のお題と言葉で参加する設計"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "会話とカード順のルールを理解する"
+        },
+        "sensory_immediacy": {
+          "band": "low",
+          "reason": "言葉の意味を共有することが中心"
+        },
+        "playfulness": {
+          "band": "high",
+          "reason": "解釈の違いと協力が遊びの中心"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "相手の表現と数字の対応を考える"
+        }
+      },
+      "hypothesis": "人による言葉の解釈の違いを、友人との遊びとして楽しむ場面。",
+      "alternative": "会話の負担を避けたい人には他のゲームが合う可能性。",
+      "route": "同じお題への異なる回答を実演。購入者だけでなく同席者の反応を調べる。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "guitar-practice",
+      "label": "演奏技法を積み上げる",
+      "market": "music",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "ヤマハ 楽器解体全書／クラシックギター",
+        "publisher": "ヤマハ",
+        "url": "https://www.yamaha.com/ja/musical_instrument_guide/classical_guitar/play/",
+        "locator": "基本の構え方・左右の手・奏法",
+        "fact": "指で複数弦を扱い、旋律と伴奏を同時に演奏する基本技法を解説。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "low",
+          "reason": "楽器と基本姿勢・指の練習が必要"
+        },
+        "specialist_depth": {
+          "band": "high",
+          "reason": "複数弦・旋律・伴奏の技法を学ぶ"
+        },
+        "sensory_immediacy": {
+          "band": "high",
+          "reason": "実際に鳴る音が直接の体験"
+        },
+        "playfulness": {
+          "band": "mid",
+          "reason": "演奏表現を試す余地がある"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "指の使い方と楽譜を考える"
+        }
+      },
+      "hypothesis": "音色と自分の演奏技術の変化を長く楽しむ場面。",
+      "alternative": "鑑賞中心なら演奏用機材を所有する必要はない。",
+      "route": "試奏と短い練習を提案し、姿勢・音色・継続負担を比較する。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "design-observer",
+      "label": "日常を見直すデザイン",
+      "market": "culture",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "21_21 DESIGN SIGHT",
+        "publisher": "21_21 DESIGN SIGHT",
+        "url": "https://2121designsight.jp/designsight/",
+        "locator": "施設の理念・展覧会・トーク・ワークショップ",
+        "fact": "日常を題材にデザインの視点を提示する展覧会と関連プログラムを運営。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "展覧会への来訪と題材理解が必要"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "デザインの視点・作り手の解説で深める"
+        },
+        "sensory_immediacy": {
+          "band": "mid",
+          "reason": "造形を見ることと解釈が共存"
+        },
+        "playfulness": {
+          "band": "mid",
+          "reason": "日常の発見を促す"
+        },
+        "intellectual_depth": {
+          "band": "high",
+          "reason": "物と生活の関係を考える企画"
+        }
+      },
+      "hypothesis": "身近な物の見え方が変わる体験や、背景にある設計意図を楽しむ場面。",
+      "alternative": "造形の鑑賞だけを目的に訪れることもできる。",
+      "route": "物の具体例から見方の違いを示す。入場者の動機は別に測る。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "immersive-art",
+      "label": "身体で体験するアート",
+      "market": "culture",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "チームラボボーダレス",
+        "publisher": "チームラボ",
+        "url": "https://www.teamlab.art/jp/e/tokyo/",
+        "locator": "作品ガイドアプリ・館内案内・作品の演出",
+        "fact": "光や音などを使う作品空間。作品コンセプトのガイドと一部作品への参加機能が用意されている。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "high",
+          "reason": "説明を読むことは参加の必須条件ではない"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "ガイドで作品の考え方を深められる"
+        },
+        "sensory_immediacy": {
+          "band": "high",
+          "reason": "光・音・空間を直接体験"
+        },
+        "playfulness": {
+          "band": "high",
+          "reason": "移動と一部作品への参加ができる"
+        },
+        "intellectual_depth": {
+          "band": "mid",
+          "reason": "作品コンセプトの理解を深める余地"
+        }
+      },
+      "hypothesis": "身体で感じる変化と、空間そのものの体験を選ぶ場面。",
+      "alternative": "作品の思想や技術を読むことを主目的にする人もいる。",
+      "route": "空間で何が体験できるか示す。写真共有・来訪・チケット購入を分ける。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    },
+    {
+      "id": "literary-reading",
+      "label": "言葉・物語を読み込む",
+      "market": "culture",
+      "status": "HYPOTHESIS",
+      "anchor": {
+        "name": "青空文庫",
+        "publisher": "青空文庫",
+        "url": "https://www.aozora.gr.jp/aozora_bunkono_shikumi.html",
+        "locator": "運営のしくみ・電子図書館の非営利運営",
+        "fact": "電子化された作品を提供する非営利の活動。運営への寄付や広告等の資金経路が別にある。",
+        "kind": "provider_description",
+        "checkedAt": "2026-12-16",
+        "rights": "公開された名称・機能・関係の事実を独自整理。画像・本文・個人情報は再配布しない。"
+      },
+      "positions": {
+        "accessibility": {
+          "band": "mid",
+          "reason": "閲覧の入口はあるが文章を読む時間が必要"
+        },
+        "specialist_depth": {
+          "band": "mid",
+          "reason": "作品ごとに背景知識で深められる"
+        },
+        "sensory_immediacy": {
+          "band": "low",
+          "reason": "文字の読解が主な入口"
+        },
+        "playfulness": {
+          "band": "low",
+          "reason": "図書館の提供自体は遊びの仕組みではない"
+        },
+        "intellectual_depth": {
+          "band": "high",
+          "reason": "文章の意味や物語の解釈を深められる"
+        }
+      },
+      "hypothesis": "文章や物語の解釈を自分のペースで深める場面。",
+      "alternative": "短い作品を気軽に読む用途もあり、読書量や知識量は不明。",
+      "route": "作品の入口と読解の深掘りを分ける。無料閲覧を支払意思とみなさない。",
+      "campaignId": null,
+      "populationShare": null,
+      "observedPreference": null
+    }
+  ]
+}

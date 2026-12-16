@@ -43,6 +43,16 @@
       "evidence": "official_survey_summary",
       "limitations": "2021年の全国10歳以上の推定行動者率。重複可、現在の嗜好・購買・クラスタ分布ではない。",
       "usage": "活動の普及と変化を比較し、追加調査の問いを選ぶ。"
+    },
+    {
+      "id": "public-taste-space-jp",
+      "version": "0.1.0",
+      "title": "センス空間・消費者モデル仮説",
+      "path": "public-taste-space-jp-v0.1.json",
+      "page": "../#taste-space",
+      "evidence": "editorial_hypothesis",
+      "limitations": "公開作品・商品等の特徴から構成した10場面の仮説。実測嗜好・共同分布・人口比なし。",
+      "usage": "作品・商材の選択条件や表現の違いを比較し、受け手の反応を調べる問いを作る。"
     }
   ]
 }
