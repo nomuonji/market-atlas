@@ -1,4 +1,6 @@
+import {validateDeveloperOverlap,groupNames} from './developer-overlap-model.mjs';
 export const sources=Object.freeze([
+ {key:'developer',file:'developer-tool-overlap-2026-v0.1.json',section:'developer-overlap',label:'開発技術の共同利用',period:'2026',market:'developer'},
  {key:'coloan',file:'fi-library-coloan-2016-17-v0.1.json',section:'library-coloan',label:'共同貸出クラスタ',period:'2016–17',market:'books'},
  {key:'navigation',file:'jp-culture-navigation-2026-06-v0.1.json',section:'culture-navigation',label:'文化横断の閲覧遷移',period:'2026-06',market:'culture-navigation'},
  {key:'pokemon',file:'jp-pokemon-cross-use-2021-v0.1.json',section:'cross-use',label:'作品・媒体の併用',period:'2021',market:'game-media'},
@@ -11,6 +13,8 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'developer':{if(validateDeveloperOverlap(d).length)throw Error('invalid developer overlap');return d.groups.flatMap(g=>g.pairs.map(r=>({...make([r.a,r.b],'過去1年の同一回答内利用',r.joint+'人',groupNames[g.a]+'×'+groupNames[g.b]+' 両設問回答 '+g.n+'人',r.a+'→'+r.b+' '+p(100*r.joint/r.aCount)+'（'+r.aCount+'人）／'+r.b+'→'+r.a+' '+p(100*r.joint/r.bCount)+'（'+r.bCount+'人）'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,contentsLicenseUrl:d.source.contentsLicenseUrl,datasetFile:s.file})));}
+
  case 'coloan':return [...d.clusters,...d.authorLists].flatMap(c=>c.members.map(n=>make([n],'公表クラスタ・著者表の所属',c.label,'ヴァンター市立図書館の研究（個別分母不明）','直接の併貸相手・人数・率は不明')));
 
  case 'navigation':return d.pairs.map(r=>make([r.from.replaceAll('_',' '),r.to.replaceAll('_',' ')],'方向付きリンク遷移',r.transitions+'回',r.publishedOutgoingLinkTransitions+'公開出リンク遷移','閲覧遷移のみ・嗜好や共同選好ではない'));
@@ -28,7 +32,7 @@ export function searchRows(rows,q='',market='all'){const tokens=normalize(q).spl
 
 // Each edge is a single reported pair from one source. No cross-study join,
 // inferred reverse rate, similarity metric, or clique expansion.
-export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed'});
+export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',navigation:'directed',developer:'undirected'});
 export function directRelationRows(rows,source){if(!Object.hasOwn(relationKinds,source))return [];return rows.filter(r=>r.source===source&&r.names.length===2&&r.names[0]!==r.names[1])}
 export function relationAnchors(rows,source){return [...new Set(directRelationRows(rows,source).flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b,'ja'))}
 export function relationNeighbors(rows,source,anchor){return directRelationRows(rows,source).flatMap(r=>{
