@@ -143,6 +143,16 @@
       "evidence": "interested_company_report",
       "limitations": "歴史的なログ公表集計。起点作品ごとに分母が異なる。分母人数・厳密な期間・非掲載値・逆方向・購買は不明。",
       "usage": "作品別に利用される媒体や他ゲームを比較し、追加調査や媒体選択の仮説を立てる。現在の到達率・個人予測に使わない。"
+    },
+    {
+      "id": "jp-svod-combinations-2023",
+      "version": "0.1.0",
+      "title": "有料動画配信サービスの組合せ（2023）",
+      "path": "jp-svod-combinations-2023-v0.1.json",
+      "page": "../#svod-combinations",
+      "evidence": "official_survey_summary",
+      "limitations": "1種類利用者1310人と2種類利用者561人の上位10件。3種類以上・非掲載・視聴作品・支出額は不明。",
+      "usage": "併用する動画サービスの組合せを比較。一般人口の比率や個人の契約予測には使わない。"
     }
   ]
 }
