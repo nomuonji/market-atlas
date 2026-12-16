@@ -16,6 +16,7 @@ async function run(){try{
  $('taste-detail').querySelector('button').click();search('');d.querySelector('[data-model="coffee-brew"]').click();
  assert(!$('taste-comparison').hidden&&$('taste-comparison').textContent.includes('自分で淹れる'),'pinned comparison');
  change('taste-x',$('taste-y').value);assert($('taste-x').value!==$('taste-y').value,'different axes maintained');assert(count()===10,'axis switching preserves nodes');
+ assert(d.querySelectorAll('.taste-matrix-table tbody tr').length===10,'all model rows');assert(d.querySelectorAll('.taste-band-cell').length===50,'five feature columns');change('taste-feature','specialist_depth');change('taste-band','high');assert(count()===2,'feature filter map');assert(d.querySelectorAll('.taste-matrix-table tbody tr').length===2,'matrix follows feature filter');$('taste-feature-reset').click();assert(count()===10,'feature reset');d.querySelector('.taste-matrix-table tr[data-model="guitar-practice"] .taste-band-cell').click();assert($('taste-detail').textContent.includes('演奏技法'),'matrix selection');const target=$('taste-contrast').querySelector('[data-compare="coffee-bottle"]');assert(target,'cross-market contrast');target.click();assert(!$('taste-comparison').hidden&&$('taste-comparison').textContent.includes('演奏技法')&&$('taste-comparison').textContent.includes('日常の感覚'),'cross-market comparison');assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'matrix contained on mobile');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
