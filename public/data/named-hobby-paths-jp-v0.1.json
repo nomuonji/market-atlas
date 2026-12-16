@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "named-hobby-paths-jp",
+  "evidence": "interested_company_report",
+  "scope": "企業が公表した実名の商品群・販促・施設・累計指標の関係。選好場面への接続は編集仮説。",
+  "limitations": "企業の公表値であり独立監査ではない。販売部数と出荷個数は別指標・期間・対象。人の数、視聴・購入の重複、コンバージョン、因果は不明。公開原文・画像・個人記録を転載しない。",
+  "sources": [
+    {
+      "id": "ito-release",
+      "publisher": "KADOKAWAグループ（アークライト公表）",
+      "url": "https://group.kadokawa.co.jp/information/promotional_topics/article-15142.html",
+      "locator": "2026年7月1日公表：シリーズ展開・記念企画・関連商品",
+      "publishedAt": "2026-07-01",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gunpla-history",
+      "publisher": "BANDAI SPIRITS",
+      "url": "https://www.bandaispirits.co.jp/about/history/",
+      "locator": "2020年5月、2024年9月の沿革・各施設と大会",
+      "publishedAt": null,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "gunpla-business",
+      "publisher": "BANDAI SPIRITS",
+      "url": "https://www.bandaispirits.co.jp/about/business/",
+      "locator": "ホビーディビジョンの事業説明",
+      "publishedAt": null,
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ito-series",
+      "label": "itoシリーズ",
+      "profileIds": [
+        "social-wordplay"
+      ],
+      "metric": {
+        "kind": "reported_sales_copies",
+        "relation": "greater_than",
+        "value": 1000000,
+        "unit": "部",
+        "asOf": "2026-05",
+        "scope": "国内外のitoシリーズ累計販売数",
+        "sourceId": "ito-release"
+      },
+      "nodes": [
+        {
+          "id": "ito",
+          "label": "itoシリーズ",
+          "type": "product_family"
+        },
+        {
+          "id": "arclight",
+          "label": "アークライト",
+          "type": "company"
+        },
+        {
+          "id": "x",
+          "label": "@ArclightGames（X）",
+          "type": "channel"
+        },
+        {
+          "id": "rainbow",
+          "label": "ito レインボー／クラシック",
+          "type": "product"
+        },
+        {
+          "id": "book",
+          "label": "小説版 ITO",
+          "type": "product"
+        },
+        {
+          "id": "pocket",
+          "label": "ito pocket",
+          "type": "product"
+        }
+      ],
+      "edges": [
+        {
+          "from": "arclight",
+          "to": "ito",
+          "action": "発売",
+          "status": "REPORTED",
+          "sourceId": "ito-release"
+        },
+        {
+          "from": "ito",
+          "to": "rainbow",
+          "action": "シリーズ商品",
+          "status": "REPORTED",
+          "sourceId": "ito-release"
+        },
+        {
+          "from": "ito",
+          "to": "book",
+          "action": "書籍展開",
+          "status": "REPORTED",
+          "sourceId": "ito-release"
+        },
+        {
+          "from": "ito",
+          "to": "pocket",
+          "action": "景品展開",
+          "status": "REPORTED",
+          "sourceId": "ito-release"
+        },
+        {
+          "from": "x",
+          "to": "rainbow",
+          "action": "フォロー・投稿共有が応募条件（2026年6月30日〜7月14日）",
+          "status": "CONDITION",
+          "sourceId": "ito-release"
+        }
+      ],
+      "conversionRate": null,
+      "uniqueBuyers": null,
+      "overlap": null,
+      "decision": "会話ゲームの実演だけでなく、シリーズ商品や書籍への接点を別々に検討できる。キャンペーン条件は実際のフォロー数を意味しない。"
+    },
+    {
+      "id": "gunpla-series",
+      "label": "ガンプラシリーズ",
+      "profileIds": [
+        "gunpla-entry",
+        "gunpla-detail"
+      ],
+      "metric": {
+        "kind": "shipment_units",
+        "relation": "greater_than",
+        "value": 800000000,
+        "unit": "個",
+        "asOf": "2024-09",
+        "scope": "1980年発売以降のガンプラシリーズ累計出荷数",
+        "sourceId": "gunpla-history"
+      },
+      "nodes": [
+        {
+          "id": "gunpla",
+          "label": "ガンプラシリーズ",
+          "type": "product_family"
+        },
+        {
+          "id": "bandai",
+          "label": "BANDAI SPIRITS",
+          "type": "company"
+        },
+        {
+          "id": "eg",
+          "label": "ENTRY GRADE",
+          "type": "product"
+        },
+        {
+          "id": "rg",
+          "label": "REAL GRADE",
+          "type": "product"
+        },
+        {
+          "id": "base",
+          "label": "THE GUNDAM BASE",
+          "type": "store"
+        },
+        {
+          "id": "gbwc",
+          "label": "ガンプラビルダーズワールドカップ",
+          "type": "event"
+        },
+        {
+          "id": "museum",
+          "label": "BHCPDII MUSEUM",
+          "type": "experience"
+        }
+      ],
+      "edges": [
+        {
+          "from": "bandai",
+          "to": "gunpla",
+          "action": "販売・開発",
+          "status": "REPORTED",
+          "sourceId": "gunpla-business"
+        },
+        {
+          "from": "gunpla",
+          "to": "eg",
+          "action": "入門シリーズ展開",
+          "status": "REPORTED",
+          "sourceId": "gunpla-history"
+        },
+        {
+          "from": "gunpla",
+          "to": "rg",
+          "action": "精密造形シリーズ展開",
+          "status": "REPORTED",
+          "sourceId": "gunpla-history"
+        },
+        {
+          "from": "bandai",
+          "to": "base",
+          "action": "公式施設運営",
+          "status": "REPORTED",
+          "sourceId": "gunpla-business"
+        },
+        {
+          "from": "gunpla",
+          "to": "gbwc",
+          "action": "制作大会（2011年開始）",
+          "status": "REPORTED",
+          "sourceId": "gunpla-history"
+        },
+        {
+          "from": "bandai",
+          "to": "museum",
+          "action": "企画開発体験施設（2025年開館）",
+          "status": "REPORTED",
+          "sourceId": "gunpla-history"
+        }
+      ],
+      "conversionRate": null,
+      "uniqueBuyers": null,
+      "overlap": null,
+      "decision": "同一IPで入門商品と構造探究の商品、店頭体験・大会を分けて設計できる。全出荷数を個別グレードの需要や購入者数に転用しない。"
+    }
+  ]
+}
