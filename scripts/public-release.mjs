@@ -6,7 +6,7 @@ export function validateCatalog(c){
  if(c.schemaVersion!==1||c.status!=='research_prototype'||!Array.isArray(c.datasets))return ['invalid catalog'];
  const ids=new Set(),paths=new Set();
  for(const d of c.datasets){
-  if(!d.id||ids.has(d.id)||paths.has(d.path)||!d.version||!d.title||!d.usage||!d.limitations||!['official_survey_summary','manufacturer_specification','interested_company_report','editorial_hypothesis','observed_transaction_aggregate','observed_navigation_aggregate','observed_colending_cluster','observed_survey_overlap','observed_checkout_aggregate','observed_mobility_estimate'].includes(d.evidence)||!publicFiles.includes('data/'+d.path)||d.path==='catalog.json')errors.push('invalid dataset '+d.id);
+  if(!d.id||ids.has(d.id)||paths.has(d.path)||!d.version||!d.title||!d.usage||!d.limitations||!['official_survey_summary','manufacturer_specification','interested_company_report','editorial_hypothesis','observed_transaction_aggregate','observed_navigation_aggregate','observed_colending_cluster','observed_survey_overlap','observed_checkout_aggregate','observed_mobility_estimate','observed_admissions_aggregate'].includes(d.evidence)||!publicFiles.includes('data/'+d.path)||d.path==='catalog.json')errors.push('invalid dataset '+d.id);
   ids.add(d.id);paths.add(d.path);
  }
  const expected=publicFiles.filter(p=>p.startsWith('data/')&&p!=='data/catalog.json').map(p=>p.slice(5));
