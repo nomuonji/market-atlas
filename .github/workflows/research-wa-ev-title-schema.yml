@@ -1,0 +1,15 @@
+name: WA EV title aggregate schema (one-off)
+on:
+  push:
+    branches: [research-wa-ev-title-aggregate]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/research/wa-ev-title-schema.py
