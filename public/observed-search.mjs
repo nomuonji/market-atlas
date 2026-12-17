@@ -14,7 +14,7 @@ function render(){
  page=Math.max(0,Math.min(page,pages-1));const start=page*pageSize,shown=found.slice(start,start+pageSize);
  host.replaceChildren();
  $('observed-search-count').textContent=found.length+'観測'+(found.length?'／'+(start+1)+'–'+(start+shown.length)+'件を表示':'／一致なし（未掲載はゼロではありません）')+(fail.length?'／読み込み失敗：'+fail.join('、'):'');
- previous.disabled=page===0;next.disabled=page>=pages-1;pageNote.textContent=(page+1)+' / '+pages+' ページ';pager.hidden=pages===1;
+ previous.disabled=page===0;next.disabled=page>=pages-1;pageNote.textContent=(page+1)+' / '+pages+' ページ';pager.hidden=pages===1;pager.style.display=pages===1?'none':'';
  for(const r of shown){
   const item=E('article',undefined,'topology-panel');item.append(E('p',r.sourceLabel+' · '+r.period+' · '+r.metric,'digital-note'),E('h3',r.names.join(' × ')),E('strong',r.value),E('p','分母：'+r.base,'digital-note'));if(r.extra)item.append(E('p',r.extra,'digital-note'));
   const link=E('a','元の比較画面へ');link.href='#'+r.section;
