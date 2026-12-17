@@ -1,18 +1,24 @@
-import {sources,rowsFor,searchRows,relationKinds,relationAnchors,relationNeighbors,observedIndexPath,decodeObservedIndex} from './observed-search-model.mjs';
+import {sources,rowsFor,searchRows,ageBands,relationKinds,relationAnchors,relationNeighbors,observedIndexPath,decodeObservedIndex} from './observed-search-model.mjs';
 const $=id=>document.getElementById(id),E=(tag,t,cls)=>{const el=document.createElement(tag);if(t!==undefined)el.textContent=t;if(cls)el.className=cls;return el};
 function appendAttribution(detail,r){if(!r.attribution)return;detail.append(E('p',r.attribution,'digital-note'));for(const [label,url] of [[r.licenseLabel??(r.source==='rail'?'OGL 3.0':'ODbL 1.0'),r.licenseUrl],['DbCL 1.0',r.contentsLicenseUrl],['独立集計JSON',r.datasetFile?'data/'+r.datasetFile:null]].filter(([,url])=>url)){const a=E('a',label);a.href=url;const line=E('p');line.append(a);detail.append(line)}}
 let rows,fail=[];
 try{const res=await fetch(observedIndexPath);if(!res.ok)throw Error('HTTP '+res.status);rows=decodeObservedIndex(await res.json());}catch{const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch('data/'+s.file);if(!r.ok)throw Error('HTTP '+r.status);return rowsFor(s,await r.json())}));rows=result.flatMap(r=>r.status==='fulfilled'?r.value:[]);fail=result.flatMap((r,i)=>r.status==='rejected'?[sources[i].label]:[]);}
 
 const q=$('observed-search-query'),market=$('observed-search-market'),host=$('observed-search-results');
+const ageLabel=E('label','年代（公表区分）'),age=E('select'),ageNote=E('p',undefined,'digital-note');
+age.id='observed-search-age';ageNote.id='observed-age-note';ageNote.setAttribute('aria-live','polite');
+for(const value of ['all',...ageBands]){const o=E('option',value==='all'?'指定なし':value+'代');o.value=value;age.append(o)}
+ageLabel.append(age);market.parentElement.parentElement.append(ageLabel);
+$('observed-search-count').after(ageNote);
 const pageSize=40;let page=0;
 const pager=E('div',undefined,'digital-controls'),previous=E('button','前の40件'),next=E('button','次の40件'),pageNote=E('span',undefined,'digital-note');
 pager.id='observed-search-pagination';previous.id='observed-search-prev';next.id='observed-search-next';pageNote.id='observed-search-page';
 previous.type=next.type='button';pager.append(previous,pageNote,next);host.after(pager);
 function render(){
- const found=searchRows(rows,q.value,market.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
+ const found=searchRows(rows,q.value,market.value,age.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
  page=Math.max(0,Math.min(page,pages-1));const start=page*pageSize,shown=found.slice(start,start+pageSize);
  host.replaceChildren();
+ ageNote.textContent=age.value==='all'?'年代の指定は、年代別の公表値がある媒体利用（2024年）とゲーム作品（2026年）を対象にします。':age.value+'代：媒体利用 '+found.filter(r=>r.source==='media').length+'観測／ゲーム作品 '+found.filter(r=>r.source==='game').length+'観測。媒体は年代別調査、ゲームは月1回以上プレイする男女別の上位作品。別年・別標本のため共同選好や同一人物の行動ではありません。70代のゲームは対象外です。';
  $('observed-search-count').textContent=found.length+'観測'+(found.length?'／'+(start+1)+'–'+(start+shown.length)+'件を表示':'／一致なし（未掲載はゼロではありません）')+(fail.length?'／読み込み失敗：'+fail.join('、'):'');
  previous.disabled=page===0;next.disabled=page>=pages-1;pageNote.textContent=(page+1)+' / '+pages+' ページ';pager.hidden=pages===1;pager.style.display=pages===1?'none':'';
  for(const r of shown){
@@ -28,7 +34,7 @@ function render(){
 }
 function resetSearch(){page=0;render()}
 previous.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});
-q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);
+q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);age.addEventListener('change',resetSearch);
 
 const relationSource=$('observed-relation-source'),relationAnchor=$('observed-relation-anchor'),relationHost=$('observed-relation-graph'),relationNote=$('observed-relation-note');
 const option=(value,label)=>{const o=E('option',label);o.value=value;return o};
