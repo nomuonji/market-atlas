@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {sources,rowsFor,searchRows,observationAgeBand,relationNeighbors,encodeObservedIndex,decodeObservedIndex} from '../public/observed-search-model.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {sources,rowsFor,searchRows,observationAgeBand,ageMarketMatrix,relationNeighbors,encodeObservedIndex,decodeObservedIndex} from '../public/observed-search-model.mjs';
 const rows=(await Promise.all(sources.map(async s=>rowsFor(s,JSON.parse(await readFile(new URL('../public/data/'+s.file,import.meta.url),'utf8')))))).flat();
 test('index preserves distinct observed denominators and never joins independent studies',()=>{assert.equal(rows.filter(r=>r.source==='pokemon').length,16);assert.equal(rows.filter(r=>r.source==='retail').length,12);assert.equal(rows.filter(r=>r.source==='svod').length,20);assert.ok(searchRows(rows,'youtube').some(r=>r.source==='pokemon'));assert.ok(searchRows(rows,'youtube').some(r=>r.source==='media'));assert.ok(searchRows(rows,'YouTube Premium','video').every(r=>r.source==='svod'));assert.equal(searchRows(rows,'pokémon netflix').length,0);assert.equal(searchRows(rows,'not-a-real-product').length,0);assert.ok(rows.every(r=>r.base&&r.sourceUrl&&r.limitations));const retail=searchRows(rows,'GREEN REGENCY TEACUP','retail');assert.ok(retail.some(r=>r.extra.includes('932注文')));});
 
@@ -44,4 +44,21 @@ test('adult age filter keeps independent populations and original observation va
  assert.equal(observationAgeBand({source:'retail',base:'20代 218人'}),null);
  assert.deepEqual(searchRows(rows,'','all','all'),rows);
  assert.deepEqual(searchRows(decodeObservedIndex(encodeObservedIndex(rows)),'','all','20'),twenty);
+});
+
+test('age-market matrix retains separate media and game cohorts and all 75 adult observations',()=>{
+ const matrix=ageMarketMatrix(rows);
+ assert.deepEqual(matrix.map(r=>[r.age,...r.cells.map(c=>c.observations.length)]),[['20',7,3,3],['30',7,3,3],['40',7,3,3],['50',7,4,3],['60',7,4,4],['70',7,0,0]]);
+ const actual=matrix.flatMap(r=>r.cells.flatMap(c=>c.observations));
+ assert.equal(actual.length,75);assert.equal(new Set(actual).size,75);
+ const expected=rows.filter(r=>observationAgeBand(r)!==null);
+ assert.equal(expected.length,75);assert.ok(expected.every(r=>actual.includes(r)));
+ assert.ok(matrix.every(r=>r.cells.every(c=>c.observations.every(o=>o.source===(c.id==='media'?'media':'game')&&(c.id==='media'||o.base.startsWith((c.id==='game-men'?'男性':'女性')+r.age+'代 '))))));
+ assert.ok(matrix[0].cells[0].observations.some(r=>r.names[0]==='YouTube'&&r.value==='97.2%'&&r.base==='20代 218人'));
+ assert.ok(matrix[0].cells[2].observations.some(r=>r.names[0]==='あつまれ どうぶつの森'&&r.value==='29.0%'&&r.base.includes('女性20代 100人')));
+ assert.deepEqual(matrix[5].cells.slice(1).map(c=>c.status),['outside-scope','outside-scope']);
+ assert.ok(ageMarketMatrix(rows.filter(r=>r.source!=='game'),'20')[0].cells.slice(1).every(c=>c.status==='unknown'&&c.observations.length===0));
+ assert.deepEqual(ageMarketMatrix([{source:'retail',base:'20代 218人'}],'20')[0].cells.map(c=>c.status),['unknown','unknown','unknown']);
+ assert.deepEqual(ageMarketMatrix(rows,'15'),[]);
+ assert.deepEqual(ageMarketMatrix(decodeObservedIndex(encodeObservedIndex(rows))),matrix);
 });
