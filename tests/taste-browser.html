@@ -91,6 +91,12 @@ async function run(){try{
  hm.querySelector('button[data-hobby-group="'+music+'"]').click();assert($('observed-relation-source').value==='hobby-sns'&&$('observed-relation-anchor').value===music&&$('observed-relation-graph').textContent.includes('83.0%'),'hobby to named SNS');
  hm.querySelector('button[data-hobby-service="Instagram"]').click();assert($('observed-relation-anchor').value==='Instagram'&&$('observed-relation-graph').textContent.includes('82.6%')&&$('observed-relation-graph').textContent.includes('←')&&$('observed-relation-graph').textContent.includes('人数不明'),'reverse exploration keeps original denominator');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'hobby matrix mobile containment');
+ for(let i=0;i<30&&!d.querySelector('#human-results meter');i++)await delay(100);
+ const human=$('human-results');assert(human.querySelectorAll('article').length===2&&human.textContent.includes('95.0%')&&human.textContent.includes('83.0%')&&human.textContent.includes('7775人')&&human.textContent.includes('7946人'),'human group separates study denominators');
+ change('human-choice','count:none');assert(human.querySelectorAll('article').length===1&&human.textContent.includes('72.0%')&&human.textContent.includes('71.0%'),'no hobby still has observed digital use');
+ change('human-direction','market');change('human-choice','media:YouTube');assert(human.querySelectorAll('article').length===3&&human.textContent.includes('53.0%')&&human.textContent.includes('72.0%')&&human.textContent.includes('15.0%')&&human.textContent.includes('閲覧者（人数未取得）'),'media exploration keeps information and posting separate');
+ change('human-choice','media:X');assert(human.querySelectorAll('article').length===4&&human.textContent.includes('77.3%')&&human.querySelectorAll('td[data-status="unknown"]').length>0,'reverse exploration retains unknown');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'human context mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();

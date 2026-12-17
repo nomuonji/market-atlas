@@ -50,3 +50,5 @@
 .rail-flow-item{padding:8px 0;border-bottom:1px solid var(--line)}.rail-flow-track{height:12px;background:#e6ebe9;border-radius:4px;overflow:hidden;margin-top:5px}.rail-flow-bar{height:100%;background:#568e86;border-radius:4px}
 
 .ev-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ev-compare-grid article{min-width:0;overflow-wrap:anywhere}.ev-compare-controls select{max-width:100%;min-width:0}.ev-compare-controls label{min-width:0;max-width:100%}@media(max-width:600px){.ev-compare-grid{grid-template-columns:1fr}}
+
+.human-context-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.human-context-grid article{min-width:0;overflow-wrap:anywhere}.human-rate-table{width:100%;table-layout:fixed;font-size:12px;border-spacing:0}.human-rate-table th{text-align:left;width:55%;font-weight:400}.human-rate-table td{padding:5px;vertical-align:middle}.human-rate-table th,.human-rate-table td{border-bottom:1px solid var(--line)}.human-rate-table meter{width:100%;display:block;height:10px}.human-rate-table td[data-status=unknown]{color:var(--muted)}#human-choice{max-width:100%}

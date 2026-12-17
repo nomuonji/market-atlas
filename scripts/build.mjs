@@ -23,6 +23,7 @@ import {validateRailFlows} from '../public/rail-flow-model.mjs';
 import {validateEvModels} from '../public/ev-models-model.mjs';
 import {validatePos} from '../public/pos-baskets-model.mjs';
 import {validateCinema} from '../public/cinema-admissions-model.mjs';
+import {validateHumanContext,groupOptions} from '../public/human-context-model.mjs';
 const read=async name=>JSON.parse(await readFile(new URL('../public/data/'+name,import.meta.url),'utf8'));
 const [data,brief,catalog,outcomes,leisure,taste,digital,hobby,media,routes,hhkb,boardgame,gameplay,spending,crossUse,svod,retail,navigation,coloan]=await Promise.all(['romance-jp-v0.1.json','coffee-dripper-choice-jp-v0.1.json','catalog.json','creator-commercial-outcomes-jp-v0.2.json','jp-leisure-participation-v0.1.json','public-taste-space-jp-v0.4.json','jp-digital-behavior-2025-v0.1.json','named-hobby-paths-jp-v0.2.json','jp-named-media-2024-v0.1.json','jp-short-video-purchase-routes-2026-v0.1.json','hhkb-choice-evidence-jp-v0.1.json','jp-boardgame-awareness-2025-v0.1.json','jp-named-game-play-2026-v0.1.json','jp-game-spending-choice-2026-v0.1.json','jp-pokemon-cross-use-2021-v0.1.json','jp-svod-combinations-2023-v0.1.json','uk-retail-copurchase-2010-11-v0.1.json','jp-culture-navigation-2026-06-v0.1.json','fi-library-coloan-2016-17-v0.1.json'].map(read));
 const errors=[...validate(data),...validateBrief(brief),...validateCatalog(catalog),...validateOutcomes(outcomes),...validateLeisure(leisure),...validateTaste(taste,outcomes),...validateDigital(digital),...validatePaths(hobby,taste),...validateMedia(media),...validateRoutes(routes),...validateHhkb(hhkb,taste),...validateBoardgameAwareness(boardgame),...validateGamePlay(gameplay),...validateGameSpending(spending),...validateCrossUse(crossUse),...validateSvod(svod),...validateRetail(retail),...validateNavigation(navigation),...validateColoan(coloan)];
@@ -35,6 +36,7 @@ const pos=await read('idn-pos-baskets-2025-v0.1.json');errors.push(...validatePo
 const cinema=await read('fr-cinema-admissions-2023-25-v0.1.json');errors.push(...validateCinema(cinema));if(catalog.datasets.find(d=>d.id===cinema.id)?.version!==cinema.release)errors.push('cinema catalog mismatch');
 const nps=await read('us-nps-visits-2025-v0.1.json');errors.push(...validateNpsVisits(nps));if(catalog.datasets.find(d=>d.id===nps.id)?.version!==nps.release)errors.push('NPS catalog mismatch');
 const hobbySns=await read('jp-hobby-sns-2026-v0.1.json');errors.push(...validateHobbySns(hobbySns));if(catalog.datasets.find(d=>d.id===hobbySns.id)?.version!==hobbySns.release)errors.push('hobby SNS catalog mismatch');
+const human=await read('jp-human-context-2026-v0.1.json');errors.push(...validateHumanContext(human));if(catalog.datasets.find(d=>d.id===human.id)?.version!==human.release)errors.push('human context catalog mismatch');if(!errors.length)groupOptions(human,hobbySns);
 if(errors.length)throw Error(errors.join('\n'));
 const rawInputs=await Promise.all(sources.map(s=>readFile(new URL('../public/data/'+s.file,import.meta.url))));
 const observedRows=rawInputs.flatMap((buf,i)=>rowsFor(sources[i],JSON.parse(buf.toString('utf8'))));
