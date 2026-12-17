@@ -20,6 +20,8 @@ test('reverse exploration preserves original group and posting denominators',()=
  const b=marketPanels(d,s,'media:X');assert.equal(b.length,4);assert.equal(b[0].rows.find(r=>r.label==='ゲーム').value,77.3);assert.match(b[0].base,/各趣味群/);assert.equal(b[1].rows[0].value,35);assert.equal(b[2].rows[0].value,null);
  const c=marketPanels(d,s,'ict:1');assert.equal(c[0].rows.find(r=>r.label==='趣味なし').value,72);assert.equal(c[1].rows.find(r=>r.label==='ゲーム').value,null);
  assert.deepEqual(marketPanels(d,s,'media:unlisted'),[]);
+ const none=marketPanels(d,s,'media:特に該当なし');assert.equal(none.length,1);assert.equal(none[0].rows[0].value,18);assert.match(none[0].title,/該当なし/);
+ assert.equal(marketPanels(d,s,'media:書籍・雑誌').length,1);
 });
 test('reject missing denominator and fabricated missing cells',()=>{
  for(const mutate of [x=>x.sources.info.n=7946,x=>x.hobbies[0].rates[3]=0,x=>x.roles[0].post=101,x=>x.attribution='']){const a=structuredClone(d);mutate(a);assert.ok(validateHumanContext(a).length)}
