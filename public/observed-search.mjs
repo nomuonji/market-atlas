@@ -4,7 +4,31 @@ function appendAttribution(detail,r){if(!r.attribution)return;detail.append(E('p
 let rows,fail=[];
 try{const res=await fetch(observedIndexPath);if(!res.ok)throw Error('HTTP '+res.status);rows=decodeObservedIndex(await res.json());}catch{const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch('data/'+s.file);if(!r.ok)throw Error('HTTP '+r.status);return rowsFor(s,await r.json())}));rows=result.flatMap(r=>r.status==='fulfilled'?r.value:[]);fail=result.flatMap((r,i)=>r.status==='rejected'?[sources[i].label]:[]);}
 
-const q=$('observed-search-query'),market=$('observed-search-market');function render(){const found=searchRows(rows,q.value,market.value),host=$('observed-search-results');host.replaceChildren();$('observed-search-count').textContent=found.length+'観測（最大40件表示）'+(fail.length?'／読み込み失敗：'+fail.join('、'):'');for(const r of found.slice(0,40)){const item=E('article',undefined,'topology-panel');item.append(E('p',r.sourceLabel+' · '+r.period+' · '+r.metric,'digital-note'),E('h3',r.names.join(' × ')),E('strong',r.value),E('p','分母：'+r.base,'digital-note'));if(r.extra)item.append(E('p',r.extra,'digital-note'));const link=E('a','元の比較画面へ');link.href='#'+r.section;const detail=E('details');detail.append(E('summary','出典・限界'),E('p',r.limitations));const src=E('a','原典');src.href=r.sourceUrl;detail.append(src);appendAttribution(detail,r);item.append(link,detail);host.append(item)}}q.addEventListener('input',render);market.addEventListener('change',render);render();
+const q=$('observed-search-query'),market=$('observed-search-market'),host=$('observed-search-results');
+const pageSize=40;let page=0;
+const pager=E('div',undefined,'digital-controls'),previous=E('button','前の40件'),next=E('button','次の40件'),pageNote=E('span',undefined,'digital-note');
+pager.id='observed-search-pagination';previous.id='observed-search-prev';next.id='observed-search-next';pageNote.id='observed-search-page';
+previous.type=next.type='button';pager.append(previous,pageNote,next);host.after(pager);
+function render(){
+ const found=searchRows(rows,q.value,market.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
+ page=Math.max(0,Math.min(page,pages-1));const start=page*pageSize,shown=found.slice(start,start+pageSize);
+ host.replaceChildren();
+ $('observed-search-count').textContent=found.length+'観測'+(found.length?'／'+(start+1)+'–'+(start+shown.length)+'件を表示':'／一致なし（未掲載はゼロではありません）')+(fail.length?'／読み込み失敗：'+fail.join('、'):'');
+ previous.disabled=page===0;next.disabled=page>=pages-1;pageNote.textContent=(page+1)+' / '+pages+' ページ';pager.hidden=pages===1;
+ for(const r of shown){
+  const item=E('article',undefined,'topology-panel');item.append(E('p',r.sourceLabel+' · '+r.period+' · '+r.metric,'digital-note'),E('h3',r.names.join(' × ')),E('strong',r.value),E('p','分母：'+r.base,'digital-note'));if(r.extra)item.append(E('p',r.extra,'digital-note'));
+  const link=E('a','元の比較画面へ');link.href='#'+r.section;
+  const detail=E('details');detail.append(E('summary','出典・限界'),E('p',r.limitations));const src=E('a','原典');src.href=r.sourceUrl;detail.append(src);appendAttribution(detail,r);item.append(link);
+  if(Object.hasOwn(relationKinds,r.source)&&r.names.length===2&&r.names[0]!==r.names[1]){
+   const jump=E('button','関係図で見る');jump.type='button';jump.dataset.relationSource=r.source;
+   jump.addEventListener('click',()=>{relationSource.value=r.source;resetRelations(r.names[0]);relationAnchor.focus();});item.append(jump);
+  }
+  item.append(detail);host.append(item);
+ }
+}
+function resetSearch(){page=0;render()}
+previous.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});
+q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);
 
 const relationSource=$('observed-relation-source'),relationAnchor=$('observed-relation-anchor'),relationHost=$('observed-relation-graph'),relationNote=$('observed-relation-note');
 const option=(value,label)=>{const o=E('option',label);o.value=value;return o};
@@ -28,5 +52,5 @@ function renderRelations(){
  }
  graph.append(hub,branches);relationHost.append(graph);
 }
-function resetRelations(){const names=relationAnchors(rows,relationSource.value);relationAnchor.replaceChildren(...names.map(n=>option(n,n)));relationAnchor.disabled=!names.length;if(relationSource.value==='pokemon'&&names.includes('Pokémon GO'))relationAnchor.value='Pokémon GO';renderRelations()}
-relationSource.addEventListener('change',resetRelations);relationAnchor.addEventListener('change',renderRelations);resetRelations();
+function resetRelations(anchor){const names=relationAnchors(rows,relationSource.value);relationAnchor.replaceChildren(...names.map(n=>option(n,n)));relationAnchor.disabled=!names.length;if(names.includes(anchor))relationAnchor.value=anchor;else if(relationSource.value==='pokemon'&&names.includes('Pokémon GO'))relationAnchor.value='Pokémon GO';renderRelations()}
+relationSource.addEventListener('change',()=>resetRelations());relationAnchor.addEventListener('change',renderRelations);resetRelations();render();
