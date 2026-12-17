@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {sources,rowsFor,searchRows,relationNeighbors,encodeObservedIndex,decodeObservedIndex} from '../public/observed-search-model.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {sources,rowsFor,searchRows,observationAgeBand,relationNeighbors,encodeObservedIndex,decodeObservedIndex} from '../public/observed-search-model.mjs';
 const rows=(await Promise.all(sources.map(async s=>rowsFor(s,JSON.parse(await readFile(new URL('../public/data/'+s.file,import.meta.url),'utf8')))))).flat();
 test('index preserves distinct observed denominators and never joins independent studies',()=>{assert.equal(rows.filter(r=>r.source==='pokemon').length,16);assert.equal(rows.filter(r=>r.source==='retail').length,12);assert.equal(rows.filter(r=>r.source==='svod').length,20);assert.ok(searchRows(rows,'youtube').some(r=>r.source==='pokemon'));assert.ok(searchRows(rows,'youtube').some(r=>r.source==='media'));assert.ok(searchRows(rows,'YouTube Premium','video').every(r=>r.source==='svod'));assert.equal(searchRows(rows,'pokémon netflix').length,0);assert.equal(searchRows(rows,'not-a-real-product').length,0);assert.ok(rows.every(r=>r.base&&r.sourceUrl&&r.limitations));const retail=searchRows(rows,'GREEN REGENCY TEACUP','retail');assert.ok(retail.some(r=>r.extra.includes('932注文')));});
 
@@ -21,4 +21,27 @@ test('compact public index preserves every observed row, exact searches and dire
  const truncated=structuredClone(index);truncated.groups[0].rows.pop();assert.throws(()=>decodeObservedIndex(truncated),/count mismatch/);
  const duplicate=structuredClone(index);duplicate.groups[1]=duplicate.groups[0];assert.throws(()=>decodeObservedIndex(duplicate),/source group/);
  const bad=structuredClone(index);bad.groups[0].columns.push('privateBody');assert.throws(()=>decodeObservedIndex(bad),/columns/);
+});
+
+test('adult age filter keeps independent populations and original observation values',()=>{
+ const twenty=searchRows(rows,'','all','20');
+ assert.equal(twenty.length,13);
+ assert.equal(twenty.filter(r=>r.source==='media').length,7);
+ assert.equal(twenty.filter(r=>r.source==='game').length,6);
+ const youtube=searchRows(rows,'YouTube','all','20');
+ assert.equal(youtube.length,1);
+ assert.equal(youtube[0].value,'97.2%');
+ assert.match(youtube[0].base,/20代 218人/);
+ const ac=searchRows(rows,'あつまれ どうぶつの森','game','20');
+ assert.equal(ac.length,1);
+ assert.equal(ac[0].value,'29.0%');
+ assert.match(ac[0].base,/女性20代 100人/);
+ assert.equal(searchRows(rows,'','all','60').length,15);
+ assert.equal(searchRows(rows,'','all','70').length,7);
+ assert.equal(searchRows(rows,'','game','70').length,0);
+ assert.equal(searchRows(rows,'','all','15').length,0);
+ assert.equal(searchRows(rows,'','developer','20').length,0);
+ assert.equal(observationAgeBand({source:'retail',base:'20代 218人'}),null);
+ assert.deepEqual(searchRows(rows,'','all','all'),rows);
+ assert.deepEqual(searchRows(decodeObservedIndex(encodeObservedIndex(rows)),'','all','20'),twenty);
 });
