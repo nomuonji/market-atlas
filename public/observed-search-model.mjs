@@ -18,7 +18,16 @@ export function validateNpsVisits(d){
  if(d.rows.filter(r=>r.allRank!==null&&r.npRank!==null).length!==1||d.rows.reduce((n,r)=>n+r.visits,0)!==c?.listedVisits)errors.push('invalid NPS deduplication or total');
  return errors;
 }
+export function validateHobbySns(d){
+ const errors=[],expected=['X','Instagram','TikTok','Facebook'];
+ if(d?.schemaVersion!==1||d.id!=='jp-hobby-sns-2026'||d.release!=='0.1.0'||d.survey?.n!==7946||d.survey?.groupN!==null||d.survey?.grouping!=='最も熱中している趣味（単一回答）'||d.source?.url!=='https://www.moba-ken.jp/project/service/20260817.html'||d.source?.licenseUrl!=='https://www.moba-ken.jp/term/'||!d.source?.attribution?.includes('NTTドコモ モバイル社会研究所')||!d.limitations)errors.push('invalid hobby SNS metadata');
+ const valid=r=>r&&Object.keys(r).length===4&&expected.every(k=>Object.hasOwn(r,k)&&(r[k]===null||Number.isFinite(r[k])&&r[k]>=0&&r[k]<=100));
+ if(JSON.stringify(d?.services)!==JSON.stringify(expected)||!valid(d?.overall)||!Array.isArray(d?.groups)||d.groups.length!==9||d.groups.some(g=>!g.id||!g.label||!valid(g.rates))||new Set(d.groups.map(g=>g.id)).size!==9)return [...errors,'invalid hobby SNS groups'];
+ if(Object.values(d.overall).filter(v=>v!==null).length!==3||d.groups.flatMap(g=>Object.values(g.rates)).filter(v=>v!==null).length!==12)errors.push('unexpected published cell coverage');
+ return errors;
+}
 export const sources=Object.freeze([
+ {key:'hobby-sns',file:'jp-hobby-sns-2026-v0.1.json',section:'hobby-sns',label:'趣味別SNS利用',period:'2026-02',market:'hobby-media'},
  {key:'nps',file:'us-nps-visits-2025-v0.1.json',section:'nps-visits',label:'米国公園・文化施設の来訪実績',period:'2025',market:'outdoor-visits'},
  {key:'cinema',file:'fr-cinema-admissions-2023-25-v0.1.json',section:'cinema-admissions',label:'映画館入場実績（フランス）',period:'2023–25',market:'cinema'},
  {key:'pos',file:'idn-pos-baskets-2025-v0.1.json',section:'pos-baskets',label:'飲食店POSの注文・併買',period:'2025-01–09',market:'food-beverage'},
@@ -38,6 +47,7 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'hobby-sns':{if(validateHobbySns(d).length)throw Error('invalid hobby SNS data');const meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:d.source.licenseLabel,datasetFile:s.file};const baseline=d.services.filter(k=>d.overall[k]!==null).map(k=>({...make([k],'全体SNS利用率',p(d.overall[k]),'全国15〜59歳男女 7946人（Web割付標本）','趣味別の条件率ではない'),...meta}));return [...baseline,...d.groups.flatMap(g=>d.services.filter(k=>g.rates[k]!==null).map(k=>({...make([g.label,k],'最も熱中する趣味別SNS利用率',p(g.rates[k]),g.label+'が最も熱中する趣味の回答者（人数不明、全体7946人）','趣味→SNSの条件率。逆向きの趣味構成比・併用・購入ではない'),...meta})))];}
  case 'nps':{if(validateNpsVisits(d).length)throw Error('invalid NPS visits');return d.rows.map(r=>({...make([r.name],'年間レクリエーション来訪回数',r.visits+'回',d.coverage.totalVisits+'回（2025年・NPS全406報告単位）',(100*r.visits/d.coverage.totalVisits).toFixed(2)+'%（全来訪回数に対する構成比）／全管理単位順位 '+(r.allRank??'未掲載')+'／National Park指定順位 '+(r.npRank??'未掲載')+'。人数・共同訪問ではない'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:d.source.licenseLabel,datasetFile:s.file}));}
  case 'cinema':{if(validateCinema(d).length)throw Error('invalid cinema admissions');const meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:'Licence Ouverte / Open Licence',datasetFile:s.file};return d.years.flatMap(y=>y.rows.map(r=>({...make([r.title],'年別映画館入場回数',r.admissions+'回',y.listedAdmissions+'回（フランス・'+y.year+'年の掲載'+y.listedFilms+'作品）',p(100*r.admissions/y.listedAdmissions)+'・年内順位 '+r.rank+'位／公開日 '+r.releaseDate+'／国籍（原典表記） '+r.nationalitySource+'。人数・全市場シェア・共同鑑賞ではない'),period:String(y.year),observationYear:y.year,...meta})));}
  case 'pos':{if(validatePos(d).length)throw Error('invalid POS baskets');const n=d.coverage.eligibleReceipts,meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:'CC BY 4.0',datasetFile:s.file},base=n+'正額レシート（インドネシア3店舗）';return [...d.marginals.map(r=>({...make([r.name],'商品別注文頻度',r.receipts+'件',base,(100*r.receipts/n).toFixed(2)+'%・購入者数ではない'),...meta})),...d.pairs.map(r=>{const x=posPair(d,r);return {...make([r.a,r.b],'同一レシート内併買',r.joint+'件',base,r.a+'→'+r.b+' '+(100*x.aToB).toFixed(2)+'%（'+r.aReceipts+'件）／'+r.b+'→'+r.a+' '+(100*x.bToA).toFixed(2)+'%（'+r.bReceipts+'件）／lift '+x.lift.toFixed(2)+'（独立性比較、推薦効果は不明）'),...meta}})];}
@@ -81,7 +91,7 @@ export function ageMarketMatrix(rows,age='all'){
 
 // Each edge is a single reported pair from one source. No cross-study join,
 // inferred reverse rate, similarity metric, or clique expansion.
-export const relationKinds=Object.freeze({pokemon:'directed',svod:'undirected',retail:'undirected',pos:'undirected',navigation:'directed',developer:'undirected',rail:'undirected'});
+export const relationKinds=Object.freeze({'hobby-sns':'directed',pokemon:'directed',svod:'undirected',retail:'undirected',pos:'undirected',navigation:'directed',developer:'undirected',rail:'undirected'});
 export function directRelationRows(rows,source){if(!Object.hasOwn(relationKinds,source))return [];return rows.filter(r=>r.source===source&&r.names.length===2&&r.names[0]!==r.names[1])}
 export function relationAnchors(rows,source){return [...new Set(directRelationRows(rows,source).flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b,'ja'))}
 export function relationNeighbors(rows,source,anchor){return directRelationRows(rows,source).flatMap(r=>{
