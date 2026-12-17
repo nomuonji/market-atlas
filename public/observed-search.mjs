@@ -1,9 +1,11 @@
 import {sources,rowsFor,searchRows,ageBands,ageMarketMatrix,relationKinds,relationAnchors,relationNeighbors,observedIndexPath,decodeObservedIndex} from './observed-search-model.mjs';
+import {loadPublicTaste,matchingGameProfiles} from './taste-model.mjs';
 const $=id=>document.getElementById(id),E=(tag,t,cls)=>{const el=document.createElement(tag);if(t!==undefined)el.textContent=t;if(cls)el.className=cls;return el};
 function appendAttribution(detail,r){if(!r.attribution)return;detail.append(E('p',r.attribution,'digital-note'));for(const [label,url] of [[r.licenseLabel??(r.source==='rail'?'OGL 3.0':'ODbL 1.0'),r.licenseUrl],['DbCL 1.0',r.contentsLicenseUrl],['独立集計JSON',r.datasetFile?'data/'+r.datasetFile:null]].filter(([,url])=>url)){const a=E('a',label);a.href=url;const line=E('p');line.append(a);detail.append(line)}}
-let rows,fail=[];
+let rows,fail=[];const tasteProjection=loadPublicTaste().catch(()=>null);
 try{const res=await fetch(observedIndexPath);if(!res.ok)throw Error('HTTP '+res.status);rows=decodeObservedIndex(await res.json());}catch{const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch('data/'+s.file);if(!r.ok)throw Error('HTTP '+r.status);return rowsFor(s,await r.json())}));rows=result.flatMap(r=>r.status==='fulfilled'?r.value:[]);fail=result.flatMap((r,i)=>r.status==='rejected'?[sources[i].label]:[]);}
 
+const profiles=(await tasteProjection)?.profiles??[];
 const q=$('observed-search-query'),market=$('observed-search-market'),host=$('observed-search-results');
 const ageLabel=E('label','年代（公表区分）'),age=E('select'),ageNote=E('p',undefined,'digital-note');
 age.id='observed-search-age';ageNote.id='observed-age-note';ageNote.setAttribute('aria-live','polite');
@@ -56,6 +58,11 @@ function render(){
   if(Object.hasOwn(relationKinds,r.source)&&r.names.length===2&&r.names[0]!==r.names[1]){
    const jump=E('button','関係図で見る');jump.type='button';jump.dataset.relationSource=r.source;
    jump.addEventListener('click',()=>{relationSource.value=r.source;resetRelations(r.names[0]);relationAnchor.focus();});item.append(jump);
+  }
+  for(const profile of matchingGameProfiles(profiles,r)){
+   const jump=E('button','同じ作品の選択仮説を見る');jump.type='button';jump.dataset.tasteProfile=profile.id;
+   jump.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:open-taste-profile',{detail:{id:profile.id}})));
+   item.append(jump,E('p','同一作品名の接続のみ。利用理由・共同選好の証明ではありません。','digital-note'));
   }
   item.append(detail);host.append(item);
  }
