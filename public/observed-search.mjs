@@ -19,7 +19,7 @@ matrixPanel.id='observed-age-matrix';matrixHost.id='observed-age-matrix-content'
 matrixPanel.append(E('h3','年代 × 市場：実名の観測一覧'),E('p','年代を共通の表示軸とし、別々の調査を並べます。同一人物の利用・共同選好ではありません。実名検索や市場指定とは独立し、年代指定だけを反映します。','digital-note'),matrixNote,matrixHost);
 pager.after(matrixPanel);
 function renderAgeMatrix(){
- const table=E('table',undefined,'taste-matrix-table'),thead=E('thead'),head=E('tr'),tbody=E('tbody');
+ const table=E('table',undefined,'digital-matrix'),thead=E('thead'),head=E('tr'),tbody=E('tbody');
  table.setAttribute('aria-label','年代別の実名媒体・ゲーム観測（独立調査）');
  for(const label of ['年代','媒体利用（2024年）','ゲーム・男性（2026年）','ゲーム・女性（2026年）']){const th=E('th',label);th.scope='col';head.append(th)}thead.append(head);table.append(thead,tbody);
  for(const row of ageMarketMatrix(rows,age.value)){
