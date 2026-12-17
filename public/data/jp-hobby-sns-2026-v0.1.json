@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "jp-hobby-sns-2026",
+  "release": "0.1.0",
+  "region": "日本",
+  "period": "2026年2月",
+  "published": "2026-08-17",
+  "checkedAt": "2026-12-18",
+  "survey": {
+    "n": 7946,
+    "scope": "全国15〜59歳男女",
+    "method": "Web調査、性別・5歳刻み年齢・都道府県別人口比例割付（非確率標本）",
+    "grouping": "最も熱中している趣味（単一回答）",
+    "groupN": null
+  },
+  "source": {
+    "url": "https://www.moba-ken.jp/project/service/20260817.html",
+    "locator": "本文・調査結果1、図1〜4の説明、調査概要",
+    "attribution": "出典：NTTドコモ モバイル社会研究所ホームページ（Market Atlasによる独立整理）",
+    "licenseUrl": "https://www.moba-ken.jp/term/",
+    "licenseLabel": "調査データ利用条件"
+  },
+  "limitations": "本文に記載された値のみ。趣味別分母人数は未取得。主要図では100人未満の趣味・その他を除外。未掲載は不明で0ではない。属性構成による交絡、SNSの併用・利用目的・個別フォロー・購買・逆向き条件率は未測定。",
+  "services": [
+    "X",
+    "Instagram",
+    "TikTok",
+    "Facebook"
+  ],
+  "overall": {
+    "X": 61.7,
+    "Instagram": 58.9,
+    "TikTok": null,
+    "Facebook": 27
+  },
+  "groups": [
+    {
+      "id": "music",
+      "label": "音楽・コンサート・ライブ鑑賞",
+      "rates": {
+        "X": 83,
+        "Instagram": 82.6,
+        "TikTok": 53.5,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "game",
+      "label": "ゲーム",
+      "rates": {
+        "X": 77.3,
+        "Instagram": null,
+        "TikTok": null,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "internet",
+      "label": "インターネット",
+      "rates": {
+        "X": 72,
+        "Instagram": null,
+        "TikTok": null,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "fashion",
+      "label": "ファッション・美容・コスメ",
+      "rates": {
+        "X": null,
+        "Instagram": 83.6,
+        "TikTok": 53.8,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "cooking",
+      "label": "料理・菓子作り",
+      "rates": {
+        "X": null,
+        "Instagram": 75.6,
+        "TikTok": null,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "shopping",
+      "label": "ショッピング",
+      "rates": {
+        "X": null,
+        "Instagram": null,
+        "TikTok": 48.1,
+        "Facebook": null
+      }
+    },
+    {
+      "id": "driving",
+      "label": "ドライブ・ツーリング",
+      "rates": {
+        "X": null,
+        "Instagram": null,
+        "TikTok": null,
+        "Facebook": 44.4
+      }
+    },
+    {
+      "id": "sport",
+      "label": "スポーツ・運動",
+      "rates": {
+        "X": null,
+        "Instagram": null,
+        "TikTok": null,
+        "Facebook": 38.6
+      }
+    },
+    {
+      "id": "instrument",
+      "label": "楽器演奏・コーラス・カラオケ",
+      "rates": {
+        "X": null,
+        "Instagram": null,
+        "TikTok": null,
+        "Facebook": 36
+      }
+    }
+  ]
+}
