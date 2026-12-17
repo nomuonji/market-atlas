@@ -1,5 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises';
-import {sources,rowsFor,encodeObservedIndex,decodeObservedIndex,observedIndexPath,validateNpsVisits} from '../public/observed-search-model.mjs';
+import {sources,rowsFor,encodeObservedIndex,decodeObservedIndex,observedIndexPath,validateNpsVisits,validateHobbySns} from '../public/observed-search-model.mjs';
 import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {validate} from '../public/model.mjs';import {validateBrief} from '../public/brief-model.mjs';import {assemblePublic,validateCatalog} from './public-release.mjs';
 import {validateOutcomes} from '../public/outcomes-model.mjs';
 import {validateLeisure} from '../public/leisure-model.mjs';
@@ -34,6 +34,7 @@ const ev=await read('wa-new-ev-title-models-2026-v0.1.json');errors.push(...vali
 const pos=await read('idn-pos-baskets-2025-v0.1.json');errors.push(...validatePos(pos));if(catalog.datasets.find(d=>d.id===pos.id)?.version!==pos.release)errors.push('POS catalog mismatch');
 const cinema=await read('fr-cinema-admissions-2023-25-v0.1.json');errors.push(...validateCinema(cinema));if(catalog.datasets.find(d=>d.id===cinema.id)?.version!==cinema.release)errors.push('cinema catalog mismatch');
 const nps=await read('us-nps-visits-2025-v0.1.json');errors.push(...validateNpsVisits(nps));if(catalog.datasets.find(d=>d.id===nps.id)?.version!==nps.release)errors.push('NPS catalog mismatch');
+const hobbySns=await read('jp-hobby-sns-2026-v0.1.json');errors.push(...validateHobbySns(hobbySns));if(catalog.datasets.find(d=>d.id===hobbySns.id)?.version!==hobbySns.release)errors.push('hobby SNS catalog mismatch');
 if(errors.length)throw Error(errors.join('\n'));
 const rawInputs=await Promise.all(sources.map(s=>readFile(new URL('../public/data/'+s.file,import.meta.url))));
 const observedRows=rawInputs.flatMap((buf,i)=>rowsFor(sources[i],JSON.parse(buf.toString('utf8'))));

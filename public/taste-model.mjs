@@ -69,9 +69,18 @@ export function searchNamedEvidence(rows,query='',status='all'){
 }
 
 // Exact title identity, not a match on publisher, franchise, genre or assumed motivation.
+const exactTitle=s=>s.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+export function matchingGameProfiles(profiles,row){
+ if(row?.source!=='game'||row.metric!=='プレイ率'||row.names?.length!==1||typeof row.names[0]!=='string'||!row.names[0].trim())return [];
+ return profiles.filter(p=>typeof p.anchor?.name==='string'&&exactTitle(p.anchor.name)===exactTitle(row.names[0]));
+}
+// Share one request between independent public views; no private-model access.
+let publicTastePromise;
+export function loadPublicTaste(){
+ return publicTastePromise??=(async()=>{const r=await fetch('data/public-taste-space-jp-v0.4.json');if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(validateTaste(d).length)throw Error('invalid public taste data');return d})();
+}
 export function sameTitleObservation(profile,gameplay){
- const norm=s=>s.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
- const title=gameplay.titles.find(t=>norm(t.name)===norm(profile.anchor.name));
+ const title=gameplay.titles.find(t=>exactTitle(t.name)===exactTitle(profile.anchor.name));
  if(!title)return null;
  const cohorts=gameplay.cohorts.map(c=>({id:c.id,label:c.label,n:c.n,rate:c.reported.find(r=>r.titleId===title.id)?.rate??null}));
  return {titleId:title.id,title:title.name,cohorts,sourceUrl:gameplay.source.url,observedMotivation:null};

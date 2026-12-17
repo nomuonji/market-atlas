@@ -1,9 +1,11 @@
 import {sources,rowsFor,searchRows,ageBands,ageMarketMatrix,relationKinds,relationAnchors,relationNeighbors,observedIndexPath,decodeObservedIndex} from './observed-search-model.mjs';
+import {loadPublicTaste,matchingGameProfiles} from './taste-model.mjs';
 const $=id=>document.getElementById(id),E=(tag,t,cls)=>{const el=document.createElement(tag);if(t!==undefined)el.textContent=t;if(cls)el.className=cls;return el};
 function appendAttribution(detail,r){if(!r.attribution)return;detail.append(E('p',r.attribution,'digital-note'));for(const [label,url] of [[r.licenseLabel??(r.source==='rail'?'OGL 3.0':'ODbL 1.0'),r.licenseUrl],['DbCL 1.0',r.contentsLicenseUrl],['独立集計JSON',r.datasetFile?'data/'+r.datasetFile:null]].filter(([,url])=>url)){const a=E('a',label);a.href=url;const line=E('p');line.append(a);detail.append(line)}}
-let rows,fail=[];
+let rows,fail=[];const tasteProjection=loadPublicTaste().catch(()=>null);
 try{const res=await fetch(observedIndexPath);if(!res.ok)throw Error('HTTP '+res.status);rows=decodeObservedIndex(await res.json());}catch{const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch('data/'+s.file);if(!r.ok)throw Error('HTTP '+r.status);return rowsFor(s,await r.json())}));rows=result.flatMap(r=>r.status==='fulfilled'?r.value:[]);fail=result.flatMap((r,i)=>r.status==='rejected'?[sources[i].label]:[]);}
 
+const profiles=(await tasteProjection)?.profiles??[];
 const q=$('observed-search-query'),market=$('observed-search-market'),host=$('observed-search-results');
 const ageLabel=E('label','年代（公表区分）'),age=E('select'),ageNote=E('p',undefined,'digital-note');
 age.id='observed-search-age';ageNote.id='observed-age-note';ageNote.setAttribute('aria-live','polite');
@@ -57,10 +59,28 @@ function render(){
    const jump=E('button','関係図で見る');jump.type='button';jump.dataset.relationSource=r.source;
    jump.addEventListener('click',()=>{relationSource.value=r.source;resetRelations(r.names[0]);relationAnchor.focus();});item.append(jump);
   }
+  for(const profile of matchingGameProfiles(profiles,r)){
+   const jump=E('button','同じ作品の選択仮説を見る');jump.type='button';jump.dataset.tasteProfile=profile.id;
+   jump.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:open-taste-profile',{detail:{id:profile.id}})));
+   item.append(jump,E('p','同一作品名の接続のみ。利用理由・共同選好の証明ではありません。','digital-note'));
+  }
   item.append(detail);host.append(item);
  }
 }
 function resetSearch(){page=0;render()}
+function renderHobbyMatrix(){
+ const host=$('hobby-sns-matrix'),note=$('hobby-sns-note');if(!host)return;
+ const groupRows=rows.filter(r=>r.source==='hobby-sns'&&r.names.length===2),services=['X','Instagram','TikTok','Facebook'];
+ if(!groupRows.length){note.textContent='データを取得できませんでした。';return}
+ const groups=[...new Set(groupRows.map(r=>r.names[0]))],table=E('table',undefined,'digital-matrix'),head=E('tr'),thead=E('thead'),body=E('tbody');
+ const first=E('th','最も熱中する趣味');first.scope='col';head.append(first);
+ function openAnchor(name){relationSource.value='hobby-sns';resetRelations(name);relationAnchor.focus();$('observed-relation-graph').scrollIntoView({block:'start'})}
+ for(const service of services){const th=E('th'),button=E('button',service);button.type='button';button.dataset.hobbyService=service;button.addEventListener('click',()=>openAnchor(service));th.append(button);head.append(th)}thead.append(head);table.append(thead);
+ for(const group of groups){const tr=E('tr'),th=E('th'),b=E('button',group);th.scope='row';b.type='button';b.dataset.hobbyGroup=group;b.addEventListener('click',()=>openAnchor(group));th.append(b);tr.append(th);
+  for(const service of services){const td=E('td'),r=groupRows.find(r=>r.names[0]===group&&r.names[1]===service);td.dataset.hobby=group;td.dataset.service=service;td.dataset.status=r?'observed':'unknown';if(r){const value=Number.parseFloat(r.value);td.append(E('strong',r.value));const meter=E('meter');meter.min=0;meter.max=100;meter.value=value;meter.style.width='100%';meter.setAttribute('aria-label',group+' '+service+' '+r.value);td.append(meter)}else td.append(E('span','不明','digital-note'));tr.append(td)}body.append(tr)}
+ table.append(body);host.replaceChildren(table);
+ note.textContent=groupRows.length+'条件率／'+(groups.length*services.length-groupRows.length)+'未取得セル。行・列のボタンで同じ観測を逆方向から探せますが、分母は常に趣味の回答者。全体7946人は各行の分母ではありません。';
+}
 $('nps-search-button')?.addEventListener('click',()=>{q.value='';market.value='outdoor-visits';age.value='all';resetSearch();renderAgeMatrix();q.focus();$('observed-search').scrollIntoView({block:'start'});});
 previous.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});
 q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);age.addEventListener('change',()=>{resetSearch();renderAgeMatrix()});
@@ -88,4 +108,4 @@ function renderRelations(){
  graph.append(hub,branches);relationHost.append(graph);
 }
 function resetRelations(anchor){const names=relationAnchors(rows,relationSource.value);relationAnchor.replaceChildren(...names.map(n=>option(n,n)));relationAnchor.disabled=!names.length;if(names.includes(anchor))relationAnchor.value=anchor;else if(relationSource.value==='pokemon'&&names.includes('Pokémon GO'))relationAnchor.value='Pokémon GO';renderRelations()}
-relationSource.addEventListener('change',()=>resetRelations());relationAnchor.addEventListener('change',renderRelations);resetRelations();render();renderAgeMatrix();
+relationSource.addEventListener('change',()=>resetRelations());relationAnchor.addEventListener('change',renderRelations);resetRelations();render();renderAgeMatrix();renderHobbyMatrix();
