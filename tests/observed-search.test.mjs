@@ -1,4 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {sources,rowsFor,searchRows,observationAgeBand,ageMarketMatrix,validateNpsVisits,relationNeighbors,encodeObservedIndex,decodeObservedIndex} from '../public/observed-search-model.mjs';
+import {matchingGameProfiles} from '../public/taste-model.mjs';
 const rows=(await Promise.all(sources.map(async s=>rowsFor(s,JSON.parse(await readFile(new URL('../public/data/'+s.file,import.meta.url),'utf8')))))).flat();
 test('index preserves distinct observed denominators and never joins independent studies',()=>{assert.equal(rows.filter(r=>r.source==='pokemon').length,16);assert.equal(rows.filter(r=>r.source==='retail').length,12);assert.equal(rows.filter(r=>r.source==='svod').length,20);assert.ok(searchRows(rows,'youtube').some(r=>r.source==='pokemon'));assert.ok(searchRows(rows,'youtube').some(r=>r.source==='media'));assert.ok(searchRows(rows,'YouTube Premium','video').every(r=>r.source==='svod'));assert.equal(searchRows(rows,'pokémon netflix').length,0);assert.equal(searchRows(rows,'not-a-real-product').length,0);assert.ok(rows.every(r=>r.base&&r.sourceUrl&&r.limitations));const retail=searchRows(rows,'GREEN REGENCY TEACUP','retail');assert.ok(retail.some(r=>r.extra.includes('932注文')));});
 
@@ -74,4 +75,19 @@ test('NPS preserves the two published rank bases and does not infer co-visits or
 test('NPS validation rejects duplicate ranks, altered totals and missing attribution',async()=>{
  const d=JSON.parse(await readFile(new URL('../public/data/us-nps-visits-2025-v0.1.json',import.meta.url),'utf8'));assert.deepEqual(validateNpsVisits(d),[]);
  for(const mutate of [x=>x.rows[1].allRank=1,x=>x.rows[0].visits++,x=>x.source.attribution='',x=>x.rows[1].name=x.rows[0].name,x=>x.rows[0].npRank=0]){const bad=structuredClone(d);mutate(bad);assert.ok(validateNpsVisits(bad).length);}
+});
+
+
+test('game observation bridge is exact-title only and preserves the original observation',async()=>{
+ const taste=JSON.parse(await readFile(new URL('../public/data/public-taste-space-jp-v0.4.json',import.meta.url),'utf8'));
+ const matches=rows.flatMap(r=>matchingGameProfiles(taste.profiles,r).map(p=>({r,p})));
+ assert.equal(matches.length,8);
+ assert.ok(matches.every(({r,p})=>r.source==='game'&&p.id==='island-design'&&r.names[0]==='あつまれ どうぶつの森'&&r.base&&r.sourceUrl));
+ const example=matches.find(({r})=>r.base.includes('女性20代 100人'));
+ assert.equal(example.r.value,'29.0%');
+ assert.deepEqual(matchingGameProfiles(taste.profiles,{...example.r,names:['ゼルダの伝説 ブレス オブ ザ ワイルド']}),[]);
+ assert.deepEqual(matchingGameProfiles(taste.profiles,{...example.r,source:'navigation'}),[]);
+ assert.deepEqual(matchingGameProfiles(taste.profiles,{...example.r,names:['あつまれ どうぶつの森','別作品']}),[]);
+ assert.deepEqual(matchingGameProfiles(taste.profiles,{...example.r,names:['どうぶつの森']}),[]);
+ assert.equal(matchingGameProfiles(taste.profiles,{...example.r,names:['あつまれ　どうぶつの森']})[0].id,'island-design');
 });
