@@ -1,0 +1,116 @@
+{
+  "id": "jp-human-motives-2024-26",
+  "release": "0.1.0",
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-18",
+  "attribution": "出典：NTTドコモ モバイル社会研究所ホームページ（独立整理）",
+  "licenseUrl": "https://www.moba-ken.jp/term/",
+  "limitations": "異なる調査・分母・設問を横断比較する。個人属性、共同選好、購買、因果、逆条件率は不明。定性的結果は割合や順位に変換しない。",
+  "sources": {
+    "motives": {
+      "url": "https://www.moba-ken.jp/project/lifestyle/20250929.html",
+      "period": "2025年1月",
+      "scope": "全国15〜79歳、各SNS利用者への複数回答",
+      "n": 6962,
+      "base": "調査全体6962人、各SNS利用者の人数は本文から未取得",
+      "locator": "本文2-1、図3の説明"
+    },
+    "friends": {
+      "url": "https://www.moba-ken.jp/project/lifestyle/20241209.html",
+      "period": "2024年2月",
+      "scope": "全国15〜59歳、SNS利用者3936人、Web割付",
+      "n": 3936,
+      "base": "X利用者3023人、Instagram利用者3038人。価値観別人数未取得",
+      "locator": "本文3・4、図3〜6の説明"
+    },
+    "entry": {
+      "url": "https://www.moba-ken.jp/project/lifestyle/20261019.html",
+      "period": "2026年2月",
+      "scope": "全国15〜59歳、趣味のある人7279人、最も熱中する趣味",
+      "n": 7279,
+      "base": "全体7279人、開始契機別人数未取得",
+      "locator": "本文1・4、図1・5の説明"
+    }
+  },
+  "relations": [
+    {
+      "id": "news-x",
+      "condition": "ニュース・社会の動向を知る",
+      "media": "X",
+      "source": "motives",
+      "finding": "他の3媒体より報道情報収集・世間の話題把握の回答割合が10ポイント以上高い。"
+    },
+    {
+      "id": "people-ig",
+      "condition": "人の動向を知る",
+      "media": "Instagram",
+      "source": "motives",
+      "finding": "有名人・知人それぞれの動向把握が約3割。"
+    },
+    {
+      "id": "people-fb",
+      "condition": "人の動向を知る",
+      "media": "Facebook",
+      "source": "motives",
+      "finding": "知人の動向把握が他の3媒体より高い。"
+    },
+    {
+      "id": "leisure-tt",
+      "condition": "気軽な余暇・暇つぶし",
+      "media": "TikTok",
+      "source": "motives",
+      "finding": "利用目的の中で暇つぶしが最多。"
+    },
+    {
+      "id": "leisure-x",
+      "condition": "気軽な余暇・暇つぶし",
+      "media": "X",
+      "source": "motives",
+      "finding": "暇つぶし用途も多いとの報告。個別率は未取得。"
+    },
+    {
+      "id": "leisure-ig",
+      "condition": "気軽な余暇・暇つぶし",
+      "media": "Instagram",
+      "source": "motives",
+      "finding": "暇つぶし用途も多いとの報告。個別率は未取得。"
+    },
+    {
+      "id": "friends-x",
+      "condition": "友人の多さを重視する",
+      "media": "X",
+      "source": "friends",
+      "finding": "利用頻度の全体差は小さい。一方、全性年代で高頻度発信の割合が高い。女性40〜59歳では非発信の傾向に例外。"
+    },
+    {
+      "id": "friends-ig",
+      "condition": "友人の多さを重視する",
+      "media": "Instagram",
+      "source": "friends",
+      "finding": "高頻度利用の全体差は約5ポイント。全性年代で高頻度発信の割合が高い。"
+    }
+  ],
+  "entry": [
+    {
+      "label": "インターネット",
+      "start": 33.2,
+      "solo": 67
+    },
+    {
+      "label": "テレビ・本",
+      "start": 17.5,
+      "solo": 61.8
+    },
+    {
+      "label": "友人",
+      "start": 13.2,
+      "solo": 33.7
+    },
+    {
+      "label": "親",
+      "start": 10.3,
+      "solo": null
+    }
+  ],
+  "soloOverall": 53.3
+}
