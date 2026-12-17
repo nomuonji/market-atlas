@@ -36,12 +36,12 @@ async function run(){try{
  const osq=v=>{$('observed-search-query').value=v;$('observed-search-query').dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))};
  const observationCards=()=>d.querySelectorAll('#observed-search-results article');
  assert(observationCards().length===40,'observed first page');
- assert($('observed-search-count').textContent.includes('599観測'),'all 599 observations loaded');
+ assert($('observed-search-count').textContent.includes('614観測'),'all 614 observations loaded');
  assert($('observed-search-prev').disabled&&!$('observed-search-next').disabled,'first page boundaries');
  let total=observationCards().length;
- for(let i=1;i<15;i++){$('observed-search-next').click();total+=observationCards().length;}
- assert(total===599&&observationCards().length===39&&$('observed-search-next').disabled,'all observations reachable across 15 pages');
- assert($('observed-search-count').textContent.includes('561–599'),'last range');
+ for(let i=1;i<16;i++){$('observed-search-next').click();total+=observationCards().length;}
+ assert(total===614&&observationCards().length===14&&$('observed-search-next').disabled,'all observations reachable across 16 pages');
+ assert($('observed-search-count').textContent.includes('601–614'),'last range');
  $('observed-search-prev').click();assert(observationCards().length===40,'previous page');
  osq('Americano Basic Latte');assert(observationCards().length===1&&$('observed-search-pagination').hidden&&frame.contentWindow.getComputedStyle($('observed-search-pagination')).display==='none','search resets page');
  const jump=d.querySelector('#observed-search-results button[data-relation-source="pos"]');
@@ -69,7 +69,7 @@ async function run(){try{
  osq('あつまれ どうぶつの森');assert(observationCards().length===1&&observationCards()[0].textContent.includes('29.0%')&&observationCards()[0].textContent.includes('女性20代 100人'),'source-specific game denominator');
  osq('');change('observed-search-age','70');assert(observationCards().length===7,'70s only media observed');assert(ageMatrix.querySelectorAll('td[data-status="outside-scope"]').length===2&&ageMatrix.querySelectorAll('meter').length===7,'70s game out of scope');
  change('observed-search-market','game');assert(observationCards().length===0&&$('observed-age-note').textContent.includes('70代のゲームは対象外'),'outside game age scope');
- change('observed-search-market','all');change('observed-search-age','all');assert(observationCards().length===40&&$('observed-search-count').textContent.includes('599観測'),'no filter restores all observations');assert(ageMatrix.querySelectorAll('tbody tr').length===6&&ageMatrix.querySelectorAll('meter').length===75,'full matrix restores all 75 observations');
+ change('observed-search-market','all');change('observed-search-age','all');assert(observationCards().length===40&&$('observed-search-count').textContent.includes('614観測'),'no filter restores all observations');assert(ageMatrix.querySelectorAll('tbody tr').length===6&&ageMatrix.querySelectorAll('meter').length===75,'full matrix restores all 75 observations');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'age filter mobile containment');
  // Exact-title round trip: existing public hypotheses and observations only.
  change('taste-market','games');search('');d.querySelector('[data-model="island-design"]').click();
@@ -85,6 +85,12 @@ async function run(){try{
  osq('ゼルダ');assert(!d.querySelector('#observed-search-results button[data-taste-profile="exploration"]'),'different Zelda titles not linked');
  change('observed-search-market','all');osq('Yellowstone');assert(!d.querySelector('#observed-search-results button[data-taste-profile]'),'unrelated observations have no model links');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'title bridge mobile containment');
+ const hm=$('hobby-sns-matrix');assert(hm.querySelectorAll('meter').length===12&&hm.querySelectorAll('td[data-status="unknown"]').length===24,'12 measured cells and 24 unknown cells');
+ const music='音楽・コンサート・ライブ鑑賞';
+ assert(hm.querySelector('td[data-hobby="'+music+'"][data-service="X"]').textContent.includes('83.0%'),'actual music X rate');
+ hm.querySelector('button[data-hobby-group="'+music+'"]').click();assert($('observed-relation-source').value==='hobby-sns'&&$('observed-relation-anchor').value===music&&$('observed-relation-graph').textContent.includes('83.0%'),'hobby to named SNS');
+ hm.querySelector('button[data-hobby-service="Instagram"]').click();assert($('observed-relation-anchor').value==='Instagram'&&$('observed-relation-graph').textContent.includes('82.6%')&&$('observed-relation-graph').textContent.includes('←')&&$('observed-relation-graph').textContent.includes('人数不明'),'reverse exploration keeps original denominator');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'hobby matrix mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
