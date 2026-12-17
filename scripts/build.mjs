@@ -1,3 +1,4 @@
+import {validateBridges} from '../public/cultural-bridges-model.mjs';
 import {validateMotives} from '../public/human-motives-model.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {sources,rowsFor,encodeObservedIndex,decodeObservedIndex,observedIndexPath,validateNpsVisits,validateHobbySns} from '../public/observed-search-model.mjs';
@@ -37,6 +38,7 @@ const pos=await read('idn-pos-baskets-2025-v0.1.json');errors.push(...validatePo
 const cinema=await read('fr-cinema-admissions-2023-25-v0.1.json');errors.push(...validateCinema(cinema));if(catalog.datasets.find(d=>d.id===cinema.id)?.version!==cinema.release)errors.push('cinema catalog mismatch');
 const nps=await read('us-nps-visits-2025-v0.1.json');errors.push(...validateNpsVisits(nps));if(catalog.datasets.find(d=>d.id===nps.id)?.version!==nps.release)errors.push('NPS catalog mismatch');
 const hobbySns=await read('jp-hobby-sns-2026-v0.1.json');errors.push(...validateHobbySns(hobbySns));if(catalog.datasets.find(d=>d.id===hobbySns.id)?.version!==hobbySns.release)errors.push('hobby SNS catalog mismatch');
+const bridges=await read('jp-public-cultural-bridges-v0.1.json');errors.push(...validateBridges(bridges));if(catalog.datasets.find(d=>d.id===bridges.id)?.version!==bridges.release)errors.push('cultural bridges catalog mismatch');
 const motives=await read('jp-human-motives-2024-26-v0.1.json');errors.push(...validateMotives(motives));if(catalog.datasets.find(d=>d.id===motives.id)?.version!==motives.release)errors.push('human motives catalog mismatch');
 const human=await read('jp-human-context-2026-v0.1.json');errors.push(...validateHumanContext(human));if(catalog.datasets.find(d=>d.id===human.id)?.version!==human.release)errors.push('human context catalog mismatch');if(!errors.length)groupOptions(human,hobbySns);
 if(errors.length)throw Error(errors.join('\n'));

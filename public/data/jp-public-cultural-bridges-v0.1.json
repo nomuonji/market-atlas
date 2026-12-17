@@ -1,0 +1,74 @@
+{
+  "id": "jp-public-cultural-bridges",
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "checkedAt": "2026-12-18",
+  "scope": "日本の文化庁公式発表3件から選んだ歴史的文化連携。標本調査ではない。",
+  "attribution": "文化庁ホームページをもとにMarket Atlasが独立整理",
+  "terms": "https://www.mext.go.jp/b_menu/1351168.htm",
+  "limitations": "組織の企画・実施報告のみ。個人の嗜好、鑑賞者数、共同消費、来場・購買・因果・現在の提供状況は不明。",
+  "sources": {
+    "maestro": {
+      "url": "https://www.bunka.go.jp/seisaku/geijutsubunka/maestro_tieup.html",
+      "period": "2015年公開予定時の企画",
+      "locator": "本文：タイアップ合意、原作受賞、対談動画公開"
+    },
+    "forest": {
+      "url": "https://www.bunka.go.jp/seisaku/geijutsubunka/hitsujitohaganenomori_tieup.html",
+      "period": "2018年6月の企画",
+      "locator": "本文：東宝との合意、6月6日の試写会・演奏・対談"
+    },
+    "design": {
+      "url": "https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/92632601.html",
+      "period": "2020年11月5日発表",
+      "locator": "本文：博物館との連携、音声ガイド企画"
+    }
+  },
+  "relations": [
+    {
+      "id": "maestro-manga",
+      "purpose": "作品の背景を知る",
+      "from": "映画『マエストロ！』",
+      "to": "文化庁メディア芸術祭",
+      "kind": "documented",
+      "source": "maestro",
+      "note": "原作漫画が第12回マンガ部門優秀賞を受賞。"
+    },
+    {
+      "id": "maestro-music",
+      "purpose": "映画から音楽へ",
+      "from": "映画『マエストロ！』",
+      "to": "文部科学省動画チャンネル（YouTube）",
+      "kind": "reported",
+      "source": "maestro",
+      "note": "クラシック音楽を題材とする対談動画の公開を文化庁が報告。"
+    },
+    {
+      "id": "forest-performance",
+      "purpose": "映画から音楽へ",
+      "from": "映画『羊と鋼の森』",
+      "to": "楽器の日",
+      "kind": "reported",
+      "source": "forest",
+      "note": "6月6日の試写会でピアノ演奏を実施したとの公式報告。"
+    },
+    {
+      "id": "forest-talk",
+      "purpose": "作品から専門知へ",
+      "from": "映画『羊と鋼の森』",
+      "to": "日本ピアノ調律師協会",
+      "kind": "reported",
+      "source": "forest",
+      "note": "試写会の対談に同協会会長が参加したとの公式報告。"
+    },
+    {
+      "id": "design-museum",
+      "purpose": "作品から科学へ",
+      "from": "TVアニメ『天地創造デザイン部』",
+      "to": "国立科学博物館",
+      "kind": "announced",
+      "source": "design",
+      "note": "進化や生物の展示に触れる音声ガイド連携を発表。実施・利用実績はこの資料では確定しない。"
+    }
+  ]
+}
