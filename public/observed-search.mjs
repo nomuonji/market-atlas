@@ -61,6 +61,7 @@ function render(){
  }
 }
 function resetSearch(){page=0;render()}
+$('nps-search-button')?.addEventListener('click',()=>{q.value='';market.value='outdoor-visits';age.value='all';resetSearch();renderAgeMatrix();q.focus();$('observed-search').scrollIntoView({block:'start'});});
 previous.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});
 q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);age.addEventListener('change',()=>{resetSearch();renderAgeMatrix()});
 

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "us-nps-visits-2025",
+  "evidence": "observed_mobility_estimate",
+  "region": "US",
+  "year": 2025,
+  "source": {
+    "url": "https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm",
+    "published": "2026-03-13",
+    "updated": "2026-03-20",
+    "attribution": "U.S. National Park Service — 2025 visitation statistics; independently structured by Market Atlas. No claim to original U.S. Government works.",
+    "licenseUrl": "https://home.nps.gov/aboutus/disclaimer.htm",
+    "licenseLabel": "U.S. Government works / Public Domain",
+    "definitionsUrl": "https://home.nps.gov/subjects/socialscience/nps-visitor-use-statistics-definitions.htm"
+  },
+  "coverage": {
+    "reportingUnits": 406,
+    "totalVisits": 323014305,
+    "listedUnits": 19,
+    "listedVisits": 131134664
+  },
+  "rows": [
+    {
+      "name": "Blue Ridge PKWY",
+      "visits": 16533753,
+      "allRank": 1,
+      "npRank": null
+    },
+    {
+      "name": "Golden Gate NRA",
+      "visits": 15748676,
+      "allRank": 2,
+      "npRank": null
+    },
+    {
+      "name": "Great Smoky Mountains NP",
+      "visits": 11527939,
+      "allRank": 3,
+      "npRank": 1
+    },
+    {
+      "name": "Natchez Trace PKWY",
+      "visits": 7994783,
+      "allRank": 4,
+      "npRank": null
+    },
+    {
+      "name": "Lincoln MEM",
+      "visits": 7743295,
+      "allRank": 5,
+      "npRank": null
+    },
+    {
+      "name": "Gateway NRA",
+      "visits": 7696939,
+      "allRank": 6,
+      "npRank": null
+    },
+    {
+      "name": "Gulf Islands NS",
+      "visits": 7576923,
+      "allRank": 7,
+      "npRank": null
+    },
+    {
+      "name": "George Washington MEM PKWY",
+      "visits": 6732932,
+      "allRank": 8,
+      "npRank": null
+    },
+    {
+      "name": "Appalachian NST",
+      "visits": 6215118,
+      "allRank": 9,
+      "npRank": null
+    },
+    {
+      "name": "Lake Mead NRA",
+      "visits": 6135586,
+      "allRank": 10,
+      "npRank": null
+    },
+    {
+      "name": "Zion NP",
+      "visits": 4984525,
+      "allRank": null,
+      "npRank": 2
+    },
+    {
+      "name": "Yellowstone NP",
+      "visits": 4762988,
+      "allRank": null,
+      "npRank": 3
+    },
+    {
+      "name": "Grand Canyon NP",
+      "visits": 4430653,
+      "allRank": null,
+      "npRank": 4
+    },
+    {
+      "name": "Yosemite NP",
+      "visits": 4278413,
+      "allRank": null,
+      "npRank": 5
+    },
+    {
+      "name": "Rocky Mountain NP",
+      "visits": 4171431,
+      "allRank": null,
+      "npRank": 6
+    },
+    {
+      "name": "Acadia NP",
+      "visits": 4079318,
+      "allRank": null,
+      "npRank": 7
+    },
+    {
+      "name": "Grand Teton NP",
+      "visits": 3800648,
+      "allRank": null,
+      "npRank": 8
+    },
+    {
+      "name": "Olympic NP",
+      "visits": 3584187,
+      "allRank": null,
+      "npRank": 9
+    },
+    {
+      "name": "Glacier NP",
+      "visits": 3136557,
+      "allRank": null,
+      "npRank": 10
+    }
+  ],
+  "limitations": "2025暦年のNPS公式発表に掲載された全管理単位上位10件とNational Park指定上位10件を統合した19報告単位。来訪回数は延べrecreation visits（推計を含む）で実人数、購買、共同訪問、年代別利用率ではない。順位は各原典表内のみ、非掲載は不明。全406報告単位の個別値は未取得。NPSの推奨・提携を示さない。"
+}
