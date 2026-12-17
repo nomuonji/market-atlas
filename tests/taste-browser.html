@@ -97,6 +97,13 @@ async function run(){try{
  change('human-direction','market');change('human-choice','media:YouTube');assert(human.querySelectorAll('article').length===3&&human.textContent.includes('53.0%')&&human.textContent.includes('72.0%')&&human.textContent.includes('15.0%')&&human.textContent.includes('閲覧者（人数未取得）'),'media exploration keeps information and posting separate');
  change('human-choice','media:X');assert(human.querySelectorAll('article').length===4&&human.textContent.includes('77.3%')&&human.querySelectorAll('td[data-status="unknown"]').length>0,'reverse exploration retains unknown');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'human context mobile containment');
+ for(let i=0;i<30&&!$('motives-results')?.querySelector('article');i++)await delay(100);
+ const mr=$('motives-results');assert(mr.querySelectorAll('article').length===1&&mr.textContent.includes('X'),'motive initial selection');
+ change('motives-choice','友人の多さを重視する');assert(mr.querySelectorAll('article').length===2&&mr.textContent.includes('3023人')&&mr.textContent.includes('発信')&&mr.textContent.includes('例外'),'value to media preserves counterexample and denominator');
+ change('motives-direction','media');change('motives-choice','TikTok');assert(mr.querySelectorAll('article').length===1&&mr.textContent.includes('暇つぶし')&&!mr.textContent.includes('友人の多さ'),'reverse media only returns source-supported relations');
+ change('motives-choice','Instagram');assert(mr.querySelectorAll('article').length===3&&mr.textContent.includes('6962人')&&mr.textContent.includes('3038人'),'independent surveys retain their source bases');
+ assert($('motives-entry').querySelectorAll('tr').length===4&&$('motives-entry').textContent.includes('67.0%')&&$('motives-entry').textContent.includes('33.7%')&&$('motives-entry').textContent.includes('不明'),'entry context preserves missing cell');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'motive explorer mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
