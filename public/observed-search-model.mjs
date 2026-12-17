@@ -44,7 +44,24 @@ export function rowsFor(s,d){
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const cinemaNormalize=s=>normalize(s).normalize('NFKD').replace(/\p{Diacritic}/gu,'');
-export function searchRows(rows,q='',market='all'){const tokens=normalize(q).split(' ').filter(Boolean);return rows.filter(r=>{if(market!=='all'&&r.market!==market)return false;if(r.source==='cinema'){const hay=cinemaNormalize(r.names.join(' ')+' '+r.observationYear);return tokens.every(t=>hay.includes(cinemaNormalize(t)));}return tokens.every(t=>normalize(r.names.join(' ')+(['reading','ev'].includes(r.source)?' '+r.metric:'')).includes(t));})}
+// Published adult age labels only. These independent studies have different populations.
+// This is an observation filter, not an individual persona or a cross-study join.
+export const ageBands=Object.freeze(['20','30','40','50','60','70']);
+export function observationAgeBand(row){
+ const pattern=row.source==='media'?/^(20|30|40|50|60|70)代 /:row.source==='game'?/^(?:男性|女性)(20|30|40|50|60)代 /:null;
+ return pattern?.exec(row.base)?.[1]??null;
+}
+export function searchRows(rows,q='',market='all',age='all'){const tokens=normalize(q).split(' ').filter(Boolean);return rows.filter(r=>{if(market!=='all'&&r.market!==market)return false;if(age!=='all'&&(!ageBands.includes(age)||observationAgeBand(r)!==age))return false;if(r.source==='cinema'){const hay=cinemaNormalize(r.names.join(' ')+' '+r.observationYear);return tokens.every(t=>hay.includes(cinemaNormalize(t)));}return tokens.every(t=>normalize(r.names.join(' ')+(['reading','ev'].includes(r.source)?' '+r.metric:'')).includes(t));})}
+
+// The age label is a presentation key only, never a join of respondents.
+// Keep each source/sex cohort's original observations, including its denominator.
+export function ageMarketMatrix(rows,age='all'){
+ const columns=[{id:'media',source:'media'},{id:'game-men',source:'game',sex:'男性'},{id:'game-women',source:'game',sex:'女性'}];
+ return ageBands.filter(b=>age==='all'||age===b).map(b=>({age:b,cells:columns.map(c=>{
+  const observations=rows.filter(r=>r.source===c.source&&observationAgeBand(r)===b&&(!c.sex||r.base.startsWith(c.sex+b+'代 ')));
+  return {id:c.id,status:observations.length?'observed':c.source==='game'&&b==='70'?'outside-scope':'unknown',observations};
+ })}));
+}
 
 // Each edge is a single reported pair from one source. No cross-study join,
 // inferred reverse rate, similarity metric, or clique expansion.

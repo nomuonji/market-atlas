@@ -52,6 +52,24 @@ async function run(){try{
  osq('not-a-real-product');assert(observationCards().length===0&&$('observed-search-count').textContent.includes('未掲載はゼロではありません'),'missing is unknown');
  osq('');$('observed-search-next').click();change('observed-search-market','developer');assert($('observed-search-count').textContent.includes('1–40')&&$('observed-search-prev').disabled,'market change resets page');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'observed search mobile containment');
+
+ // Adult age context spans sources, never combines their populations.
+ change('observed-search-market','all');osq('');
+ change('observed-search-age','20');
+ assert(observationCards().length===13,'20s has seven media and six game observations');
+ assert($('observed-age-note').textContent.includes('別年・別標本'),'independent survey caveat');
+ const ageMatrix=$('observed-age-matrix-content');
+ assert(ageMatrix.querySelectorAll('tbody tr').length===1,'age matrix follows age selection');
+ assert(ageMatrix.querySelectorAll('td[data-cohort="media"] meter').length===7,'media cohort preserves seven observations');
+ assert(ageMatrix.querySelector('td[data-cohort="media"]').textContent.includes('20代 218人')&&ageMatrix.querySelector('td[data-cohort="media"]').textContent.includes('97.2%'),'media original denominator and value');
+ assert(ageMatrix.querySelector('td[data-cohort="game-women"]').textContent.includes('女性20代 100人')&&ageMatrix.querySelector('td[data-cohort="game-women"]').textContent.includes('29.0%'),'game separate cohort denominator and value');
+ assert($('observed-age-matrix-note').textContent.includes('0%ではありません'),'unreported is not zero');
+ osq('YouTube');assert(observationCards().length===1&&observationCards()[0].textContent.includes('97.2%')&&observationCards()[0].textContent.includes('218人'),'source-specific media denominator');
+ osq('あつまれ どうぶつの森');assert(observationCards().length===1&&observationCards()[0].textContent.includes('29.0%')&&observationCards()[0].textContent.includes('女性20代 100人'),'source-specific game denominator');
+ osq('');change('observed-search-age','70');assert(observationCards().length===7,'70s only media observed');assert(ageMatrix.querySelectorAll('td[data-status="outside-scope"]').length===2&&ageMatrix.querySelectorAll('meter').length===7,'70s game out of scope');
+ change('observed-search-market','game');assert(observationCards().length===0&&$('observed-age-note').textContent.includes('70代のゲームは対象外'),'outside game age scope');
+ change('observed-search-market','all');change('observed-search-age','all');assert(observationCards().length===40&&$('observed-search-count').textContent.includes('580観測'),'no filter restores all observations');assert(ageMatrix.querySelectorAll('tbody tr').length===6&&ageMatrix.querySelectorAll('meter').length===75,'full matrix restores all 75 observations');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'age filter mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
