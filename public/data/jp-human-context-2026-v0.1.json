@@ -1,0 +1,255 @@
+{
+  "id": "jp-human-context-2026",
+  "release": "0.1.0",
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-18",
+  "attribution": "出典：NTTドコモ モバイル社会研究所ホームページ（独立整理）",
+  "licenseUrl": "https://www.moba-ken.jp/term/",
+  "limitations": "別の分析対象・設問の周辺率。共同選好・購入・フォロー・人口類型・因果・個人予測ではない。趣味別人数未取得。本文記載の整数率のみ、非掲載は不明。",
+  "sources": {
+    "ict": {
+      "url": "https://www.moba-ken.jp/project/service/20260727.html",
+      "published": "2026-07-27",
+      "period": "2026年2月",
+      "n": 7775,
+      "scope": "全国15〜59歳のスマートフォン利用者（Web割付、元調査7946人）",
+      "locator": "本文・図1/表2/表3の説明"
+    },
+    "info": {
+      "url": "https://www.moba-ken.jp/project/lifestyle/20260629.html",
+      "published": "2026-06-29",
+      "period": "2026年2月",
+      "n": 7279,
+      "scope": "全国15〜59歳、趣味のある人（Web割付、元調査7946人）",
+      "locator": "本文・図1の説明"
+    },
+    "role": {
+      "url": "https://www.moba-ken.jp/project/service/20260212.html",
+      "published": "2026-02-12",
+      "period": "2025年11月",
+      "n": 1267,
+      "scope": "全国15〜79歳（別調査、Web割付）",
+      "locator": "本文・図1の説明"
+    }
+  },
+  "metrics": [
+    "動画配信・共有",
+    "ネットショッピング",
+    "SNS",
+    "ゲーム",
+    "電子書籍・電子コミック",
+    "ヘルスケア・フィットネス"
+  ],
+  "counts": [
+    {
+      "id": "all",
+      "label": "全スマートフォン利用者",
+      "rates": [
+        87,
+        86,
+        78,
+        58,
+        44,
+        32
+      ]
+    },
+    {
+      "id": "none",
+      "label": "趣味なし",
+      "rates": [
+        71,
+        72,
+        60,
+        34,
+        24,
+        17
+      ]
+    },
+    {
+      "id": "many",
+      "label": "趣味6個以上",
+      "rates": [
+        93,
+        91,
+        86,
+        73,
+        59,
+        44
+      ]
+    }
+  ],
+  "hobbies": [
+    {
+      "id": "music",
+      "label": "音楽・コンサート・ライブ鑑賞",
+      "rates": [
+        95,
+        92,
+        91,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "fashion",
+      "label": "ファッション・美容・コスメ",
+      "rates": [
+        93,
+        92,
+        89,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "ショッピング",
+      "rates": [
+        null,
+        92,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "instrument",
+      "label": "楽器演奏・コーラス・カラオケ",
+      "rates": [
+        null,
+        null,
+        87,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "cooking",
+      "label": "料理・菓子作り",
+      "rates": [
+        null,
+        null,
+        85,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "game",
+      "label": "ゲーム",
+      "rates": [
+        null,
+        null,
+        null,
+        91,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "manga",
+      "label": "マンガを読む",
+      "rates": [
+        null,
+        null,
+        null,
+        null,
+        80,
+        null
+      ]
+    },
+    {
+      "id": "sport",
+      "label": "スポーツ・運動",
+      "rates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        52
+      ]
+    }
+  ],
+  "information": [
+    [
+      "YouTube",
+      53
+    ],
+    [
+      "X",
+      35
+    ],
+    [
+      "Instagram",
+      30
+    ],
+    [
+      "一般Web・レビュー・ブログ",
+      27
+    ],
+    [
+      "公式サイト・専門メディア",
+      19
+    ],
+    [
+      "TikTok",
+      16
+    ],
+    [
+      "書籍・雑誌",
+      10
+    ],
+    [
+      "友人・知人・チーム・サークル",
+      10
+    ],
+    [
+      "特に該当なし",
+      18
+    ]
+  ],
+  "roles": [
+    {
+      "name": "LINE",
+      "view": 85,
+      "post": 91,
+      "connection": "身近な人との連絡が中心"
+    },
+    {
+      "name": "YouTube",
+      "view": 72,
+      "post": 15,
+      "connection": "公開コンテンツの視聴中心"
+    },
+    {
+      "name": "TikTok",
+      "view": null,
+      "post": 26,
+      "connection": "公開コンテンツの視聴中心"
+    },
+    {
+      "name": "X",
+      "view": null,
+      "post": null,
+      "connection": "公開情報・発信者への接点"
+    },
+    {
+      "name": "Instagram",
+      "view": null,
+      "post": null,
+      "connection": "身近な相手と公開情報の双方"
+    },
+    {
+      "name": "Facebook",
+      "view": null,
+      "post": null,
+      "connection": "身近な人との連絡が中心"
+    }
+  ]
+}
