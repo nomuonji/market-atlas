@@ -71,6 +71,20 @@ async function run(){try{
  change('observed-search-market','game');assert(observationCards().length===0&&$('observed-age-note').textContent.includes('70代のゲームは対象外'),'outside game age scope');
  change('observed-search-market','all');change('observed-search-age','all');assert(observationCards().length===40&&$('observed-search-count').textContent.includes('599観測'),'no filter restores all observations');assert(ageMatrix.querySelectorAll('tbody tr').length===6&&ageMatrix.querySelectorAll('meter').length===75,'full matrix restores all 75 observations');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'age filter mobile containment');
+ // Exact-title round trip: existing public hypotheses and observations only.
+ change('taste-market','games');search('');d.querySelector('[data-model="island-design"]').click();
+ const toObservations=d.querySelector('#taste-detail button[data-observed-title]');
+ assert(toObservations&&toObservations.dataset.observedTitle==='あつまれ どうぶつの森','exact title forward link');
+ change('observed-search-age','70');change('observed-search-market','media');
+ toObservations.click();
+ assert($('observed-search-age').value==='all'&&$('observed-search-market').value==='game'&&observationCards().length===8,'forward clears unrelated filters and reveals all eight source observations');
+ assert(d.querySelectorAll('#observed-search-results button[data-taste-profile="island-design"]').length===8,'eight reverse links');
+ change('taste-market','desk');search('HHKB');
+ d.querySelector('#observed-search-results button[data-taste-profile="island-design"]').click();
+ assert($('taste-market').value==='all'&&$('taste-query').value===''&&$('taste-detail').textContent.includes('あつまれ どうぶつの森'),'reverse clears unrelated model filters and selects exact hypothesis');
+ osq('ゼルダ');assert(!d.querySelector('#observed-search-results button[data-taste-profile="exploration"]'),'different Zelda titles not linked');
+ change('observed-search-market','all');osq('Yellowstone');assert(!d.querySelector('#observed-search-results button[data-taste-profile]'),'unrelated observations have no model links');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'title bridge mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
