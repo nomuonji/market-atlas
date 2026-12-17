@@ -30,6 +30,28 @@ async function run(){try{
  change('taste-market','games');search('');d.querySelector('[data-model="island-design"]').click();assert(d.querySelector('[data-same-title="ac"]'),'exact game evidence linked');assert(d.querySelectorAll('[data-same-title="ac"] .same-title-row').length===12,'all 12 group rows');assert(d.querySelector('[data-same-title="ac"] [data-cohort="f15"]').textContent.includes('45%'),'source rate');assert(d.querySelector('[data-same-title="ac"] [data-cohort="m15"]').textContent.includes('未掲載'),'missing remains unknown');assert(d.querySelector('[data-same-title="ac"]').textContent.includes('プレイ理由'),'motives not inferred');d.querySelector('[data-same-title="ac"] button').click();assert($('game-play-title').value==='ac','cross-section selection');d.querySelector('[data-model="exploration"]').click();assert(!d.querySelector('[data-same-title]'),'different Zelda title not joined');assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'bridge mobile containment');
  for(let i=0;i<30&&!d.querySelector('#game-spending-bars button');i++)await delay(100);assert(d.querySelectorAll('#game-spending-bars button').length===6,'six payment types');assert(d.querySelectorAll('#game-format-bars button').length===5,'five purchase formats');d.querySelector('[data-spending-key="software"]').click();assert($('game-spending-detail').textContent.includes('52%')&&$('game-spending-detail').textContent.includes('567人')&&$('game-spending-detail').textContent.includes('複数回答'),'payer denominator');assert($('game-format-balance').textContent.includes('40%')&&$('game-format-balance').textContent.includes('41%'),'2026 format balance');d.querySelector('[data-spending-key="format-4"]').click();assert($('game-spending-detail').textContent.includes('1200人')&&$('game-spending-detail').textContent.includes('単一回答'),'format denominator');change('game-format-year','2023');assert($('game-format-balance').textContent.includes('28%')&&$('game-format-balance').textContent.includes('48%'),'historical format switch');assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'spending mobile containment');
  change('taste-market','games');search('スイカゲーム');assert(count()===1,'new game profile');assert(d.querySelector('[data-path="suika-switch"]').textContent.includes('1,000,000DL超'),'download units not shipments');assert(d.querySelectorAll('[data-path="suika-switch"] .hobby-path-edge').length===5,'named reported paths');eq('HIKAKIN');change('evidence-status','all');assert(d.querySelectorAll('.evidence-result').length===1,'creator lookup');assert(d.querySelector('.evidence-result').textContent.includes('スイカゲーム'),'creator relation exact title');d.querySelector('[data-open-model="suika-puzzle"]').click();assert($('taste-detail').textContent.includes('スイカゲーム'),'creator relation jump');assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'suika mobile containment');
+
+ // Regression: all matching observations are reachable, not only the first 40.
+ for(let i=0;i<30&&!$('observed-search-next');i++)await delay(100);
+ const osq=v=>{$('observed-search-query').value=v;$('observed-search-query').dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))};
+ const observationCards=()=>d.querySelectorAll('#observed-search-results article');
+ assert(observationCards().length===40,'observed first page');
+ assert($('observed-search-count').textContent.includes('580観測'),'all 580 observations loaded');
+ assert($('observed-search-prev').disabled&&!$('observed-search-next').disabled,'first page boundaries');
+ let total=observationCards().length;
+ for(let i=1;i<15;i++){$('observed-search-next').click();total+=observationCards().length;}
+ assert(total===580&&observationCards().length===20&&$('observed-search-next').disabled,'all observations reachable across 15 pages');
+ assert($('observed-search-count').textContent.includes('561–580'),'last range');
+ $('observed-search-prev').click();assert(observationCards().length===40,'previous page');
+ osq('Americano Basic Latte');assert(observationCards().length===1&&$('observed-search-pagination').hidden&&frame.contentWindow.getComputedStyle($('observed-search-pagination')).display==='none','search resets page');
+ const jump=d.querySelector('#observed-search-results button[data-relation-source="pos"]');
+ assert(jump,'reported pair can open graph');jump.click();
+ assert($('observed-relation-source').value==='pos'&&$('observed-relation-anchor').value==='Americano','exact source and anchor selected');
+ assert($('observed-relation-graph').textContent.includes('Basic Latte')&&$('observed-relation-graph').textContent.includes('36件')&&$('observed-relation-graph').textContent.includes('52087'),'pair and original denominator retained');
+ osq('Tesla Model Y BEV');assert(observationCards().length===1&&!d.querySelector('#observed-search-results button[data-relation-source]'),'no graph for marginal');
+ osq('not-a-real-product');assert(observationCards().length===0&&$('observed-search-count').textContent.includes('未掲載はゼロではありません'),'missing is unknown');
+ osq('');$('observed-search-next').click();change('observed-search-market','developer');assert($('observed-search-count').textContent.includes('1–40')&&$('observed-search-prev').disabled,'market change resets page');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'observed search mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
