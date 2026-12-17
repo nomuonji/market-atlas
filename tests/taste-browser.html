@@ -43,7 +43,7 @@ async function run(){try{
  assert(total===580&&observationCards().length===20&&$('observed-search-next').disabled,'all observations reachable across 15 pages');
  assert($('observed-search-count').textContent.includes('561–580'),'last range');
  $('observed-search-prev').click();assert(observationCards().length===40,'previous page');
- osq('Americano Basic Latte');assert(observationCards().length===1&&$('observed-search-pagination').hidden,'search resets page');
+ osq('Americano Basic Latte');assert(observationCards().length===1&&$('observed-search-pagination').hidden&&frame.contentWindow.getComputedStyle($('observed-search-pagination')).display==='none','search resets page');
  const jump=d.querySelector('#observed-search-results button[data-relation-source="pos"]');
  assert(jump,'reported pair can open graph');jump.click();
  assert($('observed-relation-source').value==='pos'&&$('observed-relation-anchor').value==='Americano','exact source and anchor selected');
