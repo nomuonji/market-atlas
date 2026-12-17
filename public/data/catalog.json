@@ -283,6 +283,16 @@
       "evidence": "official_survey_summary",
       "limitations": "異なる調査・分母・設問を横断比較する。個人属性、共同選好、購買、因果、逆条件率は不明。定性的結果は割合や順位に変換しない。",
       "usage": "目的・価値観と実名SNS、趣味の入口と単独実施を別々の分母で比較する。個人推定や成約予測には使わない。"
+    },
+    {
+      "id": "jp-public-cultural-bridges",
+      "version": "0.1.0",
+      "title": "作品・文化機関の連携事例",
+      "path": "jp-public-cultural-bridges-v0.1.json",
+      "page": "../#cultural-bridges",
+      "evidence": "documented_public_program",
+      "limitations": "組織の企画・実施報告のみ。個人の嗜好、鑑賞者数、共同消費、来場・購買・因果・現在の提供状況は不明。",
+      "usage": "関心の入口と実名の文化的関係を探索。実施報告と企画発表を分離。"
     }
   ]
 }

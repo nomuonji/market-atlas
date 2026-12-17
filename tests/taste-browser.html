@@ -104,6 +104,12 @@ async function run(){try{
  change('motives-choice','Instagram');assert(mr.querySelectorAll('article').length===3&&mr.textContent.includes('6962人')&&mr.textContent.includes('3038人'),'independent surveys retain their source bases');
  assert($('motives-entry').querySelectorAll('tr').length===4&&$('motives-entry').textContent.includes('67.0%')&&$('motives-entry').textContent.includes('33.7%')&&$('motives-entry').textContent.includes('不明'),'entry context preserves missing cell');
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'motive explorer mobile containment');
+ for(let i=0;i<30&&!$('bridges-results')?.querySelector('article');i++)await delay(100);
+ const br=$('bridges-results');assert(br.querySelectorAll('article').length===1&&br.textContent.includes('マエストロ'),'bridge initial');
+ change('bridges-choice','映画から音楽へ');assert(br.querySelectorAll('article').length===2&&br.textContent.includes('実施報告'),'purpose to works');
+ change('bridges-direction','name');change('bridges-choice','国立科学博物館');assert(br.querySelectorAll('article').length===1&&br.textContent.includes('企画発表')&&br.textContent.includes('未確認'),'reverse keeps announced status');
+ change('bridges-evidence','reported');assert(br.querySelectorAll('article').length===0&&br.textContent.includes('未確認'),'announcement excluded from implementation');
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'bridge mobile containment');
  output.textContent='TASTE_BROWSER_PASS';
 }catch(e){output.textContent='TASTE_BROWSER_FAIL: '+e.message;}}
 run();
