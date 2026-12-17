@@ -40,7 +40,8 @@ export function marketPanels(d,sns,id){
  const m=id.slice(6),info=d.information.find(x=>x[0]===m),role=d.roles.find(x=>x.name===m);
  const out=[];
  if(media.includes(m))out.push(panel('趣味別のSNS利用率',{url:sns.source.url,period:sns.period,n:sns.survey.n,scope:sns.survey.scope},'分母は各趣味群（人数不明）であり、SNS利用者の趣味構成ではない',sns.groups.map(g=>row(g.label,g.rates[m]))));
- out.push(panel('趣味の情報源としての利用',d.sources.info,'趣味のある人7279人・主な情報源（複数回答）',[row(m,info?.[1])]));
+ out.push(panel(m==='特に該当なし'?'趣味の情報源に該当なし':'趣味の情報源としての利用',d.sources.info,'趣味のある人7279人・主な情報源（複数回答）',[row(m,info?.[1])]));
+ if(!role)return out;
  out.push(panel('閲覧・視聴（メッセージ含む）',d.sources.role,'別調査の全1267人',[row(m,role?.view)]));
  out.push({...panel('閲覧者のうち発信する割合',d.sources.role,'当該媒体の閲覧者（人数未取得）',[row(m,role?.post)]),connection:role?.connection??null});
  return out;
