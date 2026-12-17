@@ -4,7 +4,22 @@ import {validateReadingFormats,formats,labels,formatShare} from './reading-forma
 import {validateEvModels} from './ev-models-model.mjs';
 import {validatePos,posPair} from './pos-baskets-model.mjs';
 import {validateCinema} from './cinema-admissions-model.mjs';
+export function validateNpsVisits(d){
+ const errors=[],c=d?.coverage;
+ if(d?.schemaVersion!==1||d.id!=='us-nps-visits-2025'||d.release!=='0.1.0'||d.year!==2025||d.source?.url!=='https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm'||d.source?.licenseUrl!=='https://home.nps.gov/aboutus/disclaimer.htm'||!d.source?.attribution?.includes('No claim to original U.S. Government works.')||!d.limitations)errors.push('invalid NPS metadata');
+ if(c?.reportingUnits!==406||c.totalVisits!==323014305||c.listedUnits!==19||c.listedVisits!==131134664)errors.push('invalid NPS coverage');
+ if(!Array.isArray(d?.rows)||d.rows.length!==19)return [...errors,'invalid NPS rows'];
+ const validRank=n=>n===null||Number.isInteger(n)&&n>=1&&n<=10;
+ if(d.rows.some(r=>typeof r?.name!=='string'||!r.name||!Number.isSafeInteger(r.visits)||r.visits<=0||!validRank(r.allRank)||!validRank(r.npRank)||(r.allRank===null&&r.npRank===null))||new Set(d.rows.map(r=>r.name)).size!==19)return [...errors,'invalid NPS row'];
+ for(const key of ['allRank','npRank']){
+  const ranked=d.rows.filter(r=>r[key]!==null).sort((a,b)=>a[key]-b[key]);
+  if(ranked.length!==10||ranked.some((r,i)=>r[key]!==i+1||(i>0&&r.visits>ranked[i-1].visits)))errors.push('invalid NPS ranking '+key);
+ }
+ if(d.rows.filter(r=>r.allRank!==null&&r.npRank!==null).length!==1||d.rows.reduce((n,r)=>n+r.visits,0)!==c?.listedVisits)errors.push('invalid NPS deduplication or total');
+ return errors;
+}
 export const sources=Object.freeze([
+ {key:'nps',file:'us-nps-visits-2025-v0.1.json',section:'nps-visits',label:'米国公園・文化施設の来訪実績',period:'2025',market:'outdoor-visits'},
  {key:'cinema',file:'fr-cinema-admissions-2023-25-v0.1.json',section:'cinema-admissions',label:'映画館入場実績（フランス）',period:'2023–25',market:'cinema'},
  {key:'pos',file:'idn-pos-baskets-2025-v0.1.json',section:'pos-baskets',label:'飲食店POSの注文・併買',period:'2025-01–09',market:'food-beverage'},
  {key:'ev',file:'wa-new-ev-title-models-2026-v0.1.json',section:'ev-models',label:'新車EV名義取引',period:'2026-01–10',market:'automotive'},
@@ -23,6 +38,7 @@ const p=v=>v.toFixed(1)+'%';
 export function rowsFor(s,d){
  const make=(names,metric,value,base,extra='')=>({source:s.key,section:s.section,sourceLabel:s.label,period:s.period,market:s.market,names,metric,value,base,extra,limitations:d.limitations,sourceUrl:d.source.url});
  switch(s.key){
+ case 'nps':{if(validateNpsVisits(d).length)throw Error('invalid NPS visits');return d.rows.map(r=>({...make([r.name],'年間レクリエーション来訪回数',r.visits+'回',d.coverage.totalVisits+'回（2025年・NPS全406報告単位）',(100*r.visits/d.coverage.totalVisits).toFixed(2)+'%（全来訪回数に対する構成比）／全管理単位順位 '+(r.allRank??'未掲載')+'／National Park指定順位 '+(r.npRank??'未掲載')+'。人数・共同訪問ではない'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:d.source.licenseLabel,datasetFile:s.file}));}
  case 'cinema':{if(validateCinema(d).length)throw Error('invalid cinema admissions');const meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:'Licence Ouverte / Open Licence',datasetFile:s.file};return d.years.flatMap(y=>y.rows.map(r=>({...make([r.title],'年別映画館入場回数',r.admissions+'回',y.listedAdmissions+'回（フランス・'+y.year+'年の掲載'+y.listedFilms+'作品）',p(100*r.admissions/y.listedAdmissions)+'・年内順位 '+r.rank+'位／公開日 '+r.releaseDate+'／国籍（原典表記） '+r.nationalitySource+'。人数・全市場シェア・共同鑑賞ではない'),period:String(y.year),observationYear:y.year,...meta})));}
  case 'pos':{if(validatePos(d).length)throw Error('invalid POS baskets');const n=d.coverage.eligibleReceipts,meta={attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,licenseLabel:'CC BY 4.0',datasetFile:s.file},base=n+'正額レシート（インドネシア3店舗）';return [...d.marginals.map(r=>({...make([r.name],'商品別注文頻度',r.receipts+'件',base,(100*r.receipts/n).toFixed(2)+'%・購入者数ではない'),...meta})),...d.pairs.map(r=>{const x=posPair(d,r);return {...make([r.a,r.b],'同一レシート内併買',r.joint+'件',base,r.a+'→'+r.b+' '+(100*x.aToB).toFixed(2)+'%（'+r.aReceipts+'件）／'+r.b+'→'+r.a+' '+(100*x.bToA).toFixed(2)+'%（'+r.bReceipts+'件）／lift '+x.lift.toFixed(2)+'（独立性比較、推薦効果は不明）'),...meta}})];}
  case 'ev':{if(validateEvModels(d).length)throw Error('invalid EV title models');return d.models.map(r=>({...make([r.make+' '+r.model],r.type+'の新車初回名義取引',r.count+'件',r.type+'全対象 '+d.coverage.totals[r.type]+'件（米国ワシントン州）',p(100*r.count/d.coverage.totals[r.type])+'・30件未満の車種グループは非掲載。購入者数・販売・共同選好ではない'),attribution:d.source.attribution,licenseUrl:d.source.licenseUrl,datasetFile:s.file}));}
