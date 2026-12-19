@@ -1,0 +1,62 @@
+[
+  {
+    "id": "transfer/last-train",
+    "topics": "婚活 初デート マッチングアプリ",
+    "source": "solo/wip-expression",
+    "move": "表情を残し背景を省く",
+    "opening": "「もう一軒行く？」と笑う。テーブルの下で親指が動く。",
+    "question": "店を探している？",
+    "payoff": "画面に「終電を逃さない経路」。候補の一本前を選ぶ。",
+    "control": "背景の描き込みだけ変える",
+    "measure": "次話「帰りたいと言えない側」への遷移",
+    "reject": "手元を消すと表情の読み替えが起きない"
+  },
+  {
+    "id": "transfer/second-chair",
+    "topics": "婚活 初デート 恋愛",
+    "source": "solo/thread-replies",
+    "move": "断りの前後で見る側の立場を変える",
+    "opening": "「友達も連れていい？」に「じゃあ、やめとく」。",
+    "question": "どちらが失礼？",
+    "payoff": "巻き戻す。誘った側は前回も友達の分まで払っていた。",
+    "control": "支払い場面を冒頭に置く",
+    "measure": "断り方の実演への遷移。批判返信は別集計",
+    "reject": "実話の結末を削って炎上させない"
+  },
+  {
+    "id": "transfer/missing-half",
+    "topics": "相続 遺産 家族会議",
+    "source": "solo/wash",
+    "move": "同じ作業の完了条件を左右に置く",
+    "opening": "兄と妹が介護当番表を半分ずつ塗る。",
+    "question": "これで同じ負担？",
+    "payoff": "夜中の着信だけを重ねると、片側のマスだけが埋まる。",
+    "control": "着信を最初から見せる",
+    "measure": "次の家族会議の会話例を開いた割合",
+    "reject": "法的取り分の結論に飛ばない"
+  },
+  {
+    "id": "transfer/mute",
+    "topics": "仕事 職場 会議 会社員",
+    "source": "solo/wash",
+    "move": "同じ場面で二人の終了時点を並べる",
+    "opening": "左右同時に「お疲れさまでした」。二人とも退室ボタンを押す。",
+    "question": "二人とも終業？",
+    "payoff": "左は靴を履く。右は「今日中に議事録お願い」の通知で靴を脱ぐ。",
+    "control": "通知音を先に鳴らす",
+    "measure": "次話「お願いした側」の再生開始率",
+    "reject": "忙しさを字幕で説明すると靴の動きが不要になる"
+  },
+  {
+    "id": "transfer/one-word",
+    "topics": "英語 英会話 英文解釈",
+    "source": "solo/thread-replies",
+    "move": "一語の返事を前後の会話で読み替える",
+    "opening": "同じ声の「Sure.」を二度流す。",
+    "question": "どちらが頼みを引き受けた？",
+    "payoff": "一つ目の直前は Can you cover my shift? 二つ目は Can I leave early? 後者は許可を出す側。",
+    "control": "質問を先に流す",
+    "measure": "別の会話を聞く練習の完了率",
+    "reject": "声色で答えが漏れないよう同じ音声を使う"
+  }
+]
