@@ -81,5 +81,85 @@
     "paidReach": null,
     "hours": null,
     "checked": "2026-12-19"
+  },
+  {
+    "id": "solo/reel-memory",
+    "event": "Instagram リールで日常の感覚から故人を思い出す話",
+    "tags": "リール 動画 Instagram ショート 記憶 保存 案件",
+    "sources": [
+      "https://note.com/mattasosakujo/n/n84d8160d6c2a"
+    ],
+    "locator": "2026-11-09 公開冒頭、動画の内容・数字・案件に関する記述",
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "followersPeriodApprox": 200,
+    "baseline": "2026-02-09〜04-06に57本。作者のいう中央の値は約8000再生。",
+    "metrics": {
+      "viewsApprox": 1300000,
+      "savesOver": 4500
+    },
+    "comparison": {
+      "kind": "reported_center",
+      "metric": "views",
+      "baseline": 8000,
+      "peak": 1300000,
+      "periodPosts": 57,
+      "matchedWindow": false
+    },
+    "repeat": "期間中も投稿を継続。同じ題材を再投入した後の個別値は不明。",
+    "observed": "香りや夢といった視聴者が自分の経験を思い出せる例を並べ、最後に感謝の言葉をコメントする形。",
+    "outcome": {
+      "kind": "projects",
+      "approx": 10,
+      "window": "数か月",
+      "attributable": false
+    },
+    "limit": "有料記事の販売者による自己申告。約200人は当時の規模で投稿直前値ではない。案件を当該動画だけに帰属できない。",
+    "test": "好みの道具の記憶などで、感覚の具体例の有無と保存・プロフィール遷移を比較。死別感情の利用や超自然的な断定は避ける。",
+    "needs": "自作の映像と短い台本。原動画は未視聴。",
+    "staff": null,
+    "paidReach": null,
+    "hours": null
+  },
+  {
+    "id": "solo/thread-replies",
+    "event": "Threads 職場恋愛の誘いを断る場面",
+    "tags": "恋愛 婚活 職場 断り方 批判 返信 Threads フォロー",
+    "sources": [
+      "https://note.com/hayaken8002/n/n89310564e9ab"
+    ],
+    "locator": "本文「返信が160件」節の投稿別集計と日別フォロワー節",
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "baseline": "11月1日、同作者の別の職場恋愛の話。通常中央値ではない。",
+    "metrics": {
+      "views": 55739,
+      "replies": 160
+    },
+    "comparison": {
+      "kind": "pair",
+      "metric": "replies",
+      "baseline": 4,
+      "peak": 160,
+      "baseViews": 44983,
+      "peakViews": 55739,
+      "matchedWindow": false
+    },
+    "repeat": "以前の別投稿も約52万表示。11月3日の後の同型追試は不明。",
+    "observed": "食事に友人も同席したいという打診への断りを短い一言に編集。実際には二人で食事した結末を省いた。作者によれば言い方への批判が集中。",
+    "outcome": {
+      "kind": "netFollowers",
+      "value": 0,
+      "window": "11月3日の日別純増",
+      "attributable": false
+    },
+    "limit": "投稿の内容・経過時間が異なる。比較は11月4日朝の本文値を使用。冒頭の別集計と混ぜない。純増ゼロは新規フォローゼロを意味しない。",
+    "test": "創作と明示した同じ場面で、結末を前後に移動。返信だけでなく、相談先への遷移と批判の割合を確認。",
+    "needs": "短文。実際の会話を一語に改変して事実扱いしない。",
+    "staff": null,
+    "paidReach": null,
+    "hours": null
   }
 ]
