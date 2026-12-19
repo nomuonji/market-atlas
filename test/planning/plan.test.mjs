@@ -178,3 +178,22 @@ test('Japan-first briefs resolve actual Atlas rows and separate reported results
  }
  assert.equal(call({...q,market:'JP',goal:'未収録の話題'}).primary,null)
 })
+test('JP filters intersect, unknown reach stays null and trial results are scoped',t=>{
+ const db=pool(t)
+ const req={...q,goal:'候補',project:'lesson',jpFilter:{kpi:'再視聴',method:'反復'}}
+ const first=call(req,db).japan
+ assert.deepEqual(first.map(x=>x.id),['jp/voice','jp/loop'])
+ assert.equal(first[0].evidence.value,null)
+ assert.equal(first[1].evidence.metric,'sound_video_views')
+ assert.equal(call({...req,jpFilter:{status:'reported',format:'参加音源'}},db).primary,null)
+ const event={op:'measurement',base:0,trial:first[0].trial.id,project:'lesson',output:'film-v1',variant:'A',metric:'再視聴',events:6,exposures:20,window:'24h',source:'fixture',at:'2026-12-19'}
+ call({...event,exposures:0},db,2)
+ call({...event,metric:'保存'},db,2)
+ call(event,db)
+ call({...event,base:1},db,2)
+ const r=call(req,db).japan
+ assert.equal(r[0].measurements[0].events,6)
+ assert.equal(r[0].evidence.value,null)
+ assert.deepEqual(r[1].measurements,[])
+ assert.deepEqual(call({...req,project:'other'},db).japan[0].measurements,[])
+})
