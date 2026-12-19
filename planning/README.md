@@ -141,3 +141,9 @@ market=JP の依頼では discovery も確認する。data/jp_*.json の scenes�
 個人の集客判断には individual のみを使う。background は組織、公募、ランキング、コミュニティ研究などの参考枠。互換用 diffusion は個別名・テーマ検索で参考枠も返すため tier を確認する。初期収録は国内の作者本人の回想。Xの投稿本文・画像や取得済み投稿として扱わない。通常作と追試の数値が欠ける場合は倍率や再現率を出さない。制作人員と有料露出を両方確認したい時は verifiedSolo=true。maxFollowers は投稿直前の概数に適用し、不明を除く。
 
 収集は同一作者・同媒体・同じ経過時間の通常投稿群、突出作、後続の同型作を一組にする。直前のフォロワー、外部からの流入、既存ファン、費用、人手、時間、専門技能、再投稿とクリックを記録。比較できる数値がない場合は null。成功だけを抜き出さず失敗・定着・目的外の反応も残す。
+
+### 同じ作者の比較と集客結果
+
+    echo '{"schema":1,"mode":"research","purpose":"diffusion","goal":"全件","comparisonOnly":true}' | node planning/cli/main.mjs
+
+comparisonOnly は本人報告の比較値がある事例。outcome は netFollowers（日別純増）または projects（案件）。先に指標と母数を読み、reportedRatio は単純比、rateRatio は表示あたりの件数比。経過時間が違う比較は因果や同条件での再現実績を示さない。期間中の規模 followersPeriodApprox は直前値と別で、maxFollowers 判定には使わない。案件の発生と動画からの直接成約は区別する。出典は作者の公開記事で、外部投稿の独立計測や動画の実視聴ではない。
