@@ -36,7 +36,7 @@ def select(q,norm,limit):
     if contrast not in (None,'all','same_topic','recut','repost'):
         raise ValueError('invalid creative contrast')
     comparative=q.get('comparisonOnly',False)
-    if outcome not in (None,'netFollowers','projects','follows','subscribers','copies','downloads') or type(comparative)!=bool:
+    if outcome not in (None,'netFollowers','projects','follows','subscribers','copies','downloads','journey') or type(comparative)!=bool:
         raise ValueError('invalid outcome filter')
     for row in rows:
         if origin and row.get('postOrigin')!=origin: continue
@@ -45,6 +45,10 @@ def select(q,norm,limit):
         if outcome and row.get('outcome',{}).get('kind')!=outcome: continue
         pair=row.get('creativeContrast')
         if contrast and (not pair or contrast not in ('all',pair['kind'])): continue
+        if row.get('journey'):
+            for step in row['journey']:
+                if step.get('impressions',0)>0 and step.get('linkClicks') is not None:
+                    step['linkClicksPer100Impressions']=round(100*step['linkClicks']/step['impressions'],2)
         c=row.get('comparison')
         if comparative and not c: continue
         if c:
@@ -87,7 +91,7 @@ def scene_transfers(q,norm,limit):
     candidates=[c for c in cards if c['id'] not in excluded and
                 any(norm(t) in goal for t in c['topics'].split())]
     if not candidates: return []
-    rows,_=select(dict(q,goal='全件'),norm,None)
-    sources={r['id']:r for r in rows if r.get('scope')!='acquisition'}
+    rows,_=select(dict(q,goal='全件',purpose='acquisition'),norm,None)
+    sources={r['id']:r for r in rows if r.get('scope')!='acquisition' or r.get('journey')}
     return [dict(c,basis='untested',reference=sources[c['source']])
             for c in candidates if c['source'] in sources][:limit]
