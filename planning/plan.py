@@ -145,6 +145,9 @@ def run(q,doc):
         for case in result['japan']:
             case['measurements']=[m for m in doc.get('measurements',[]) if norm(m['project'])==norm(project) and m['trial']==case['trial']['id']]
         result['primary']=result['japan'][0]['id'] if result['japan'] else None
+        from discovery import find
+        discovery=find(search,norm,{x['id'] for x in result['decisions']},used)
+        result['discovery']=discovery
         from media import select as select_media
         result['media']=select_media(doc,search,used,norm)
         from media import proposals
@@ -156,6 +159,9 @@ def run(q,doc):
         result['marketStatus']=result['status']
         if cards or result['signals'] or result['behavior']: result['status']='partial'
         result['instruction']='日本向けはjapanを先に確認。空なら国内根拠不足と表示。海外は類推に限定。対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
+        if any(discovery.values()):
+            result['instruction']='discovery.scenesの行動と反例を先に確認。promotionsは広告・公式、draftsは未検証の創作、unclassifiedは要確認。原典確認前に一般化しない。primaryが空なら市場観測との接続は未確認。'
+            result['status']='partial'
         if result['decisions']:
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
         if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
