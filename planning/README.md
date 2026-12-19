@@ -163,3 +163,9 @@ acquisitionEvidence と individual は各枠に limit を適用。指標横断�
     echo '{"schema":1,"mode":"research","market":"JP","purpose":"diffusion","goal":"全件","postOrigin":"original","maxFollowers":500}' | node planning/cli/main.mjs
 
 postOrigin は自作の単独投稿 original と他投稿への引用 quote。未分類は指定時に除外する。original でも外部紹介・広告なしとは限らない。quote は既存の流通に依存する例の分析用。hypothesis、test、reject は編集側の仮説・試作・棄却理由で、作者の実績と分ける。記事内の原投稿リンクは画像を検証した証拠にはならない。
+
+## 個人事例から別の題材へ
+
+    echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"婚活の集客動画"}' | node planning/cli/main.mjs
+
+sceneTransfers は対象テーマ別の試作。reference.observed と reference.limit を照合し、move だけ転用する。opening → question → payoff で場面を作り、control だけ変え measure を測る。reject に触れたら棄却。試作は未検証で、元の投稿数値を転用先の予測にしない。exclude には試作ID・元事例ID・原典URLを指定できる。
