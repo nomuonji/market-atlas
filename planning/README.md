@@ -99,3 +99,17 @@ used は同じシリーズで後順位、reject は create の creative から�
 primary が国内の第一候補。japan[].atlas に既存データの版、観測行、出典を収録。観測の母集団を越えて嗜好を断定しない。matched が空で媒体だけが合う場合は転用候補。observed と result は国内の原典・報道に基づく記録で、試作 trial の動機・展開は創作。音源の投稿ページだけで音を聴いた扱いにしない。ハッシュタグ再生と個別動画、動員と購買は別。国内事例を起点にし、media と creative は追加比較に使う。日本語表題や海外の倍率だけでは国内適合とみなさない。primary が null なら国内根拠不足を明示する。
 
 例としてHHKBでは、配列別販売の観測を使って日本語配列も試す。寿司打から時間切れの仕掛けを借りて、購入者が仕事で入力する記号に置き換える。既存ゲームの素材を使わない。結果は実演まで空欄。企画の効果は同尺の仕様説明版と比較し、冒頭離脱と実際の試打申込を別々に集計する。
+
+## 国内データの構造と再利用
+
+正本は data/japan.json（schema 1）。作品 works.id に集計 evidence.work と市場の解釈 links.work を接続。links は Atlas の file / release / section / rowId を参照し、版が変われば再照合までエラーにする。patterns は演出仮説。trials は link と pattern を参照する創作で、改稿時には既存IDを維持して新しい版のIDを追加する。集計単位は metric ごとに異なる。reported は資料上の報告、unmeasured は値不明。再生・動員・販売を換算しない。
+
+    echo '{"schema":1,"mode":"create","goal":"候補","jpFilter":{"kpi":"再視聴","method":"反復"}}' | node planning/cli/main.mjs
+
+jpFilter は audience / scene / tension / method / cue / assets / format / kpi / metric / status / rowId の部分一致AND検索。mediaKind は転用先の媒体、format は元作品の形式。取得した trial.id を次の測定に使う。
+
+実施後の測定は個人情報を除き、専用の非公開DBで書込設定を有効にした管理担当だけが登録する。以下は合成例。
+
+    {"op":"measurement","base":0,"project":"lesson","trial":"trial/voice/1","output":"film-v1","variant":"A","metric":"再視聴","events":6,"exposures":20,"window":"24h","source":"fixture","at":"2026-12-19"}
+
+events は条件を満たしたユニーク人数、exposures は対象人数。延べ再生を入れない。同じ project を指定して再検索すると japan[].measurements に返る。母集団と期間が違う値を比較しない。本人の採否は decision に残す。プロジェクト名は権限境界ではないのでDB自体を分ける。
