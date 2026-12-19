@@ -157,3 +157,9 @@ comparisonOnly は本人報告の比較値がある事例。outcome は netFollo
 acquisitionEvidence と individual は各枠に limit を適用。指標横断で探すときは goal=全件 と outcome=copies または downloads を指定。outcome 指定はテーマを問わず抽出する。新規購入者数が未記録なら不明、0なら新規なし。販売冊数を人数に換算しない。表示1万回あたりのDLは作者報告の概算で、リンク経由の成約率とは区別する。
 
 企画時は何を見せたか、どこで商品に触れたか、流入元を確認できたかを出典で照合する。次の試作では投稿ごとにリンクを分け、同じ期間で初回利用数を比較する。対面なら来場経路と初購入を別々に聞く。
+
+## 投稿の起点
+
+    echo '{"schema":1,"mode":"research","market":"JP","purpose":"diffusion","goal":"全件","postOrigin":"original","maxFollowers":500}' | node planning/cli/main.mjs
+
+postOrigin は自作の単独投稿 original と他投稿への引用 quote。未分類は指定時に除外する。original でも外部紹介・広告なしとは限らない。quote は既存の流通に依存する例の分析用。hypothesis、test、reject は編集側の仮説・試作・棄却理由で、作者の実績と分ける。記事内の原投稿リンクは画像を検証した証拠にはならない。
