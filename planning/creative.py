@@ -44,7 +44,7 @@ def ideas(q, norm):
         keys=[t for t in c['tags']+[c['id'],c['title']] if norm(t) in goal]
         out.append(dict(c,matched=keys,fit='topic' if keys else 'analogy',
                         caution='公開記録の要約。通常作との比較なし。転用案は未実施。'))
-    return sorted(out,key=lambda x:-len(x['matched']))[:q.get('limit',3)]
+    return sorted(out,key=lambda x:-len(x["matched"]))
 
 def audit(draft, cards):
     missing=[k for k in ('opening','choice','payoff','action','test','change')
@@ -84,4 +84,25 @@ def archive(q, rows, norm):
         if x['family'] in used: continue
         used.add(x['family'])
         result.append(x)
-    return result[:q.get('limit',3)]
+    return result
+
+CASES.extend([
+    dict(id='mold',title='Burger King / Moldy Whopper',
+         url='https://www.oneclub.org/awards/theoneshow/-award/36776/moldy-whopper/',
+         observed='35日間でバーガーが傷む様子を早送りで見せた。',
+         outcome='One Show 2020 応募資料で84億インプレッション。広告露出の内訳は未確認。',
+         move='売る側が普段隠す劣化を定点撮影し、何を使ったか痕跡から当ててもらう。',
+         tags=['文房具','消耗','経年','食品','習慣','継続','勉強法']),
+    dict(id='book',title='The Female Company / The Tampon Book',
+         url='https://www.oneclub.org/awards/theoneshow/-award/37594/the-tampon-book-a-book-against-tax-discrimination/',
+         observed='ドイツの当時の品目別税率差を、タンポンを書籍に収める企画にした。',
+         outcome='One Show 2020 Gold Pencil。視聴実績未確認。',
+         move='制度上の分類のずれを、開封すると中身が予想と違う物体にする。',
+         tags=['制度','税金','法律','出版','本屋','マナー','社会風刺']),
+    dict(id='girl',title='State Street / Fearless Girl',
+         url='https://www.oneclub.org/awards/theoneshow/-award/34050/fearless-girl/',
+         observed='ウォール街の雄牛像に向かい合う位置に小さな少女像を置いた。',
+         outcome='One Show 2019 Gold Pencil。集客数未確認。',
+         move='権威の象徴を先に見せ、カメラを引いてその正面に立つ意外な相手を明かす。',
+         tags=['権威','上司','会社','権力','格差','序列','反抗'])
+])
