@@ -15,7 +15,51 @@
       "face": false,
       "shot": "卓上固定。声を画面字幕に置き換え、指と架空の乗換画面だけを映す。"
     },
-    "action": "次話で自分ならどう帰るか選ぶ"
+    "action": "次話で自分ならどう帰るか選ぶ",
+    "cuts": [
+      {
+        "id": "transfer/last-train/still",
+        "topics": "婚活 初デート マッチングアプリ",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "帰りたい二人",
+        "opening": "二人分のスマホ。どちらにも「そろそろ帰ろうか」の未送信文。",
+        "question": "どっちが先に押す？",
+        "payoff": "同時に二人の親指が動く。押したのは二人とも削除。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "架空の画面を二枚横に置き、同時に文字を消す。"
+        },
+        "action": "断り文を一つ選ぶ",
+        "parent": "transfer/last-train",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「断り文を一つ選ぶ」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ"
+      },
+      {
+        "id": "transfer/last-train/reverse",
+        "topics": "婚活 初デート マッチングアプリ",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "店員だけが知っている",
+        "opening": "二軒目に誘われて困った夜を、閉店後の伝票から見る。",
+        "question": "脈ありだったのはどちら？",
+        "payoff": "伝票の裏に店員のメモが二行。「男性から終電を聞かれた」「女性からタクシーを頼まれた」。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "創作の伝票を裏返し、別々の時刻に丸をつける。"
+        },
+        "action": "二人が別れられる一言を選ぶ",
+        "parent": "transfer/last-train",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「二人が別れられる一言を選ぶ」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ"
+      }
+    ]
   },
   {
     "id": "transfer/second-chair",
@@ -87,7 +131,51 @@
       "face": false,
       "shot": "一度録音した返事を繰り返し、問いは字幕で表示。"
     },
-    "action": "次の音声問題に答える"
+    "action": "次の音声問題に答える",
+    "cuts": [
+      {
+        "id": "transfer/one-word/still",
+        "topics": "英語 英会話 英文解釈",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "送れない一語",
+        "opening": "英語の長文メールが完成。カーソルだけが宛名の Dear と Hi を往復する。",
+        "question": "本文より時間がかかったのは？",
+        "payoff": "相手から先に届く。冒頭は自分の名前だけ。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "自作の受信画面で宛名の書き換えを見せる。"
+        },
+        "action": "別の相手への書き出しを選ぶ",
+        "parent": "transfer/one-word",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「別の相手への書き出しを選ぶ」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ"
+      },
+      {
+        "id": "transfer/one-word/reverse",
+        "topics": "英語 英会話 英文解釈 教材",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "断ったつもりの招待状",
+        "opening": "主催者の画面で Maybe と答えた人の席札を印刷する。",
+        "question": "席は何人分必要？",
+        "payoff": "返事をした側の手帳には同じ夜に別の予定。誰も欠席とは書かなかった。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "机上で席札と手帳を交互に映す。"
+        },
+        "action": "欠席を明示する返事を選ぶ",
+        "parent": "transfer/one-word",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「欠席を明示する返事を選ぶ」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ"
+      }
+    ]
   },
   {
     "id": "transfer/pillow",
@@ -141,7 +229,51 @@
       "face": false,
       "shot": "本を持つ手だけ撮る。母の声は字幕で代替。"
     },
-    "action": "次の演習を一問解く"
+    "action": "次の演習を一問解く",
+    "cuts": [
+      {
+        "id": "transfer/reprint/still",
+        "topics": "司法書士 資格 受験",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "願書の前の一円玉",
+        "opening": "五年分の受験票が机に並ぶ。六年目の願書だけ、写真の代わりに硬貨が載っている。",
+        "question": "あと一枚、何を迷う？",
+        "payoff": "裏返すと写真シールはもう切ってある。硬貨の表は受験、裏は就職、と付箋にある。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "自作の紙と硬貨を撮影。個人情報なし。"
+        },
+        "action": "今夜一問だけ解く",
+        "parent": "transfer/reprint",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「今夜一問だけ解く」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ"
+      },
+      {
+        "id": "transfer/reprint/reverse",
+        "topics": "司法書士 資格 受験",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "母のカレンダー",
+        "opening": "試験日を毎年赤ペンで囲む母。今年だけ空白。",
+        "question": "もう期待されていない？",
+        "payoff": "冷蔵庫の裏に小さい暦。「試験の話をしない日」が試験前の一週間ずっと続く。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "二枚の架空の暦を真上から撮影し、母の手だけを映す。"
+        },
+        "action": "声をかけられる側の次話を見る",
+        "parent": "transfer/reprint",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「声をかけられる側の次話を見る」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ"
+      }
+    ]
   },
   {
     "id": "transfer/sofa",
@@ -159,7 +291,51 @@
       "face": false,
       "shot": "自分の筆記具を手元で接写。"
     },
-    "action": "使っている型番を確認する"
+    "action": "使っている型番を確認する",
+    "cuts": [
+      {
+        "id": "transfer/sofa/still",
+        "topics": "文具 手帳",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "使えない一冊",
+        "opening": "新品の手帳の上に、今日の予定を書いたレシートが七枚。",
+        "question": "なぜ手帳に書かない？",
+        "payoff": "一月一日のページに鉛筆で「一字目をきれいに」。そこだけ消し跡で薄い。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "手帳と架空レシートを真上から撮る。"
+        },
+        "action": "一頁目の試し書き例を見る",
+        "parent": "transfer/sofa",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「一頁目の試し書き例を見る」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ"
+      },
+      {
+        "id": "transfer/sofa/reverse",
+        "topics": "文具 手帳",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "譲られたペン",
+        "opening": "父がくれた高級ペンを査定に出す。店員が先に見るのは安い替え芯。",
+        "question": "どこに価値がある？",
+        "payoff": "替え芯の袋に父の字で「娘は青の細字」。査定額を聞く前に袋だけ引き取る。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "創作の手元劇。価格や商品の性能は示さない。"
+        },
+        "action": "替え芯を選ぶ場面へ進む",
+        "parent": "transfer/sofa",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「替え芯を選ぶ場面へ進む」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ"
+      }
+    ]
   },
   {
     "id": "transfer/launch",
@@ -213,7 +389,51 @@
       "face": false,
       "shot": "手元だけを二度撮り、片方は袖を替える。"
     },
-    "action": "妻が費目を変えた理由を選ぶ"
+    "action": "妻が費目を変えた理由を選ぶ",
+    "cuts": [
+      {
+        "id": "transfer/receipt/still",
+        "topics": "不倫 浮気",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "消せない一行",
+        "opening": "架空のホテルの利用明細。ホテル名は黒く塗られ、ポイント欄だけ白い。",
+        "question": "そこは隠さなくていい？",
+        "payoff": "「次回、十回目のご来店特典」。黒いペンが戻ってくる。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "架空の明細を塗り、ペンを画角に戻す。"
+        },
+        "action": "問い詰める前の次話を開く",
+        "parent": "transfer/receipt",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「問い詰める前の次話を開く」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ。創作と明記し実在人物の不倫を推定しない"
+      },
+      {
+        "id": "transfer/receipt/reverse",
+        "topics": "不倫 浮気",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "消さなかった側",
+        "opening": "妻が家計簿からホテル代を消し、夫が書き戻す。",
+        "question": "先に消したのはなぜ？",
+        "payoff": "食卓に子どもの宿題。「一か月のお金の使い方を家族に聞こう」。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "家計簿と架空の宿題を重ねる。"
+        },
+        "action": "家族の視点を選ぶ",
+        "parent": "transfer/receipt",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「家族の視点を選ぶ」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ。創作と明記し実在人物の不倫を推定しない"
+      }
+    ]
   },
   {
     "id": "transfer/drawer",
@@ -231,7 +451,51 @@
       "face": false,
       "shot": "白紙に自作した設問と二本の鉛筆を真上から撮る。"
     },
-    "action": "相談メモの記入例を開く"
+    "action": "相談メモの記入例を開く",
+    "cuts": [
+      {
+        "id": "transfer/drawer/still",
+        "topics": "漢方 薬局",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "相談メモの折り目",
+        "opening": "相談したいことを三つ書いた紙。いちばん下の一行だけ何度も内側に折られている。",
+        "question": "最後まで見せられなかったのは？",
+        "payoff": "紙を開くと「毎月いくらかかるか先に聞いていいですか」。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "手書きの架空メモを折って開く。"
+        },
+        "action": "費用を尋ねる文例を見る",
+        "parent": "transfer/drawer",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「費用を尋ねる文例を見る」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ。効能や診断には踏み込まない"
+      },
+      {
+        "id": "transfer/drawer/reverse",
+        "topics": "漢方 薬局",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "待っていた一言",
+        "opening": "薬局側の机。相談者が帰るまで、料金表がずっと裏向きだった。",
+        "question": "どちらが切り出すのを待っていた？",
+        "payoff": "机の両側から同時に手が伸びる。片方は予算メモ、もう片方は料金表。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "二本の手と自作の白紙の料金表だけで撮る。"
+        },
+        "action": "相談前の質問例を開く",
+        "parent": "transfer/drawer",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「相談前の質問例を開く」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ。効能や診断には踏み込まない"
+      }
+    ]
   },
   {
     "id": "transfer/except",
@@ -249,6 +513,50 @@
       "face": false,
       "shot": "自作の三択画面に録音と採点音を重ねる。"
     },
-    "action": "次の英文三択を解く"
+    "action": "次の英文三択を解く",
+    "cuts": [
+      {
+        "id": "transfer/except/still",
+        "topics": "USCPA 米国公認会計士",
+        "source": "solo/kotatsu",
+        "kind": "still",
+        "title": "見直しの一本線",
+        "opening": "自作英文の NOT に二重丸。選んだのは NOT がない場合の正解。",
+        "question": "印を付けたのに、どこで逆になった？",
+        "payoff": "自分の日本語メモに「資産を選ぶ」。原文は Which is NOT an asset? メモを書いた瞬間に否定を落とした。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "架空問題と手書きメモを並べる。"
+        },
+        "action": "否定を残した要約を一つ選ぶ",
+        "parent": "transfer/except",
+        "move": "矛盾が見える一枚を先に置き、理由を後で明かす",
+        "control": "同じ素材で事情を最初に明かす版と比較",
+        "measure": "末尾到達者のうち「否定を残した要約を一つ選ぶ」を完了した人数と割合",
+        "reject": "説明を外した時に矛盾が画面から読み取れなければボツ"
+      },
+      {
+        "id": "transfer/except/reverse",
+        "topics": "USCPA 米国公認会計士",
+        "source": "solo/piano",
+        "kind": "reverse",
+        "title": "採点者の赤ペン",
+        "opening": "採点する側から二枚の答案を見る。答えはどちらも現金。",
+        "question": "二人とも正解？",
+        "payoff": "問題文の端をそろえると、一方だけ NOT がある。資産を選ぶ問いと資産以外を選ぶ問いだった。",
+        "production": {
+          "people": 1,
+          "face": false,
+          "shot": "自作の英文二枚を重ね、違いだけ赤線で示す。"
+        },
+        "action": "次の英文の違いを探す",
+        "parent": "transfer/except",
+        "move": "当事者の片方に判断させてから、別の立場の事情を開く",
+        "control": "同じ台詞と画で二人の事情を最初から並べる版と比較",
+        "measure": "末尾到達者のうち「次の英文の違いを探す」を完了した人数と割合",
+        "reject": "立場を入れ替えても同じ判断になる構成はボツ"
+      }
+    ]
   }
 ]

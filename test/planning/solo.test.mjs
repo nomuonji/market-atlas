@@ -16,11 +16,11 @@ test('macro evidence never fills a broad individual query or a verified solo gap
  assert.equal(get({goal:'伯方の塩'}).individualStatus,'empty')
 })
 test('unknown audience is not zero, and follow-up failure is retained',()=>{
- const r=get({maxFollowers:1500})
- assert.deepEqual(r.individual.map(x=>x.id),['solo/wip-expression','solo/wash'])
+ const r=get({maxFollowers:1500,limit:20})
+ assert.deepEqual(r.individual.map(x=>x.id),['solo/kotatsu','solo/wip-expression','solo/piano','solo/wash'])
  assert.ok(r.individual.find(x=>x.id==='solo/wash').repeat.includes('なかった'))
- assert.deepEqual(get({maxFollowers:1000}).individual.map(x=>x.id),['solo/wip-expression'])
- assert.deepEqual(get({exclude:['solo/wash'],maxFollowers:1500}).individual.map(x=>x.id),['solo/wip-expression'])
+ assert.deepEqual(get({maxFollowers:1000}).individual.map(x=>x.id),['solo/kotatsu','solo/wip-expression','solo/piano'])
+ assert.deepEqual(get({exclude:['solo/wash'],maxFollowers:1500}).individual.map(x=>x.id),['solo/kotatsu','solo/wip-expression','solo/piano'])
 })
 
 test('separate same-author response intensity from downstream results',()=>{
@@ -43,3 +43,4 @@ test('series use viewers not plays, keep missing follow counts missing',()=>{
  assert.equal(b.derived.vsFirst.length,7)
  assert.ok(b.derived.followsPer1000Viewers.every(x=>x===null))
 })
+

@@ -160,6 +160,15 @@ function render(){
  const targets=rows.filter(x=>!!x.source!==!!r.source).map(x=>({x,same:base.filter(a=>x.positions[a.id]?.band&&x.positions[a.id].band===r.positions[a.id]?.band)})).filter(o=>o.same.length>=2)
  $('card').insertAdjacentHTML('beforeend','<hr><b>体験の軸が2つ以上重なる'+(r.source?'市場モデル':'企画')+'</b><div id="jump">'+(targets.map(o=>'<button style="margin:3px;text-align:left">'+esc(o.x.label)+'<br><small>'+o.same.map(a=>esc(a.label)).join('・')+'</small></button>').join('')||'該当なし')+'</div><small>選ぶと現在の対象を固定し、共通の5軸で比較します。実際の顧客の一致は未確認です。</small>')
  $('jump').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{pin=r;sel=targets[i].x;change(0)})
+ if(r.cuts?.length){
+  $('card').insertAdjacentHTML('afterbegin','<div id="cuts"><b>別案を読む</b>　<small>地図の座標は元案のみ</small><div class="row">'+r.cuts.map((a,i)=>btn('cut',i,(a.kind==='still'?'一枚':'別視点')+'・'+a.title)).join('')+'</div><div id="cutBody"></div></div><hr>')
+  $('cuts').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   const a=r.cuts[i],src=solo.find(x=>x.id===a.source)
+   $('cutBody').innerHTML='<article><strong>未検証の創作　／　'+esc(a.id)+'</strong><h3>'+esc(a.title)+'</h3>'+
+    [['冒頭',a.opening],['問い',a.question],['回収',a.payoff],['一人・顔出しなし',a.production.shot],['比較',a.control],['計測',a.measure],['ボツ条件',a.reject],['参考にした点',a.move],['作者報告',src.observed],['限界',src.limit]].map(([k,v])=>'<b>'+k+'</b><p>'+esc(v)+'</p>').join('')+href(src.sources[0],'参考事例を確認')+' '+btn('collapse',0,'元案に戻る')+'</article>'
+   $('cutBody').querySelector('button').onclick=()=>{$('cutBody').innerHTML=''}
+  })
+ }
  const links=routeButtons(r.id);if(links)$('card').insertAdjacentHTML('beforeend','<hr><b>根拠と別の試作をたどる</b><div>'+links+'</div>')
  $('pin').onclick=()=>{pin=pin?null:sel;render()}
 }
@@ -261,7 +270,7 @@ $('openSolo').textContent='個人の実例 '+solo.length
 function findPlans(){
  const q=$('theme').value.normalize('NFKC').toLowerCase().trim()
  const match=rows.filter(r=>r.production&&(!$('single').checked||r.production.people===1)&&(!$('faceless').checked||!r.production.face)&&(!q||r.topics.toLowerCase().split(' ').some(t=>q.includes(t)||t.includes(q))))
- $('hits').innerHTML=match.length?'<b>'+match.length+'件</b>'+match.map(r=>btn('go',r.id,r.label)).join(''):'該当する試作はありません。'
+ $('hits').innerHTML=match.length?'<b>'+match.length+'件・別案'+match.reduce((n,r)=>n+(r.cuts?.length||0),0)+'本</b>'+match.map(r=>btn('go',r.id,r.label)).join(''):'該当する試作はありません。'
 }
 $('theme').oninput=$('single').onchange=$('faceless').onchange=findPlans
 findPlans()

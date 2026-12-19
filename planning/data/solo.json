@@ -786,5 +786,60 @@
         "readPagesApprox": 900
       }
     ]
+  },
+  {
+    "id": "solo/kotatsu",
+    "tags": "猫 こたつ 静止画 AI画像",
+    "event": "こたつを出ずに皿へ前足だけ伸ばす猫",
+    "sources": [
+      "https://note.com/chrono_tool/n/n5e356f225c1c",
+      "https://x.com/chrono_tool/status/2118254629574357216"
+    ],
+    "locator": "作者記事本文・投稿前後の記録",
+    "basis": "author_report",
+    "checked": "2026-12-20",
+    "staff": null,
+    "hours": null,
+    "paidReach": null,
+    "followersBeforeApprox": 70,
+    "comparison": null,
+    "metrics": {
+      "impressions": 2149978,
+      "likes": 124457
+    },
+    "baseline": "2026年11月5日投稿直前の記録で約70人。通常作の中央値なし。",
+    "observed": "作者によるとAI生成の一枚絵に短い突っ込み。11月5日夕方の投稿から約6時間で約71.3万表示。",
+    "repeat": "翌日夕方に約170人。翌日夜の約14万いいねと11月29日の124457件は別時点。追試不明。",
+    "limit": "11月29日朝の値。画像の原投稿は記事中のリンクのみ。表示は人数ではなく、反応減少の理由も不明。",
+    "test": "あと一歩の動作を見せる版と、事情を先に教える版の次話遷移を比較。",
+    "needs": "自作素材。転載しない。",
+    "postOrigin": "original"
+  },
+  {
+    "id": "solo/piano",
+    "tags": "ピアノ 演奏 音楽 コンクール",
+    "event": "演奏の評価を巡る議論から既存の演奏動画へ",
+    "sources": [
+      "https://note.com/inukaiyuya/n/ne1489131d71e"
+    ],
+    "locator": "作者記事本文・投稿前後の記録",
+    "basis": "author_report",
+    "checked": "2026-12-20",
+    "staff": null,
+    "hours": null,
+    "paidReach": null,
+    "followersBeforeApprox": 420,
+    "comparison": null,
+    "metrics": {
+      "likes": 35000,
+      "reposts": 15000
+    },
+    "baseline": "同じ演奏動画の過去投稿は約10いいね。",
+    "observed": "演奏への向き合い方を問い、奏者・保護者・指導者から意見。元投稿は3.5万いいね、1.5万RT。追加で演奏動画とチラシを掲示。",
+    "repeat": "追加した演奏動画は867いいね、224RT、2.5万再生。前後のフォロワーは420人から950人。",
+    "limit": "2018年のTwitterの作者報告。議論と動画の反応は別投稿。公演への来場・売上不明。立場を変える案は編集上の仮説。",
+    "test": "視聴者に判断してもらった後に別の当事者の声を出し、続編視聴を比較。",
+    "needs": "自作素材。転載しない。",
+    "postOrigin": "original"
   }
 ]
