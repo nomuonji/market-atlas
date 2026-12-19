@@ -1,7 +1,7 @@
 {
-  "schema_version": "2026-12-20",
-  "purpose": "Reference dataset of real-world niche, friction-heavy, AI-resistant businesses for Market Atlas planning and Edge Alchemy (#15) comparison lens.",
-  "source_note": "All figures are case/reference figures explicitly stated in cited URLs. Missing figures remain null.",
+  "schema_version": "2026-12-20-v2",
+  "purpose": "Expanded reference dataset (30 verified cases) of real-world niche, friction-heavy, regulatory-driven, and mission-critical businesses for Market Atlas planning and Edge Alchemy (#15) comparison lens.",
+  "source_note": "All figures are explicitly stated in the cited URLs. Unverified figures remain null.",
   "models": [
     {
       "id": "jp-cosmetic-oem-small-lot",
@@ -13,7 +13,7 @@
       "reported_metrics": "大手最低3,000本〜に対し10本から受注",
       "friction_moat": "大手が採算割れで断る極小ロットの段取り・対応手間",
       "acquisition_channel": "自社ブランドを作りたいが在庫リスクを負えないサロン層",
-      "ai_resistance_reason": "物理製造・薬機/品質管理・継続的な取引信頼",
+      "ai_resistance_reason": "物理製造・品質管理・継続的な取引信頼",
       "edge_alchemy_transfer_hint": "大手B2Bサービスの『最低契約数・最低発注額』で弾かれている小口層の境界比較",
       "source_urls": [
         "https://icraftlab.jp/blog/column-2308-3-nichebusiness"
@@ -42,13 +42,112 @@
       "friction_type": "dirty_dangerous_high_place",
       "payer": "住宅・建物の鳩被害に困る所有者・管理者",
       "revenue_model": "単発高単価施工（FC展開）",
-      "reported_metrics": "1件あたり17.9万円水準（事例・記事記載値）",
+      "reported_metrics": "1件あたり17.9万円水準（記事記載値）",
       "friction_moat": "高所作業・フン害・衛生面の不快感と施工ノウハウ",
       "acquisition_channel": "害鳥被害が顕在化した急迫ニーズ",
       "ai_resistance_reason": "物理施工・高所安全管理・現地構造に合わせた対策",
       "edge_alchemy_transfer_hint": "急迫・不快のピーク時に誰がどうやって業者比較しているかの観察",
       "source_urls": [
         "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-greasertrap-cleaning-subscription",
+      "name": "飲食店グリストラップ清掃（定期契約）",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "飲食店・商業キッチン（B2B）",
+      "revenue_model": "スポット／月次〜3か月定期契約（ストック）",
+      "reported_metrics": "100L前後スポット約2.4〜3.6万円／毎月定期1.3〜1.9万円・年額18万円例（名鉄クリーニング集計）。マゴフルは100L通常22,000円・毎月定期15,000円、300L通常30,000円・毎月定期20,000円、排水管詰まり除去88,000円",
+      "friction_moat": "強烈な油汚泥・悪臭・産廃処理・マニフェスト発行手間",
+      "acquisition_channel": "詰まり・悪臭・保健所/排水トラブルを回避したい飲食店",
+      "ai_resistance_reason": "物理吸引・汚泥処理・産廃法規制対応",
+      "edge_alchemy_transfer_hint": "『単発料金は高いが定期契約で4割安くなる』LTV設計とマニフェスト事務の摩擦",
+      "source_urls": [
+        "https://www.meikuri.co.jp/info_houjin/5834/",
+        "https://magofull.com/service/greasetrap"
+      ]
+    },
+    {
+      "id": "jp-kitchen-duct-cleaning",
+      "name": "飲食店厨房フード・排気ダクト分解洗浄",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "飲食店・商業施設（B2B）",
+      "revenue_model": "スポット／半年〜年1回定期契約",
+      "reported_metrics": "ダクト3万〜10万円、換気扇1万〜3万円、大規模店全体10万〜20万円（記事記載相場）",
+      "friction_moat": "深夜作業・油汚れ・高所分解作業・防火リスク",
+      "acquisition_channel": "火災・衛生リスクを避ける店舗の定期更新",
+      "ai_resistance_reason": "深夜の物理清掃・分解再組立",
+      "edge_alchemy_transfer_hint": "営業外時間×火災リスクという強制力のある定期支出構造",
+      "source_urls": [
+        "https://osouji-manekineko.jp/blog/367/"
+      ]
+    },
+    {
+      "id": "jp-solar-drone-inspection",
+      "name": "太陽光発電所 赤外線ドローン点検",
+      "region": "JP",
+      "friction_type": "regulatory_and_inspection",
+      "payer": "太陽光発電事業者・O&M会社（B2B）",
+      "revenue_model": "MW単位の点検・報告書作成・3D解析オプション",
+      "reported_metrics": "1MW飛行約10分・16.5万円（税込）〜（SORABOT）。3DTECHは1MW 15万円・5MW 30万円・10MW 45万円（税抜）、3D化+発電シミュレーション10万〜20万円",
+      "friction_moat": "飛行申請・補助者手配・赤外線異常判定・電気資格（任意連携）",
+      "acquisition_channel": "発電効率低下・ホットスポット検知・保険/保守点検の定期需要",
+      "ai_resistance_reason": "現地飛行・物理設備確認・報告書責任",
+      "edge_alchemy_transfer_hint": "短時間（10分）でも専門機材＋報告書化で単価15万円超になる高レバレッジ工程",
+      "source_urls": [
+        "https://www.sorabot.com/blog/solar/",
+        "https://3dtech.co.jp/pv-solution/PVDrone.html",
+        "https://akita-drone.org/solar/"
+      ]
+    },
+    {
+      "id": "jp-alcohol-check-rollcall-bpo",
+      "name": "法人向けアルコールチェック・点呼代行",
+      "region": "JP",
+      "friction_type": "regulatory_and_inspection",
+      "payer": "白ナンバー車両を保有する企業（B2B）",
+      "revenue_model": "月額・回線/拠点数課金（ストック）",
+      "reported_metrics": null,
+      "friction_moat": "道路交通法改正による運転前後の確認・記録保存義務と早朝/夜間シフト対応",
+      "acquisition_channel": "安全運転管理者の負荷削減・監査対応ニーズ",
+      "ai_resistance_reason": "法的コンプライアンス確認・遠隔目視体制・証跡保管",
+      "edge_alchemy_transfer_hint": "法改正で発生した『毎日必ず発生する面倒な記録・確認業務』のBPO化",
+      "source_urls": [
+        "https://www.persol-bd.co.jp/service/contactcenter/s-cc/column/rollcall/"
+      ]
+    },
+    {
+      "id": "jp-special-cleaning",
+      "name": "特殊清掃（孤独死・ゴミ屋敷原状回復）",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "賃貸オーナー・管理会社・遺族",
+      "revenue_model": "急迫スポット高単価",
+      "reported_metrics": null,
+      "friction_moat": "体液・悪臭除去・除菌消臭の高度な実務技術と強い精神的・肉体的負荷",
+      "acquisition_channel": "発生直後の緊急検索・管理会社からの紹介",
+      "ai_resistance_reason": "物理現場の原状回復・臭気判定・心理的負担の引き受け",
+      "edge_alchemy_transfer_hint": "『人が嫌がる×緊急×専門知識』の三重ハードルが価格競争を消す典型",
+      "source_urls": [
+        "https://biz.moneyforward.com/establish/basic/84045/"
+      ]
+    },
+    {
+      "id": "jp-pest-control-annual-contract",
+      "name": "害虫・害獣駆除（スポット＋年間衛生管理契約）",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "飲食店・工場・一般家庭",
+      "revenue_model": "駆除スポット＋法人向け年間衛生管理契約（ストック）",
+      "reported_metrics": null,
+      "friction_moat": "薬剤知識・場合により狩猟免許・夜間/屋根裏等の実地対応",
+      "acquisition_channel": "空き家増加やトコジラミ等の急迫トラブル→年間契約化",
+      "ai_resistance_reason": "現地侵入経路特定・物理施工・定期監視",
+      "edge_alchemy_transfer_hint": "急迫のスポット課題から『再発防止の年間保守契約』へ落とす定番モデル",
+      "source_urls": [
+        "https://biz.moneyforward.com/establish/basic/84045/"
       ]
     },
     {
@@ -75,7 +174,7 @@
       "payer": "戸建て・建物所有者",
       "revenue_model": "単発修理（専門特化）",
       "reported_metrics": null,
-      "friction_moat": "高所作業・台風/劣化後の局所ニーズ・大手リフォーム会社が単体で受けにくい小工事",
+      "friction_moat": "高所作業・台風/劣化後の局所ニーズ・総合業者が単体で受けにくい小工事",
       "acquisition_channel": "雨漏れ・破損発生後の検索・専門依頼",
       "ai_resistance_reason": "現地診断・高所施工・部材適合判断",
       "edge_alchemy_transfer_hint": "総合業者が『小さすぎて面倒』と敬遠する単体専門修理の切り出し構造",
@@ -97,6 +196,40 @@
       "edge_alchemy_transfer_hint": "急迫×移動負荷×心理負荷が重なるB2Cサービスの比較・選定基準",
       "source_urls": [
         "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-grave-cleaning-proxy",
+      "name": "お墓掃除・墓参り代行",
+      "region": "JP",
+      "friction_type": "urgency_and_friction_handling",
+      "payer": "遠方居住者・高齢者・忙しい遺族（B2C）",
+      "revenue_model": "1〜2時間のスポット作業＋面積/草抜き/特急オプション",
+      "reported_metrics": "個人/相場5,000〜15,000円（草多め2万円超）。大手はダスキン21,600円、おそうじ本舗18,000円〜（特急+3,000円）、美墓ネット簡易15,000円〜／標準22,000円〜",
+      "friction_moat": "遠方移動・屋外作業・心理的安心感と写真報告の信用",
+      "acquisition_channel": "お盆・お彼岸・命日前の地域検索、石材店提携",
+      "ai_resistance_reason": "物理清掃・現地写真報告・供養対象に対する信頼",
+      "edge_alchemy_transfer_hint": "『離れていて物理的に行けない』需要に対する定型パック＋追加料金構造",
+      "source_urls": [
+        "https://www.lifedot.jp/ohaka-cleaning-vendor/",
+        "https://biz.moneyforward.com/establish/basic/85825/"
+      ]
+    },
+    {
+      "id": "jp-grave-closure-unbundled",
+      "name": "墓じまい代行（撤去＋改葬手続き＋離檀＋永代供養）",
+      "region": "JP",
+      "friction_type": "urgency_and_friction_handling",
+      "payer": "継承者がいない・管理が困難な遺族（B2C）",
+      "revenue_model": "面積帯別の基本パック＋項目別オプション積み上げ",
+      "reported_metrics": "わたしたちの墓じまいは撤去9.9万円〜（1㎡ 14.3万円、2㎡ 20.9万円、改葬手続き3万円、離檀サービス6/12/18万円）、イオンのお葬式は195,800円〜（1㎡未満）",
+      "friction_moat": "石材撤去・行政手続き・寺との離檀交渉という三重の面倒と心理負荷",
+      "acquisition_channel": "全国対応Web集客・比較サイト・生前整理ニーズ",
+      "ai_resistance_reason": "物理撤去工事・対人交渉（離檀）・法的手続き（2026年行政書士法改正に留意）",
+      "edge_alchemy_transfer_hint": "面積・高さ・遺骨数で価格が全く変わる複雑見積りの透明化・アンバンドル設計",
+      "source_urls": [
+        "https://anshin-hakajimai.com/column/gyousha-osusume/",
+        "https://tora-no-maki.com/permit/3847/"
       ]
     },
     {
@@ -177,6 +310,102 @@
       "edge_alchemy_transfer_hint": "誤りが許されない工程特化が価格決定力を生む構造",
       "source_urls": [
         "https://www.ee-ties.com/jobpickup/niche-topmaker/"
+      ]
+    },
+    {
+      "id": "jp-lasertec-euv-inspection",
+      "name": "レーザーテック（EUV用マスクブランクス欠陥検査装置）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "最先端半導体ファウンドリ（B2B）",
+      "revenue_model": "超高単価検査装置の販売・保守",
+      "reported_metrics": "EUV用マスクブランクス欠陥検査装置シェア100%（分析記事記載値）",
+      "friction_moat": "最先端チップ量産に不可欠な光学検査チョークポイント",
+      "acquisition_channel": "半導体メーカーの微細化設備投資",
+      "ai_resistance_reason": "物理光学装置・独占的技術・代替不能な歩留まり保証",
+      "edge_alchemy_transfer_hint": "巨大な産業全体を獲らず『それがないと下流が全部止まる検査工程』を握る",
+      "source_urls": [
+        "https://note.com/oh_no/n/n92f8b0176fbe"
+      ]
+    },
+    {
+      "id": "jp-ajinomoto-abf",
+      "name": "味の素（ABF：半導体パッケージ用絶縁材）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "高性能CPU/半導体メーカー（B2B）",
+      "revenue_model": "高機能電子材料の継続供給",
+      "reported_metrics": "高性能CPU絶縁材で世界シェアほぼ100%（分析記事記載値）",
+      "friction_moat": "アミノ酸化学由来の異分野転用と長期の信頼性認定",
+      "acquisition_channel": "半導体パッケージ設計への標準採用",
+      "ai_resistance_reason": "分子レベルの物理材料・製造ノウハウ・設計ロックイン",
+      "edge_alchemy_transfer_hint": "既存コア技術（別業界の副産物）を異業界の致命的ボトルネックへ転用する構造",
+      "source_urls": [
+        "https://note.com/oh_no/n/n92f8b0176fbe"
+      ]
+    },
+    {
+      "id": "jp-mizukami-test-chart",
+      "name": "水上印刷株式会社（複写機評価用テストチャート）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "複写機・プリンタメーカー（B2B）",
+      "revenue_model": "評価用標準チャートの継続製造販売",
+      "reported_metrics": null,
+      "friction_moat": "画質評価の基準となる超精密印刷品質（GNT100選定）",
+      "acquisition_channel": "メーカーの研究開発・品質検査ライン",
+      "ai_resistance_reason": "物理的な色・解像度の再現基準・検証責任",
+      "edge_alchemy_transfer_hint": "『製品本体』ではなく『品質を測る物差し』を売るニッチ戦略",
+      "source_urls": [
+        "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8B%E3%83%83%E3%83%81%E3%83%88%E3%83%83%E3%83%97"
+      ]
+    },
+    {
+      "id": "jp-nitride-atm-uv-led",
+      "name": "ナイトライド・セミコンダクター（ATM紙幣識別用紫外線LED）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "ATM・金融機器メーカー（B2B）",
+      "revenue_model": "専用半導体素子の継続供給",
+      "reported_metrics": null,
+      "friction_moat": "偽札識別という金融インフラ保安要件と紫外線LED技術（GNT100選定）",
+      "acquisition_channel": "金融機器メーカーの設計採用",
+      "ai_resistance_reason": "物理素子・偽造防止精度",
+      "edge_alchemy_transfer_hint": "セキュリティ・真贋判定の物理ボトルネックに特化",
+      "source_urls": [
+        "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8B%E3%83%83%E3%83%81%E3%83%88%E3%83%83%E3%83%97"
+      ]
+    },
+    {
+      "id": "jp-rheon-encrusting-machine",
+      "name": "レオン自動機株式会社（包あん機）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "世界中の食品工場・製菓メーカー（B2B）",
+      "revenue_model": "専用食品加工機の販売・保守",
+      "reported_metrics": null,
+      "friction_moat": "素材Aを別素材Bで包むという物理加工の自動化特許・ノウハウ（新GNT100選定）",
+      "acquisition_channel": "食品工場の省人化・量産投資",
+      "ai_resistance_reason": "物理加工機械・食品粘度/形状ノウハウ・保守網",
+      "edge_alchemy_transfer_hint": "人間が手作業でやる単一の物理動作を横展開可能な専用機へ抽象化",
+      "source_urls": [
+        "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8B%E3%83%83%E3%83%81%E3%83%88%E3%83%83%E3%83%97"
+      ]
+    },
+    {
+      "id": "jp-industria-filstar",
+      "name": "株式会社industria（エレメントレス水再利用フィルター FILSTAR）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "自動車工場・製造プロセス事業者（B2B）",
+      "revenue_model": "産業用水再利用装置の導入・保守",
+      "reported_metrics": null,
+      "friction_moat": "フィルター交換不要（エレメントレス）で廃棄物・稼働停止を減らす物理構造（新GNT100選定）",
+      "acquisition_channel": "工場の産廃コスト・交換工数削減ニーズ",
+      "ai_resistance_reason": "流体物理装置・工場ライン適合実績",
+      "edge_alchemy_transfer_hint": "『消耗品交換の手間と廃棄コスト』自体を消す設計は強い導入理由になる",
+      "source_urls": [
+        "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8B%E3%83%83%E3%83%81%E3%83%88%E3%83%83%E3%83%97"
       ]
     },
     {
