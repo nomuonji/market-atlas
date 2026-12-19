@@ -105,7 +105,17 @@ def scene_transfers(q,norm,limit,used=()):
     goal=norm(q['goal'])
     excluded=set(q.get('exclude',[]))
     cards=json.loads((Path(__file__).parent/'data/scene-transfers.json').read_text())
-    candidates=[c for c in cards if c['id'] not in excluded and
+    cut=q.get('cut','auto')
+    if cut not in ('auto','base','still','reverse','all'):
+        raise ValueError('invalid cut')
+    candidates=[]
+    for card in cards:
+        alternatives=card.pop('cuts',[])
+        if cut in ('auto','base','all'):
+            candidates.append(card)
+        if cut in ('still','reverse','all') or (cut=='auto' and card['id'] in used):
+            candidates.extend(a for a in alternatives if cut in ('auto','all',a['kind']))
+    candidates=[c for c in candidates if c['id'] not in excluded and
                 any(norm(t) in goal for t in c['topics'].split())]
     if not candidates: return []
     rows,_=select(dict(q,goal='全件',purpose='acquisition'),norm,None)
