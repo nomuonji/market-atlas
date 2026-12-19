@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "loop_issue": "MY-70",
+  "rounds": "26-30",
+  "observed_date": "2026-12-19",
+  "my66_stop_maintained": true,
+  "media_read_boundary": "text_only_read; non_text_90_items_remain_unviewed",
+  "owner_eval": "unmeasured",
+  "live_metrics": "unmeasured",
+  "cases": [
+    {
+      "id": "jp-childcare-morning-5chars-2026",
+      "domain": "育児・4歳朝の支度",
+      "is_pr": false,
+      "source_url": "https://note.com/dear_quince6108/n/n438f427080e4",
+      "published_date": "2026-12-04",
+      "author": "子煩悩パパ｜計画だけは一流",
+      "exposure_denominator": "UNKNOWN",
+      "observed_metrics": "スキ30・コメント4（同著者の人気記事: 235/42/37）",
+      "concrete_scene": "7時10分開始、平均41分かかっていた朝の支度で9つの作戦（2択・3分タイマー・論理説明・競争・歌・シール・無言模範・手伝い提案・放置）が9連敗。10日目に「早いほうから」を飲み込み「どっちから？」とだけ聞いたところ、0.5秒で「みぎ」→6秒で靴下→7時32分出発（予定より3分早い）。",
+      "intervention": "正論や手順の押し付けをやめ、相手の守っている「順番」を先に聞くたった5文字（「どっちから？」）へ差し替える。",
+      "counterexample_or_boundary": "記事末尾にメンバーシップ導線あり。コメント欄に「シール作戦は2週間で飽きられた」など継続性の揺らぎも記載。",
+      "attribution_note": "非広告・育児実録エッセイ（メンバーシップ導線あり）"
+    },
+    {
+      "id": "jp-cooking-decision-fatigue-pr-2026",
+      "domain": "自炊・レシピ検索疲れ（PR対照）",
+      "is_pr": true,
+      "source_url": "https://note.com/alert_coyote923/n/nf6fe4e564b7d",
+      "published_date": "2026-12-14",
+      "author": "しゃむnote研究会",
+      "exposure_denominator": "UNKNOWN",
+      "concrete_scene": "仕事帰りに「今日なに食べよう？」でスマホ検索し、買い足しと工程の多さで手が止まり、週3〜4回コンビニに流れていた。",
+      "intervention": "食材5種（鶏むね・卵・もやし・小松菜・玉ねぎ）を固定し、味5種ローテ（しょうゆバター／ポン酢／みそマヨ／塩ごま油／めんつゆ卵とじ）＋気力3段階（15分／もやし＋ポン酢のみ／卵かけごはん等）を先に決める。",
+      "counterexample_or_boundary": "記事内に楽天アフィリエイト（#PR）複数件とThreads別分野誘導あり。商業誘導を切り離して「気力3段階と食材固定」の構造のみ参照。",
+      "attribution_note": "PR/広告区分（#PR・楽天リンク複数あり）"
+    },
+    {
+      "id": "jp-travel-germany-38l-2026",
+      "domain": "海外旅行・38Lバックパック実測",
+      "is_pr": false,
+      "source_url": "https://note.com/mariko833/n/n4d7e2bb670a5",
+      "published_date": "2026-10-03",
+      "author": "noko",
+      "exposure_denominator": "UNKNOWN",
+      "observed_metrics": "スキ3",
+      "concrete_scene": "2週間ドイツ電車移動・38Lバックパック。洗濯バッグは水抜き栓が小さく乾かすのも面倒で洗面台手洗いの方が速かった。羽田・フランクフルトで通った眉バサミ（刃渡り6cm以内）が帰りのイスタンブール乗継で没収。日曜のフランクフルト中央駅で水1.5Lが3.8ユーロ（スーパーなら0.5〜0.8ユーロ）。",
+      "intervention": "現地ルール・曜日の罠（日曜閉店駅価格・乗継空港の没収基準）と「便利グッズが逆に手間になる」実測差を具体数値で提示する。",
+      "counterexample_or_boundary": "個人の1回の旅程記録（季節・国・ホテルグレード依存）。",
+      "attribution_note": "非広告・旅行振り返り記事"
+    },
+    {
+      "id": "jp-travel-lost-baggage-2026",
+      "domain": "海外旅行・ロストバゲージ反例",
+      "is_pr": false,
+      "source_url": "https://note.com/quiet_raven1332/n/n3c2a3fd40115",
+      "published_date": "2026-07-26",
+      "author": "Sn0o0o0o0opY",
+      "exposure_denominator": "UNKNOWN",
+      "observed_metrics": "スキ6",
+      "concrete_scene": "マドリード・ブリュッセル・ロンドン周遊で4日間ロストバゲージし、スーツケースなしで生活。普段どおり朝夜分けたサプリ7種・パック等のスキンケア・預け入れ荷物に入れた折りたたみ傘の不要さが露呈。",
+      "intervention": "「平時のフルセット」を旅先にそのまま持ち込まず、「疲れた夜・預け荷物喪失時に実際に使う最低限」から逆算して削る。",
+      "counterexample_or_boundary": "本人も明記の通り「都市部・一人・現地購入可能な条件」ゆえの結論。子連れや地方では『念のため』が必要。",
+      "attribution_note": "非広告・トラブル体験の振り返り記事"
+    }
+  ],
+  "cumulative_rule_added": {
+    "rule_number": 7,
+    "title": "平時の理想手順は疲労・現場制約で崩れる。崩れた瞬間に残る『5文字・1動作』だけを先に設計する",
+    "evidence": "4歳朝の支度で9つの正論作戦が9連敗→『どっちから？』5文字で6秒解決、自炊の気力レベル1〜3、4日間ロストバゲージで露呈したサプリ7種とパックの脱落。"
+  },
+  "creative_concepts": [
+    {
+      "id": "concept-12-5chars-morning",
+      "title": "9連敗した4歳の朝、41分かかっていた支度が5文字で6秒になった",
+      "silent_hook_12chars": "9連敗、効いたのは5文字",
+      "genre": "育児・行動設計",
+      "exception_boundary": "『どっちから？』が効くのは本人にこだわり順序がある場面。急ぎすぎる日は親が待つ1秒が前提。",
+      "media_adaptations": {
+        "text_x": "朝の支度で2択・タイマー・ご褒美シール・歌まで9作戦9連敗（毎日41分）。10日目、言いかけた正論を飲み込んで『どっちから？』の5文字だけ聞いたら、0.5秒で『みぎ』→6秒で靴下を履いた。",
+        "short_video": "無音冒頭テロップ『9連敗、効いたのは5文字』→失敗した作戦リストを高速スワイプ→最後に靴下を2つ置いて『どっちから？』→出発時計が3分巻き戻る。",
+        "four_koma": "1コマ：朝の作戦ボード6項目 / 2コマ：タイマーも歌も全滅（41分） / 3コマ：正論を飲み込み『どっちから？』 / 4コマ：『みぎ』6秒で終了。",
+        "participatory": "『あなたの家や職場で、長い説明より効いた“5文字以内のひとこと”は何ですか？』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    },
+    {
+      "id": "concept-13-low-energy-3tier",
+      "title": "レシピ検索をやめた夜、気力レベル1でも詰まない自炊3段階",
+      "silent_hook_12chars": "自炊失敗、手より脳が疲れた",
+      "genre": "暮らし・自炊",
+      "exception_boundary": "レベル1の日はコンビニでもOK。翌日に豪華な料理で取り返そうとしないルールが必須。",
+      "media_adaptations": {
+        "text_x": "平日に自炊できないのは料理の腕じゃなくて、帰宅後の『今日なに食べよう？』で脳が疲れていたから。食材固定＋気力3段階（レベル3: 15分炒め / レベル2: 蒸し焼き＋ポン酢だけ / レベル1: 卵かけごはんorコンビニ）。",
+        "short_video": "無音冒頭テロップ『自炊失敗、手より脳が疲れた』→スマホのレシピ画面を閉じる→冷蔵庫の前で3段階カードを切り替える。",
+        "four_koma": "1コマ：レシピ検索で無限スクロール / 2コマ：疲れてコンビニへ / 3コマ：気力レベル3段階を決める / 4コマ：『今日はレベル2』と即決。",
+        "participatory": "『あなたの“気力レベル1の日の最終防衛ごはん”を1つ教えてください。』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    },
+    {
+      "id": "concept-14-lost-baggage-filter",
+      "title": "4日間ロストバゲージして分かった、『平時の自分』が詰めた不要品3位",
+      "silent_hook_12chars": "荷物消失で不要品がバレた",
+      "genre": "旅行・荷造り",
+      "exception_boundary": "都市部・単独移動での実測。子連れや地方・医療品は『念のため』を残す前提。",
+      "media_adaptations": {
+        "text_x": "4日間スーツケースなしでヨーロッパを回って気づいた不要品。1位：疲れた夜に絶対しないフェイスパック、2位：朝夜分けた7種のサプリ、3位：預け荷物に入れたままの折りたたみ傘。",
+        "short_video": "無音冒頭テロップ『荷物消失で不要品がバレた』→旅行前に詰めた山積みの荷物→『4日後に実際に使った物』だけ机に残す比較。",
+        "four_koma": "1コマ：『念のため』でパンパンのスーツケース / 2コマ：空港でロストバゲージ / 3コマ：4日間なしでも普通に行動 / 4コマ：荷物返却『ほぼいらなかった』。",
+        "participatory": "『“念のため”でカバンに入れて、ここ1年1回も使っていないものは何ですか？』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    }
+  ]
+}
