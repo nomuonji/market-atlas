@@ -1,5 +1,5 @@
 """Evidence only. Do not infer diffusion from reach or synthetic hooks."""
-import json
+import json, re
 from pathlib import Path
 
 def background(q,norm,limit):
@@ -19,6 +19,21 @@ def background(q,norm,limit):
                 group['mean']=round(group['links']/group['creators'],3)
         found.append(dict(row,matched=matched))
     return sorted(found,key=lambda x:-len(x['matched']))[:limit]
+
+# A format is useful for browsing, but is not topical evidence for a brief.
+FORMAT=set('動画 集客 ショート リール バズ 画像 投稿 導線 フォロー youtube instagram threads'.split())
+
+def requirements(q,norm):
+    goal=norm(q['goal'])
+    people=q.get('maxPeople')
+    if people is not None and (type(people)!=int or people<1):
+        raise ValueError('invalid crew')
+    if type(q.get('noFace',False))!=bool:
+        raise ValueError('invalid face setting')
+    if re.search(r'一人|ひとり|1人|ワンオペ',goal):
+        people=1
+    face=q.get('noFace',False) or bool(re.search('顔出し(なし|無し|不可|ng|しない|不要)|顔を出さず|顔出さず',goal))
+    return dict(maxPeople=people,noFace=face)
 
 def select(q,norm,limit):
     goal=norm(q['goal'])
@@ -73,6 +88,8 @@ def select(q,norm,limit):
         if ceiling is not None and (followers is None or followers>ceiling): continue
         if q.get('verifiedSolo') and not (row['staff']==1 and row['paidReach'] is False): continue
         keys=[w for w in row['tags'].split() if norm(w) in goal]
+        if q.get('mode')=='create' and goal not in FORMAT:
+            keys=[k for k in keys if norm(k) not in FORMAT]
         broad=goal in ('バズ','拡散','全件','個人','小規模','個人のバズ')
         if not outcome and not broad and not keys and norm(row['id']) not in goal: continue
         matches.append(dict(row,matched=keys,tier='individual_candidate'))
@@ -84,7 +101,7 @@ def select(q,norm,limit):
     return selected,refs
 
 
-def scene_transfers(q,norm,limit):
+def scene_transfers(q,norm,limit,used=()):
     goal=norm(q['goal'])
     excluded=set(q.get('exclude',[]))
     cards=json.loads((Path(__file__).parent/'data/scene-transfers.json').read_text())
@@ -93,5 +110,16 @@ def scene_transfers(q,norm,limit):
     if not candidates: return []
     rows,_=select(dict(q,goal='全件',purpose='acquisition'),norm,None)
     sources={r['id']:r for r in rows if r.get('scope')!='acquisition' or r.get('journey')}
-    return [dict(c,basis='untested',reference=sources[c['source']])
-            for c in candidates if c['source'] in sources][:limit]
+    rules=requirements(q,norm)
+    matches=[]
+    for c in candidates:
+        if c['source'] not in sources: continue
+        prod=c['production']
+        if rules['noFace'] and prod['face']: continue
+        if rules['maxPeople'] and prod['people']>rules['maxPeople']: continue
+        ref=sources[c['source']]
+        tags=[t for t in ref['tags'].split() if norm(t) in goal and norm(t) not in FORMAT]
+        matches.append(dict(c,basis='untested',reference=dict(ref,matched=tags),
+                            referenceFit='topic' if tags else 'analogy'))
+    matches.sort(key=lambda x:x['id'] in used)
+    return matches[:limit]
