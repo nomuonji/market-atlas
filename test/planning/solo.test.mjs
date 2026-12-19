@@ -17,10 +17,10 @@ test('macro evidence never fills a broad individual query or a verified solo gap
 })
 test('unknown audience is not zero, and follow-up failure is retained',()=>{
  const r=get({maxFollowers:1500})
- assert.deepEqual(r.individual.map(x=>x.id),['solo/wash'])
- assert.ok(r.individual[0].repeat.includes('なかった'))
- assert.equal(get({maxFollowers:1000}).individual.length,0)
- assert.equal(get({exclude:['solo/wash'],maxFollowers:1500}).individual.length,0)
+ assert.deepEqual(r.individual.map(x=>x.id),['solo/wip-expression','solo/wash'])
+ assert.ok(r.individual.find(x=>x.id==='solo/wash').repeat.includes('なかった'))
+ assert.deepEqual(get({maxFollowers:1000}).individual.map(x=>x.id),['solo/wip-expression'])
+ assert.deepEqual(get({exclude:['solo/wash'],maxFollowers:1500}).individual.map(x=>x.id),['solo/wip-expression'])
 })
 
 test('separate same-author response intensity from downstream results',()=>{
