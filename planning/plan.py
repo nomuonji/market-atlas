@@ -133,9 +133,11 @@ def run(q,doc):
         result['project']=project
         result['creative']=cards
         from intake import signals
+        from behavior import select
+        result['behavior']=select(q,norm)
         result['signals']=signals(rows,q)
         result['marketStatus']=result['status']
-        if cards or result['signals']: result['status']='partial'
+        if cards or result['signals'] or result['behavior']: result['status']='partial'
         result['instruction']='対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
         if 'draft' in q: result['audit']=audit(q['draft'],cards)
     db.close()
