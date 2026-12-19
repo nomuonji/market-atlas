@@ -54,6 +54,11 @@ def build(doc):
             i=r['id']
             check(r['owner'] in ('atlas','pool','buzz','trial','improvement'))
             check(i not in rows and all(isinstance(r[k],str) and r[k].strip() for k in ['id','rev','locator','family','note','at']))
+            if 'creative' in r:
+                c=r['creative']
+                check(isinstance(c,dict) and isinstance(c['tags'],list) and all(isinstance(t,str) and t.strip() for t in c['tags']))
+                check(all(isinstance(c[k],str) and c[k].strip() for k in ('title','opening','payoff','move','limits')))
+                check(isinstance(c.get('control',''),str))
             rows[i]=r
             db.execute('insert into source values(?,?,?,?,?,?,?)',(i,r['owner'],r.get('key',i),r['rev'],r['locator'],r['family'],r['rights']))
             db.execute('insert into node values(?,?,?,?)',(i,'market' if r['owner']=='atlas' else 'artifact',i,i))
@@ -87,6 +92,7 @@ def run(q,doc):
         if any(r['rights'] not in ('internal','cleared') or r['id'] in q.get('exclude',[]) for r in refs): continue
         rank=score([l['scene'],p['difference'],*l['tags'],*[r['note'] for r in refs]])
         if goal in map(norm,[m,a,b,p['id']]): rank+=10000
+        if '婚活' in goal and '結婚' in l['tags']: rank+=2
         if not rank: continue
         gaps=[]
         if refs[0]['basis']=='counterexample': gaps.append('市場側は反例。支持材料に使わない')
@@ -109,8 +115,18 @@ def run(q,doc):
     result=dict(schema=1,mode=q['mode'],items=out,status='empty' if not out else 'partial' if any(i['gaps'] for i in out) else 'complete')
     if q['mode']=='research':
         result['resume']=[f for f in doc.get('frontier',[]) if score([f['topic'],f['next_question']])]
-        result['candidates']=[r for r in rows.values() if r['rights'] in ('internal','cleared') and r['id'] not in q.get('exclude',[]) and score([r['id'],r['note']])][:limit]
+        result['candidates']=[r for r in rows.values() if 'creative' not in r and r['rights'] in ('internal','cleared') and r['id'] not in q.get('exclude',[]) and score([r['id'],r['note']])][:limit]
         if not out and (result['resume'] or result['candidates']): result['status']='partial'
+    if (q.get('purpose')=='acquisition' or any(t in goal for t in ('集客','動画','投稿','コンテンツ','企画','ショート','バズ'))):
+        from creative import ideas, audit, archive
+        saved=archive(q,rows,norm)
+        cards=saved+[c for c in ideas(q,norm) if c['id'] not in {x['id'] for x in saved}]
+        cards=sorted(cards,key=lambda x:x['fit']!='topic')[:limit]
+        result['creative']=cards
+        result['marketStatus']=result['status']
+        if cards: result['status']='partial'
+        result['instruction']='対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
+        if 'draft' in q: result['audit']=audit(q['draft'],cards)
     db.close()
     return result
 if __name__=='__main__':
