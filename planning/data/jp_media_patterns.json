@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": "6-9",
+  "observed_date": "2026-12-19",
+  "notes": [
+    "非テキスト動画本体・音声そのものはすべて未視聴・未聴取。文字テキスト（台本テンプレート・二次事例記事）のみ確認。",
+    "企業キャンペーン事例はすべてPR/広告枠（非広告ではない）。またデニーズ等の強インセンティブ施策は純粋な企画力と区別する。",
+    "露出分母は全件UNKNOWN。本人評価の版差および許可済み投稿の実測効果は未測定。"
+  ],
+  "short_video_baseline": {
+    "source_url": "https://note.com/temple_koubou/n/n049bd6506143",
+    "published_at": "2026-12-16",
+    "basis": "ai_assisted_template",
+    "media_viewed": false,
+    "structure_30s": [
+      "0-3s: hook (1 line telop ~12 chars, must work on mute)",
+      "3-8s: situation (1 sentence)",
+      "8-22s: core (2-3 steps or turning point)",
+      "22-27s: payoff (answer opening question)",
+      "27-30s: single CTA"
+    ],
+    "key_check": "無音視聴でも冒頭1行テロップと画だけで意味が成立すること"
+  },
+  "participatory_cases_pr": [
+    {
+      "id": "jp/pr/hakata-salt-audition",
+      "brand": "伯方塩業",
+      "campaign": "#はかたのしおオーディション",
+      "format": "sound_meme_ugc",
+      "source_url": "https://service.aainc.co.jp/product/echoes/voices/0020",
+      "source_type": "secondary_case_study_2019",
+      "ad_status": "pr_corporate",
+      "monetary_incentive": false,
+      "reported_metrics": {
+        "followers": "2,600 -> ~10,770 (~1 month)",
+        "submissions": "2,500+",
+        "denominator": "UNKNOWN"
+      },
+      "mechanism": "既知の短尺サウンドロゴを二次創作の枠として開放",
+      "rights_note": "既存音源・商標は自社権利または許諾必須（無断転用不可）"
+    },
+    {
+      "id": "jp/pr/rohto-yukiguni-copy",
+      "brand": "ロート製薬",
+      "campaign": "#雪国環奈のコピー書いてみた",
+      "format": "oogiri_fill_in_blank",
+      "source_url": "https://service.aainc.co.jp/product/echoes/voices/0020",
+      "source_type": "secondary_case_study_2019",
+      "ad_status": "pr_corporate",
+      "monetary_incentive": false,
+      "reported_metrics": {
+        "hashtag_posts": 18281,
+        "denominator": "UNKNOWN"
+      },
+      "mechanism": "ビジュアル上の空白コピー欄をユーザーへ開放し、優秀作を実掲出（アカウント名付き）",
+      "rights_note": "肖像権・タレント契約・投稿規約の明示が必要"
+    },
+    {
+      "id": "jp/pr/meiji-kinoko-takenoko-2019",
+      "brand": "明治",
+      "campaign": "きのこの山 たけのこの里 国民総選挙2019",
+      "format": "two_sided_vote",
+      "source_url": "https://service.aainc.co.jp/product/echoes/voices/0020",
+      "source_type": "secondary_case_study_2019",
+      "ad_status": "pr_corporate",
+      "monetary_incentive": false,
+      "reported_metrics": { "denominator": "UNKNOWN" },
+      "mechanism": "既存のSNS論争を公式投票化し、劣勢側の即時実況（「ピンチ！」）で継続関与を作る",
+      "rights_note": "過度な対立煽り・誹謗中傷の防止ルールが必要"
+    },
+    {
+      "id": "jp/pr/asahi-jins-eren",
+      "brand": "朝日新聞×JINS×左利きのエレン",
+      "campaign": "新聞広告の日プロジェクト",
+      "format": "fiction_vs_reality_vote",
+      "source_url": "https://service.aainc.co.jp/product/echoes/voices/0020",
+      "source_type": "secondary_case_study_2019",
+      "ad_status": "pr_corporate",
+      "monetary_incentive": false,
+      "reported_metrics": { "retweets": "~2,300", "denominator": "UNKNOWN" },
+      "mechanism": "架空の作中代理店と実在代理店のコンペをユーザー投票で決着",
+      "rights_note": "コラボ作品の著作権許諾が必要"
+    },
+    {
+      "id": "jp/pr/dennys-hamburg-2019",
+      "brand": "デニーズ",
+      "campaign": "ハンバーグ王決定戦 2019年春",
+      "format": "instant_win_coupon",
+      "source_url": "https://service.aainc.co.jp/product/echoes/voices/0020",
+      "source_type": "secondary_case_study_2019",
+      "ad_status": "pr_corporate",
+      "monetary_incentive": true,
+      "counterexample_note": "45円クーポンという強インセンティブ要因が大きい（20万RT・利用率67%）。純粋な企画力比較では除外・別枠扱い。",
+      "reported_metrics": { "retweets": "200,000", "coupon_usage_rate": "67%", "denominator": "UNKNOWN" }
+    }
+  ],
+  "cross_media_concepts": [
+    {
+      "id": "concept/shihoshoshi/answer-sheet-flag",
+      "domain": "司法書士・記述式",
+      "basis": "fiction_adaptation_from_round3_real_scene",
+      "generic_ai_baseline": "見直しチェックリストを作って時間配分を練習しましょう",
+      "formats": {
+        "text_hook": "問題文の横に書いた⬜︎は、本番では見ない。",
+        "short_video_30s_muted": "0-3sテロップ「問題文の⬜︎、本番は見ない」(14字)→答案構成でチェック欄を素通りする手元→白紙の解答用紙の隅に書く動線→二重線で消す1秒",
+        "4koma": "1:問題文横に⬜︎を描く / 2:本番終了10秒前に素通り / 3:総合点超え不合格通知 / 4:白紙の解答用紙隅にメモして二重線で消す",
+        "participatory_prompt": "「あなたが本番で一度も見なかった自分ルール（1行）は？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    },
+    {
+      "id": "concept/konkatsu/narrow-table-hesitation",
+      "domain": "婚活",
+      "basis": "fiction_adaptation_from_round2_real_scene",
+      "generic_ai_baseline": "お断りされたら理由を整理し、次のご縁へ前向きに切り替えましょう",
+      "formats": {
+        "text_hook": "「んー……少し考えてもいいですか？」と言ったあと、狭い席の隣が急に静かになった。",
+        "short_video_30s_muted": "0-3sテロップ「隣の席、急に静まった」(11字)→隣席カップルと背中合わせの狭いテーブル→真面目すぎる転勤説明→店外での30分立ち話シルエット",
+        "4koma": "1:恋愛目的で着席 / 2:転勤条件のプレゼン開始 / 3:狭い席で隣が固まる＋正直なためらい / 4:店を出たあとの立ち話",
+        "participatory_prompt": "「初対面ランチで一番気まずかった隣の席の空気は？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    }
+  ]
+}
