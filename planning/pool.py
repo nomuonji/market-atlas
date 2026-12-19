@@ -27,7 +27,10 @@ def main():
     check(req['base']==v)
     doc=read(v) if v else dict(records=[],pairs=[],links=[],frontier=[])
     op=req['op']
-    if op=='restore': doc=read(req['version'])
+    if op=='sync':
+        from intake import sync
+        total=sync(req,doc)
+    elif op=='restore': doc=read(req['version'])
     elif op=='seed':
         check(not v)
         doc=demo()
@@ -57,7 +60,7 @@ def main():
     build(doc)[0].close()
     db.execute('insert into snapshots values(?,?)',(v+1,json.dumps(doc,ensure_ascii=False)))
     db.commit()
-    return dict(status='saved',version=v+1)
+    return dict(status='saved',version=v+1,imported=total) if op=='sync' else dict(status='saved',version=v+1)
 if __name__=='__main__':
     try: print(json.dumps(main(),ensure_ascii=False))
     except (KeyError,ValueError,TypeError,AttributeError,sqlite3.IntegrityError):
