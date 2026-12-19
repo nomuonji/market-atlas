@@ -1,0 +1,85 @@
+[
+  {
+    "id": "solo/wash",
+    "tags": "家事 夫婦 画像 比較 育児 生活 結婚",
+    "event": "食器の乾かし方を左右で提示",
+    "sources": [
+      "https://note.com/chinpappa2525/n/nedf8f2b9cfd3"
+    ],
+    "locator": "冒頭、第1章・第2章（無料公開範囲）",
+    "followersBeforeApprox": 1231,
+    "baseline": "以前に比較画像や順位形式も試したが同規模の反応なし。個別数値なし。",
+    "metrics": {
+      "impressions": 20756000,
+      "likes": 119800,
+      "reposts": 8953,
+      "replies": 1268,
+      "peakFollowers": 2806
+    },
+    "repeat": "同構成で複数回試し、同等の伸びはなかったと本人が記述。",
+    "observed": "感謝を示しつつ、家庭内で再発する小さな違いを左右の画像にした。",
+    "limit": "同じ構図の再投入で再現せず。夫の初期リポスト、配信面、話題の差を分離できない。",
+    "test": "同じ生活用品の使い方を並べ、自分ならどちらかの判断が生じるか、正解を先に書いた版と比較。",
+    "needs": "身近な物の自前写真2点。家族の実話や画像は同意がある場合だけ。",
+    "basis": "author_report",
+    "comparison": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "solo/comic",
+    "tags": "漫画 4コマ 四コマ 学校 教師 イラスト",
+    "event": "敬遠されそうな生活指導の教師が慕われる四コマ",
+    "sources": [
+      "https://note.com/dodenchan_comic/n/n7f5786bba213"
+    ],
+    "locator": "連日更新から連載決定までの回想",
+    "followersBeforeApprox": 3000,
+    "baseline": "当初約10いいねから、100・300・1000を得る段階まで成長。直近中央値ではない。",
+    "metrics": {
+      "likes": 40000,
+      "reposts": 11000
+    },
+    "repeat": "後に1万いいね規模が続いたとの回想。既にフォロワーも増え、同条件の再試行ではない。",
+    "observed": "役割からの先入観と、周囲が示す好意を対置。",
+    "limit": "広告漫画の経験と継続投稿、他媒体への投稿あり。初心者と同等には扱えない。",
+    "test": "見出しで好かれる理由を伏せた版と先に明かした版の共有率を比較。",
+    "needs": "作画と連載経験の影響あり。自作の静止画で成立するかは別途確認。",
+    "basis": "author_report",
+    "comparison": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "solo/rice",
+    "tags": "画像 食品 食事 外食 グルメ 便乗",
+    "event": "話題の料理に別メニューの写真で応答",
+    "sources": [
+      "https://note.com/manabreaker/n/na5983eead3ed"
+    ],
+    "locator": "冒頭、投稿経緯、半月後の記述",
+    "followersBeforeApprox": null,
+    "baseline": "普段はゲームと日常の投稿。比較できる通常値は未記載。",
+    "metrics": {
+      "impressions": 1930000,
+      "likes": 17000,
+      "repostsLowerBound": 3300,
+      "followerGainApprox": 130
+    },
+    "repeat": "再現作は不明。約半月でフォロワー数が約40減少。新規層の離脱人数は不明。",
+    "observed": "先行したハンバーグ炒飯の話題に、米が見えにくいほど肉を載せた別の料理で参加。",
+    "limit": "先行トレンドの波及。元の発信テーマとずれるため継続集客は不明。",
+    "test": "先行話題との関係を記録し、本来のテーマに戻した後の遷移を追う。",
+    "needs": "類例探しと撮影。メニュー画像の転用許可は別途必要。",
+    "basis": "author_report",
+    "comparison": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "checked": "2026-12-19"
+  }
+]

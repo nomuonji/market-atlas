@@ -82,12 +82,17 @@ def run(q,doc):
     check(q['schema']==1 and q['mode'] in ['research','create','review'] and isinstance(q['goal'],str) and q['goal'].strip())
     if q['mode']=='review': check(q.get('originalRef'))
     limit=q.get('limit',3); check(type(limit)==int and 1<=limit<=20)
-    from diffusion import search as find_diffusion
-    diffusion=find_diffusion(q,norm,limit)
+    from diffusion import select as find_diffusion
+    solo,background=find_diffusion(q,norm,limit)
+    targeted=norm(q['goal']) not in ('バズ','拡散','全件','個人','小規模','個人のバズ')
+    legacy=targeted and not q.get('verifiedSolo') and 'maxFollowers' not in q
+    diffusion=solo or (background if legacy else [])
+    evidence={'individual':solo,'background':background,
+              'individualStatus':'candidate' if solo else 'empty'}
     if q.get('purpose')=='diffusion':
-        return dict(schema=1,mode=q['mode'],items=[],diffusion=diffusion,
+        return dict(schema=1,mode=q['mode'],items=[],diffusion=diffusion,**evidence,
                     status='partial' if diffusion else 'empty',
-                    instruction='observedは観測。testは未実施。再生数や公募件数を自然拡散率に換算しない。') 
+                    instruction='個人候補はindividualのみ。backgroundは補助。通常値がなければ倍率不明。testは未実施。再生数や公募件数を自然拡散率に換算しない。') 
     db,rows,pairs,links=build(doc)
     goal=norm(q['goal']); hits=[]; seen=set()
     def score(words):
@@ -171,8 +176,9 @@ def run(q,doc):
         if result['decisions']:
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
         if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
+        result.update(evidence)
         result['diffusion']=diffusion
-        result['instruction']='拡散根拠はdiffusionを先に確認し、空なら未確認と記す。試作・体験談は拡散根拠に含めない。'+result['instruction']
+        result['instruction']='個人集客はindividualの通常・突出・再試行を先に対照し、空なら個人実績は未確認。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':

@@ -133,3 +133,11 @@ op=media に任意の research を追加。schema=1、ideas は [媒体固有ID,
 ## 国内研究バッチの横断検索
 
 market=JP の依頼では discovery も確認する。data/jp_*.json の scenes、cases を含む配列、concept を含む配列から、id のあるレコードを検索。事例は source_url が必要。scenes は非広告として記録された事例、promotions は公式や広告、drafts は創作、unclassified は要確認。各群に limit を適用。file と section から原資料に戻る。linkedDecision がある場合はその観測で decisions のどの一場面を変えるか決める。例えば記述式の見落としなら「どこを間違えたか」に加え「確認印をどこに置けば最後に目に入るか」を試す。観測だけから手法の効果や試験上の可否を断定しない。
+
+## 個人が再現できる拡散の調査
+
+    echo '{"schema":1,"mode":"research","purpose":"diffusion","goal":"拡散","maxFollowers":1500}' | node planning/cli/main.mjs
+
+個人の集客判断には individual のみを使う。background は組織、公募、ランキング、コミュニティ研究などの参考枠。互換用 diffusion は個別名・テーマ検索で参考枠も返すため tier を確認する。初期収録は国内の作者本人の回想。Xの投稿本文・画像や取得済み投稿として扱わない。通常作と追試の数値が欠ける場合は倍率や再現率を出さない。制作人員と有料露出を両方確認したい時は verifiedSolo=true。maxFollowers は投稿直前の概数に適用し、不明を除く。
+
+収集は同一作者・同媒体・同じ経過時間の通常投稿群、突出作、後続の同型作を一組にする。直前のフォロワー、外部からの流入、既存ファン、費用、人手、時間、専門技能、再投稿とクリックを記録。比較できる数値がない場合は null。成功だけを抜き出さず失敗・定着・目的外の反応も残す。
