@@ -115,7 +115,7 @@ def run(q,doc):
     result=dict(schema=1,mode=q['mode'],items=out,status='empty' if not out else 'partial' if any(i['gaps'] for i in out) else 'complete')
     if q['mode']=='research':
         result['resume']=[f for f in doc.get('frontier',[]) if score([f['topic'],f['next_question']])]
-        result['candidates']=[r for r in rows.values() if 'creative' not in r and r['rights'] in ('internal','cleared') and r['id'] not in q.get('exclude',[]) and score([r['id'],r['note']])][:limit]
+        result['candidates']=[r for r in rows.values() if not r.get('feed') and 'creative' not in r and r['rights'] in ('internal','cleared') and r['id'] not in q.get('exclude',[]) and score([r['id'],r['note']])][:limit]
         if not out and (result['resume'] or result['candidates']): result['status']='partial'
     if (q.get('purpose')=='acquisition' or any(t in goal for t in ('集客','動画','投稿','コンテンツ','企画','ショート','バズ'))):
         from creative import ideas, audit, archive
@@ -132,8 +132,10 @@ def run(q,doc):
             if card['id'] in last: card['decision']=last[card['id']]
         result['project']=project
         result['creative']=cards
+        from intake import signals
+        result['signals']=signals(rows,q)
         result['marketStatus']=result['status']
-        if cards: result['status']='partial'
+        if cards or result['signals']: result['status']='partial'
         result['instruction']='対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
         if 'draft' in q: result['audit']=audit(q['draft'],cards)
     db.close()
