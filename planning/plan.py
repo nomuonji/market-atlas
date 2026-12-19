@@ -180,13 +180,24 @@ def run(q,doc):
             result['status']='partial'
         if result['decisions']:
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
-        if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
         result.update(evidence)
-        from diffusion import scene_transfers
-        result['sceneTransfers']=scene_transfers(search,norm,limit) if q.get('market')=='JP' else []
+        from diffusion import scene_transfers, requirements
+        rules=requirements(q,norm)
+        trials=scene_transfers(search,norm,limit,used) if q.get('market')=='JP' else []
+        for t in trials:
+            t['measurements']=[m for m in doc.get('measurements',[]) if norm(m['project'])==norm(project) and m['trial']==t['id']]
+            t['metric']='次行動完了'
+        result['sceneTransfers']=trials
+        result['productionFilter']=rules
+        result['briefStatus']='candidate' if trials else 'no_matching_trial'
+        if trials and result['status']=='empty': result['status']='partial'
+        if 'draft' in q:
+            refs=result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata']
+            check(isinstance(q['draft'],dict))
+            result['audit']=audit(q['draft'],trials if any(rules.values()) else trials+refs)
         if acquisition: result['status']='partial'
         result['diffusion']=diffusion
-        result['instruction']='sceneTransfersは未検証の創作。referenceの観測と限界を読み、市場側の場面に合わせて改作する。個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
+        result['instruction']='制作候補はsceneTransfers。空なら該当試作なし。他の資料は制作条件を未確認。referenceFit=analogyは他分野の類推。sceneTransfersは未検証の創作。referenceの観測と限界を読み、市場側の場面に合わせて改作する。個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':
