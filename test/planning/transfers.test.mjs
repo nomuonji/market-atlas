@@ -37,3 +37,14 @@ test('same topic, recut and repost preserve incompatible exposure windows',()=>{
  assert.deepEqual(run('仕事の集客動画',{exclude:[cut.sources[0]],creativeContrast:'recut'}).sceneTransfers,[])
  assert.equal(run('司法書士の集客動画',{creativeContrast:'repost'}).sceneTransfers[0].reference.creativeContrast.posts[1].approx,1)
 })
+test('acquisition steps keep denominators local and independent of diffusion',()=>{
+ const r=run('全件',{outcome:'journey',limit:20})
+ assert.equal(r.individual.length,0)
+ const x=r.acquisitionEvidence.find(c=>c.id==='solo/sofa')
+ assert.deepEqual(x.journey.map(v=>v.linkClicksPer100Impressions),[undefined,4.96,12.81,undefined,undefined])
+ assert.equal(x.outcome.attributable,false)
+ const launch=run('英会話の教材',{outcome:'journey'}).sceneTransfers[0]
+ assert.deepEqual(launch.reference.journey.map(s=>s.copies),[undefined,39,56])
+ assert.equal(run('文具',{outcome:'journey',exclude:[x.sources[0]]}).sceneTransfers.length,0)
+ assert.equal(run('読書',{outcome:'journey',verifiedSolo:true}).sceneTransfers.length,0)
+})
