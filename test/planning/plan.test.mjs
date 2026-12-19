@@ -197,3 +197,35 @@ test('JP filters intersect, unknown reach stays null and trial results are scope
  assert.deepEqual(r[1].measurements,[])
  assert.deepEqual(call({...req,project:'other'},db).japan[0].measurements,[])
 })
+test('private adaptations resolve by native ID, preserve uncertainty and reject broken joins',t=>{
+ const db=pool(t)
+ const rows=[['instagram','reel/mock','2K','2x','1K','披露宴'],['sound','13','42','9K','1x']]
+ const research={schema:1,ideas:[['mock','cafe','視線','結婚式の視線']],checks:[],sounds:['13']}
+ const input={op:'media',base:0,rows,at:'2026-12-19',research}
+ call({...input,research:{...research,sounds:[]}},db,2)
+ call({...input,research:{...research,sounds:['mock']}},db,2)
+ call(input,db)
+ const req={...q,market:'JP',goal:'婚活'}
+ const r=call(req,db)
+ assert.equal(r.adaptations[0].reference.adaptation.basis,'fiction')
+ assert.equal(r.adaptations[0].atlas.row.id,'nfs17-online-meeting')
+ assert.equal(r.media.find(x=>x.kind==='sound').stage,'pending')
+ assert.deepEqual(call({...req,exclude:['jp/cafe']},db).adaptations,[])
+ assert.deepEqual(call({...req,exclude:['instagram/reel/mock']},db).adaptations,[])
+})
+test('segment reviews validate time and survive same-reference refresh',t=>{
+ const db=pool(t)
+ const seed={op:'media',base:0,rows:[['short','abcdefghijk',100,5,10]],at:'2026-12-19'}
+ call(seed,db)
+ const req={...q,mediaKind:'short'}
+ const {id,url}=call(req,db).media[0]
+ const event={op:'mediaReview',id,url,base:1,modality:'visual',receipt:'fixture',at:'2026-12-19',startMs:0,endMs:1200,observed:'ベルが映る',alternative:'背景の可能性'}
+ call({...event,endMs:11000},db,2)
+ call({...event,url:'wrong'},db,2)
+ call(event,db)
+ call({...seed,base:2},db)
+ const item=call(req,db).media[0]
+ assert.equal(item.stage,'segment_reviewed')
+ assert.equal(item.reviews.length,1)
+ assert.equal(item.basis,'metadata')
+})

@@ -139,6 +139,8 @@ def run(q,doc):
         result['primary']=result['japan'][0]['id'] if result['japan'] else None
         from media import select as select_media
         result['media']=select_media(doc,search,used,norm)
+        from media import proposals
+        result['adaptations']=proposals(doc,dict(search,allowedWorks=[x['id'] for x in result['japan']]),norm,used)
         from intake import signals
         from behavior import select
         result['behavior']=select(q,norm)

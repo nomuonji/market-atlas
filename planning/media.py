@@ -54,3 +54,71 @@ def select(doc,q,used,norm):
         match=any(norm(t) in goal for t in item['tags'].split())
         hits.append(dict(item,formatMatch=match,hintOverlap=score(item)))
     return sorted(hits,key=lambda x:(x['id'] in used,not x['formatMatch'],-x['hintOverlap']))
+
+def annotate(cards, research):
+    """Join by native ID, never by position or title. Reject partial snapshots."""
+    from japan import catalog, require
+    require(research['schema']==1)
+    targets={x['id'] for x in catalog()}
+    index={x['id'].split('/')[-1]:x for x in cards}
+    require(len(index)==len(cards))
+    def take(key,kinds):
+        x=index.pop(key)
+        require(x['kind'] in kinds)
+        x['domesticEvidence']='unknown'
+        return x
+    for key,target,method,scene in research['ideas']:
+        x=take(key,('instagram','tiktok'))
+        uid='jp/'+target
+        require(uid in targets and method.strip() and scene.strip())
+        x.update(stage='concept',observationBasis='provider_summary',position='0–3s',
+                 adaptation=dict(work=uid,method=method,scene=scene,basis='fiction'),
+                 verify='原典で冒頭の画と音を照合し、転換時刻と実際の結末を記録')
+    for key,question in research['checks']:
+        x=take(key,('long','short'))
+        require(question.strip())
+        x.update(stage='pending',observationBasis='title_fragment',verify=question,
+                 position='冒頭・転換・回収' if x['kind']=='short' else '導入・最初の実演・結末')
+    for key in research['sounds']:
+        x=take(key,('sound',))
+        x.update(stage='pending',observationBasis='chart',position='使用開始・最初の強拍・ループ境界',
+                 verify='同一音源の異なる投稿を二本開き、使い始める秒数、音と動作の同期、国内利用例、利用条件を確認')
+    require(not index)
+
+def proposals(doc,q,norm,used):
+    from japan import catalog
+    excluded=set(q.get('exclude',[]))
+    goal=norm(q['goal'])
+    works={w['id']:w for w in catalog()}
+    matches=[]
+    for x in doc.get('media',[]):
+        a=x.get('adaptation')
+        if not a or x['id'] in excluded: continue
+        if q.get('mediaKind') and q['mediaKind']!=x['kind']: continue
+        w=works.get(a['work'])
+        if not w or {w['id'],w['link']['rowId'],w['trial']['id'],w['pattern']['id'],w['link']['id']} & excluded: continue
+        if q.get('jpFilter') and w['id'] not in q.get('allowedWorks',[]): continue
+        terms=[t for t in w['link']['tags'] if norm(t) in goal]
+        phrase=norm(a['method']+a['scene']+x['hint'])
+        overlap=sum(goal[i:i+2] in phrase for i in range(len(goal)-1))
+        if not terms and not overlap and x['id'] not in goal: continue
+        matches.append((x['id'] in used or w['id'] in used,-len(terms),-overlap,
+                        dict(reference=x,marketLink=w['link'],atlas=w['atlas'],control=w['title'],
+                             candidateKpi=w['trial']['kpi'],status='unverified_concept')))
+    return [m[-1] for m in sorted(matches,key=lambda m:m[:3])[:q.get('limit',3)]]
+
+def record_review(doc,req):
+    from japan import require
+    item=next((x for x in doc.get('media',[]) if x['id']==req['id']),None)
+    require(item and item['url']==req['url'])
+    keys=('at','receipt','modality','startMs','endMs','observed','alternative')
+    review={k:req[k] for k in keys}
+    require(all(isinstance(review[k],str) and review[k].strip() for k in keys if k not in ('startMs','endMs')))
+    start,end=review['startMs'],review['endMs']
+    require(type(start)==type(end)==int and 0<=start<end)
+    require(review['modality'] in (('audio',) if item['kind']=='sound' else ('audio','visual','both')))
+    if 'seconds' in item['metrics']: require(end<=1000*float(item['metrics']['seconds']))
+    reviews=item.setdefault('reviews',[])
+    require(review not in reviews)
+    reviews.append(review)
+    item['stage']='segment_reviewed'

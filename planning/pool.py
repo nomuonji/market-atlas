@@ -30,9 +30,20 @@ def main():
     if op=='measurement':
         from japan import measurement
         measurement(req,doc)
+    elif op=='mediaReview':
+        from media import record_review
+        record_review(doc,req)
     elif op=='media':
         from media import parse
+        prior={x['id']:x for x in doc.get('media',[]) if x.get('reviews')}
         doc['media']=parse(req['rows'],req['at'])
+        if 'research' in req:
+            from media import annotate
+            annotate(doc['media'],req['research'])
+        for item in doc['media']:
+            old=prior.get(item['id'])
+            if old and item['url']==old['url'] and old['metrics'].get('seconds')==item['metrics'].get('seconds'):
+                item.update(reviews=old['reviews'],stage='segment_reviewed')
     elif op=='sync':
         from intake import sync
         total=sync(req,doc)
