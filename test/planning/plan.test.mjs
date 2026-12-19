@@ -124,3 +124,30 @@ test('sync replaces private feed, enforces receipts, paging and comparison visib
   call({...sync,base:1,batches:[],posts:[]},db)
   assert.deepEqual(read(),[])
 })
+test('behavior scenes separate observed tradeoffs from fictional choices',()=>{
+  const req={...q,goal:'同僚の給料についての動画',limit:1}
+  const [b]=call(req).behavior
+  assert.equal(b.id,'relative-pay')
+  assert.equal(b.sceneBasis,'fiction')
+  assert.notEqual(call({...req,exclude:[b.id]}).behavior[0].id,b.id)
+})
+test('connector bridge refuses partial and mixed-revision snapshots',()=>{
+ const r=spawnSync('python3',['-B','-c',`
+from planning.bridge import refresh
+p='batch/observations.jsonl'
+for scenario in ('ok','size','revision','receipt'):
+    sent=[]
+    calls=[]
+    def call(name,**kw):
+        if name=='hf_repo_list_files':
+            calls.append(name)
+            return dict(items=[dict(path=p,uri='example',oid=str(len(calls)) if scenario=='revision' else 'r',size=7 if scenario=='size' else 3)])
+        if name=='hf_repo_read_text':
+            return dict(content='{',nextOffset=1) if not kw['offset'] else dict(content='}\\n')
+        return dict(items=[dict(receiptId='' if scenario=='receipt' else 'a')])
+    try: refresh(call,sent.append,'repo',1,{p:1})
+    except ValueError: pass
+    assert len(sent)==int(scenario=='ok')
+`],{encoding:'utf8'})
+ assert.equal(r.status,0,r.stderr)
+})
