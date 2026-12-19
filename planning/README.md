@@ -169,3 +169,9 @@ postOrigin は自作の単独投稿 original と他投稿への引用 quote。�
     echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"婚活の集客動画"}' | node planning/cli/main.mjs
 
 sceneTransfers は対象テーマ別の試作。reference.observed と reference.limit を照合し、move だけ転用する。opening → question → payoff で場面を作り、control だけ変え measure を測る。reject に触れたら棄却。試作は未検証で、元の投稿数値を転用先の予測にしない。exclude には試作ID・元事例ID・原典URLを指定できる。
+
+## 同じ作者の伸びた投稿と失速例
+
+    echo '{"schema":1,"mode":"research","market":"JP","purpose":"diffusion","goal":"全件","creativeContrast":"all","limit":20}' | node planning/cli/main.mjs
+
+creativeContrast は same_topic（同一題材）、recut（再編集）、repost（再掲）で絞れる。create でも指定でき、sceneTransfers の reference に元事例を返す。posts の approx は記事の報告値、window は分かる範囲の観測期間。比較窓が違う場合は倍率を出さない。comparisonOnly は従来の比率用で、別条件。hypothesis は検証前。再編集版の早期削除を失敗原因の立証に使わない。
