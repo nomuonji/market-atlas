@@ -1,0 +1,264 @@
+{
+  "schema_version": "2026-12-20",
+  "purpose": "Reference dataset of real-world niche, friction-heavy, AI-resistant businesses for Market Atlas planning and Edge Alchemy (#15) comparison lens.",
+  "source_note": "All figures are case/reference figures explicitly stated in cited URLs. Missing figures remain null.",
+  "models": [
+    {
+      "id": "jp-cosmetic-oem-small-lot",
+      "name": "株式会社解決本舗（小ロット化粧品OEM）",
+      "region": "JP",
+      "friction_type": "minimum_lot_and_setup",
+      "payer": "美容室・エステ等の小規模サロン（B2B）",
+      "revenue_model": "小ロット受注→継続発注（LTV）",
+      "reported_metrics": "大手最低3,000本〜に対し10本から受注",
+      "friction_moat": "大手が採算割れで断る極小ロットの段取り・対応手間",
+      "acquisition_channel": "自社ブランドを作りたいが在庫リスクを負えないサロン層",
+      "ai_resistance_reason": "物理製造・薬機/品質管理・継続的な取引信頼",
+      "edge_alchemy_transfer_hint": "大手B2Bサービスの『最低契約数・最低発注額』で弾かれている小口層の境界比較",
+      "source_urls": [
+        "https://icraftlab.jp/blog/column-2308-3-nichebusiness"
+      ]
+    },
+    {
+      "id": "jp-hoyer-single-book-wholesale",
+      "name": "楽天ブックスネットワーク「ホワイエ」",
+      "region": "JP",
+      "friction_type": "minimum_lot_and_setup",
+      "payer": "雑貨店・カフェ・ホテル等の非書店事業者（B2B）",
+      "revenue_model": "小口卸売り（継続仕入れ）",
+      "reported_metrics": "保証金不要・最低1冊から卸売り",
+      "friction_moat": "従来の書店向け取次契約（保証金・まとまったロット）の解除",
+      "acquisition_channel": "空間演出や物販として本を少量置きたい店舗・施設",
+      "ai_resistance_reason": "物理流通・取次インフラ・在庫調達網",
+      "edge_alchemy_transfer_hint": "既存商流の『保証金・初期審査・最低単位』を外したときの潜在買い手の観察",
+      "source_urls": [
+        "https://icraftlab.jp/blog/column-2308-3-nichebusiness"
+      ]
+    },
+    {
+      "id": "jp-pigeon-control-net-a",
+      "name": "鳩被害対策ネットA（株式会社ヴィグラ）",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "住宅・建物の鳩被害に困る所有者・管理者",
+      "revenue_model": "単発高単価施工（FC展開）",
+      "reported_metrics": "1件あたり17.9万円水準（事例・記事記載値）",
+      "friction_moat": "高所作業・フン害・衛生面の不快感と施工ノウハウ",
+      "acquisition_channel": "害鳥被害が顕在化した急迫ニーズ",
+      "ai_resistance_reason": "物理施工・高所安全管理・現地構造に合わせた対策",
+      "edge_alchemy_transfer_hint": "急迫・不快のピーク時に誰がどうやって業者比較しているかの観察",
+      "source_urls": [
+        "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-moveout-inspection-resetters",
+      "name": "退去立会い・原状回復（リセッターズ）",
+      "region": "JP",
+      "friction_type": "urgency_and_friction_handling",
+      "payer": "賃貸管理会社・オーナー（B2B）",
+      "revenue_model": "物件単位の継続受託",
+      "reported_metrics": null,
+      "friction_moat": "退去者との調整・現地確認・原状回復見積もりの心理/実務負荷",
+      "acquisition_channel": "賃貸管理会社のアウトソーシング需要",
+      "ai_resistance_reason": "現地立ち会い・損耗の物理確認・対人交渉と責任範囲切り分け",
+      "edge_alchemy_transfer_hint": "紛争・心理負荷の大きい境界作業がどう外注単価に変わるかの観察",
+      "source_urls": [
+        "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-rain-gutter-repair",
+      "name": "雨どい修理（あまどい屋）",
+      "region": "JP",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "戸建て・建物所有者",
+      "revenue_model": "単発修理（専門特化）",
+      "reported_metrics": null,
+      "friction_moat": "高所作業・台風/劣化後の局所ニーズ・大手リフォーム会社が単体で受けにくい小工事",
+      "acquisition_channel": "雨漏れ・破損発生後の検索・専門依頼",
+      "ai_resistance_reason": "現地診断・高所施工・部材適合判断",
+      "edge_alchemy_transfer_hint": "総合業者が『小さすぎて面倒』と敬遠する単体専門修理の切り出し構造",
+      "source_urls": [
+        "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-mobile-pet-cremation",
+      "name": "訪問型ペット火葬",
+      "region": "JP",
+      "friction_type": "urgency_and_friction_handling",
+      "payer": "ペットを亡くした飼い主（B2C）",
+      "revenue_model": "単発サービス",
+      "reported_metrics": null,
+      "friction_moat": "移動・車両設備・時間外対応・感情面への配慮",
+      "acquisition_channel": "急迫時の地域検索・紹介",
+      "ai_resistance_reason": "物理設備（火葬車）・現地訪問・遺族との対人対応",
+      "edge_alchemy_transfer_hint": "急迫×移動負荷×心理負荷が重なるB2Cサービスの比較・選定基準",
+      "source_urls": [
+        "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-plant-rental-green-pocket",
+      "name": "観葉植物レンタル（グリーン・ポケット）",
+      "region": "JP",
+      "friction_type": "maintenance_and_rental",
+      "payer": "オフィス・店舗・施設（B2B）",
+      "revenue_model": "月額レンタル（ストック）",
+      "reported_metrics": null,
+      "friction_moat": "枯らさない定期メンテナンス・交換配送・在庫管理",
+      "acquisition_channel": "法人オフィス・店舗の空間維持需要",
+      "ai_resistance_reason": "生体の物理維持・定期巡回交換",
+      "edge_alchemy_transfer_hint": "『買うと管理が面倒』なものを月額保守付きレンタルへ変換する構造",
+      "source_urls": [
+        "https://web-repo.jp/feature/type/niche"
+      ]
+    },
+    {
+      "id": "jp-used-school-uniform",
+      "name": "学生服専門リユース",
+      "region": "JP",
+      "friction_type": "idle_asset_and_excess_stock",
+      "payer": "成長期の子どもを持つ保護者（B2C）",
+      "revenue_model": "買取・クリーニング・再販",
+      "reported_metrics": null,
+      "friction_moat": "学校×サイズ×年度別の多品種小量在庫と状態確認・保管",
+      "acquisition_channel": "入学・サイズアウト時期の地域需要",
+      "ai_resistance_reason": "物理在庫の査定・補修・地域密着流通",
+      "edge_alchemy_transfer_hint": "地域/学校/型番で分断された超細分化リユースの需給照合",
+      "source_urls": [
+        "http://www.ginken.jp/denshi/680/680/niche/index.html"
+      ]
+    },
+    {
+      "id": "jp-dormant-office-airsoft",
+      "name": "休眠オフィスビルの期間限定サバゲー場",
+      "region": "JP",
+      "friction_type": "idle_asset_and_excess_stock",
+      "payer": "サバイバルゲーム利用者・イベント参加者（B2C）",
+      "revenue_model": "遊休スペースの期間限定利用料",
+      "reported_metrics": null,
+      "friction_moat": "建て替え待ち等の遊休ビルオーナーとの調整・安全管理・期間制約",
+      "acquisition_channel": "非日常ロケーションへの体験需要",
+      "ai_resistance_reason": "物理空間・現地安全管理・オーナー調整",
+      "edge_alchemy_transfer_hint": "通常の用途では価値ゼロの期間・端数・空白を別市場の体験価値に繋ぐ構造",
+      "source_urls": [
+        "http://www.ginken.jp/denshi/680/680/niche/index.html"
+      ]
+    },
+    {
+      "id": "jp-tlv-steam-trap",
+      "name": "株式会社テイエルブイ（スチームトラップ特化）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "工場・プラント・原子力発電所等（B2B）",
+      "revenue_model": "製品販売・保守・省エネ診断",
+      "reported_metrics": "スチームトラップ国内シェア60%超・原子力発電所向け約95%（記事記載値）",
+      "friction_moat": "止まると大損害になる蒸気設備の一点特化と長年の現場実績・信頼",
+      "acquisition_channel": "プラントの設備更新・省エネ・保全ニーズ",
+      "ai_resistance_reason": "物理機器・高信頼性要求・産業インフラでの責任引き受け",
+      "edge_alchemy_transfer_hint": "全体ではなく『故障・漏れが即コスト増になる1点』に特化する設計",
+      "source_urls": [
+        "https://www.ee-ties.com/jobpickup/niche-topmaker/"
+      ]
+    },
+    {
+      "id": "jp-estic-nut-runner",
+      "name": "株式会社エスティック（自動車足回りナットランナー特化）",
+      "region": "JP",
+      "friction_type": "mission_critical_niche_b2b",
+      "payer": "自動車メーカー等の生産ライン（B2B）",
+      "revenue_model": "専用締付装置の製造販売・保守",
+      "reported_metrics": null,
+      "friction_moat": "命に関わる足回り締結工程の高精度・専用技術",
+      "acquisition_channel": "自動車工場の設備導入・ライン更新",
+      "ai_resistance_reason": "物理精密機器・安全性保証・ライン組み込み実績",
+      "edge_alchemy_transfer_hint": "誤りが許されない工程特化が価格決定力を生む構造",
+      "source_urls": [
+        "https://www.ee-ties.com/jobpickup/niche-topmaker/"
+      ]
+    },
+    {
+      "id": "global-estate-cleanout-auction",
+      "name": "遺品整理×オークション代行（海外事例）",
+      "region": "Global",
+      "friction_type": "urgency_and_friction_handling",
+      "payer": "遺族・不動産整理が必要な家族",
+      "revenue_model": "作業費＋売却益レベニューシェア",
+      "reported_metrics": "作業費$2–8K＋売却益20–30%分配（ガイド記載値）",
+      "friction_moat": "物理搬出・大量品目の仕分け査定・感情的負担・売却手続き",
+      "acquisition_channel": "相続・退去・施設入居に伴う整理発生時",
+      "ai_resistance_reason": "物理作業・現物真贋/状態判断・遺族との信頼",
+      "edge_alchemy_transfer_hint": "固定費＋成果分配（アップサイド取り込み）の二段価格設計",
+      "source_urls": [
+        "https://ideaproof.io/guides/unusual-business-ideas"
+      ]
+    },
+    {
+      "id": "global-niche-purpose-rental",
+      "name": "特定用途レンタル（旅行用ベビー用品／学校向け楽器）",
+      "region": "Global",
+      "friction_type": "maintenance_and_rental",
+      "payer": "旅行中の家族・学生保護者（B2C）",
+      "revenue_model": "短期日額／月額サブスク",
+      "reported_metrics": "旅行用ベビー用品$8–30/day、学校向け楽器レンタル$19–59/mo（ガイド記載値）",
+      "friction_moat": "保管・清掃・衛生/修理メンテ・運搬の摩擦肩代わり",
+      "acquisition_channel": "旅行前・新学期の確定イベント需要",
+      "ai_resistance_reason": "物理在庫・現地受け渡し・衛生/調律メンテ",
+      "edge_alchemy_transfer_hint": "『使う期間は短いが持ち運び・保管・買い切りが重い』需要の特定",
+      "source_urls": [
+        "https://ideaproof.io/guides/unusual-business-ideas"
+      ]
+    },
+    {
+      "id": "global-closet-b2b-voiceover",
+      "name": "自宅クローゼット録音B2Bボイスオーバー（海外副業事例）",
+      "region": "Global",
+      "friction_type": "low_capex_b2b_micro_niche",
+      "payer": "法人eラーニング・説明動画等の制作側（B2B）",
+      "revenue_model": "案件単位のB2B受注",
+      "reported_metrics": "初期費用約$200、週1–8時間、月商$32,000超（NASAエンジニア副業事例として記載）",
+      "friction_moat": "発声品質・納期安定・B2B取引実績と信頼",
+      "acquisition_channel": "B2B制作・研修・製品解説の継続需要",
+      "ai_resistance_reason": "人声の自然さ・ブランド責任・修正対応の信頼（一部AI競合あり）",
+      "edge_alchemy_transfer_hint": "超低初期費用でも『法人予算が出る特定工程』に入ると単価が跳ねる事例",
+      "source_urls": [
+        "https://durable.com/blog/unique-business-ideas"
+      ]
+    },
+    {
+      "id": "global-trash-bin-cleaning",
+      "name": "屋外ゴミ箱の高圧洗浄サブスク（海外事例）",
+      "region": "Global",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "一般家庭（B2C）",
+      "revenue_model": "定期洗浄サブスク（ストック）",
+      "reported_metrics": null,
+      "friction_moat": "強烈な悪臭・汚水処理・専用高圧洗浄車両",
+      "acquisition_channel": "ゴミ回収翌朝の最も臭う時間帯にドアチラシを配布するタイミング設計",
+      "ai_resistance_reason": "物理洗浄・地域巡回ルート密度",
+      "edge_alchemy_transfer_hint": "『不快のピーク直後』という到達タイミング設計はオンライン集客にも転移可能",
+      "source_urls": [
+        "https://durable.com/blog/unique-business-ideas",
+        "https://www.businessforsale.com.au/business-advice/50-boring-businesses-that-could-make-you-rich-in-2026"
+      ]
+    },
+    {
+      "id": "global-kitchen-exhaust-cleaning",
+      "name": "飲食店厨房排気ダクト洗浄（海外事例）",
+      "region": "Global",
+      "friction_type": "dirty_dangerous_high_place",
+      "payer": "飲食店・商業キッチン（B2B）",
+      "revenue_model": "定期点検・洗浄契約（ストック）",
+      "reported_metrics": "年商$250,000事例（記事記載値）",
+      "friction_moat": "油汚れ・深夜作業・火災リスク対策としての義務的/継続的メンテナンス",
+      "acquisition_channel": "営業継続・防火/衛生要件を満たす必要がある飲食店",
+      "ai_resistance_reason": "深夜の物理清掃・防火適合・定期サイクル需要",
+      "edge_alchemy_transfer_hint": "『やらないと営業停止・火災リスクになる』強制力のある定期支出の構造",
+      "source_urls": [
+        "https://www.businessforsale.com.au/business-advice/50-boring-businesses-that-could-make-you-rich-in-2026"
+      ]
+    }
+  ]
+}
