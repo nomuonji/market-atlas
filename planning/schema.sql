@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE source(id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL, external_key TEXT NOT NULL, rev TEXT NOT NULL, locator TEXT NOT NULL, family TEXT NOT NULL, rights TEXT NOT NULL CHECK(rights IN ('link','internal','cleared','blocked')), UNIQUE(owner,external_key,rev,locator));
+CREATE TABLE node(id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('audience','market','action','artifact','outcome')), src TEXT NOT NULL REFERENCES source, label TEXT NOT NULL);
+CREATE TABLE observation(id TEXT PRIMARY KEY NOT NULL, subject TEXT NOT NULL REFERENCES node, src TEXT NOT NULL REFERENCES source, at_utc TEXT NOT NULL, basis TEXT NOT NULL CHECK(basis IN ('observed','reported','hypothesis','counterexample','unknown')), note TEXT NOT NULL, metric TEXT, value REAL, unit TEXT, denominator INTEGER CHECK(denominator>0), window TEXT, CHECK(value IS NULL OR (metric IS NOT NULL AND unit IS NOT NULL AND window IS NOT NULL)));
+CREATE TABLE comparison(id TEXT PRIMARY KEY NOT NULL, focal TEXT NOT NULL REFERENCES observation, control TEXT NOT NULL REFERENCES observation, difference TEXT NOT NULL, limits TEXT NOT NULL, CHECK(focal<>control), UNIQUE(focal,control));
+CREATE TABLE link(id TEXT PRIMARY KEY NOT NULL, market_obs TEXT NOT NULL REFERENCES observation, pair TEXT NOT NULL REFERENCES comparison, relation TEXT NOT NULL CHECK(relation IN ('analogy','same_case','aggregate','contradiction')), proof TEXT REFERENCES source, rationale TEXT NOT NULL, CHECK(relation='analogy' OR proof IS NOT NULL), UNIQUE(market_obs,pair,relation));
+CREATE TABLE uses(output_ref TEXT NOT NULL, version TEXT NOT NULL, link_id TEXT NOT NULL REFERENCES link, changed TEXT NOT NULL, result_ref TEXT, PRIMARY KEY(output_ref,version,link_id));
+CREATE TABLE frontier(topic TEXT PRIMARY KEY NOT NULL, revision INTEGER NOT NULL, cursor TEXT, next_question TEXT NOT NULL, next_source TEXT, resume_when TEXT);
+CREATE INDEX obs_subject ON observation(subject,at_utc);
+CREATE INDEX obs_source ON observation(src);
+CREATE INDEX link_reverse ON link(pair,market_obs);
+PRAGMA user_version=1;
