@@ -27,7 +27,10 @@ def main():
     check(req['base']==v)
     doc=read(v) if v else dict(records=[],pairs=[],links=[],frontier=[])
     op=req['op']
-    if op=='sync':
+    if op=='media':
+        from media import parse
+        doc['media']=parse(req['rows'],req['at'])
+    elif op=='sync':
         from intake import sync
         total=sync(req,doc)
     elif op=='restore': doc=read(req['version'])
