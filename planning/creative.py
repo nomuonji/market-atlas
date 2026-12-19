@@ -49,8 +49,22 @@ def ideas(q, norm):
 def audit(draft, cards):
     missing=[k for k in ('opening','choice','payoff','action','test','change')
              if not isinstance(draft.get(k),str) or not draft[k].strip()]
-    if draft.get('case') not in {c['id'] for c in cards}: missing.append('case')
-    return dict(status='revise' if missing else 'structure_only',missing=missing)
+    card=next((c for c in cards if c['id']==draft.get('case')),None)
+    if not card: missing.append('case')
+    issues=[]
+    if not missing:
+        values=[draft[k].strip() for k in ('opening','choice','payoff','action','test','change')]
+        if any(v in ('仮','未定','なし','TODO','...','後で','テスト') for v in values):
+            issues.append('placeholder')
+        if len(set(values))!=len(values): issues.append('duplicate_fields')
+        if values[0].endswith(('解説します','比較します','まとめました','を整理します')):
+            issues.append('generic_opening')
+        if card.get('id','').startswith('transfer/'):
+            if not any(x in values[4] for x in ('率','人数','件数','回数','クリック','再生','遷移','到達','完了','完視聴')):
+                issues.append('missing_metric')
+            if not any(x in values[4] for x in ('比較','比べ','対照','版','変え','変更','前後','差','対比')):
+                issues.append('missing_control')
+    return dict(status='revise' if missing or issues else 'structure_only',missing=missing,issues=issues)
 
 def archive(q, rows, norm):
     """Only host-approved observations. No inference of organic reach."""
