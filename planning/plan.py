@@ -182,9 +182,11 @@ def run(q,doc):
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
         if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
         result.update(evidence)
+        from diffusion import scene_transfers
+        result['sceneTransfers']=scene_transfers(search,norm,limit) if q.get('market')=='JP' else []
         if acquisition: result['status']='partial'
         result['diffusion']=diffusion
-        result['instruction']='個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
+        result['instruction']='sceneTransfersは未検証の創作。referenceの観測と限界を読み、市場側の場面に合わせて改作する。個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':
