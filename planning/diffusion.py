@@ -28,8 +28,25 @@ def select(q,norm,limit):
         raise ValueError('invalid follower limit')
     rows=json.loads((Path(__file__).parent/'data/solo.json').read_text())
     matches=[]
+    outcome=q.get('outcome')
+    comparative=q.get('comparisonOnly',False)
+    if outcome not in (None,'netFollowers','projects') or type(comparative)!=bool:
+        raise ValueError('invalid outcome filter')
     for row in rows:
         if row['id'] in excluded or excluded.intersection(row['sources']): continue
+        if outcome and row.get('outcome',{}).get('kind')!=outcome: continue
+        c=row.get('comparison')
+        if comparative and not c: continue
+        if c:
+            derived={'metric':c['metric'],'descriptiveOnly':True}
+            if c['baseline']>0:
+                derived['reportedRatio']=round(c['peak']/c['baseline'],2)
+            if c['kind']=='pair' and min(c['baseViews'],c['peakViews'])>0:
+                derived['per10000Views']=[round(10000*n/d,3) for n,d in
+                    [(c['baseline'],c['baseViews']),(c['peak'],c['peakViews'])]]
+                if c['baseline']>0:
+                    derived['rateRatio']=round(c['peak']*c['baseViews']/(c['baseline']*c['peakViews']),2)
+            row['derived']=derived
         followers=row['followersBeforeApprox']
         if ceiling is not None and (followers is None or followers>ceiling): continue
         if q.get('verifiedSolo') and not (row['staff']==1 and row['paidReach'] is False): continue
@@ -38,5 +55,6 @@ def select(q,norm,limit):
         if not broad and not keys and norm(row['id']) not in goal: continue
         matches.append(dict(row,matched=keys,tier='individual_candidate'))
     matches.sort(key=lambda r:(r['followersBeforeApprox'] is None,-len(r['matched']),r['followersBeforeApprox'] or 0))
+    if comparative or outcome: return matches[:limit],[]
     refs=[dict(r,tier='background') for r in background(q,norm,limit)]
     return matches[:limit],refs
