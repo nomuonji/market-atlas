@@ -229,3 +229,22 @@ test('segment reviews validate time and survive same-reference refresh',t=>{
  assert.equal(item.reviews.length,1)
  assert.equal(item.basis,'metadata')
 })
+test('different situations in the same market change the decision and follow-through',()=>{
+ const run=goal=>call({...q,market:'JP',goal,limit:1}).decisions[0]
+ for (const [topic,a,b] of [['会社','退職','昇給'],['婚活','初対面','断る'],['司法書士','合格発表','記述式']]){
+   const x=run(topic+a), y=run(topic+b)
+   for(const k of ['opening','ask','reveal','next','metric']) assert.notEqual(x[k],y[k])
+   assert.equal(y.variants[0].beats[1],y.variants[1].beats[2])
+   assert.deepEqual(call({...q,market:'JP',goal:topic+a,exclude:[x.id]}).decisions,[])
+ }
+ assert.equal(run('会社の昇給').id,'decision/pay')
+})
+test('a follow-through measure belongs to the exact experiment',t=>{
+ const db=pool(t)
+ const req={...q,market:'JP',goal:'司法書士の記述式',project:'study'}
+ const e={op:'measurement',base:0,project:'study',trial:'decision/copy',output:'v1',variant:'blind',metric:'次問回答率',events:2,exposures:10,window:'24h',source:'fixture',at:'2026-12-19'}
+ call({...e,metric:'再生数'},db,2)
+ call(e,db)
+ assert.equal(call(req,db).decisions[0].measurements[0].events,2)
+ assert.deepEqual(call({...req,goal:'司法書士の合格発表'},db).decisions[0].measurements,[])
+})
