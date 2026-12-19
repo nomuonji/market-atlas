@@ -107,3 +107,20 @@ test('project decisions persist, do not spill over and can be reset',t=>{
   mark(2,'reset')
   assert.equal(read(),'girl')
 })
+test('sync replaces private feed, enforces receipts, paging and comparison visibility',t=>{
+  const db=pool(t)
+  const post={platformPostId:'a',url:'example/a',text:'職場',fetchedAt:'2026-01-01',receiptId:'ok'}
+  const row={title:'A',id:'a',backers:5,goal_usd_approx:20,pledged_usd_approx:10,deadline:'2026-01-01',state:'failed',matched_control_id:'b'}
+  const batch={path:'example',rev:'v1',rows:[row,{...row,id:'b',state:'successful',pledged_usd_approx:30}]}
+  const sync={op:'sync',base:0,checkedAt:'2026-01-02',batches:[batch],posts:[post,{...post,platformPostId:'b',receiptId:''},{...post,platformPostId:'c',text:'別件'}]}
+  assert.equal(call(sync,db).imported,4)
+  const read=extra=>call({...q,goal:'職場の動画',...extra},db).signals
+  assert.equal(read()[0].id,'post/a')
+  assert.equal(read({signalPage:1})[0].id,'post/c')
+  assert.equal(read().length,2)
+  assert.equal(read({exclude:['ip/b']}).length,1)
+  call({...sync,base:1,batches:[batch,batch]},db,2)
+  assert.equal(read().length,2)
+  call({...sync,base:1,batches:[],posts:[]},db)
+  assert.deepEqual(read(),[])
+})
