@@ -40,6 +40,11 @@ def main():
             check(x['revision']==f.get(x['topic'],{}).get('revision',0)+1)
             f[x['topic']]=x
         doc['frontier']=list(f.values())
+    elif op=='decision':
+        event={k:req[k] for k in ('project','case','verdict','reason','output')}
+        check(all(isinstance(x,str) and x.strip() for x in event.values()))
+        check(event['verdict'] in ('reject','used','reset'))
+        doc.setdefault('decisions',[]).append(event)
     elif op=='feedback':
         h=req['entry']
         check(any(l['pair']==h['pair'] and l['market']==h['market'] for l in doc['links']))
