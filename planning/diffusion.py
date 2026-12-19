@@ -73,3 +73,16 @@ def select(q,norm,limit):
     if comparative or outcome or origin: return selected,[]
     refs=[dict(r,tier='background') for r in background(q,norm,limit)]
     return selected,refs
+
+
+def scene_transfers(q,norm,limit):
+    goal=norm(q['goal'])
+    excluded=set(q.get('exclude',[]))
+    cards=json.loads((Path(__file__).parent/'data/scene-transfers.json').read_text())
+    candidates=[c for c in cards if c['id'] not in excluded and
+                any(norm(t) in goal for t in c['topics'].split())]
+    if not candidates: return []
+    rows,_=select(dict(q,goal='全件'),norm,float('inf'))
+    sources={r['id']:r for r in rows if r.get('scope')!='acquisition'}
+    return [dict(c,basis='untested',reference=sources[c['source']])
+            for c in candidates if c['source'] in sources][:limit]
