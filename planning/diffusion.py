@@ -30,7 +30,7 @@ def select(q,norm,limit):
     matches=[]
     outcome=q.get('outcome')
     comparative=q.get('comparisonOnly',False)
-    if outcome not in (None,'netFollowers','projects') or type(comparative)!=bool:
+    if outcome not in (None,'netFollowers','projects','follows','subscribers') or type(comparative)!=bool:
         raise ValueError('invalid outcome filter')
     for row in rows:
         if row['id'] in excluded or excluded.intersection(row['sources']): continue
@@ -46,6 +46,10 @@ def select(q,norm,limit):
                     [(c['baseline'],c['baseViews']),(c['peak'],c['peakViews'])]]
                 if c['baseline']>0:
                     derived['rateRatio']=round(c['peak']*c['baseViews']/(c['baseline']*c['peakViews']),2)
+            if c['kind']=='series':
+                derived['vsFirst']=[round(x['views']/c['baseline'],3) if c['baseline'] else None for x in row['series']]
+                derived['followsPer1000Viewers']=[round(x['follows']*1000/x['viewers'],3)
+                    if x.get('viewers') and 'follows' in x else None for x in row['series']]
             row['derived']=derived
         followers=row['followersBeforeApprox']
         if ceiling is not None and (followers is None or followers>ceiling): continue
