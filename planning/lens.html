@@ -1,0 +1,106 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体験の地図 | Market Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1270px;padding:28px;color:#203a39;background:#f5f4ee;font:14px/1.7 system-ui,sans-serif}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1,h2,p{margin:5px 0 10px}h1{font:600 30px serif}small,b,summary{font-size:12px}small{color:#566b69}strong{letter-spacing:.18em;color:#13756b;font-size:11px}main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:16px}section,aside{background:#fffefa;border:1px solid #dddfd7;border-radius:22px;padding:20px;min-width:0}button,select,input{font:inherit;color:inherit;border:1px solid #d6dfda;border-radius:11px;padding:7px 10px;max-width:100%;background:#fff;cursor:pointer}button:hover,select:hover{border-color:#13756b}button.active{background:#164e48;color:white}nav{background:#edf1ec;border-radius:14px;padding:4px}nav button{border:0;background:transparent}svg{display:block;width:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 22% 25%,#deeee9,transparent 63%),radial-gradient(ellipse at 90% 94%,#fae5ce,transparent 70%),#f6f6ee;border-radius:16px;margin:14px 0}g[role]{cursor:pointer}g[role]:hover circle{stroke:#173a3a;stroke-width:3}summary{cursor:pointer}hr{border:0;border-top:1px solid #e3e6de;margin:16px 0}a{color:#11685d}#choices{margin:10px 0}#choices button{font-size:12px}#hint{background:#f2f4ed;border-radius:12px;padding:10px;margin-top:12px}#hint button{font-size:12px;margin:4px}#card details{padding:7px 0}#card summary{font-size:14px}i{display:inline-block;width:25px;height:7px;border-radius:3px;background:#e4e9e4;margin:0 2px}em{font-style:normal;color:#ac4c24}label{flex:1;font-weight:bold}label select{width:100%;font-size:13px}#pick{width:100%;margin-bottom:10px}#card{overflow-wrap:anywhere}#card p{font-size:13px}#card h2{line-height:1.4}.line{display:flex;justify-content:space-between;align-items:center}.mark{outline:2px solid #775ca3;outline-offset:1px} @media(max-width:820px){main{grid-template-columns:1fr}body{padding:12px}section,aside{padding:12px}label select{padding:6px 2px}h1{font-size:25px}.row{gap:5px}svg{min-height:270px}nav button{padding:6px 9px}}
+</style>
+<header><div><strong>MARKET ATLAS　 /　 EXPLORER</strong><h1>体験の地図</h1><small>市場モデルと企画を、受け手の体験から比べる</small></div><nav id="modes"><button>平面 2D</button><button>立体 3D</button><button>全軸</button></nav></header>
+<main><section><div class="row" id="axes"></div>
+<div id="plot"></div><div class="row"><b style="color:#10786f" id="legend"></b><b id="plans" style="color:#bb5526"></b><small>数字は件数・灰色は両方</small><button id="reset">初期視点</button></div>
+<div id="hint"></div><div id="choices" class="row"></div><small>座標は低・中・高の仮説。点の距離は購買確率や人口比を表しません。紫の輪は比較対象です。</small>
+</section><aside><select aria-label="対象を探す" id="pick"></select><div id="card"></div></aside></main>
+<script>
+const {axes,rows}=/*DATA*/
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const short=['入りやすさ','専門性','感覚','遊び','解釈'], color=r=>r.source?'#c55a29':'#10796e'
+const val=(r,a)=>['low','mid','high'].indexOf(r.positions[axes[a].id]?.band)
+let dims=[0,4,2], mode=1, sel=rows.find(r=>r.source)||rows[0],pin=null,angle=-.58,tilt=.36
+const choose=r=>{sel=r;render()}
+$('legend').textContent='● 市場モデル '+rows.filter(r=>!r.source).length
+$('plans').textContent='◆ 企画 '+rows.filter(r=>r.source).length
+$('pick').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+(r.source?'企画　':'市場　')+esc(r.label)+'</option>').join('')
+$('pick').onchange=e=>choose(rows[e.target.value])
+Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>{mode=i;render()})
+$('reset').onclick=()=>{dims=[0,4,2];angle=-.58;tilt=.36;mode=1;render()}
+const swap=(i,a)=>{let j=dims.indexOf(a);if(j>=0)dims[j]=dims[i];dims[i]=a;render()}
+function groups(){
+ let map=new Map
+ for(let r of rows){
+ const v=dims.slice(0,mode+2).map(a=>val(r,a))
+ if(v.includes(-1))continue
+ let k=v.join()
+ if(!map.has(k))map.set(k,{v:v.map(n=>n-1),list:[]})
+ map.get(k).list.push(r)
+ }
+ return [...map.values()]
+}
+function draw(){
+ const rad=mode?112:147,c=Math.cos(angle),s=Math.sin(angle),t=Math.sin(tilt),u=Math.cos(tilt)
+ function pt([x,y,z=0]){return mode?[260+rad*(x*c+z*s),214-rad*(y*u+(x*s-z*c)*t),y*t-(x*s-z*c)*u]:[260+rad*x,214-rad*y,0]}
+ let html='',n=2+mode
+ function line(a,b,col,w,d=''){let [x,y]=pt(a),[X,Y]=pt(b);html+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+ for(let i=0;i<n;i++){
+ for(let j of [-1,0,1])for(let k of mode?[-1,0,1]:[0]){
+ let a=[-1,-1,-1];a[(i+1)%n]=j;if(mode)a[(i+2)%3]=k;else a[2]=0
+ let b=a.slice();b[i]=1;line(a,b,j===0&&k===0?'#77938d':'#a5b9ae',j===0&&k===0?1.7:1,j*k?'':'4 4')
+ }
+ for(let sign of [-1,1]){
+ let v=[0,0,0];v[i]=sign*(mode?1.46:1.24)
+ let [x,y]=pt(v);if(i===1)y=sign===1?16:408
+ html+='<text x="'+Math.max(65,Math.min(455,x))+'" y="'+Math.max(20,Math.min(416,y+5))+'" fill="#305650" font-weight="600" font-size="16">'+short[dims[i]]+' '+(sign>0?'高':'低')+'</text>'
+ }}
+ let gs=groups().sort((a,b)=>pt(a.v)[2]-pt(b.v)[2])
+ for(let [i,g] of gs.entries()){
+ let [x,y]=pt(g.v),on=g.list.includes(sel),p=g.list.includes(pin),r=on?sel:g.list[0],multi=g.list.length>1
+ let mix=multi&&g.list.some(q=>!!q.source!==!!r.source)
+ html+='<g role="button" tabindex="0" data-i="'+i+'" transform="translate('+x+' '+y+')"><title>'+esc(g.list.map(r=>r.label).join(' / '))+'</title>'
+ if(on||p)html+='<circle r="22" fill="none" stroke="'+(p?'#775ca3':'#203a39')+'" stroke-width="2.5"/>'
+ html+='<circle r="16" fill="'+(mix?'#445960':color(r))+'" stroke="white" stroke-width="3" transform="'+(r.source&&!multi?'scale(.86)':'')+'"/><text y="5" fill="white" font-size="16">'+(multi?g.list.length:r.source?'◆':'●')+'</text></g>'
+ }
+ const selected=gs.find(g=>g.list.includes(sel))
+ if(selected){
+ const [x,y]=pt(selected.v),X=x>260?435:85,Y=y>214?397:30
+ html+='<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="#203a39" stroke-dasharray="3 4" pointer-events="none"/><g pointer-events="none"><rect x="'+(X-78)+'" y="'+(Y-17)+'" width="156" height="34" rx="14" fill="#203a39"/><text x="'+X+'" y="'+(Y+5)+'" font-size="15" fill="white">'+esc(sel.label.length>9?sel.label.slice(0,8)+"…":sel.label)+'</text></g>'
+ }
+ $('map').innerHTML=html
+ $('map').querySelectorAll('g').forEach(g=>{let list=gs[g.dataset.i].list;g.onclick=()=>{if(!moved)choose(list[(list.indexOf(sel)+1)%list.length])};g.onkeydown=e=>{if(e.key==='Enter')choose(list[(list.indexOf(sel)+1)%list.length])}})
+}
+let moved=false
+function render(){
+ $('pick').value=rows.indexOf(sel)
+ Array.from($('modes').children).forEach((b,i)=>b.classList.toggle('active',i===mode))
+ $('axes').innerHTML=mode===2?'':dims.slice(0,2+mode).map((a,i)=>'<label>'+'XYZ'[i]+'<select>'+short.map((name,j)=>'<option '+(j===a?'selected':'')+' value="'+j+'">'+name+'</option>').join('')+'</select></label>').join('')
+ $('axes').querySelectorAll('select').forEach((el,i)=>el.onchange=()=>swap(i,+el.value))
+ let peers=[]
+ if(mode===2){
+ $('plot').innerHTML='<p><small>左から 入りやすさ・専門性・感覚・遊び・解釈</small></p>'+rows.map((r,i)=>'<button style="width:100%;margin-bottom:3px;font-size:12px" class="line '+(r===sel?'active':'')+(r===pin?' mark':'')+'"><span>'+(r.source?'◆ ':'● ')+esc(r.label)+'</span><span>'+axes.map((a,j)=>'低中高'[val(r,j)]||'？').join('　')+'</span></button>').join('')
+ $('plot').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(rows[i]))
+ }else{
+ $('plot').innerHTML='<svg id="map" viewBox="0 0 520 430" text-anchor="middle"></svg>'
+ draw()
+ const m=$('map')
+ let drag
+ m.onpointerdown=e=>{moved=false;drag=[e.clientX,e.clientY,angle,tilt]}
+ m.onpointermove=e=>{if(!drag||!mode)return
+ let dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(Math.hypot(dx,dy)<5)return
+ moved=true;m.setPointerCapture(e.pointerId);angle=drag[2]+dx*.009;tilt=Math.max(-1,Math.min(1,drag[3]+dy*.007));draw()}
+ m.onpointerup=m.onpointercancel=()=>drag=null
+ peers=groups().find(g=>g.list.includes(sel))?.list||[]
+ }
+ let compare=pin&&pin!==sel?[sel,pin]:peers
+ const hidden=axes.map((_,i)=>i).filter(i=>mode!==2&&!dims.slice(0,mode+2).includes(i)&&new Set(compare.map(r=>val(r,i)).filter(v=>v>=0)).size>1)
+ $('hint').innerHTML=mode===2?'全項目を同じ順で比較。行を選ぶと理由を表示。':(mode?'ドラッグで回転。':'')+(peers.length?'選択座標に '+peers.length+' 件。':'未評価の軸があり非表示。')+(hidden.length?'<br>'+(pin&&pin!==sel?'比較した2件':'重なった点')+'の差を見る '+hidden.map(a=>'<button data-axis="'+a+'">'+short[a]+' をZへ</button>').join(''):'')
+ $('hint').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=1;swap(2,+b.dataset.axis)})
+ $('choices').innerHTML=peers.map(r=>'<button class="'+(r===sel?'active':'')+'">'+(r.source?'◆ ':'● ')+esc(r.label)+'</button>').join('')
+ $('choices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(peers[i]))
+ const r=sel
+ $('card').innerHTML='<strong>'+(r.source?'企画　 /　 未検証':'市場モデル　 /　 仮説')+'</strong><h2>'+esc(r.label)+'</h2><p>'+esc(r.opening||r.hypothesis)+'</p><button id="pin">'+(pin?'比較を解除':'比較用に固定')+'</button> '+(pin?'<small>紫　'+esc(pin.label)+'</small>':'')+'<hr><b>5軸の位置　 ·　 開くと理由を表示</b>'+
+ axes.map((a,i)=>{
+ let v=val(r,i),p=pin?val(pin,i):-1
+ const explain=q=>esc(q.positions[a.id]?.reason||'未評価')
+ return '<details><summary>'+esc(a.label)+'　'+('低中高'[v]||'？')+' <span style="float:right">'+[0,1,2].map(k=>'<i class="'+(k===p?'mark':'')+'" style="background:'+(v===k?color(r):'')+'"></i>').join('')+'</span></summary><p>'+explain(r)+'</p>'+(pin?'<p>比較　'+explain(pin)+'</p>':'')+'<small>'+[a.low,a.mid,a.high].map(esc).join(' → ')+'</small></details>'
+ }).join('')+'<hr>'+ (r.source?[['予想',r.question],['回収',r.payoff],['転用する手法',r.move],['変える条件',r.control],['測る行動',r.measure],['ボツ条件',r.reject]].map(([k,v])=>'<b>'+k+'</b><p>'+esc(v)+'</p>').join(''):'<p>'+esc(r.route)+'</p>')+
+ '<b>'+(r.source?'参考にした作者報告':'参照した商品・作品')+'</b><p><a target="_blank" rel="noopener noreferrer" href="'+esc(r.anchor.url)+'">'+esc(r.anchor.name)+' ↗</a></p><p>'+esc(r.anchor.fact)+'</p><small>別の見方・限界　'+esc(r.alternative)+'</small>'
+ $('pin').onclick=()=>{pin=pin?null:sel;render()}
+}
+render()
+</script></html>
