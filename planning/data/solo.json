@@ -406,5 +406,66 @@
     "limit": "気になる登録者と来訪者の一致は未確認。5/15を来訪率としない。",
     "needs": "販売冊数とは独立に初購入人数を記録。",
     "test": "試し読みへの導線を変え、初購入人数と再購入冊数を別々に数える。"
+  },
+  {
+    "basis": "author_report",
+    "comparison": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "checked": "2026-12-19",
+    "id": "solo/wip-expression",
+    "tags": "イラスト 絵 画像 制作過程 一次創作 表情 未完成",
+    "event": "短い制作中の表示を添えて描きかけの絵を公開",
+    "sources": [
+      "https://note.com/hate_mofu/n/n3e4322a76794",
+      "https://twitter.com/cascas0829/status/1922622783026041202",
+      "https://twitter.com/cascas0829/status/1893972890162233623"
+    ],
+    "locator": "万バズした結果、絵柄を確立させる。作者記事の埋め込みリンク順は5月14日と2月24日。画像未確認。",
+    "postOrigin": "original",
+    "followersBeforeApprox": 330,
+    "baseline": "2月24日の別作品がタグなしで初めて100いいね以上。通常値は不明。",
+    "metrics": {
+      "likesAtLeastDay1": 10000,
+      "followerGainApproxDay1": 400
+    },
+    "repeat": "同じ作品の完成版との比較なし",
+    "observed": "作者は目の描き方を固定し、表情に時間をかけると説明。5月14日の投稿は制作途中。",
+    "limit": "活動は約1年7か月。3か月は絵柄安定後の期間。未完成、絵柄、タグの効果は分離不能。外部拡散不明。",
+    "needs": "自作の表情画と未完成の背景、完成版",
+    "hypothesis": "周囲を描き込む前なら、表情の理由を受け手が補えるか。",
+    "test": "婚活漫画で「二軒目どうする？」と笑う人物の手だけが帰りの電車を検索中。背景を線画で残す版と描き込む版で、手元への言及率と次話への遷移を比較。",
+    "reject": "手元の手掛かりまで消すと単に情報が足りない。"
+  },
+  {
+    "basis": "author_report",
+    "comparison": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "checked": "2026-12-19",
+    "id": "solo/inheritance-quote",
+    "tags": "相続 遺産 家族 父親 引用 体験談",
+    "event": "伸びていた相続の投稿に、父と裁判寸前になった体験を引用で追加",
+    "sources": [
+      "https://note.com/itsuka_tmak/n/n1d706f910719"
+    ],
+    "locator": "時系列の振り返りから父との相続への言及。原投稿未確認。",
+    "postOrigin": "quote",
+    "followersBeforeApprox": null,
+    "followersBeforeText": "数十人",
+    "baseline": "本人の記憶で過去最高約10いいね。中央値不明。",
+    "metrics": {
+      "likesApprox": 46000,
+      "newFollowersText": "数人"
+    },
+    "repeat": "3〜4日目には反応がほぼ収束。追試不明。",
+    "observed": "引用先で読者も自分の経験を語ったと報告。",
+    "limit": "既に伸びていた元投稿の読者と本人の配信を分離できない。新規フォロー率は算出しない。",
+    "needs": "引用に頼らず自作の架空場面を明示",
+    "hypothesis": "同じ家族でも負担の数え方が違う場面に、読者が自分の経験を重ねるか。",
+    "test": "創作の家族会議で兄が「半分ずつ」と紙を折る。妹が夜間の着信履歴を出し「こっちは？」。折る場面だけの版と比べ、具体的な体験返信と次話遷移を別々に測る。",
+    "reject": "引用元の流通を自力の拡散実績として扱わない。"
   }
 ]
