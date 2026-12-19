@@ -183,7 +183,12 @@ def run(q,doc):
         result.update(evidence)
         from diffusion import scene_transfers, requirements
         rules=requirements(q,norm)
-        trials=scene_transfers(search,norm,limit,used) if q.get('market')=='JP' else []
+        if 'compose' in q:
+            from composition import generate
+            check(q.get('market')=='JP' and q.get('cut','auto')=='auto')
+            trials=generate(search,norm,limit,used)
+        else:
+            trials=scene_transfers(search,norm,limit,used) if q.get('market')=='JP' else []
         for t in trials:
             t['measurements']=[m for m in doc.get('measurements',[]) if norm(m['project'])==norm(project) and m['trial']==t['id']]
             t['metric']='次行動完了'

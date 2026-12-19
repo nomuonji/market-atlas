@@ -195,3 +195,11 @@ acquisitionEvidence は指標横断の資料一覧。sceneTransfers は依頼テ
     echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"婚活","project":"date","cut":"all","limit":20,"noFace":true,"maxPeople":1}' | node planning/cli/main.mjs
 
 cut は base（元案）、still（一枚から理由を推測）、reverse（立場を変える）、all（全案）。既定の auto は同じ project で元案に used を保存した後、未使用の別案も優先候補にする。同じ入力と履歴なら同じ結果。別案が尽きても新作を自動生成しない。除外・採否・審査・実績は各案の独立ID単位。審査時も同じ cut を指定する。地図は元案の座標だけを示し、別案は該当する元案の詳細から開く。元事例と別案の因果関係は未確認。
+
+## 未収録の市場で場面から組み立てる
+
+    echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"刺繍","project":"sew","limit":20,"compose":{"topic":"刺繍","scene":"展示会の片付け","prop":"刺繍のブローチ","line":"自分で使えれば十分","action":"体験教室の空席を見る","context":["give","kept"]}}' | node planning/cli/main.mjs
+
+compose 指定時は保存案検索を置き換える。cut は省略。各文字列は160文字以内。context は social（また会える相手）、give（譲れる物）、kept（褒められた思い出の品）、photo（自分も写った写真）の該当するものだけ。入力は創作の設定であり市場事実ではない。外部APIなしで5つの構成から条件に合うものを選び、sceneTransfers に返す。画面のJSONをコピーして利用できる。原典除外・広告条件などのフィルタはCLIで追加指定する。
+
+draft.case には返されたIDを使う。measurement にも生成時と同じ compose を渡す。題材・場面・物・台詞・行動と構成の内容がIDを決める。生成案自体は保存されないので依頼JSONと出力を保管する。実測のない案をヒット事例に昇格させない。
