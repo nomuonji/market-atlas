@@ -26,3 +26,14 @@ test('other markets keep their own scenes',()=>{
   assert.equal(run(goal+'の集客動画').sceneTransfers[0].id,'transfer/'+id)
  }
 })
+test('same topic, recut and repost preserve incompatible exposure windows',()=>{
+ const r=run('婚活の集客動画',{creativeContrast:'same_topic'})
+ const c=r.sceneTransfers.find(x=>x.id==='transfer/pillow')
+ assert.deepEqual(c.reference.creativeContrast.posts.map(p=>[p.approx,p.reachApprox]),[[42000,34000],[92000,56000]])
+ const cut=run('仕事の集客動画',{creativeContrast:'recut'}).sceneTransfers[0].reference
+ assert.equal(cut.derived,undefined)
+ assert.equal(cut.creativeContrast.matchedWindow,false)
+ assert.match(cut.creativeContrast.posts.at(-1).window,/2時間/)
+ assert.deepEqual(run('仕事の集客動画',{exclude:[cut.sources[0]],creativeContrast:'recut'}).sceneTransfers,[])
+ assert.equal(run('司法書士の集客動画',{creativeContrast:'repost'}).sceneTransfers[0].reference.creativeContrast.posts[1].approx,1)
+})
