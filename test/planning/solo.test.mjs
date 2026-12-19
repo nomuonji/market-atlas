@@ -35,3 +35,11 @@ test('separate same-author response intensity from downstream results',()=>{
  assert.equal(v.comparison.matchedWindow,false)
  assert.equal(get({goal:'伯方の塩',comparisonOnly:true}).status,'empty')
 })
+
+test('series use viewers not plays, keep missing follow counts missing',()=>{
+ const a=get({outcome:'follows'}).individual[0]
+ assert.deepEqual(a.derived.followsPer1000Viewers,[0.15,0.722,0.584])
+ const b=get({outcome:'subscribers'}).individual[0]
+ assert.equal(b.derived.vsFirst.length,7)
+ assert.ok(b.derived.followsPer1000Viewers.every(x=>x===null))
+})
