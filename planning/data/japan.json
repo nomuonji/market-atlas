@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "market": "JP",
+  "works": [
+    {
+      "id": "jp/cafe",
+      "title": "友達がやってるカフェ",
+      "format": "接客体験",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000120766.html",
+      "observed": "店員が来店者を昔からの友達として迎える。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/kind",
+      "title": "いい人すぎるよ展",
+      "format": "展示",
+      "url": "https://prtimes.jp/main/html/rd/p/000000017.000120766.html",
+      "observed": "日常に潜む親切を展示の主役にした。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/keys",
+      "title": "寿司打",
+      "format": "ゲーム",
+      "url": "https://sushida.net/",
+      "observed": "皿が通過するまでに文字を入力し、食べた分を金額で返す。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/voice",
+      "title": "演技力じゃがりこ面接",
+      "format": "参加音源",
+      "url": "https://nana-music.com/sounds/008054f0",
+      "observed": "感情や話し相手のお題だけを変え、同じ言葉を演じる参加音源。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/loop",
+      "title": "しかのこのこのここしたんたん",
+      "format": "反復動画",
+      "url": "https://prtimes.jp/main/html/rd/p/000000913.000064643.html",
+      "observed": "短い反復を1時間耐久の動画に展開。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/name",
+      "title": "名前入りコアラのマーチ",
+      "format": "商品",
+      "url": "https://www.lotte.co.jp/info/pdf/20241125134858.pdf",
+      "observed": "500種の名前から自分や身近な人を探す商品企画を再実施。",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/nori",
+      "title": "佐賀海苔主役祭り",
+      "format": "漫画動画",
+      "url": "https://prtimes.jp/main/html/rd/p/000000274.000018574.html",
+      "observed": "海苔を配役の中心に置いたマンガ動画を8作品公開。",
+      "checked": "2026-12-19"
+    }
+  ],
+  "evidence": [
+    {
+      "work": "jp/cafe",
+      "source": "https://www.fashionsnap.com/article/myoen-interview/",
+      "note": "関連タグ動画3530万再生超との取材記事。単独作品の数値ではない。",
+      "metric": "hashtag_views",
+      "value": 35300000,
+      "relation": "gte",
+      "status": "reported"
+    },
+    {
+      "work": "jp/kind",
+      "source": "https://prtimes.jp/main/html/rd/p/000000017.000120766.html",
+      "note": "主催者発表で累計80万人。個別展示の反応は不明。",
+      "metric": "visitors",
+      "value": 800000,
+      "relation": "reported",
+      "status": "reported"
+    },
+    {
+      "work": "jp/keys",
+      "source": "https://sushida.net/",
+      "note": "公式の遊び方。再生・利用規模は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/voice",
+      "source": "https://nana-music.com/sounds/008054f0",
+      "note": "投稿ページのお題を確認。音声の実聴・拡散数は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/loop",
+      "source": "https://prtimes.jp/main/html/rd/p/000000913.000064643.html",
+      "note": "ABEMA発表のTikTok音源使用動画20億再生超。耐久動画単体の実績ではない。",
+      "metric": "sound_video_views",
+      "value": 2000000000,
+      "relation": "gt",
+      "status": "reported"
+    },
+    {
+      "work": "jp/name",
+      "source": "https://www.lotte.co.jp/info/pdf/20241125134858.pdf",
+      "note": "ロッテ発表。再実施は売上や拡散規模の証明ではない。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/nori",
+      "source": "https://prtimes.jp/main/html/rd/p/000000274.000018574.html",
+      "note": "佐賀県の公開本数。視聴効果は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    }
+  ],
+  "links": [
+    {
+      "id": "link/cafe",
+      "work": "jp/cafe",
+      "file": "romance-jp-v0.1.json",
+      "release": "0.1.0",
+      "section": "observations",
+      "rowId": "nfs17-online-meeting",
+      "relation": "analogy",
+      "audience": "初対面の二人",
+      "scene": "改札で待ち合わせ",
+      "tension": "親しさと距離感",
+      "rationale": "ネットで知り合い、会う前にメッセージを交わした二人。親密さを対面でも演じられるか。",
+      "tags": [
+        "婚活",
+        "恋愛",
+        "マッチング",
+        "初対面",
+        "結婚",
+        "デート"
+      ]
+    },
+    {
+      "id": "link/kind",
+      "work": "jp/kind",
+      "file": "jp-human-motives-2024-26-v0.1.json",
+      "release": "0.1.0",
+      "section": "relations",
+      "rowId": "friends-x",
+      "relation": "analogy",
+      "audience": "撮影係の会社員",
+      "scene": "送別会",
+      "tension": "善意と疎外感",
+      "rationale": "仕事帰りの集合写真を投稿する人。写らない役を誰が引き受けるかに注目。",
+      "tags": [
+        "会社",
+        "仕事",
+        "職場",
+        "退職",
+        "上司",
+        "気遣い",
+        "いい人",
+        "マナー"
+      ]
+    },
+    {
+      "id": "link/keys",
+      "work": "jp/keys",
+      "file": "hhkb-choice-evidence-jp-v0.1.json",
+      "release": "0.1.0",
+      "section": "observations",
+      "rowId": "jis-share",
+      "relation": "analogy",
+      "audience": "配列に迷う購入者",
+      "scene": "仕事メール入力",
+      "tension": "慣れと憧れ",
+      "rationale": "日本語配列と英語配列で迷う購入者。英文の速さより、仕事中の記号入力を試す。",
+      "tags": [
+        "HHKB",
+        "タイピング",
+        "キーボード",
+        "ガジェット",
+        "配列",
+        "デスク"
+      ]
+    },
+    {
+      "id": "link/voice",
+      "work": "jp/voice",
+      "file": "jp-hobby-sns-2026-v0.1.json",
+      "release": "0.1.0",
+      "section": "groups",
+      "rowId": "instrument",
+      "relation": "analogy",
+      "audience": "英語学習者",
+      "scene": "電話に出る直前",
+      "tension": "建前と本音",
+      "rationale": "歌や声の演技を楽しむ英語学習者。訳語を見せる前に音で関係性を当ててもらう。",
+      "tags": [
+        "英語",
+        "英会話",
+        "発音",
+        "面接",
+        "声優",
+        "音声",
+        "会話",
+        "職場",
+        "恋愛"
+      ]
+    },
+    {
+      "id": "link/loop",
+      "work": "jp/loop",
+      "file": "jp-human-motives-2024-26-v0.1.json",
+      "release": "0.1.0",
+      "section": "relations",
+      "rowId": "leisure-tt",
+      "relation": "analogy",
+      "audience": "受験生",
+      "scene": "深夜の机",
+      "tension": "努力と疲労",
+      "rationale": "休憩中の受験生。毎晩聞き慣れた勉強音を、異変を探す遊びにする。",
+      "tags": [
+        "音楽",
+        "音源",
+        "ループ",
+        "受験",
+        "勉強",
+        "暗記",
+        "資格",
+        "司法書士",
+        "法律"
+      ]
+    },
+    {
+      "id": "link/name",
+      "work": "jp/name",
+      "file": "jp-hobby-sns-2026-v0.1.json",
+      "release": "0.1.0",
+      "section": "groups",
+      "rowId": "shopping",
+      "relation": "analogy",
+      "audience": "友人と買い物する人",
+      "scene": "名前札の取り分け",
+      "tension": "独占欲と親しさ",
+      "rationale": "友人と買い物をする人。誰の名前を最初に取り分けるかで関係が見える。",
+      "tags": [
+        "推し",
+        "推し活",
+        "友達",
+        "菓子",
+        "プレゼント",
+        "家族",
+        "コンビニ",
+        "婚活"
+      ]
+    },
+    {
+      "id": "link/nori",
+      "work": "jp/nori",
+      "file": "jp-short-video-purchase-routes-2026-v0.1.json",
+      "release": "0.1.0",
+      "section": "motives",
+      "rowId": "use",
+      "relation": "analogy",
+      "audience": "食品購入検討者",
+      "scene": "卒業式の朝",
+      "tension": "日常と別れ",
+      "rationale": "商品を使う瞬間が気になる視聴者。脇役の側から撮って、使われなかった朝を描く。",
+      "tags": [
+        "料理",
+        "グルメ",
+        "地方",
+        "土産",
+        "漫画",
+        "食品",
+        "コーヒー",
+        "商品紹介"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pattern/cafe",
+      "method": "役割の逆転",
+      "cue": "敬語が崩れる瞬間",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/kind",
+      "method": "欠落の発見",
+      "cue": "鏡に写る撮影者",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/keys",
+      "method": "制限時間",
+      "cue": "手元と入力結果",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/voice",
+      "method": "同じ台詞の反復",
+      "cue": "声色と発信者名",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/loop",
+      "method": "反復の中断",
+      "cue": "一音が消える",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/name",
+      "method": "関係の後出し",
+      "cue": "同時に伸びる手",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/nori",
+      "method": "視点の入替",
+      "cue": "弁当箱から食卓へ",
+      "basis": "hypothesis"
+    }
+  ],
+  "trials": [
+    {
+      "id": "trial/cafe/1",
+      "link": "link/cafe",
+      "pattern": "pattern/cafe",
+      "kind": "short",
+      "basis": "fiction",
+      "assets": "二人の会話",
+      "opening": "改札で二人が同時に「初めまして」と深くお辞儀。画面には昨夜の「じゃ明日ね、おやすみ」。",
+      "choice": "どちらが先に敬語をやめる？",
+      "payoff": "注文を取りに来た店員だけが「いつもの？」。二人は同時に「初めてです」。",
+      "test": "同じ場面で昨夜のチャットを最後に出す版と完視聴率を比較。",
+      "counter": "普段から敬語でやり取りする二人なら落差がない。",
+      "kpi": "完視聴"
+    },
+    {
+      "id": "trial/kind/1",
+      "link": "link/kind",
+      "pattern": "pattern/kind",
+      "kind": "image",
+      "basis": "fiction",
+      "assets": "写真3枚と鏡",
+      "opening": "送別会の集合写真を三枚並べる。全員いるはずなのに、毎年同じ人がいない。",
+      "choice": "欠けている人を探してもらう。",
+      "payoff": "最後の一枚は鏡越し。花束を抱えた送別される本人が今年も撮っている。",
+      "test": "一枚目で花束を見せる版と最終画像への到達を比較。",
+      "counter": "本人が写りたくない場合もある。犠牲や人望と決めつけない。",
+      "kpi": "最終画像到達"
+    },
+    {
+      "id": "trial/keys/1",
+      "link": "link/keys",
+      "pattern": "pattern/keys",
+      "kind": "participation",
+      "basis": "fiction",
+      "assets": "二配列とタイマー",
+      "opening": "画面に会社の架空メールアドレス。送信まで5秒。手元は映すがキーの刻印は隠す。",
+      "choice": "どちらの配列で最初に＠が打てる？",
+      "payoff": "実際の入力結果を出してから配列と普段使う機種を開示。勝敗は固定しない。",
+      "test": "同じ人で順番を逆にして誤入力数を併記。スペックだけの冒頭と離脱を比較。",
+      "counter": "慣れと配列の効果は分離できない。",
+      "kpi": "冒頭離脱"
+    },
+    {
+      "id": "trial/voice/1",
+      "link": "link/voice",
+      "pattern": "pattern/voice",
+      "kind": "sound",
+      "basis": "fiction",
+      "assets": "自録音3本",
+      "opening": "真っ暗な画面で同じ人が英語で「Fine.」と三回。",
+      "choice": "どれが「もう話したくない」？",
+      "payoff": "同じ三音を、歯医者の受付、残業を頼む上司、元恋人からの着信画面に重ねて再生。",
+      "test": "字幕先出し版とリプレイ率を比較。音は自作。",
+      "counter": "声だけで意味は一意に決まらない。回答の割れを残す。",
+      "kpi": "再視聴"
+    },
+    {
+      "id": "trial/loop/1",
+      "link": "link/loop",
+      "pattern": "pattern/loop",
+      "kind": "sound",
+      "basis": "fiction",
+      "assets": "机と扇風機と録音",
+      "opening": "六法をめくる、ペンを置く、タイマーを押す。三拍を三周。四周目に一音だけ消える。",
+      "choice": "勉強をやめたのは何周目？",
+      "payoff": "引きの画で、本人は机に伏して寝ている。ページをめくっていたのは扇風機。",
+      "test": "無音でも分かる手元版と自作の音先行版で再視聴率を比較。",
+      "counter": "学習成果や合格率とは別。音なし視聴には視覚の手掛かりが要る。",
+      "kpi": "再視聴"
+    },
+    {
+      "id": "trial/name/1",
+      "link": "link/name",
+      "pattern": "pattern/name",
+      "kind": "short",
+      "basis": "fiction",
+      "assets": "札とスマホ2台",
+      "opening": "架空の名前札を二人で仕分ける。二人が同じ一枚を同時に押さえる。",
+      "choice": "共通の推し？ それとも同じ人が好き？",
+      "payoff": "二人のスマホに同時に「母」から着信。実は姉妹で、母の誕生日の飾りを作っていた。",
+      "test": "姉妹と先に明かす版と、答え直前の残存率を比較。",
+      "counter": "母と娘の関係が映像で伝わらなければ回収できない。",
+      "kpi": "結末到達"
+    },
+    {
+      "id": "trial/nori/1",
+      "link": "link/nori",
+      "pattern": "pattern/nori",
+      "kind": "short",
+      "basis": "fiction",
+      "assets": "弁当箱と卵焼き",
+      "opening": "弁当箱の中から撮る。毎朝入ってくる卵焼きが、今日は目の前を素通りする。",
+      "choice": "弁当を作るのをやめた？",
+      "payoff": "カメラを引くと卒業式の朝。卵焼きは二人分、食卓でまだ湯気を立てている。",
+      "test": "商品全景で始める版と、同じ尺で保存率を比較。",
+      "counter": "卒業の手掛かりが必要。保存は購入と区別。",
+      "kpi": "保存"
+    }
+  ]
+}
