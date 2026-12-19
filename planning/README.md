@@ -175,3 +175,9 @@ sceneTransfers は対象テーマ別の試作。reference.observed と reference
     echo '{"schema":1,"mode":"research","market":"JP","purpose":"diffusion","goal":"全件","creativeContrast":"all","limit":20}' | node planning/cli/main.mjs
 
 creativeContrast は same_topic（同一題材）、recut（再編集）、repost（再掲）で絞れる。create でも指定でき、sceneTransfers の reference に元事例を返す。posts の approx は記事の報告値、window は分かる範囲の観測期間。比較窓が違う場合は倍率を出さない。comparisonOnly は従来の比率用で、別条件。hypothesis は検証前。再編集版の早期削除を失敗原因の立証に使わない。
+
+## 投稿から利用までの記録
+
+    echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"英会話の教材","outcome":"journey"}' | node planning/cli/main.mjs
+
+acquisitionEvidence は指標横断の資料一覧。sceneTransfers は依頼テーマに合う未検証の試作。reference.journey の各行は独立した集計で、同一人物を追跡していない。表示とクリックが同じ投稿に属する行だけ表示100回あたりのクリックを算出する。全経路の報酬、販売対象が重なる期間集計を合算しない。公式掲載の影響は limit も確認する。
