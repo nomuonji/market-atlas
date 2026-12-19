@@ -119,9 +119,18 @@ def run(q,doc):
         if not out and (result['resume'] or result['candidates']): result['status']='partial'
     if (q.get('purpose')=='acquisition' or any(t in goal for t in ('集客','動画','投稿','コンテンツ','企画','ショート','バズ'))):
         from creative import ideas, audit, archive
-        saved=archive(q,rows,norm)
-        cards=saved+[c for c in ideas(q,norm) if c['id'] not in {x['id'] for x in saved}]
-        cards=sorted(cards,key=lambda x:x['fit']!='topic')[:limit]
+        project=q.get('project',goal)
+        check(isinstance(project,str) and project.strip())
+        last={e['case']:e for e in doc.get('decisions',[]) if norm(e['project'])==norm(project)}
+        blocked={i for i,e in last.items() if e['verdict']=='reject'}
+        used={i for i,e in last.items() if e['verdict']=='used'}
+        search=dict(q,exclude=list(set(q.get('exclude',[])) | (blocked if q['mode']=='create' else set())))
+        saved=archive(search,rows,norm)
+        cards=saved+[c for c in ideas(search,norm) if c['id'] not in {x['id'] for x in saved}]
+        cards=sorted(cards,key=lambda x:(x['id'] in used,x['fit']!='topic'))[:limit]
+        for card in cards:
+            if card['id'] in last: card['decision']=last[card['id']]
+        result['project']=project
         result['creative']=cards
         result['marketStatus']=result['status']
         if cards: result['status']='partial'
