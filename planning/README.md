@@ -129,3 +129,7 @@ op=media に任意の research を追加。schema=1、ideas は [媒体固有ID,
 2026-12-19 の固定比較では婚活の初対面と断り、職場の退職と昇給、司法書士の記述式と合格発表がそれぞれ同じ冒頭を返していた。data/decisions.json の6場面で重複を解消。既知の依頼の回帰試験であり、新規題材への汎化も集客効果も未検証。
 
 例として記述式は、場面を最後まで面白く見ることと自力でもう一問解くことを分けて測る。blind は一問目を選んでから答え、disclosed は選ぶ前に答えを見せる。同じ素材、配信先、期間、次問を揃える。実施時は op=measurement の trial に decision/copy、variant に上記いずれか、metric に次問回答率。exposures は冒頭を表示した人数、events はそのうち次問に回答した人数。同一人物を重複させない。未実施時は空配列。再生増だけで採用しない。アカウントでの配信は別途判断する。
+
+## 国内研究バッチの横断検索
+
+market=JP の依頼では discovery も確認する。data/jp_*.json の scenes、cases を含む配列、concept を含む配列から、id のあるレコードを検索。事例は source_url が必要。scenes は非広告として記録された事例、promotions は公式や広告、drafts は創作、unclassified は要確認。各群に limit を適用。file と section から原資料に戻る。linkedDecision がある場合はその観測で decisions のどの一場面を変えるか決める。例えば記述式の見落としなら「どこを間違えたか」に加え「確認印をどこに置けば最後に目に入るか」を試す。観測だけから手法の効果や試験上の可否を断定しない。
