@@ -1,0 +1,87 @@
+"""Public case references and original, untested executions."""
+CASES = [
+ dict(id='sketches', title='Dove / Real Beauty Sketches',
+      url='https://www.guinnessworldrecords.com/world-records/most-viewed-online-video-advertisement',
+      observed='同じ人について本人と他人の説明から別々に肖像を描いた。',
+      outcome='2013-11-02時点で124,875,719再生。Guinness掲載のUnruly集計。',
+      move='同じ対象を二人に別々に作らせ、誰がどれを作ったかを後まで隠す。',
+      tags=['婚活','恋愛','プロフィール','自己紹介','就活','美容','自己評価','面接'],
+      trial=dict(opening='婚活用の自己紹介を二枚出す。「どっちの人と会いたい？」',
+                 choice='A「休日はカフェ巡り」 B「閉店する喫茶店の椅子を店主に頼んで一脚もらった」',
+                 payoff='二枚を裏返すと同じ顔。Aは本人、Bは引っ越しを手伝った友達が書いた。最後に本人がその椅子に座っている。',
+                 action='友達に「うちにある一番変な物は？」と聞き、答えを一行の紹介文にしてみる。',
+                 test='同一人物だと最初に明かす版と、椅子が映るまでの到達率を比べる。')),
+ dict(id='detour',title='Burger King / The Whopper Detour',
+      url='https://www.oneclub.org/awards/theoneshow/-award/33060/the-whopper-detour/',
+      observed='競合店から600フィート以内で1セントの注文を解禁し、自社店へ案内。',
+      outcome='One Show 2019 応募側報告で9日間にアプリ150万DL超。大幅値引きあり。',
+      move='普通なら離脱とみなす行動を、企画に参加できる条件へ反転する。',
+      tags=['買い物','節約','価格','キーボード','高額','物販','購入','通販','ガジェット'],
+      trial=dict(opening='レジに「買わずに帰った人だけ、明日の試打会に入れます」。',
+                 choice='高級キーボードを諦めた三人が、普段使いの一台を持参。目隠しで自分の一台を当てられるか。',
+                 payoff='全員の選択を固定してから覆いを外す。誰が何を選んでもそのまま映す。',
+                 action='次回の持ち込み対決に、今使っている機種で応募してもらう。',
+                 test='通常の試打会告知と、同じ表示数あたりの有効応募を比較。企画協力店が必要。')),
+ dict(id='number',title='Swedish Tourist Association / The Swedish Number',
+      url='https://www.oneclub.org/awards/theoneshow/-award/45242/the-swedish-number/',
+      observed='外国から国の電話番号にかけると無作為に現地の参加者につながる。',
+      outcome='One Show 2017 応募側報告で電話の受け手に34,000人超が登録。渡航者数とは別。',
+      move='公式説明を、誰が出るかわからない当事者への一問に置き換える。',
+      tags=['資格','司法書士','試験','英語','勉強','転職','仕事','進路','学校'],
+      trial=dict(opening='「合格したらこの仕事を辞めますか？」受験生が、合格後の誰かにつながる電話を取る。',
+                 choice='同意済みの合格者から一人を抽選。受験生は答えを紙に予想して伏せる。',
+                 payoff='返事のあとで紙を開く。さらに合格翌日の予定表を本人に読み上げてもらう。結果は収録まで未定。',
+                 action='次に合格者へ聞きたい一問を募集し、次回はその質問から始める。',
+                 test='講師が同じ問いに答える版と、千再生あたりの質問投稿者数を比べる。'))
+]
+
+def ideas(q, norm):
+    goal=norm(q['goal'])
+    excluded=set(q.get('exclude',[]))
+    out=[]
+    for c in CASES:
+        if c['id'] in excluded: continue
+        keys=[t for t in c['tags']+[c['id'],c['title']] if norm(t) in goal]
+        out.append(dict(c,matched=keys,fit='topic' if keys else 'analogy',
+                        caution='公開記録の要約。通常作との比較なし。転用案は未実施。'))
+    return sorted(out,key=lambda x:-len(x['matched']))[:q.get('limit',3)]
+
+def audit(draft, cards):
+    missing=[k for k in ('opening','choice','payoff','action','test','change')
+             if not isinstance(draft.get(k),str) or not draft[k].strip()]
+    if draft.get('case') not in {c['id'] for c in cards}: missing.append('case')
+    return dict(status='revise' if missing else 'structure_only',missing=missing)
+
+def archive(q, rows, norm):
+    """Only host-approved observations. No inference of organic reach."""
+    goal=norm(q['goal'])
+    excluded=set(q.get('exclude',[]))
+    found=[]
+    def eligible(r):
+        return (r and r['id'] not in excluded and r['rights'] in ('cleared','internal')
+                and r['owner'] in ('buzz','pool') and r['basis'] in ('observed','reported')
+                and (r['owner']!='buzz' or (isinstance(r.get('receipt'),str) and r['receipt'].strip())))
+    for r in rows.values():
+        if not eligible(r) or not r.get('creative'): continue
+        c=r['creative']
+        tags=[t for t in c['tags'] if norm(t) in goal]
+        item=dict(id=r['id'],title=c['title'],matched=tags,fit='topic' if tags else 'analogy',
+                  observed=r['note'],move=c['move'],opening=c['opening'],payoff=c['payoff'],
+                  locator=r['locator'],rev=r['rev'],family=r['family'],at=r['at'],limits=c['limits'],
+                  comparison='unverified')
+        b=rows.get(c.get('control'))
+        if eligible(b) and b is not r and b['family']!=r['family'] and all(
+                r.get(k) and r[k]==b.get(k) for k in ('metric','window','unit','creator','format','platform')
+                ) and all(type(x.get('value')) in (int,float) and x['value']>=0 for x in (r,b)):
+            item.update(comparison='paired',control=b['id'],controlLocator=b['locator'],
+                        controlRev=b['rev'],controlNote=b['note'],value=r['value'],baseline=b['value'],
+                        metric=r['metric'],unit=r['unit'],window=r['window'])
+            if b['value']>0: item['ratio']=round(r['value']/b['value'],2)
+        found.append(item)
+    used=set()
+    result=[]
+    for x in sorted(found,key=lambda x:(-len(x['matched']),x['comparison']!='paired',x['id'])):
+        if x['family'] in used: continue
+        used.add(x['family'])
+        result.append(x)
+    return result[:q.get('limit',3)]
