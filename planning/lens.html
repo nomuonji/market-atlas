@@ -1,14 +1,14 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体験の地図 | Market Atlas</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1270px;padding:28px;color:#203a39;background:#f5f4ee;font:14px/1.7 system-ui,sans-serif}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1,h2,p{margin:5px 0 10px}h1{font:600 30px serif}small,b,summary{font-size:12px}small{color:#566b69}strong{letter-spacing:.18em;color:#13756b;font-size:11px}main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:16px}section,aside{background:#fffefa;border:1px solid #dddfd7;border-radius:22px;padding:20px;min-width:0}button,select,input{font:inherit;color:inherit;border:1px solid #d6dfda;border-radius:11px;padding:7px 10px;max-width:100%;background:#fff;cursor:pointer}button:hover,select:hover{border-color:#13756b}button.active{background:#164e48;color:white}nav{background:#edf1ec;border-radius:14px;padding:4px}nav button{border:0;background:transparent}svg{display:block;width:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 22% 25%,#deeee9,transparent 63%),radial-gradient(ellipse at 90% 94%,#fae5ce,transparent 70%),#f6f6ee;border-radius:16px;margin:14px 0}g[role]{cursor:pointer}g[role]:hover circle{stroke:#173a3a;stroke-width:3}summary{cursor:pointer}hr{border:0;border-top:1px solid #e3e6de;margin:16px 0}a{color:#11685d}#choices{margin:10px 0}#choices button{font-size:12px}#hint{background:#f2f4ed;border-radius:12px;padding:10px;margin-top:12px}#hint button{font-size:12px;margin:4px}#card details{padding:7px 0}#card summary{font-size:14px}i{display:inline-block;width:25px;height:7px;border-radius:3px;background:#e4e9e4;margin:0 2px}em{font-style:normal;color:#ac4c24}label{flex:1;font-weight:bold}label select{width:100%;font-size:13px}#pick{width:100%;margin-bottom:10px}#card{overflow-wrap:anywhere}#card p{font-size:13px}#card h2{line-height:1.4}.line{display:flex;justify-content:space-between;align-items:center}.mark{outline:2px solid #775ca3;outline-offset:1px} @media(max-width:820px){main{grid-template-columns:1fr}body{padding:12px}section,aside{padding:12px}label select{padding:6px 2px}h1{font-size:25px}.row{gap:5px}svg{min-height:270px}nav button{padding:6px 9px}}
-#layers button{flex:auto}#why{font-size:13px;padding:4px 8px}#card summary{min-height:30px}#card summary span{white-space:nowrap}#layers{gap:3px}#layers button{padding:7px 5px}#jump{margin-top:10px}#map{touch-action:none}@media(max-width:500px){#layers button{font-size:12px}#map{min-height:0}#plot .line{flex-wrap:wrap}#axes label{min-width:0}#axes select{font-size:12px}}#tools{margin-bottom:12px}#tools button:first-child{background:#185c54;color:white}dialog{width:min(900px,96vw);max-height:90dvh;border:0;border-radius:20px;background:#f9f8f3;color:inherit;padding:18px}dialog::backdrop{background:#142d2ccc}#filters{margin:10px 0}#filters input{flex:auto}#filters[hidden]{display:none}#result{overflow-wrap:anywhere}#result details,article{padding:14px;background:white;border:1px solid #dee6df;border-radius:14px;margin:6px 0}#result summary{font-size:14px}#result h3{margin:6px 0;font-size:16px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}#result button{margin:3px}@media(max-width:650px){.flow{display:block}#tools button{font-size:12px;padding:6px}dialog{padding:10px}#filters input{width:100%}}#cut{margin-top:12px;border-top:1px solid #d7e3de;padding-top:10px}.cuts,.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.cells{gap:3px;margin-top:6px}.cells button{padding:7px 0;border-radius:6px;font-size:13px}.cells button:not(.active){background:color-mix(in srgb,#218777 var(--density),white)}.cells button:disabled{cursor:default;color:#7d928a}#cut summary{font-size:14px}</style>
+#layers button{flex:auto}#why{font-size:13px;padding:4px 8px}#card summary{min-height:30px}#card summary span{white-space:nowrap}#layers{gap:3px}#layers button{padding:7px 5px}#jump{margin-top:10px}#map{touch-action:none}@media(max-width:500px){#layers button{font-size:12px}#map{min-height:0}#plot .line{flex-wrap:wrap}#axes label{min-width:0}#axes select{font-size:12px}}#tools{margin-bottom:12px}#tools button:first-child{background:#185c54;color:white}dialog{width:min(900px,96vw);max-height:90dvh;border:0;border-radius:20px;background:#f9f8f3;color:inherit;padding:18px}dialog::backdrop{background:#142d2ccc}#filters{margin:10px 0}#filters input{flex:auto}#filters[hidden]{display:none}#result{overflow-wrap:anywhere}#result details,article{padding:14px;background:white;border:1px solid #dee6df;border-radius:14px;margin:6px 0}#result summary{font-size:14px}#result h3{margin:6px 0;font-size:16px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}#result button{margin:3px}@media(max-width:650px){.flow{display:block}#tools button{font-size:12px;padding:6px}dialog{padding:10px}#filters input{width:100%}}#cut{margin-top:12px;border-top:1px solid #d7e3de;padding-top:10px}.cuts,.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.cells{gap:3px;margin-top:6px}.cells button{padding:7px 0;border-radius:6px;font-size:13px}.cells button:not(.active){background:color-mix(in srgb,#218777 var(--density),white)}.cells button:disabled{cursor:default;color:#7d928a}#cut summary{font-size:14px}#finder{background:white;padding:12px;border-radius:14px;margin-bottom:12px}#finder summary{font-size:14px}#finder label{flex:none}#finder .row{margin:8px 0}#hits button{font-size:13px;padding:5px 9px}#theme{min-width:0}#finder:not([open]){padding:8px}</style>
 <header><div><strong>MARKET ATLAS　 /　 EXPLORER</strong><h1>体験の地図</h1><small>市場モデルと企画を、受け手の体験から比べる</small></div><nav id="modes"><button>平面 2D</button><button>立体 3D</button><button>全軸</button></nav></header>
 <div class="row" id="tools"><button id="openRoutes">観測から企画へ</button><button id="openRecords">市場の観測</button><button id="openSolo">個人の実例</button><button id="bookmark">視点を保存</button><button id="restore">復元</button></div>
 <dialog id="drawer"><div class="line"><strong>ATLAS　/　資料をたどる</strong><button id="closePanel">閉じる ×</button></div>
 <nav id="tabs"><button>経路</button><button>市場の観測</button><button>個人の実例</button></nav>
 <div class="row" id="filters"><input id="query" type="search" placeholder="名前・場面・媒体で検索" aria-label="資料を検索"><select id="region" aria-label="範囲"><option>日本</option><option>全地域</option></select><select id="dataset" aria-label="資料の種類"></select></div>
 <div id="result"></div></dialog>
-<nav id="layers"></nav><p id="why"></p><main><section><div class="row" id="axes"></div>
+<details id="finder" open><summary>制作できる企画を探す</summary><div class="row"><input type="search" id="theme" placeholder="婚活・文具・USCPA など" aria-label="テーマ"><label><input id="single" type="checkbox"> 一人で制作</label><label><input id="faceless" type="checkbox"> 顔出しなし</label></div><div id="hits" class="row"></div><small>条件は試作の撮り方に適用。下の地図には比較用に全件を表示します。</small></details><nav id="layers"></nav><p id="why"></p><main><section><div class="row" id="axes"></div>
 <div id="plot"></div><div class="row"><b style="color:#10786f" id="legend"></b><b id="plans" style="color:#bb5526"></b><small>数字は件数・灰色は両方</small><button id="reset">初期視点</button></div>
 <details id="cut"><summary>断面を見る　／　3層の分布</summary><div id="slices"></div></details><div id="hint"></div><div id="choices" class="row"></div><small>座標は低・中・高の仮説。点の距離は購買確率や人口比を表しません。紫の輪は比較対象です。</small>
 </section><aside><select aria-label="対象を探す" id="pick"></select><div id="card"></div></aside></main>
@@ -144,13 +144,15 @@ function render(){
  let v=val(r,i),p=pin?val(pin,i):-1
  const explain=q=>esc(q.positions[a.id]?.reason||'未評価')
  return '<details><summary>'+esc(a.label)+'　'+('低中高'[v]||'？')+' <span style="float:right">'+[0,1,2].map(k=>'<i class="'+(k===p?'mark':'')+'" style="background:'+(v===k?color(r):'')+'"></i>').join('')+'</span></summary><p>'+explain(r)+'</p>'+(pin?'<p>比較　'+explain(pin)+'</p>':'')+'<small>'+[a.low,a.mid,a.high].map(esc).join(' → ')+'</small></details>'
- }).join('')+'<hr>'+ (r.source?[['予想',r.question],['回収',r.payoff],['転用する手法',r.move],['変える条件',r.control],['測る行動',r.measure],['ボツ条件',r.reject]].map(([k,v])=>'<b>'+k+'</b><p>'+esc(v)+'</p>').join(''):'<p>'+esc(r.route)+'</p>')+
+ }).join('')+'<hr>'+ (r.source?[['予想',r.question],['回収',r.payoff],['転用する手法',r.move],['変える条件',r.control],['次の行動',r.action],['測る行動',r.measure],['ボツ条件',r.reject]].map(([k,v])=>'<b>'+k+'</b><p>'+esc(v)+'</p>').join(''):'<p>'+esc(r.route)+'</p>')+
  '<b>'+(r.source?'参考にした作者報告':'参照した商品・作品')+'</b><p><a target="_blank" rel="noopener noreferrer" href="'+esc(r.anchor.url)+'">'+esc(r.anchor.name)+' ↗</a></p><p>'+esc(r.anchor.fact)+'</p><small>別の見方・限界　'+esc(r.alternative)+'</small>'
  if(layer&&!r.source){
  $('card').insertAdjacentHTML('afterbegin','<p>このモデルは追加軸が未評価です。選択を保ったまま文化・体験へ戻れます。</p><button id="back">文化・体験に戻る</button>')
  $('back').onclick=()=>change(0)
  }
  if(r.source){
+ const spec=r.production
+ $('card').querySelector('h2').insertAdjacentHTML('afterend','<b>'+spec.people+'人・'+(spec.face?'顔出しあり':'顔出しなし')+'</b><p>'+esc(spec.shot)+'</p><small>試作の撮影案。元事例の制作人数や広告有無は別途確認。</small>')
  const labels={likesAtLeastDay1:'初日いいね下限',followerGainApproxDay1:'初日フォロー増（概数）',views:'閲覧',replies:'返信',impressions:'表示',likes:'いいね',reposts:'再投稿',peakFollowers:'最大フォロワー'}
  const metrics=Object.entries(r.reference.metrics).map(([k,v])=>esc(labels[k]||k)+' '+Number(v).toLocaleString('ja-JP')).join(' ／ ')
  $('card').insertAdjacentHTML('beforeend','<hr><b>元事例の実績（作者報告）</b>'+journeyView(r.reference)+contrastView(r.reference)+'<p>'+metrics+'</p><p>'+esc(r.reference.repeat)+'</p><small>この試作の実績ではありません。</small>')
@@ -239,7 +241,7 @@ document.addEventListener('click',e=>{
  if(d.go||d.pair!=null){
   panel.close();const pair=paths[d.pair]
   sel=rowBy(d.go||pair.plan);pin=pair?rowBy(pair.model):null
-  change(0);$('layers').scrollIntoView()
+  change(0);(e.target.closest('#hits')?$('card'):$('layers')).scrollIntoView({block:'start'})
  }
 })
 const key='atlas-lens-view-v1'
@@ -256,5 +258,12 @@ $('restore').onclick=()=>{
 $('openRecords').textContent='市場の観測 '+records.length
 $('openSolo').textContent='個人の実例 '+solo.length
 
+function findPlans(){
+ const q=$('theme').value.normalize('NFKC').toLowerCase().trim()
+ const match=rows.filter(r=>r.production&&(!$('single').checked||r.production.people===1)&&(!$('faceless').checked||!r.production.face)&&(!q||r.topics.toLowerCase().split(' ').some(t=>q.includes(t)||t.includes(q))))
+ $('hits').innerHTML=match.length?'<b>'+match.length+'件</b>'+match.map(r=>btn('go',r.id,r.label)).join(''):'該当する試作はありません。'
+}
+$('theme').oninput=$('single').onchange=$('faceless').onchange=findPlans
+findPlans()
 render()
 </script></html>
