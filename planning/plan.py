@@ -82,6 +82,12 @@ def run(q,doc):
     check(q['schema']==1 and q['mode'] in ['research','create','review'] and isinstance(q['goal'],str) and q['goal'].strip())
     if q['mode']=='review': check(q.get('originalRef'))
     limit=q.get('limit',3); check(type(limit)==int and 1<=limit<=20)
+    from diffusion import search as find_diffusion
+    diffusion=find_diffusion(q,norm,limit)
+    if q.get('purpose')=='diffusion':
+        return dict(schema=1,mode=q['mode'],items=[],diffusion=diffusion,
+                    status='partial' if diffusion else 'empty',
+                    instruction='observedは観測。testは未実施。再生数や公募件数を自然拡散率に換算しない。') 
     db,rows,pairs,links=build(doc)
     goal=norm(q['goal']); hits=[]; seen=set()
     def score(words):
@@ -165,6 +171,8 @@ def run(q,doc):
         if result['decisions']:
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
         if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
+        result['diffusion']=diffusion
+        result['instruction']='拡散根拠はdiffusionを先に確認し、空なら未確認と記す。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':
