@@ -203,3 +203,6 @@ cut は base（元案）、still（一枚から理由を推測）、reverse（�
 compose 指定時は保存案検索を置き換える。cut は省略。各文字列は160文字以内。context は social（また会える相手）、give（譲れる物）、kept（褒められた思い出の品）、photo（自分も写った写真）の該当するものだけ。入力は創作の設定であり市場事実ではない。外部APIなしで5つの構成から条件に合うものを選び、sceneTransfers に返す。画面のJSONをコピーして利用できる。原典除外・広告条件などのフィルタはCLIで追加指定する。
 
 draft.case には返されたIDを使う。measurement にも生成時と同じ compose を渡す。題材・場面・物・台詞・行動と構成の内容がIDを決める。生成案自体は保存されないので依頼JSONと出力を保管する。実測のない案をヒット事例に昇格させない。
+
+### 行動の読み違いを企画にする
+JP の create で cut が auto または all のとき sceneExperiments を確認。婚活・職場・司法書士・飲食店の場面を収録。scene は素材、reference は演出の参考、opening 以降は未検証の創作。choices の二択を先に見せ、clue で予想を揺らし、counter で別の可能性も残す。本人の心理を推定しない。compose 指定時は sceneTransfers の reading を使う。画面での選択は集計しない。公開後の次行動完了は trial に企画 id を指定して記録し、同一案件で比較する。
