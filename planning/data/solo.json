@@ -81,5 +81,204 @@
     "paidReach": null,
     "hours": null,
     "checked": "2026-12-19"
+  },
+  {
+    "id": "solo/reel-memory",
+    "event": "Instagram リールで日常の感覚から故人を思い出す話",
+    "tags": "リール 動画 Instagram ショート 記憶 保存 案件",
+    "sources": [
+      "https://note.com/mattasosakujo/n/n84d8160d6c2a"
+    ],
+    "locator": "2026-11-09 公開冒頭、動画の内容・数字・案件に関する記述",
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "followersPeriodApprox": 200,
+    "baseline": "2026-02-09〜04-06に57本。作者のいう中央の値は約8000再生。",
+    "metrics": {
+      "viewsApprox": 1300000,
+      "savesOver": 4500
+    },
+    "comparison": {
+      "kind": "reported_center",
+      "metric": "views",
+      "baseline": 8000,
+      "peak": 1300000,
+      "periodPosts": 57,
+      "matchedWindow": false
+    },
+    "repeat": "期間中も投稿を継続。同じ題材を再投入した後の個別値は不明。",
+    "observed": "香りや夢といった視聴者が自分の経験を思い出せる例を並べ、最後に感謝の言葉をコメントする形。",
+    "outcome": {
+      "kind": "projects",
+      "approx": 10,
+      "window": "数か月",
+      "attributable": false
+    },
+    "limit": "有料記事の販売者による自己申告。約200人は当時の規模で投稿直前値ではない。案件を当該動画だけに帰属できない。",
+    "test": "好みの道具の記憶などで、感覚の具体例の有無と保存・プロフィール遷移を比較。死別感情の利用や超自然的な断定は避ける。",
+    "needs": "自作の映像と短い台本。原動画は未視聴。",
+    "staff": null,
+    "paidReach": null,
+    "hours": null
+  },
+  {
+    "id": "solo/thread-replies",
+    "event": "Threads 職場恋愛の誘いを断る場面",
+    "tags": "恋愛 婚活 職場 断り方 批判 返信 Threads フォロー",
+    "sources": [
+      "https://note.com/hayaken8002/n/n89310564e9ab"
+    ],
+    "locator": "本文「返信が160件」節の投稿別集計と日別フォロワー節",
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "baseline": "11月1日、同作者の別の職場恋愛の話。通常中央値ではない。",
+    "metrics": {
+      "views": 55739,
+      "replies": 160
+    },
+    "comparison": {
+      "kind": "pair",
+      "metric": "replies",
+      "baseline": 4,
+      "peak": 160,
+      "baseViews": 44983,
+      "peakViews": 55739,
+      "matchedWindow": false
+    },
+    "repeat": "以前の別投稿も約52万表示。11月3日の後の同型追試は不明。",
+    "observed": "食事に友人も同席したいという打診への断りを短い一言に編集。実際には二人で食事した結末を省いた。作者によれば言い方への批判が集中。",
+    "outcome": {
+      "kind": "netFollowers",
+      "value": 0,
+      "window": "11月3日の日別純増",
+      "attributable": false
+    },
+    "limit": "投稿の内容・経過時間が異なる。比較は11月4日朝の本文値を使用。冒頭の別集計と混ぜない。純増ゼロは新規フォローゼロを意味しない。",
+    "test": "創作と明示した同じ場面で、結末を前後に移動。返信だけでなく、相談先への遷移と批判の割合を確認。",
+    "needs": "短文。実際の会話を一語に改変して事実扱いしない。",
+    "staff": null,
+    "paidReach": null,
+    "hours": null
+  },
+  {
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "needs": "原動画・制作費・人手は未確認。",
+    "metrics": {},
+    "id": "solo/reels-series",
+    "event": "同一アカウント・同ジャンルのリール連続3本",
+    "tags": "Instagram リール 動画 ショート スキップ 集客 フォロー",
+    "sources": [
+      "https://note.com/grand_mink3256/n/n4fd56de934d6"
+    ],
+    "locator": "2026-08-19 本文1〜3本目の結果",
+    "baseline": "第1作。通常中央値ではない。",
+    "observed": "最多閲覧の2本目は1本目よりスキップ率が高かった。3本目は閲覧数最少だがフォロー数は1本目より多い。",
+    "repeat": "第3作は4494閲覧。同じ演出の再投入かは不明。",
+    "comparison": {
+      "kind": "series",
+      "metric": "views",
+      "baseline": 9789,
+      "peak": 35387,
+      "matchedWindow": false
+    },
+    "series": [
+      {
+        "views": 9789,
+        "viewers": 6670,
+        "secondsMean": 11,
+        "skipPct": 28.9,
+        "follows": 1
+      },
+      {
+        "views": 35387,
+        "viewers": 18014,
+        "secondsMean": 13,
+        "skipPct": 35.7,
+        "follows": 13,
+        "reposts": 9,
+        "saves": 6
+      },
+      {
+        "views": 4494,
+        "viewers": 3423,
+        "secondsMean": 10,
+        "skipPct": 49.5,
+        "follows": 2,
+        "reposts": 1,
+        "saves": 1
+      }
+    ],
+    "outcome": {
+      "kind": "follows",
+      "window": "各投稿の集計時点",
+      "attributable": false
+    },
+    "limit": "標本3本、フォロー数も少数。投稿後経過時間・視聴者構成・冒頭映像が揃わず、冒頭の因果効果は不明。",
+    "test": "同尺・同じ本編で冒頭だけを変え、同じ経過時間のスキップ率と閲覧者千人当たりフォローを併記。"
+  },
+  {
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "needs": "原動画・制作費・人手は未確認。",
+    "metrics": {},
+    "id": "solo/first-week",
+    "event": "YouTube 初投稿から7本の推移",
+    "tags": "YouTube 動画 登録者 ショート 初投稿",
+    "sources": [
+      "https://note.com/magic_heron2604/n/ned7e76b35252"
+    ],
+    "locator": "2026-10-30 最初の7本、登録者数の記録",
+    "baseline": "登録者ほぼなしとの記述。正確な初期人数不明。比較は第1作。",
+    "observed": "初回から4本連続で1万再生超、その後2本は3000未満。",
+    "repeat": "7本目で再び1万超。再現手法は不明。",
+    "comparison": {
+      "kind": "series",
+      "metric": "views",
+      "baseline": 14570,
+      "peak": 16147,
+      "matchedWindow": false
+    },
+    "series": [
+      {
+        "views": 14570
+      },
+      {
+        "views": 14681
+      },
+      {
+        "views": 16147
+      },
+      {
+        "views": 12882
+      },
+      {
+        "views": 2354
+      },
+      {
+        "views": 1832
+      },
+      {
+        "views": 10972
+      }
+    ],
+    "outcome": {
+      "kind": "subscribers",
+      "value": 98,
+      "window": "7本投稿時点の合計",
+      "attributable": false
+    },
+    "limit": "登録者98人を特定動画の増分にしない。再生下振れを制作変更の効果と断定しない。",
+    "test": "同じ経過時間で各投稿の非登録者流入と登録増を取得してから比較。"
   }
 ]
