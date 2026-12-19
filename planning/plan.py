@@ -133,7 +133,15 @@ def run(q,doc):
         result['project']=project
         result['creative']=cards
         from japan import select as japan_select
-        result['japan']=japan_select(search,norm,used)
+        from brief import compose
+        local=japan_select(dict(search,limit=1000),norm,used)
+        result['decisions']=compose(search,local,norm,used)
+        for scene in result['decisions']:
+            scene['measurements']=[m for m in doc.get('measurements',[]) if norm(m['project'])==norm(project) and m['trial']==scene['id']]
+        if result['decisions']:
+            first=result['decisions'][0]['parent']
+            local.sort(key=lambda x:x['id']!=first)
+        result['japan']=local[:limit]
         for case in result['japan']:
             case['measurements']=[m for m in doc.get('measurements',[]) if norm(m['project'])==norm(project) and m['trial']==case['trial']['id']]
         result['primary']=result['japan'][0]['id'] if result['japan'] else None
@@ -148,7 +156,9 @@ def run(q,doc):
         result['marketStatus']=result['status']
         if cards or result['signals'] or result['behavior']: result['status']='partial'
         result['instruction']='日本向けはjapanを先に確認。空なら国内根拠不足と表示。海外は類推に限定。対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
-        if 'draft' in q: result['audit']=audit(q['draft'],cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
+        if result['decisions']:
+            result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
+        if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
     db.close()
     return result
 if __name__=='__main__':

@@ -79,7 +79,12 @@ def measurement(req,doc):
     event={k:req[k] for k in keys}
     require(all(isinstance(event[k],str) and event[k].strip() for k in keys if k not in ('events','exposures')))
     trial=next((x['trial'] for x in catalog() if x['trial']['id']==event['trial']),None)
-    require(trial and event['metric']==trial['kpi'])
+    if event['trial'].startswith('decision/'):
+        from brief import DATA
+        scene=next((x for x in json.loads(DATA.read_text()) if x['id']==event['trial']),None)
+        require(scene and event['metric']==scene['metric'] and event['variant'] in ('blind','disclosed'))
+    else:
+        require(trial and event['metric']==trial['kpi'])
     require(type(event['events']) is int and type(event['exposures']) is int)
     require(0<=event['events']<=event['exposures'] and event['exposures']>0)
     prior=doc.setdefault('measurements',[])
