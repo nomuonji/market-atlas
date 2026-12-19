@@ -184,7 +184,7 @@ def run(q,doc):
         result.update(evidence)
         if acquisition: result['status']='partial'
         result['diffusion']=diffusion
-        result['instruction']='個人集客はindividualの通常・突出・再試行を先に対照し、空なら個人実績は未確認。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
+        result['instruction']='個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':
