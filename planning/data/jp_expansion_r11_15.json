@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": "11-15",
+  "observed_date": "2026-12-19",
+  "notes": [
+    "全件2026年12月19日観測のnote.comテキスト。露出分母（PV・インプレッション）は全件UNKNOWN。",
+    "非テキスト90件および埋め込み画像は未視聴・未聴取。本人評価の版差および許可済み投稿の実測効果は未測定。",
+    "tensyoku_fyop は browse 取得不可のため検索スニペット確認のみ（フル精読対象外）。"
+  ],
+  "new_domain_cases": [
+    {
+      "id": "jp/diet/convenience-store-19h",
+      "domain": "ダイエット・食事設計",
+      "source_url": "https://note.com/diet_minus15/n/n2512b93b6ee4",
+      "published_at": "2026-06-01",
+      "ad_status": "non_ad_with_amazon_book_link",
+      "reaction": { "likes": 36, "denominator": "UNKNOWN" },
+      "same_author_popular_sidebar": [
+        { "title": "週末の食べすぎを月曜から引きずらないための切り替え方", "likes": 72 },
+        { "title": "上司と二人で行く昼に、同じものを頼んでしまう人が席に着く前に決める1つ", "likes": 56 },
+        { "title": "子どもの夏休みで在宅ワークの昼食が崩れる人が、4つ足したら回り出した理由", "likes": 51 }
+      ],
+      "core_scene": "最初の1週間は-0.8kgだったが、3ヶ月目の終わり、19時以降の判断疲れでコンビニの棚の前で「今夜だけいいか」とおにぎりを手に取る瞬間",
+      "structural_takeaway": "意志力ではなく物理量・事前決定（ご飯180g→100g、おにぎり→ゆで卵、席に着く前の1つ）へ落とす。著者人気記事もすべて「具体的な時間・相手・場所」を冒頭で固定。",
+      "generic_ai_baseline": "糖質制限は無理せずバランスよく続けましょう"
+    },
+    {
+      "id": "jp/participatory/niche-aruaru-majingiri",
+      "domain": "参加型・ニッチあるある（個人主催）",
+      "source_url": "https://note.com/witty_hawk6918/n/n3324f084e537",
+      "published_at": "2026-11-01",
+      "ad_status": "non_ad_indie_contest",
+      "monetary_incentive": false,
+      "reported_metrics": {
+        "prior_contest_participants": 30,
+        "magazine_entries": 18,
+        "denominator": "UNKNOWN"
+      },
+      "core_rule": "「100人に1人だけ伝わるニッチあるある」（浅い一般あるあるNG・身内だけの内輪ネタNG・外から読んでも面白い解説を添える）",
+      "contrast_vs_pr": "デニーズ45円クーポン（強インセンティブ）とは正反対に、賞品ゼロ・純粋な参加設計だけで30人参加/18記事を集積。",
+      "generic_ai_baseline": "みんなで「あるある」を募集して盛り上げましょう"
+    },
+    {
+      "id": "jp/participatory/jisousaku-katariday",
+      "domain": "参加型・週次ルーティンタグ（個人主催）",
+      "source_url": "https://note.com/star_terumi/n/nbb803622ccee",
+      "published_at": "2026-11-15",
+      "ad_status": "non_ad_indie_weekly_tag",
+      "monetary_incentive": false,
+      "reaction": { "likes": 17, "denominator": "UNKNOWN" },
+      "core_rule": "毎週木曜の固定枠。完成品ではなく「設定・世界観・制作の裏側」に特化。AI利用時の明記・無断転載禁止・一次創作限定の明文化。",
+      "structural_takeaway": "2026年国内コミュニティ参加型では「曜日固定＋裏側限定＋AI利用表記ポリシー」が信頼と継続参加の基盤。"
+    },
+    {
+      "id": "jp/parenting/oneop-official-pr-boundary",
+      "domain": "育児・ワンオペ（PR境界反例）",
+      "source_url": "https://note.com/cocopon_official/n/n05f34236f778",
+      "published_at": "2026-03-23",
+      "ad_status": "official_brand_pr",
+      "read_depth": "search_snippet_only",
+      "note": "両手が塞がり座り込んで一緒に泣く具体場面から自社哺乳瓶ホルダーのPRへ着地。非広告体験記と混同しないよう境界記録。"
+    }
+  ],
+  "cross_media_concepts_r13": [
+    {
+      "id": "concept/diet/19h-convenience-shelf",
+      "domain": "ダイエット・食事設計",
+      "generic_ai_baseline": "夜食を我慢して、たんぱく質中心の食生活を心がけましょう",
+      "formats": {
+        "text_hook": "夕食のご飯を抜いて-0.8kg。3ヶ月目の19時、コンビニの棚の前で手が止まらなかった。",
+        "short_video_30s_muted": "0-3sテロップ「19時の棚、手が止まる」(11字)→空腹で弁当棚を睨む手元→おにぎりからゆで卵へ差し替える1秒→「180g→100g」の茶碗比較",
+        "4koma": "1:体重計-0.8kgでガッツポーズ / 2:19時コンビニ棚で無表情 / 3:同僚「俺は半分にしてる」 / 4:翌夜、茶碗だけ小さくなる",
+        "participatory_prompt": "「19時以降にコンビニでついカゴに入れてしまう1品（1つだけ）は？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    },
+    {
+      "id": "concept/participatory/1-in-100-aruaru",
+      "domain": "参加型・ニッチあるある",
+      "generic_ai_baseline": "あなたの業界のあるあるをハッシュタグで投稿してください",
+      "formats": {
+        "text_hook": "100人に1人しか笑わない、あなたの界隈の「1秒でわかる違和感」をください。",
+        "short_video_30s_muted": "0-3sテロップ「100人に1人だけ笑う」(11字)→NG例（浅いあるある）を×→身内ネタも×→合格例（外から見ても面白い解説付き）",
+        "4koma": "1:「あるある募集」に誰も来ない / 2:条件を「100人に1人」に絞る / 3:マニアックな投稿が殺到 / 4:業界外の人が「へー！」と拡散",
+        "participatory_prompt": "「①100人に1人のあるある ②業界外の人向け1行解説」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    },
+    {
+      "id": "concept/workplace/boss-lunch-decision",
+      "domain": "職場・人間関係",
+      "generic_ai_baseline": "職場の人とのランチで気疲れしないためのコミュニケーション術",
+      "formats": {
+        "text_hook": "上司と二人で行く昼に、いつも同じものを頼んでしまう。席に着く前に決めるのは1つだけ。",
+        "short_video_30s_muted": "0-3sテロップ「上司の昼、席に着く前」(11字)→メニューを開いて固まる2秒→「先に一言だけ決める」画面切り替え",
+        "4koma": "1:上司「何にする？」 / 2:「同じので…」と反射 / 3:本当は食べたかったメニューを眺める / 4:翌週、店に入る前に1つ決めておく",
+        "participatory_prompt": "「上司・先輩との昼、本当は頼みたかったのに見送ったメニューは？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    }
+  ]
+}
