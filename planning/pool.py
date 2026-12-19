@@ -17,7 +17,7 @@ def main():
         check(row)
         return json.loads(row[0])
     if req.get('mode'):
-        if not v: return dict(status='empty',version=0,items=[])
+        if not v: return dict(run(req,dict(records=[],pairs=[],links=[])),version=0,source='pool')
         doc=read(v)
         result=run(req,doc)
         for item in result['items']:
