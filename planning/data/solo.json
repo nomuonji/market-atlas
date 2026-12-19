@@ -161,5 +161,124 @@
     "staff": null,
     "paidReach": null,
     "hours": null
+  },
+  {
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "needs": "原動画・制作費・人手は未確認。",
+    "metrics": {},
+    "id": "solo/reels-series",
+    "event": "同一アカウント・同ジャンルのリール連続3本",
+    "tags": "Instagram リール 動画 ショート スキップ 集客 フォロー",
+    "sources": [
+      "https://note.com/grand_mink3256/n/n4fd56de934d6"
+    ],
+    "locator": "2026-08-19 本文1〜3本目の結果",
+    "baseline": "第1作。通常中央値ではない。",
+    "observed": "最多閲覧の2本目は1本目よりスキップ率が高かった。3本目は閲覧数最少だがフォロー数は1本目より多い。",
+    "repeat": "第3作は4494閲覧。同じ演出の再投入かは不明。",
+    "comparison": {
+      "kind": "series",
+      "metric": "views",
+      "baseline": 9789,
+      "peak": 35387,
+      "matchedWindow": false
+    },
+    "series": [
+      {
+        "views": 9789,
+        "viewers": 6670,
+        "secondsMean": 11,
+        "skipPct": 28.9,
+        "follows": 1
+      },
+      {
+        "views": 35387,
+        "viewers": 18014,
+        "secondsMean": 13,
+        "skipPct": 35.7,
+        "follows": 13,
+        "reposts": 9,
+        "saves": 6
+      },
+      {
+        "views": 4494,
+        "viewers": 3423,
+        "secondsMean": 10,
+        "skipPct": 49.5,
+        "follows": 2,
+        "reposts": 1,
+        "saves": 1
+      }
+    ],
+    "outcome": {
+      "kind": "follows",
+      "window": "各投稿の集計時点",
+      "attributable": false
+    },
+    "limit": "標本3本、フォロー数も少数。投稿後経過時間・視聴者構成・冒頭映像が揃わず、冒頭の因果効果は不明。",
+    "test": "同尺・同じ本編で冒頭だけを変え、同じ経過時間のスキップ率と閲覧者千人当たりフォローを併記。"
+  },
+  {
+    "basis": "author_report",
+    "checked": "2026-12-19",
+    "followersBeforeApprox": null,
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "needs": "原動画・制作費・人手は未確認。",
+    "metrics": {},
+    "id": "solo/first-week",
+    "event": "YouTube 初投稿から7本の推移",
+    "tags": "YouTube 動画 登録者 ショート 初投稿",
+    "sources": [
+      "https://note.com/magic_heron2604/n/ned7e76b35252"
+    ],
+    "locator": "2026-10-30 最初の7本、登録者数の記録",
+    "baseline": "登録者ほぼなしとの記述。正確な初期人数不明。比較は第1作。",
+    "observed": "初回から4本連続で1万再生超、その後2本は3000未満。",
+    "repeat": "7本目で再び1万超。再現手法は不明。",
+    "comparison": {
+      "kind": "series",
+      "metric": "views",
+      "baseline": 14570,
+      "peak": 16147,
+      "matchedWindow": false
+    },
+    "series": [
+      {
+        "views": 14570
+      },
+      {
+        "views": 14681
+      },
+      {
+        "views": 16147
+      },
+      {
+        "views": 12882
+      },
+      {
+        "views": 2354
+      },
+      {
+        "views": 1832
+      },
+      {
+        "views": 10972
+      }
+    ],
+    "outcome": {
+      "kind": "subscribers",
+      "value": 98,
+      "window": "7本投稿時点の合計",
+      "attributable": false
+    },
+    "limit": "登録者98人を特定動画の増分にしない。再生下振れを制作変更の効果と断定しない。",
+    "test": "同じ経過時間で各投稿の非登録者流入と登録増を取得してから比較。"
   }
 ]
