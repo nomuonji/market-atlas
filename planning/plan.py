@@ -84,14 +84,19 @@ def run(q,doc):
     limit=q.get('limit',3); check(type(limit)==int and 1<=limit<=20)
     from diffusion import select as find_diffusion
     solo,background=find_diffusion(q,norm,limit)
+    if not q.get('purpose') and q.get('market')=='JP':
+        extra,_=find_diffusion(dict(q,purpose='acquisition'),norm,limit)
+        solo+= [x for x in extra if x.get('scope')=='acquisition' and x not in solo]
     targeted=norm(q['goal']) not in ('バズ','拡散','全件','個人','小規模','個人のバズ')
     legacy=targeted and not q.get('verifiedSolo') and 'maxFollowers' not in q
-    diffusion=solo or (background if legacy else [])
-    evidence={'individual':solo,'background':background,
+    acquisition=[r for r in solo if r.get('scope')=='acquisition']
+    solo=[r for r in solo if r.get('scope')!='acquisition']
+    diffusion=solo or (background if legacy and not acquisition else [])
+    evidence={'acquisitionEvidence':acquisition,'individual':solo,'background':background,
               'individualStatus':'candidate' if solo else 'empty'}
     if q.get('purpose')=='diffusion':
         return dict(schema=1,mode=q['mode'],items=[],diffusion=diffusion,**evidence,
-                    status='partial' if diffusion else 'empty',
+                    status='partial' if diffusion or acquisition else 'empty',
                     instruction='個人候補はindividualのみ。backgroundは補助。通常値がなければ倍率不明。testは未実施。再生数や公募件数を自然拡散率に換算しない。') 
     db,rows,pairs,links=build(doc)
     goal=norm(q['goal']); hits=[]; seen=set()
@@ -177,8 +182,9 @@ def run(q,doc):
             result['instruction']='decisions の場面を優先し、視聴者に選ばせてから条件を変える。変化の理由は断定しない。'+result['instruction']
         if 'draft' in q: result['audit']=audit(q['draft'],result['decisions']+cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
         result.update(evidence)
+        if acquisition: result['status']='partial'
         result['diffusion']=diffusion
-        result['instruction']='個人集客はindividualの通常・突出・再試行を先に対照し、空なら個人実績は未確認。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
+        result['instruction']='個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
     db.close()
     return result
 if __name__=='__main__':

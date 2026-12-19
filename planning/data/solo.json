@@ -280,5 +280,131 @@
     },
     "limit": "登録者98人を特定動画の増分にしない。再生下振れを制作変更の効果と断定しない。",
     "test": "同じ経過時間で各投稿の非登録者流入と登録増を取得してから比較。"
+  },
+  {
+    "basis": "author_report",
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "followersBeforeApprox": null,
+    "checked": "2026-12-19",
+    "comparison": {
+      "kind": "install_pair",
+      "metric": "downloads",
+      "baseline": 780,
+      "peak": 8000,
+      "matchedWindow": false
+    },
+    "scope": "acquisition",
+    "id": "solo/kuu",
+    "tags": "アプリ 個人開発 ダウンロード インストール 課金 KUU",
+    "event": "同じアプリの製品紹介と開発者の公開論争",
+    "sources": [
+      "https://zenn.dev/yamshta/articles/20260624-indie-app-x-buzz-growth"
+    ],
+    "locator": "バズ後のダウンロード数、売上も発生した",
+    "baseline": "リリース直後の機能紹介投稿。通常中央値ではない。",
+    "metrics": {
+      "periodInAppPurchasesApprox": 350,
+      "periodVoluntaryCancellationsApprox": 150
+    },
+    "series": [
+      {
+        "approach": "製品紹介",
+        "impressions": 200000,
+        "downloads": 780
+      },
+      {
+        "approach": "公表の是非が話題になった週",
+        "impressions": 6000000,
+        "downloads": 8000
+      }
+    ],
+    "observed": "開発したアプリを公開するリスクを論じ、争点となる実物を投稿内で見せた。スレッドからストアへ移動できた。",
+    "repeat": "同じ投稿の再現ではなく翌週の別文脈。",
+    "outcome": {
+      "kind": "downloads",
+      "approx": 8000,
+      "window": "話題になった期間",
+      "attributable": false
+    },
+    "limit": "インプレッションと期間DLの概数。クリックや利用者単位の転換率ではない。ランキング・検索流入や初期応援が混在。購入と解約は同じ集団とは限らず差し引けない。",
+    "needs": "公開できる製品と動作画面。既存の議論や話題の規模は操作できない。",
+    "test": "同じ製品の実演と、使う判断が割れる場面の実演で、経路別リンクから初回利用完了と7日後の利用を比べる。"
+  },
+  {
+    "basis": "author_report",
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "followersBeforeApprox": null,
+    "checked": "2026-12-19",
+    "comparison": null,
+    "scope": "acquisition",
+    "id": "solo/bookfair-first",
+    "tags": "文学フリマ 文フリ ZINE 個人出版 同人 即売会 来場 販売",
+    "event": "文学フリマ東京42への初出店",
+    "sources": [
+      "https://note.com/a_kawasaki1926/n/nce30ea1bf2a3"
+    ],
+    "locator": "販売冊数の内訳、Xでの告知、試し読みコーナー",
+    "followersPeriodUpperExclusive": 100,
+    "metrics": {
+      "copies": 17,
+      "attributedCopies": null
+    },
+    "baseline": "初出店のため前年値なし。",
+    "observed": "Xの告知や音声スペースをきっかけに来た人がいたとの本人報告。試し読み後の来訪もあった。",
+    "repeat": "一度の告知ではなく複数投稿。個別経路の寄与は不明。",
+    "outcome": {
+      "kind": "copies",
+      "value": 17,
+      "window": "当日全経路",
+      "attributable": false
+    },
+    "limit": "100人未満は本人の記述。投稿直前の実数は不明。紹介者・会場導線の影響を分離できない。",
+    "needs": "出店枠と試読用見本。外部の音声枠は招待・人脈に依存。",
+    "test": "初来訪時に見本・告知・音声のどれがきっかけか任意で確認。複数回答を分離。"
+  },
+  {
+    "basis": "author_report",
+    "staff": null,
+    "paidReach": null,
+    "hours": null,
+    "followersBeforeApprox": null,
+    "checked": "2026-12-19",
+    "comparison": {
+      "kind": "year_pair",
+      "metric": "copies",
+      "baseline": 3,
+      "peak": 10,
+      "matchedWindow": false
+    },
+    "scope": "acquisition",
+    "id": "solo/bookfair-return",
+    "tags": "文学フリマ 文フリ ZINE 個人出版 同人 即売会 来場 販売 新規客",
+    "event": "告知反応と初購入のずれ",
+    "sources": [
+      "https://note.com/uowou_uowou/n/n04518680b547"
+    ],
+    "locator": "冒頭の前年比と購入者の記述",
+    "metrics": {
+      "copies": 10,
+      "visitors": 5,
+      "interested": 15,
+      "newBuyers": 0
+    },
+    "baseline": "前年は3冊、来訪2人。",
+    "observed": "当日は10冊売れたが購入者は全員リピーターだったとの報告。",
+    "repeat": "前年より冊数は増加。既存客が複数冊買うケースと新規客獲得を区別。",
+    "outcome": {
+      "kind": "copies",
+      "value": 10,
+      "window": "当日全経路",
+      "attributable": false
+    },
+    "limit": "気になる登録者と来訪者の一致は未確認。5/15を来訪率としない。",
+    "needs": "販売冊数とは独立に初購入人数を記録。",
+    "test": "試し読みへの導線を変え、初購入人数と再購入冊数を別々に数える。"
   }
 ]
