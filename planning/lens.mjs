@@ -59,5 +59,12 @@ for(const plan of plans){
 }
 const composition=JSON.parse(read("data/composition.json"))
 if(composition.patterns.some(p=>!refs.some(r=>r.id===p.source)))throw Error("missing composition source")
-const data=JSON.stringify({composition,lenses,axes,rows:[...profiles,...plans],catalog:evidence([...profiles,...plans],refs)}).replaceAll('<','\\u003c')
+const readings=JSON.parse(read('data/readings.json'))
+const accounts=JSON.parse(read('data/jp_scenes.json')).scenes
+for(const r of readings.subjects){
+ r.scene=accounts.find(a=>a.id===r.sceneId)
+ if(!r.scene||!refs.some(x=>x.id===r.source))throw Error(r.id)
+}
+if(composition.patterns.some(p=>!readings.patterns[p.key]))throw Error('missing alternative')
+const data=JSON.stringify({readings,composition,lenses,axes,rows:[...profiles,...plans],catalog:evidence([...profiles,...plans],refs)}).replaceAll('<','\\u003c')
 writeFileSync('market-atlas-lens.html',read('lens.html').replace('/*DATA*/',()=>data))
