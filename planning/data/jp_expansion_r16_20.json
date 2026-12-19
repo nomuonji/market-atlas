@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": "16-20",
+  "observed_date": "2026-12-19",
+  "notes": [
+    "全件2026年12月19日観測のnote.comテキスト。露出分母（PV・インプレッション）は全件UNKNOWN。",
+    "非テキスト90件および埋め込み画像は未視聴・未聴取。本人評価の版差および許可済み投稿の実測効果は未測定。",
+    "賃貸トラブル事例は法律助言ではなく、内見時の質問設計・体験描写の構造参照のみ。"
+  ],
+  "cases": [
+    {
+      "id": "jp/housing/quiet-corner-room-day3",
+      "domain": "住まい・賃貸内見",
+      "source_url": "https://note.com/suuyan_aacia9839/n/nacb029fa4169",
+      "published_at": "2026-03-22",
+      "ad_status": "non_ad",
+      "reaction": { "likes": null, "denominator": "UNKNOWN" },
+      "core_scene": "「静かな角部屋です」と言われて昼10〜15分だけ内見→入居3日目の深夜2時に「ドン、ドン、ドン」→全部屋注意文で一瞬静まるが再発し退去",
+      "actionable_shift": "「夜は静かですか？」ではなく「騒音相談は多いですか？」と質問を1点差し替える",
+      "generic_ai_baseline": "内見では昼と夜の周辺環境や建物構造をチェックしましょう"
+    },
+    {
+      "id": "jp/experience/mirai-sakidori-exhibition",
+      "domain": "体験型・小規模展示会",
+      "source_url": "https://note.com/eiji_who/n/n2f8ade0f80f9",
+      "published_at": "2025-11-21",
+      "ad_status": "non_ad",
+      "reported_metrics": { "exhibitors": 11, "reservations": 183, "actual_visitors": "100+", "denominator": "UNKNOWN" },
+      "core_scene": "出展者と先客が話しているブースは入りづらい→運営が「お節介な橋渡しスタッフ」として巡回する動線設計",
+      "actionable_shift": "事前テキスト募集ではなく会場名刺交換→当日中メール→3ヶ月前URL＋出展者を宣伝チーム化",
+      "generic_ai_baseline": "SNS告知やプレスリリースで集客しましょう"
+    },
+    {
+      "id": "jp/experience/nhk-pr-only-1-new-visitor",
+      "domain": "体験型・地域イベント（最強の反例・負の対照）",
+      "source_url": "https://note.com/monkuiuko/n/n5c63096cf43e",
+      "published_at": "2026-12-10",
+      "ad_status": "non_ad_with_paid_magazine_link",
+      "reported_metrics": { "first_event_total": "~40", "new_visitors_from_pr": 1, "mature_2026_daily": "1,000+", "denominator": "UNKNOWN" },
+      "core_scene": "NHK生放送出演＋地元新聞掲載（広告換算数百万円クラス）なのに、当日の完全新規来場者はたった1人",
+      "counterexample_lesson": "大きな露出・バズだけでは初回新規は動かない。事前→当日→事後レポの波状発信と図書館共催の継続で信頼を積んだ結果、2026年には1日1,000人超へ成長。"
+    },
+    {
+      "id": "jp/indie_event/bunfuri43-ai-catalog",
+      "domain": "同人・ZINE（文学フリマ43）",
+      "source_url": "https://note.com/hasco/n/na5246154f5f5",
+      "published_at": "2026-11-14",
+      "ad_status": "non_ad",
+      "core_scene": "告知疲れ・宣伝へのためらいがある中、Webカタログの検索API/AI検索対応に合わせて書影と詳細を早期登録→ポッドキャスト「注目本」で取り上げられた",
+      "structural_takeaway": "2026年の小規模イベント発見動線は「SNS連投で疲弊する」だけでなく「検索可能なカタログ/AI向け詳細を早めに整え、第三者のキュレーションに拾わせる」へ拡張。"
+    }
+  ],
+  "cross_media_concepts_r18": [
+    {
+      "id": "concept/housing/noise-question-swap",
+      "domain": "住まい・賃貸内見",
+      "generic_ai_baseline": "内見チェックリストを作って防音性を確認しましょう",
+      "formats": {
+        "text_hook": "「静かな角部屋です」と言われて契約した。入居3日目の深夜2時、天井が3回鳴った。",
+        "short_video_30s_muted": "0-3sテロップ「角部屋、3日目の深夜2時」(12字)→昼の明るい角部屋→深夜2時の時計→「夜は静か？」に×、「騒音相談は多い？」に○",
+        "4koma": "1:昼内見で「静かですよ」 / 2:入居3日目2時にドン / 3:注意文で1日だけ静か / 4:次の内見で質問1つだけ変える",
+        "participatory_prompt": "「内見では絶対にわからなかった部屋の本性（1行）は？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    },
+    {
+      "id": "concept/event/tv-exposure-1-visitor",
+      "domain": "体験型・イベント集客",
+      "generic_ai_baseline": "プレスリリースを出してメディア露出を狙いましょう",
+      "formats": {
+        "text_hook": "NHK生放送にも新聞にも出た。当日の新規のお客さんは、たった1人だった。",
+        "short_video_30s_muted": "0-3sテロップ「TV出演、新規1人」(9字)→華やかな告知画面→当日の会場で身内ばかり→8年後の1,000人超（事後レポ継続）",
+        "4koma": "1:TV出演でガッツポーズ / 2:当日「来たの1人？」 / 3:やめずに事後レポを出し続ける / 4:8年後、図書館で1日1,000人超",
+        "participatory_prompt": "「一番気合いを入れて告知したのに静かだった瞬間は？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    },
+    {
+      "id": "concept/indie/stop-spamming-catalog-first",
+      "domain": "ZINE・小規模即売会",
+      "generic_ai_baseline": "開催前にSNSで毎日カウントダウン投稿をしましょう",
+      "formats": {
+        "text_hook": "毎日告知して自分が疲れるより、AIと第三者が拾える「1行の詳細」を先に置いた。",
+        "short_video_30s_muted": "0-3sテロップ「告知連投、やめた」(9字)→スマホに張り付く画面→カタログ詳細欄を埋める手元→ラジオ注目本で紹介",
+        "4koma": "1:毎日投稿で疲弊 / 2:売れない側の10→15の壁 / 3:カタログ詳細を先に書く / 4:知らない誰かのAI検索とラジオが拾う",
+        "participatory_prompt": "「あなたのZINE・作品を『1行の検索語』で言うと？」"
+      },
+      "evaluation_status": { "owner_eval": "未測定", "live_metrics": "未測定" }
+    }
+  ]
+}
