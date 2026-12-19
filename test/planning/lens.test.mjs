@@ -9,7 +9,22 @@ test('offline map keeps extra ratings on drafts only and links each draft to evi
  try{
   execFileSync(process.execPath,[resolve('planning/lens.mjs')],{cwd})
   const html=readFileSync(resolve(cwd,'market-atlas-lens.html'),'utf8')
-  const data=JSON.parse(html.split('const {lenses,axes:base,rows}=')[1].split('\n')[0])
+  const data=JSON.parse(html.split('const raw=')[1].split('\n')[0])
+  const {records,paths,solo}=data.catalog
+  assert.ok(records.length>=619)
+  assert.ok(records.some(r=>!r.jp))
+  assert.ok(paths.length>=7)
+  for(const p of paths){
+   const record=records[p.index]
+   assert.ok(record.jp&&record.period&&record.base&&record.limitations)
+   assert.ok(data.rows.some(r=>r.id===p.model&&!r.source))
+   assert.ok(data.rows.some(r=>r.id===p.plan&&r.source))
+   assert.equal(p.trial.link,p.l.id)
+   assert.equal(p.report.work,p.work.id)
+   assert.equal(p.trial.basis,'fiction')
+  }
+  assert.ok(records[paths.find(p=>p.l.work==='jp/voice').index].names.includes('Facebook'))
+  assert.equal(solo.find(r=>r.id==='solo/bookfair-return').metrics.newBuyers,0)
   const plans=data.rows.filter(r=>r.source)
   assert.ok(plans.length>=5)
   for(const r of plans){

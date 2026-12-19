@@ -1,14 +1,20 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体験の地図 | Market Atlas</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1270px;padding:28px;color:#203a39;background:#f5f4ee;font:14px/1.7 system-ui,sans-serif}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1,h2,p{margin:5px 0 10px}h1{font:600 30px serif}small,b,summary{font-size:12px}small{color:#566b69}strong{letter-spacing:.18em;color:#13756b;font-size:11px}main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:16px}section,aside{background:#fffefa;border:1px solid #dddfd7;border-radius:22px;padding:20px;min-width:0}button,select,input{font:inherit;color:inherit;border:1px solid #d6dfda;border-radius:11px;padding:7px 10px;max-width:100%;background:#fff;cursor:pointer}button:hover,select:hover{border-color:#13756b}button.active{background:#164e48;color:white}nav{background:#edf1ec;border-radius:14px;padding:4px}nav button{border:0;background:transparent}svg{display:block;width:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 22% 25%,#deeee9,transparent 63%),radial-gradient(ellipse at 90% 94%,#fae5ce,transparent 70%),#f6f6ee;border-radius:16px;margin:14px 0}g[role]{cursor:pointer}g[role]:hover circle{stroke:#173a3a;stroke-width:3}summary{cursor:pointer}hr{border:0;border-top:1px solid #e3e6de;margin:16px 0}a{color:#11685d}#choices{margin:10px 0}#choices button{font-size:12px}#hint{background:#f2f4ed;border-radius:12px;padding:10px;margin-top:12px}#hint button{font-size:12px;margin:4px}#card details{padding:7px 0}#card summary{font-size:14px}i{display:inline-block;width:25px;height:7px;border-radius:3px;background:#e4e9e4;margin:0 2px}em{font-style:normal;color:#ac4c24}label{flex:1;font-weight:bold}label select{width:100%;font-size:13px}#pick{width:100%;margin-bottom:10px}#card{overflow-wrap:anywhere}#card p{font-size:13px}#card h2{line-height:1.4}.line{display:flex;justify-content:space-between;align-items:center}.mark{outline:2px solid #775ca3;outline-offset:1px} @media(max-width:820px){main{grid-template-columns:1fr}body{padding:12px}section,aside{padding:12px}label select{padding:6px 2px}h1{font-size:25px}.row{gap:5px}svg{min-height:270px}nav button{padding:6px 9px}}
-#layers button{flex:auto}#why{font-size:13px;padding:4px 8px}#card summary{min-height:30px}#card summary span{white-space:nowrap}#layers{gap:3px}#layers button{padding:7px 5px}#jump{margin-top:10px}#map{touch-action:none}@media(max-width:500px){#layers button{font-size:12px}#map{min-height:0}#plot .line{flex-wrap:wrap}#axes label{min-width:0}#axes select{font-size:12px}}</style>
+#layers button{flex:auto}#why{font-size:13px;padding:4px 8px}#card summary{min-height:30px}#card summary span{white-space:nowrap}#layers{gap:3px}#layers button{padding:7px 5px}#jump{margin-top:10px}#map{touch-action:none}@media(max-width:500px){#layers button{font-size:12px}#map{min-height:0}#plot .line{flex-wrap:wrap}#axes label{min-width:0}#axes select{font-size:12px}}#tools{margin-bottom:12px}#tools button:first-child{background:#185c54;color:white}dialog{width:min(900px,96vw);max-height:90dvh;border:0;border-radius:20px;background:#f9f8f3;color:inherit;padding:18px}dialog::backdrop{background:#142d2ccc}#filters{margin:10px 0}#filters input{flex:auto}#filters[hidden]{display:none}#result{overflow-wrap:anywhere}#result details,article{padding:14px;background:white;border:1px solid #dee6df;border-radius:14px;margin:6px 0}#result summary{font-size:14px}#result h3{margin:6px 0;font-size:16px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}#result button{margin:3px}@media(max-width:650px){.flow{display:block}#tools button{font-size:12px;padding:6px}dialog{padding:10px}#filters input{width:100%}}#cut{margin-top:12px;border-top:1px solid #d7e3de;padding-top:10px}.cuts,.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.cells{gap:3px;margin-top:6px}.cells button{padding:7px 0;border-radius:6px;font-size:13px}.cells button:not(.active){background:color-mix(in srgb,#218777 var(--density),white)}.cells button:disabled{cursor:default;color:#7d928a}#cut summary{font-size:14px}</style>
 <header><div><strong>MARKET ATLAS　 /　 EXPLORER</strong><h1>体験の地図</h1><small>市場モデルと企画を、受け手の体験から比べる</small></div><nav id="modes"><button>平面 2D</button><button>立体 3D</button><button>全軸</button></nav></header>
+<div class="row" id="tools"><button id="openRoutes">観測から企画へ</button><button id="openRecords">市場の観測</button><button id="openSolo">個人の実例</button><button id="bookmark">視点を保存</button><button id="restore">復元</button></div>
+<dialog id="drawer"><div class="line"><strong>ATLAS　/　資料をたどる</strong><button id="closePanel">閉じる ×</button></div>
+<nav id="tabs"><button>経路</button><button>市場の観測</button><button>個人の実例</button></nav>
+<div class="row" id="filters"><input id="query" type="search" placeholder="名前・場面・媒体で検索" aria-label="資料を検索"><select id="region" aria-label="範囲"><option>日本</option><option>全地域</option></select><select id="dataset" aria-label="資料の種類"></select></div>
+<div id="result"></div></dialog>
 <nav id="layers"></nav><p id="why"></p><main><section><div class="row" id="axes"></div>
 <div id="plot"></div><div class="row"><b style="color:#10786f" id="legend"></b><b id="plans" style="color:#bb5526"></b><small>数字は件数・灰色は両方</small><button id="reset">初期視点</button></div>
-<div id="hint"></div><div id="choices" class="row"></div><small>座標は低・中・高の仮説。点の距離は購買確率や人口比を表しません。紫の輪は比較対象です。</small>
+<details id="cut"><summary>断面を見る　／　3層の分布</summary><div id="slices"></div></details><div id="hint"></div><div id="choices" class="row"></div><small>座標は低・中・高の仮説。点の距離は購買確率や人口比を表しません。紫の輪は比較対象です。</small>
 </section><aside><select aria-label="対象を探す" id="pick"></select><div id="card"></div></aside></main>
 <script>
-const {lenses,axes:base,rows}=/*DATA*/
+const raw=/*DATA*/
+const {lenses,axes:base,rows,catalog}=raw
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let axes=base,short=['入りやすさ','専門性','感覚','遊び','解釈'], color=r=>r.source?'#c55a29':'#10796e'
 const val=(r,a)=>['low','mid','high'].indexOf(r.positions[axes[a].id]?.band)
@@ -80,7 +86,25 @@ function draw(){
  $('map').querySelectorAll('g[data-i]').forEach(g=>{let list=gs[g.dataset.i].list;g.onclick=()=>{if(!moved)choose(list[(list.indexOf(sel)+1)%list.length])};g.onkeydown=e=>{if(e.key==='Enter')choose(list[(list.indexOf(sel)+1)%list.length])}})
 }
 let moved=false
+function sections(){
+ const [x,y,z]=dims,levels=['低','中','高']
+ const bins=Array.from({length:27},()=>[])
+ for(const r of rows){
+  const v=dims.map(a=>val(r,a))
+  if(!v.includes(-1))bins[v[2]*9+(2-v[1])*3+v[0]].push(r)
+ }
+ const grid=levels.map((name,i)=>'<div><b>'+short[z]+' '+name+'</b><div class="cells">'+bins.slice(i*9,i*9+9).map((rs,k)=>{
+ const title=short[x]+levels[k%3]+'、'+short[y]+levels[2-Math.floor(k/3)]+'、'+rs.map(r=>r.label).join('・')
+ return '<button title="'+esc(title)+'" aria-label="'+esc(title)+'" data-bin="'+(i*9+k)+'" '+(rs.length?'':'disabled')+' class="'+(rs.includes(sel)?'active ':'')+(rs.includes(pin)?'mark':'')+'" style="--density:'+Math.min(85,12*rs.length)+'%">'+(rs.length||'·')+'</button>'
+ }).join('')+'</div></div>').join('')
+ $('slices').innerHTML='<small>横 → '+short[x]+'　 縦 ↑ '+short[y]+'　／　数字は収録件数。空欄は未収録。</small><div class="cuts">'+grid+'</div>'
+ $('slices').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const options=bins[b.dataset.bin]
+  mode=1;choose(options[(options.indexOf(sel)+1)%options.length])
+ })
+}
 function render(){
+ sections()
  Array.from($('layers').children).forEach((b,i)=>b.classList.toggle('active',i===layer))
  $('why').textContent=layers[layer][1]+(layer?' 企画5件を表示。市場モデル16件は追加軸が未評価。':'')
  $('legend').hidden=!!layer
@@ -133,7 +157,88 @@ function render(){
  const targets=rows.filter(x=>!!x.source!==!!r.source).map(x=>({x,same:base.filter(a=>x.positions[a.id]?.band&&x.positions[a.id].band===r.positions[a.id]?.band)})).filter(o=>o.same.length>=2)
  $('card').insertAdjacentHTML('beforeend','<hr><b>体験の軸が2つ以上重なる'+(r.source?'市場モデル':'企画')+'</b><div id="jump">'+(targets.map(o=>'<button style="margin:3px;text-align:left">'+esc(o.x.label)+'<br><small>'+o.same.map(a=>esc(a.label)).join('・')+'</small></button>').join('')||'該当なし')+'</div><small>選ぶと現在の対象を固定し、共通の5軸で比較します。実際の顧客の一致は未確認です。</small>')
  $('jump').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{pin=r;sel=targets[i].x;change(0)})
+ const links=routeButtons(r.id);if(links)$('card').insertAdjacentHTML('beforeend','<hr><b>根拠と別の試作をたどる</b><div>'+links+'</div>')
  $('pin').onclick=()=>{pin=pin?null:sel;render()}
 }
+const {records,paths,solo}=catalog
+const rowBy=id=>rows.find(r=>r.id===id)
+const href=(url,name)=>/^https?:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' ↗</a>':''
+const btn=(action,key,name)=>'<button data-'+action+'="'+esc(key)+'">'+esc(name)+'</button>'
+const routeButtons=id=>paths.flatMap((p,i)=>[p.plan,p.model].includes(id)?[btn('path',i,p.l.scene+' → '+p.work.title)]:[]).join('')
+let tab=0,offset=0
+const panel=$('drawer')
+const show=(html)=>{$('result').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0}
+const indexText=x=>String(x).normalize('NFKC').toLowerCase()
+function fact(o){
+ return '<h3>'+esc(o.names.join(' × '))+'</h3><b>'+esc(o.metric)+'　'+esc(o.value)+'</b><p>'+esc(o.period)+' ／ '+esc(o.base)+'</p><small>'+esc(o.extra||'')+' '+esc(o.limitations)+'</small><p>'+href(o.sourceUrl,'原典')+' '+esc(o.attribution||'')+' '+href(o.licenseUrl,'利用条件')+'</p>'
+}
+const step=(n,title,body)=>'<article><strong>'+n+'　'+title+'</strong>'+body+'</article>'
+function route(i){
+ const p=paths[i],{l,work:w,report:e,trial:t,pattern:a}=p
+ $('filters').hidden=true
+ show('<h2>'+esc(l.scene)+'　／　'+esc(l.tension)+'</h2><div class="flow">'+
+ step('01','観測したこと',fact(records[p.index]))+
+ step('02','人物と場面の仮説','<h3>'+esc(l.audience)+'</h3>'+esc(l.rationale)+'<p>調査対象と登場人物の一致は未確認。</p>')+
+ step('03','実在の作品・手法','<h3>'+href(w.url,w.title)+'</h3>'+esc(w.observed)+'<p>'+esc(e.note)+' '+href(e.source,'報告')+'</p><b>'+esc(a.method)+'</b>　'+esc(a.cue))+
+ step('04','未検証の試作','<h3>'+esc(t.opening)+'</h3>'+esc(t.choice)+'<p>'+esc(t.payoff)+'</p><b>検証</b> '+esc(t.test)+'<p>不成立の条件　'+esc(t.counter)+'</p>')+
+ '</div>'+step('05','体験の地図へ・編集上の連想','<p>'+esc(p.why)+'</p>'+btn('go',p.model,'市場モデル　'+rowBy(p.model).label)+btn('go',p.plan,'関連企画　'+rowBy(p.plan).label)+btn('pair',i,'2件を固定比較'))+btn('list',tab,'一覧に戻る'))
+}
+const metricNames={impressions:'表示',likes:'いいね',reposts:'再投稿',replies:'返信',peakFollowers:'フォロワー最多',views:'閲覧',viewsApprox:'概算閲覧',copies:'販売冊数',newBuyers:'新規購入者',attributedCopies:'流入経路判明冊数',visitors:'来訪',interested:'関心',likesApprox:'概算いいね',likesAtLeastDay1:'初日いいね下限',followerGainApproxDay1:'初日フォロー増概算',newFollowersText:'新規フォロー',repostsLowerBound:'再投稿下限',followerGainApprox:'フォロー増概算',savesOver:'保存超過基準',periodInAppPurchasesApprox:'期間内課金概算',periodVoluntaryCancellationsApprox:'期間内解約概算'}
+function author(r){
+ const ms=Object.entries(r.metrics).map(([k,v])=>(metricNames[k]||k)+' '+(v??'不明')).join(' ／ ')
+ return '<p>'+esc(r.observed)+'</p><b>'+esc(ms)+'</b><p>比較　'+esc(r.baseline)+'</p><p>追試　'+esc(r.repeat)+'</p><small>'+esc(r.limit)+'</small><p>試すなら　'+esc(r.test)+'</p>'+href(r.sources[0],'作者報告')+' '+rows.filter(x=>x.source===r.id).map(x=>btn('go',x.id,x.label)).join('')
+}
+function listing(i,reset=true){
+ tab=i;if(reset){offset=0;$('query').value='';$('dataset').value=''}
+ $('filters').hidden=false;$('dataset').hidden=$('region').hidden=i!==1
+ Array.from($('tabs').children).forEach((b,j)=>b.classList.toggle('active',j===i))
+ const terms=indexText($('query').value).trim().split(/\s+/)
+ const items=[paths,records,solo][i].map((x,k)=>({x,k})).filter(({x})=>{
+ if(i===1&&(($('region').selectedIndex===0&&!x.jp)||($('dataset').value&&x.sourceLabel!==$('dataset').value)))return false
+ const corpus=indexText(i===1?[x.names,x.metric,x.base,x.sourceLabel,x.period].join(' '):JSON.stringify(x))
+ return terms.every(s=>corpus.includes(s))
+ })
+ const page=items.slice(offset,offset+12)
+ show('<p>'+items.length+' 件 '+(page.length?'　'+(offset+1)+'–'+(offset+page.length):'　検索条件を変えてください')+'</p>'+page.map(({x,k})=>{
+ if(i===0)return '<article><small>'+esc(x.l.tags.join(' ・ '))+'</small><h3>'+esc(x.l.scene)+' ／ '+esc(x.l.tension)+'</h3>'+btn('path',k,records[x.index].names.join(' × ')+' → '+x.work.title)+'</article>'
+ const related=i===1?paths.flatMap((p,j)=>p.index===k?[btn('path',j,p.l.scene+' の試作へ')]:[]).join(''):''
+ return '<details><summary>'+esc(i===1?x.names.join(' × ')+'　'+x.metric+'　'+x.value:x.event)+'</summary>'+(i===1?fact(x)+related:author(x))+'</details>'
+ }).join('')+(offset?btn('page',-12,'前へ'):'')+(offset+12<items.length?btn('page',12,'次へ'):''))
+}
+function options(){
+ $('dataset').innerHTML='<option value="">全資料</option>'+[...new Set(records.filter(x=>x.jp||$('region').selectedIndex).map(x=>x.sourceLabel))].map(s=>'<option>'+esc(s)+'</option>').join('')
+}
+options()
+$('region').onchange=()=>{options();offset=0;listing(1,false)}
+$('query').oninput=$('dataset').onchange=()=>{offset=0;listing(tab,false)}
+$('closePanel').onclick=()=>panel.close()
+;['openRoutes','openRecords','openSolo'].forEach((id,i)=>{
+ $(id).onclick=$('tabs').children[i].onclick=()=>listing(i)
+})
+document.addEventListener('click',e=>{
+ const d=e.target.dataset
+ if(d.path!=null)route(+d.path)
+ if(d.list!=null)listing(+d.list,false)
+ if(d.page!=null){offset+=Number(d.page);listing(tab,false)}
+ if(d.go||d.pair!=null){
+  panel.close();const pair=paths[d.pair]
+  sel=rowBy(d.go||pair.plan);pin=pair?rowBy(pair.model):null
+  change(0);$('layers').scrollIntoView()
+ }
+})
+const key='atlas-lens-view-v1'
+$('bookmark').onclick=()=>{
+ try{localStorage.setItem(key,JSON.stringify([sel.id,pin?.id,layer,mode,dims,angle,tilt]));$('bookmark').textContent='保存済み'}catch{$('bookmark').textContent='端末で保存不可'}
+}
+$('restore').onclick=()=>{
+ try{
+ const [id,p,l,m,a,y,t]=JSON.parse(localStorage.getItem(key))
+ if(!rowBy(id)||!sets[l]||![0,1,2].includes(m)||!Array.isArray(a)||a.length!==3||new Set(a).size!==3||!a.every(i=>Number.isInteger(i)&&sets[l][i])||![y,t].every(Number.isFinite))throw Error()
+ sel=rowBy(id);pin=rowBy(p)||null;mode=m;angle=y;tilt=t;change(l);dims=a;render();$('restore').textContent='復元'
+ }catch{$('restore').textContent='保存なし'}
+}
+$('openRecords').textContent='市場の観測 '+records.length
+$('openSolo').textContent='個人の実例 '+solo.length
+
 render()
 </script></html>

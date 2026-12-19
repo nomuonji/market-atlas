@@ -1,3 +1,4 @@
+import {evidence} from './lens-evidence.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
 const {axes,profiles}=JSON.parse(read('../public/data/public-taste-space-jp-v0.4.json'))
@@ -38,5 +39,5 @@ for(const plan of plans){
  const ref=refs.find(r=>r.id===plan.source)
  plan.reference={metrics:ref.metrics,repeat:ref.repeat,outcome:ref.outcome}
 }
-const data=JSON.stringify({lenses,axes,rows:[...profiles,...plans]}).replaceAll('<','\\u003c')
+const data=JSON.stringify({lenses,axes,rows:[...profiles,...plans],catalog:evidence([...profiles,...plans],refs)}).replaceAll('<','\\u003c')
 writeFileSync('market-atlas-lens.html',read('lens.html').replace('/*DATA*/',()=>data))
