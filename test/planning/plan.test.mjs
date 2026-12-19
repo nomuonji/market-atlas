@@ -58,3 +58,37 @@ test('restricted evidence, receipt and payment checks',t=>{
   call(put(3),db,2)
   assert.equal(call(q,db).version,3)
 })
+test('acquisition retrieves references without a matching market, flags weak drafts',t=>{
+  const db=pool(t)
+  const req={...q,goal:'婚活の集客動画',draft:{opening:'婚活市場を解説します'}}
+  const r=call(req,db)
+  assert.equal(r.marketStatus,'empty')
+  assert.equal(r.creative[0].id,'sketches')
+  assert.equal(r.audit.status,'revise')
+  assert.ok(r.audit.missing.includes('payoff'))
+  assert.equal(call({...q,goal:'司法書士の動画'}).creative[0].id,'number')
+  const alt=call({...req,exclude:['sketches']})
+  assert.ok(alt.creative.every(c=>c.fit==='analogy'))
+  assert.equal(call({...q,goal:'キーボード',purpose:'acquisition'}).creative[0].id,'detour')
+})
+test('new research surfaces across sessions without a market link, no zero or hidden ratios',t=>{
+  const db=pool(t)
+  const req={...q,goal:'文具の集客動画',limit:1}
+  const records=['clip','ordinary'].map((id,i)=>({id,owner:'buzz',receipt:'record',rev:'1',family:id,at:'2026-01-01',locator:id,rights:'internal',note:'試験',basis:'observed',metric:'views',value:i?10:100,unit:'views',window:'24h',creator:'author',platform:'video',format:'short'}))
+  records[0].creative={title:'試験',opening:'筆箱を振る',payoff:'中身を開ける',move:'音で予想',tags:['文具'],control:'ordinary',limits:'告知差不明'}
+  call({op:'append',base:0,records},db)
+  const read=()=>call(req,db).creative[0]
+  assert.equal(read().ratio,10)
+  assert.equal(read().id,'clip')
+  assert.ok(!('ratio' in call({...req,exclude:['ordinary']},db).creative[0]))
+  const replace=base=>call({op:'replace',base,snapshot:{records,links:[],pairs:[]}},db)
+  records[1].value=0
+  replace(1)
+  assert.ok(!('ratio' in read()))
+  records[1].rights='blocked'
+  replace(2)
+  assert.ok(!('control' in read()))
+  records[0].receipt=''
+  replace(3)
+  assert.notEqual(read().id,'clip')
+})
