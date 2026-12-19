@@ -153,7 +153,7 @@ function render(){
  if(r.source){
  const labels={likesAtLeastDay1:'初日いいね下限',followerGainApproxDay1:'初日フォロー増（概数）',views:'閲覧',replies:'返信',impressions:'表示',likes:'いいね',reposts:'再投稿',peakFollowers:'最大フォロワー'}
  const metrics=Object.entries(r.reference.metrics).map(([k,v])=>esc(labels[k]||k)+' '+Number(v).toLocaleString('ja-JP')).join(' ／ ')
- $('card').insertAdjacentHTML('beforeend','<hr><b>元事例の実績（作者報告）</b>'+contrastView(r.reference)+'<p>'+metrics+'</p><p>'+esc(r.reference.repeat)+'</p><small>この試作の実績ではありません。</small>')
+ $('card').insertAdjacentHTML('beforeend','<hr><b>元事例の実績（作者報告）</b>'+journeyView(r.reference)+contrastView(r.reference)+'<p>'+metrics+'</p><p>'+esc(r.reference.repeat)+'</p><small>この試作の実績ではありません。</small>')
  }
  const targets=rows.filter(x=>!!x.source!==!!r.source).map(x=>({x,same:base.filter(a=>x.positions[a.id]?.band&&x.positions[a.id].band===r.positions[a.id]?.band)})).filter(o=>o.same.length>=2)
  $('card').insertAdjacentHTML('beforeend','<hr><b>体験の軸が2つ以上重なる'+(r.source?'市場モデル':'企画')+'</b><div id="jump">'+(targets.map(o=>'<button style="margin:3px;text-align:left">'+esc(o.x.label)+'<br><small>'+o.same.map(a=>esc(a.label)).join('・')+'</small></button>').join('')||'該当なし')+'</div><small>選ぶと現在の対象を固定し、共通の5軸で比較します。実際の顧客の一致は未確認です。</small>')
@@ -185,6 +185,15 @@ function route(i){
  '</div>'+step('05','体験の地図へ・編集上の連想','<p>'+esc(p.why)+'</p>'+btn('go',p.model,'市場モデル　'+rowBy(p.model).label)+btn('go',p.plan,'関連企画　'+rowBy(p.plan).label)+btn('pair',i,'2件を固定比較'))+btn('list',tab,'一覧に戻る'))
 }
 const metricNames={impressions:'表示',likes:'いいね',reposts:'再投稿',replies:'返信',peakFollowers:'フォロワー最多',views:'閲覧',viewsApprox:'概算閲覧',copies:'販売冊数',newBuyers:'新規購入者',attributedCopies:'流入経路判明冊数',visitors:'来訪',interested:'関心',likesApprox:'概算いいね',likesAtLeastDay1:'初日いいね下限',followerGainApproxDay1:'初日フォロー増概算',newFollowersText:'新規フォロー',repostsLowerBound:'再投稿下限',followerGainApprox:'フォロー増概算',savesOver:'保存超過基準',periodInAppPurchasesApprox:'期間内課金概算',periodVoluntaryCancellationsApprox:'期間内解約概算'}
+function journeyView(r){
+ if(!r.journey)return ''
+ const labels={impressionsApprox:'表示（概数）',likes:'反応',likesApprox:'反応（概数）',impressions:'表示',linkClicks:'リンククリック',clicks:'クリック',rewardYen:'成果報酬（円）',copies:'販売数',followersBefore:'フォロワー数（前）',followersAfter:'フォロワー数（後）',readPagesApprox:'既読ページ概数'}
+ return '<article><strong>集客の記録　／　作者報告</strong>'+r.journey.map(s=>{
+ const counts=Object.entries(s).filter(([k])=>k in labels).map(([k,v])=>labels[k]+' '+v.toLocaleString('ja-JP')).join(' ／ ')
+ const rate=s.impressions>0&&s.linkClicks!=null?'　表示100回あたり '+(100*s.linkClicks/s.impressions).toFixed(2)+' クリック':''
+ return '<p><b>'+esc(s.label)+'</b><br>'+esc(s.window)+'<br>'+esc(counts+rate)+'</p>'
+ }).join('')+'<small>集計範囲が異なるため、購入率は計算しません。</small><p>'+esc(r.hypothesis)+'</p></article>'
+}
 function contrastView(r){
  const c=r.creativeContrast
  if(!c)return ''
@@ -193,14 +202,14 @@ function contrastView(r){
 }
 function author(r){
  const ms=Object.entries(r.metrics).map(([k,v])=>(metricNames[k]||k)+' '+(v??'不明')).join(' ／ ')
- return contrastView(r)+'<p>'+esc(r.observed)+'</p><b>'+esc(ms)+'</b><p>比較　'+esc(r.baseline)+'</p><p>追試　'+esc(r.repeat)+'</p><small>'+esc(r.limit)+'</small><p>試すなら　'+esc(r.test)+'</p>'+href(r.sources[0],'作者報告')+' '+rows.filter(x=>x.source===r.id).map(x=>btn('go',x.id,x.label)).join('')
+ return journeyView(r)+contrastView(r)+'<p>'+esc(r.observed)+'</p><b>'+esc(ms)+'</b><p>比較　'+esc(r.baseline)+'</p><p>追試　'+esc(r.repeat)+'</p><small>'+esc(r.limit)+'</small><p>試すなら　'+esc(r.test)+'</p>'+href(r.sources[0],'作者報告')+' '+rows.filter(x=>x.source===r.id).map(x=>btn('go',x.id,x.label)).join('')
 }
 function listing(i,reset=true){
  tab=i;if(reset){offset=0;$('query').value='';$('dataset').value=''}
  $('filters').hidden=false;$('dataset').hidden=$('region').hidden=i!==1
  Array.from($('tabs').children).forEach((b,j)=>b.classList.toggle('active',j===i))
  const terms=indexText($('query').value).trim().split(/\s+/)
- const items=[paths,records,solo.slice().sort((a,b)=>Number(!!b.creativeContrast)-Number(!!a.creativeContrast))][i].map((x,k)=>({x,k})).filter(({x})=>{
+ const items=[paths,records,solo.slice().sort((a,b)=>Number(!!b.journey)-Number(!!a.journey)||Number(!!b.creativeContrast)-Number(!!a.creativeContrast))][i].map((x,k)=>({x,k})).filter(({x})=>{
  if(i===1&&(($('region').selectedIndex===0&&!x.jp)||($('dataset').value&&x.sourceLabel!==$('dataset').value)))return false
  const corpus=indexText(i===1?[x.names,x.metric,x.base,x.sourceLabel,x.period].join(' '):JSON.stringify(x))
  return terms.every(s=>corpus.includes(s))
