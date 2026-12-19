@@ -189,3 +189,9 @@ acquisitionEvidence は指標横断の資料一覧。sceneTransfers は依頼テ
 制作候補は sceneTransfers から選ぶ。maxPeople は同一人物の複数役を許す必要人数の上限。noFace は顔を映さない指定。「一人で」「顔出しなし」も検出する。verifiedSolo は元の作者報告に対する別条件。production は撮り方の仮説。referenceFit=analogy は異分野からの転用。briefStatus=no_matching_trial なら該当する試作はない。調査資料に制作条件は適用しない。
 
 同じ検索で draft.case に候補IDを入れる。opening、choice、payoff、action、test、change は自分の案で記述し、test に比較条件と指標を含める。structure_only は形式確認のみ。実績が得られたら既存の measurement で trial に transfer/… のID、variant に A または B、metric に「次行動完了」を指定する。分母は同じ条件で導線を見た人数、分子は action を完了した人数。プロジェクト・公開物・測定期間・出典を明記する。sceneTransfers[].measurements から同じ project で読み返せる。試作の座標は成果未検証のまま扱う。
+
+## 同じ市場を別の視点で試す
+
+    echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"婚活","project":"date","cut":"all","limit":20,"noFace":true,"maxPeople":1}' | node planning/cli/main.mjs
+
+cut は base（元案）、still（一枚から理由を推測）、reverse（立場を変える）、all（全案）。既定の auto は同じ project で元案に used を保存した後、未使用の別案も優先候補にする。同じ入力と履歴なら同じ結果。別案が尽きても新作を自動生成しない。除外・採否・審査・実績は各案の独立ID単位。審査時も同じ cut を指定する。地図は元案の座標だけを示し、別案は該当する元案の詳細から開く。元事例と別案の因果関係は未確認。
