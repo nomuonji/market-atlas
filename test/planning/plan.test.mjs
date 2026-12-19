@@ -92,3 +92,18 @@ test('new research surfaces across sessions without a market link, no zero or hi
   replace(3)
   assert.notEqual(read().id,'clip')
 })
+test('project decisions persist, do not spill over and can be reset',t=>{
+  const db=pool(t)
+  const req={...q,goal:'権威の動画',project:'series',limit:1}
+  const read=(project='series')=>call({...req,project},db).creative[0].id
+  const mark=(base,verdict)=>call({op:'decision',base,verdict,case:'girl',project:'series',output:'v1',reason:'既視感'},db)
+  assert.equal(read(),'girl')
+  mark(0,'used')
+  assert.notEqual(read(),'girl')
+  mark(1,'reject')
+  assert.ok(!call({...req,limit:20},db).creative.some(c=>c.id==='girl'))
+  assert.equal(read('other'),'girl')
+  assert.equal(call({...req,mode:'review',originalRef:'v1'},db).creative[0].decision.reason,'既視感')
+  mark(2,'reset')
+  assert.equal(read(),'girl')
+})
