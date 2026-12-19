@@ -113,3 +113,11 @@ jpFilter は audience / scene / tension / method / cue / assets / format / kpi /
     {"op":"measurement","base":0,"project":"lesson","trial":"trial/voice/1","output":"film-v1","variant":"A","metric":"再視聴","events":6,"exposures":20,"window":"24h","source":"fixture","at":"2026-12-19"}
 
 events は条件を満たしたユニーク人数、exposures は対象人数。延べ再生を入れない。同じ project を指定して再検索すると japan[].measurements に返る。母集団と期間が違う値を比較しない。本人の採否は decision に残す。プロジェクト名は権限境界ではないのでDB自体を分ける。
+
+## 非公開の媒体調査を再利用する
+
+op=media に任意の research を追加。schema=1、ideas は [媒体固有ID, 国内作品キー（jp/を除く）, 演出仮説, 創作場面] の配列、checks は [YouTube ID, 次に確認する点] の配列、sounds は音源ID配列。行順に依存せず動画URL末尾または音源IDで一対一に結合する。参照欠落や重複で全件取消。非公開の索引や取得証跡をリポジトリへ入れない。
+
+日本向けの adaptations には参照メタデータと創作案、国内モデルとの関連、対象行と検証指標候補が入る。元動画の結末や国内人気を示さない。media の stage は未確認 pending、創作あり concept、部分確認 segment_reviewed。mediaPage で未確認を辿る。
+
+実物を確認した時だけ管理CLIに op=mediaReview、base、id、url、at、receipt（証跡参照）、modality（visual/audio/both、音源はaudioのみ）、startMs、endMs、observed（実際に見聞きした事実）、alternative（別解）を渡す。期間は開始含む・終了含まず。reviews は申告した範囲の観察記録。元の集計や仮説は維持し、全編確認や因果の証明に昇格しない。再取込でID・URL・既知の尺が同じ場合のみ記録を維持する。公開状態変更・差し替え時には権限と記録を再点検する。
