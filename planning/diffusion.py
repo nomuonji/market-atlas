@@ -64,6 +64,8 @@ def select(q,norm,limit):
         if not outcome and not broad and not keys and norm(row['id']) not in goal: continue
         matches.append(dict(row,matched=keys,tier='individual_candidate'))
     matches.sort(key=lambda r:(not bool(r.get('scope')=='acquisition' and q.get('purpose')=='acquisition'),r['followersBeforeApprox'] is None,-len(r['matched']),r['followersBeforeApprox'] or 0))
-    if comparative or outcome: return matches[:limit],[]
+    selected=[r for r in matches if r.get('scope')=='acquisition'][:limit]
+    selected.extend([r for r in matches if r.get('scope')!='acquisition'][:limit])
+    if comparative or outcome: return selected,[]
     refs=[dict(r,tier='background') for r in background(q,norm,limit)]
-    return matches[:limit],refs
+    return selected,refs
