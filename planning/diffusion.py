@@ -82,7 +82,7 @@ def scene_transfers(q,norm,limit):
     candidates=[c for c in cards if c['id'] not in excluded and
                 any(norm(t) in goal for t in c['topics'].split())]
     if not candidates: return []
-    rows,_=select(dict(q,goal='全件'),norm,float('inf'))
+    rows,_=select(dict(q,goal='全件'),norm,None)
     sources={r['id']:r for r in rows if r.get('scope')!='acquisition'}
     return [dict(c,basis='untested',reference=sources[c['source']])
             for c in candidates if c['source'] in sources][:limit]
