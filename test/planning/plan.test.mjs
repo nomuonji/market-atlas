@@ -166,3 +166,15 @@ test('media index separates sound uses, video views and observed creative refere
  assert.equal(call(query,db).media[0].id,first.id)
  assert.equal(call({...q,goal:'ライブ配信'}).media[0].kind,'live')
 })
+test('Japan-first briefs resolve actual Atlas rows and separate reported results from fiction',()=>{
+ for(const [goal,key] of [['婚活','cafe'],['退職','kind'],['HHKB','keys'],['英会話','voice'],['司法書士','loop'],['推し活','name'],['土産','nori']]){
+  const req={...q,market:'JP',goal}
+  const r=call(req)
+  assert.equal(r.primary,'jp/'+key)
+  const item=r.japan[0]
+  assert.ok(item.atlas.row.id && item.atlas.source.url && item.atlas.release)
+  assert.equal(item.trial.basis,'fiction')
+  assert.notEqual(call({...req,exclude:[item.atlas.row.id]}).primary,r.primary)
+ }
+ assert.equal(call({...q,market:'JP',goal:'未収録の話題'}).primary,null)
+})

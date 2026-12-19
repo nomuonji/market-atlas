@@ -17,3 +17,5 @@ Validate the data/build on changes. Publication, deployment and marketing action
 ## Audience acquisition and creative research
 
 When asked to develop audience-facing hooks, posts, video ideas or campaigns, read planning/README.md first. Run node planning/cli/main.mjs with a JSON request using schema 1, mode create, purpose acquisition and the actual brief as goal. For repeated work keep a stable project name. With an authorized host consult creative-research-corpus and refresh the private sources as documented. Without it label the reference set as public only. Inspect the original, distinguish evidence from fictional scenes and show the concrete opening, audience prediction and payoff. Test what survives removing the explanation. Record rejection reasons separately from measured response. No publishing is implied.
+
+For Japanese briefs set market=JP. Start with japan and primary, inspect the linked Atlas observation, and distinguish reported outcomes from the fictional execution. If primary is null state the local evidence gap. Never infer a Japanese audience from title language alone.

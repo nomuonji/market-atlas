@@ -117,7 +117,7 @@ def run(q,doc):
         result['resume']=[f for f in doc.get('frontier',[]) if score([f['topic'],f['next_question']])]
         result['candidates']=[r for r in rows.values() if not r.get('feed') and 'creative' not in r and r['rights'] in ('internal','cleared') and r['id'] not in q.get('exclude',[]) and score([r['id'],r['note']])][:limit]
         if not out and (result['resume'] or result['candidates']): result['status']='partial'
-    if (q.get('mediaKind') or q.get('purpose')=='acquisition' or any(t in goal for t in ('集客','動画','投稿','コンテンツ','企画','ショート','バズ','音源','リール','画像','ライブ','gif','配信','音声','サムネ','静止画','ゲーム','街頭','写真'))):
+    if (q.get('market')=='JP' or q.get('mediaKind') or q.get('purpose')=='acquisition' or any(t in goal for t in ('集客','動画','投稿','コンテンツ','企画','ショート','バズ','音源','リール','画像','ライブ','gif','配信','音声','サムネ','静止画','ゲーム','街頭','写真'))):
         from creative import ideas, audit, archive
         project=q.get('project',goal)
         check(isinstance(project,str) and project.strip())
@@ -132,6 +132,9 @@ def run(q,doc):
             if card['id'] in last: card['decision']=last[card['id']]
         result['project']=project
         result['creative']=cards
+        from japan import select as japan_select
+        result['japan']=japan_select(search,norm,used)
+        result['primary']=result['japan'][0]['id'] if result['japan'] else None
         from media import select as select_media
         result['media']=select_media(doc,search,used,norm)
         from intake import signals
@@ -140,8 +143,8 @@ def run(q,doc):
         result['signals']=signals(rows,q)
         result['marketStatus']=result['status']
         if cards or result['signals'] or result['behavior']: result['status']='partial'
-        result['instruction']='対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
-        if 'draft' in q: result['audit']=audit(q['draft'],cards+[x for x in result['media'] if x['basis']!='metadata'])
+        result['instruction']='日本向けはjapanを先に確認。空なら国内根拠不足と表示。海外は類推に限定。対象外の試作は流用せず、moveだけを依頼の場面へ移す。冒頭、予想、回収、参加、検証、元案からの変更と参照IDをdraftで再提出。'
+        if 'draft' in q: result['audit']=audit(q['draft'],cards+result['japan']+[x for x in result['media'] if x['basis']!='metadata'])
     db.close()
     return result
 if __name__=='__main__':
