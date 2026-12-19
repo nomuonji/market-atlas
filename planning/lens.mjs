@@ -17,5 +17,26 @@ const plans=JSON.parse(read('data/scene-transfers.json')).flatMap(c=>{
  const positions=Object.fromEntries(axes.map((a,i)=>[a.id,{band:({l:'low',m:'mid',h:'high'})[bands[i]],reason:why[i]}]))
  return [{...c,label,positions,anchor:{name:ref.event,url:ref.sources[0],fact:ref.observed},alternative:ref.limit}]
 })
-const data=JSON.stringify({axes,rows:[...profiles,...plans]}).replaceAll('<','\\u003c')
+const lenses=[
+ ['人間','場面に登場する人物が何を守ろうとするか。本人の性格診断には使わない。','体面|人目は関係しない|他人の反応を意識|本音を隠す','公平感|分担なし|役割に差|負担の偏りが争点','決定権|選択なし|個人で調整|誰が決めるかが争点'],
+ ['市場','描かれた利用場面の条件。単価・需要・成約率は未計測。','反復性|節目に一度|機会ごと|日々繰り返す','関係者|個人|二者|複数人の調整','時間制約|期限なし|順番や予定あり|今すぐ判断'],
+ ['コンテンツ','受け手がどう情報を読み取るか。反応の予測値ではない。','視覚依存|耳だけで成立|映像が補助|画面の細部が鍵','反転|変化なし|意味を補う|先の判断が覆る','対立|争点なし|意図のずれ|責任が割れる'],
+ ['企画','試作を最小構成で撮る場合の制作仮説。','実演人数|声か手元のみ|一人の演技|二人以上','編集負荷|一場面|前後の切替|同期・合成','小道具|不要|一点|複数']
+]
+const scores={
+ 'last-train':['hlm mmh hhm mmm','笑顔で帰宅の意図を伏せる／分担はない／自分で列車を選ぶ','デートごと／二人／発車までに選ぶ','検索画面が鍵／誘いと逆の行動／意図の差','一人の顔／手元に切替／スマホ'],
+ 'second-chair':['mhh mhm lhh lmm','失礼に見える／前回の負担／同席の可否','誘う機会ごと／友人を含む／日程調整','会話で成立／断った意味が逆転／支払いを巡る対立','声で再現／回想に切替／伝票'],
+ 'missing-half':['lhh hhm hhh lhh','人目より分担／偏る夜間対応／当番の交渉','連日の当番／家族と介護対象者／当番の予定','表が鍵／平等が覆る／負担の争い','手元のみ／履歴を重ねる／表と端末'],
+ 'mute':['mhh hmh hmh hhh','依頼を断りづらい／残務の偏り／退勤を左右される','日常の勤務／依頼する側と受ける側／今日中','靴が鍵／退室の意味を補う／残業の負担','二人の足元／左右同期／靴と端末'],
+ 'one-word':['llh hmh lhl lml','体面は争点外／負担比較なし／許可の主体が変わる','日々の英会話練習／話者二人／その場で応答','耳だけで成立／役割の逆転／対立なし','音声だけ／問いを後から挿入／道具不要']
+}
+for(const plan of plans){
+ const [bands,...reasons]=scores[plan.id.split('/')[1]]
+ const why=reasons.flatMap(s=>s.split('／'))
+ plan.extra=Array.from(bands.replaceAll(' ',''),(b,i)=>({band:({l:'low',m:'mid',h:'high'})[b],reason:why[i]}))
+ if(plan.extra.length!==12||plan.extra.some(x=>!x.band||!x.reason))throw Error(plan.id)
+ const ref=refs.find(r=>r.id===plan.source)
+ plan.reference={metrics:ref.metrics,repeat:ref.repeat,outcome:ref.outcome}
+}
+const data=JSON.stringify({lenses,axes,rows:[...profiles,...plans]}).replaceAll('<','\\u003c')
 writeFileSync('market-atlas-lens.html',read('lens.html').replace('/*DATA*/',()=>data))
