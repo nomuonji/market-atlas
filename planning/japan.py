@@ -81,7 +81,10 @@ def measurement(req,doc):
     trial=next((x['trial'] for x in catalog() if x['trial']['id']==event['trial']),None)
     if event['trial'].startswith('transfer/'):
         cards=json.loads((Path(__file__).parent/'data/scene-transfers.json').read_text())
-        if event['trial'].startswith('transfer/generated/'):
+        if event['trial'].startswith('transfer/reading/'):
+            from readings import SPEC as readings_spec
+            require(any(r['id']==event['trial'] for r in readings_spec['subjects']))
+        elif event['trial'].startswith('transfer/generated/'):
             from composition import SPEC,identifier
             require(any(identifier(req['compose'],p)==event['trial'] for p in SPEC['patterns']))
         else:
