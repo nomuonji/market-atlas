@@ -467,5 +467,157 @@
     "hypothesis": "同じ家族でも負担の数え方が違う場面に、読者が自分の経験を重ねるか。",
     "test": "創作の家族会議で兄が「半分ずつ」と紙を折る。妹が夜間の着信履歴を出し「こっちは？」。折る場面だけの版と比べ、具体的な体験返信と次話遷移を別々に測る。",
     "reject": "引用元の流通を自力の拡散実績として扱わない。"
+  },
+  {
+    "id": "solo/pillow",
+    "tags": "家族 夫婦 加齢臭 漫画 動画 リール 気まずさ",
+    "event": "家族の誰が先に気づいたか",
+    "sources": [
+      "https://note.com/akky_ai_action/n/n3475ca5597ad"
+    ],
+    "locator": "第3節、4月5日と8日の投稿別実績。",
+    "basis": "author_report",
+    "checked": "2026-12-20",
+    "followersBeforeApprox": null,
+    "paidReach": null,
+    "staff": null,
+    "hours": null,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "公園帰り。においの原因が汗かもしれないと説明する",
+    "repeat": "枕の異変に家族が本人より先に気づく",
+    "observed": "同じ加齢臭を題材に、一方は原因の説明、もう一方は周囲が先に察する場面。",
+    "limit": "構図以外に日付・小道具・台詞も違う。初回250閲覧はカルーセルなので比較外。保存数は8本合算で個別に配賦しない。",
+    "hypothesis": "自分だけ気づいていない恥ずかしさを、周囲の手の動きから先に察すると続きを見たくなるか。",
+    "reject": "本人を笑う字幕を置くと、周囲が何を隠しているかを読む余地が消える。",
+    "test": "同じ尺で鏡のカットを冒頭に移す版と比較。冒頭3秒到達率と、次話「教える側」への遷移率を別々に測る",
+    "needs": "自作の架空場面で検証。元投稿素材の転載なし。",
+    "creativeContrast": {
+      "kind": "same_topic",
+      "matchedWindow": false,
+      "attribution": false,
+      "posts": [
+        {
+          "platform": "Instagram リール",
+          "scene": "公園帰り。においの原因が汗かもしれないと説明する",
+          "window": "2026-04-05投稿・集計時点不明",
+          "metric": "再生",
+          "approx": 42000,
+          "reachApprox": 34000
+        },
+        {
+          "platform": "Instagram リール",
+          "scene": "枕の異変に家族が本人より先に気づく",
+          "window": "2026-04-08投稿・集計時点不明",
+          "metric": "再生",
+          "approx": 92000,
+          "reachApprox": 56000
+        }
+      ]
+    }
+  },
+  {
+    "id": "solo/curtain",
+    "tags": "大道芸 動画 ショート リール 再編集 発見",
+    "event": "観客が見つけたものを先に教えた再編集",
+    "sources": [
+      "https://note.com/omaebi/n/nf16f1832dd37"
+    ],
+    "locator": "Instagram版、YouTube初版、再投稿の削除まで。",
+    "basis": "author_report",
+    "checked": "2026-12-20",
+    "followersBeforeApprox": null,
+    "paidReach": null,
+    "staff": null,
+    "hours": null,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "幕の奥の見え方について観客がコメント",
+    "repeat": "見どころを前倒しし、コメントで話題になった見立てを強調",
+    "observed": "反応欄の発見を次の編集の主題にした。作者は再編集版の初動を見て削除した。",
+    "limit": "媒体、投稿時刻、編集、削除、観測時間が混在する。20回は最終到達の推定値ではない。配信抑制も編集の悪影響も断定不可。",
+    "hypothesis": "見つけたことを他人に教えたい動機が、説明を先に置くと弱まるか。",
+    "reject": "別媒体の累計と削除前の初動を割って編集効果にしない。",
+    "test": "同じ映像で最初にリボンを囲む版と強調なしの版を同一媒体で各48時間計測。視聴千回あたりの自発的な発見コメントと次話遷移。配信が少ない場合は保留",
+    "needs": "自作の架空場面で検証。元投稿素材の転載なし。",
+    "creativeContrast": {
+      "kind": "recut",
+      "matchedWindow": false,
+      "attribution": false,
+      "posts": [
+        {
+          "platform": "Instagram リール",
+          "scene": "幕の奥の見え方について観客がコメント",
+          "window": "集計期間不明",
+          "metric": "再生",
+          "approx": 860000,
+          "reachApprox": null
+        },
+        {
+          "platform": "YouTube Shorts",
+          "scene": "同じ動画の初版。作者が削除",
+          "window": "削除までの時間不明",
+          "metric": "再生",
+          "approx": 1200,
+          "reachApprox": null
+        },
+        {
+          "platform": "YouTube Shorts",
+          "scene": "見どころを前倒しし、コメントで話題になった見立てを強調",
+          "window": "再投稿から約2時間で削除",
+          "metric": "再生",
+          "approx": 20,
+          "reachApprox": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "solo/reprint",
+    "tags": "イラスト 漫画 画像 再掲 ファン 創作",
+    "event": "同じ一枚を別名義で再掲した結果",
+    "sources": [
+      "https://note.com/aalge2015/n/na16acf2e0b5c"
+    ],
+    "locator": "2023年5月頃の投稿と2024年11月の活動再開。",
+    "basis": "author_report",
+    "checked": "2026-12-20",
+    "followersBeforeApprox": null,
+    "paidReach": null,
+    "staff": null,
+    "hours": null,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "一枚漫画。界隈の大手による再投稿を作者が報告",
+    "repeat": "旧アカウントを削除し、別名義で過去作を再掲",
+    "observed": "同じ絵でも元の読者との接点を失った後の再掲では反応が乏しかった。",
+    "limit": "名義、時間、発見経路が違う。大手による拡散の寄与は不明。同一アカウントの再現試験ではない。",
+    "hypothesis": "内輪でだけ通じる合図は、文脈のない読者にも意味が伝わるか。",
+    "reject": "既存ファンの紹介を自作の構図だけで再現できると見積もらない。",
+    "test": "同じ一枚漫画で「今年で五度目」の説明あり・なしを比較し、外部紹介の時刻も記録。非フォロワー到達と、次の演習を開いた人数を分ける",
+    "needs": "自作の架空場面で検証。元投稿素材の転載なし。",
+    "creativeContrast": {
+      "kind": "repost",
+      "matchedWindow": false,
+      "attribution": false,
+      "posts": [
+        {
+          "platform": "Twitter",
+          "scene": "一枚漫画。界隈の大手による再投稿を作者が報告",
+          "window": "2023年5月頃・記憶による概数",
+          "metric": "いいね",
+          "approx": 6600,
+          "reachApprox": null
+        },
+        {
+          "platform": "X",
+          "scene": "旧アカウントを削除し、別名義で過去作を再掲",
+          "window": "2024年11月再開・集計期間不明",
+          "metric": "いいね",
+          "approx": 1,
+          "reachApprox": null
+        }
+      ]
+    }
   }
 ]
