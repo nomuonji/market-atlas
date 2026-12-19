@@ -619,5 +619,172 @@
         }
       ]
     }
+  },
+  {
+    "id": "solo/sofa",
+    "event": "5年前のソファ絵日記と、今使う物への2つの返信",
+    "tags": "家具 ソファ 画像 絵日記 楽天 アフィリエイト 商品紹介 集客 導線",
+    "sources": [
+      "https://note.com/yunyun5569/n/n27f3679f5264"
+    ],
+    "locator": "9月30日の再投稿、カバー紹介、楽天ROOM、楽天の日次報告。",
+    "basis": "author_report",
+    "scope": "acquisition",
+    "checked": "2026-12-20",
+    "staff": null,
+    "hours": null,
+    "paidReach": null,
+    "followersBeforeApprox": null,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "5年前に買ったソファベッドの絵日記を再掲。",
+    "observed": "現用のカバーと元のソファ本体を別々の返信で案内。本体の返信は273いいね。",
+    "limit": "表示は人数でなく、返信の閲覧者の重複は不明。楽天は別経路を含む日計。商品や掲載順も異なる。",
+    "repeat": "同条件の再試行は未確認。",
+    "test": "品番を最初から出す版と最後に出す版を同尺で比較。実際に使った道具で撮る。本体と替え芯でリンクを分け、各返信の表示・クリックと商品別の確認済み注文を分ける",
+    "needs": "自作素材・導線ごとの計測",
+    "hypothesis": "5年後まで残った物を知ると「買った当時の評判」よりも「今も手元にある理由」を確かめたくなるか。",
+    "outcome": {
+      "kind": "journey",
+      "attributable": false
+    },
+    "journey": [
+      {
+        "label": "X 元の絵日記",
+        "window": "2026-09-30再掲・累計時点不明",
+        "impressionsApprox": 964000,
+        "likes": 6565
+      },
+      {
+        "label": "X 現用カバーの返信",
+        "window": "返信別集計",
+        "impressions": 94939,
+        "linkClicks": 4711
+      },
+      {
+        "label": "X ソファ本体の返信",
+        "window": "返信別集計",
+        "impressions": 90141,
+        "linkClicks": 11545,
+        "likes": 273
+      },
+      {
+        "label": "楽天・全経路",
+        "window": "2026-09-30",
+        "clicks": 4414,
+        "rewardYen": 52265
+      },
+      {
+        "label": "楽天・全経路",
+        "window": "2026-10-01",
+        "clicks": 779,
+        "rewardYen": 20870
+      }
+    ]
+  },
+  {
+    "id": "solo/launch",
+    "event": "有料noteの発売前から同じ悩みを扱った告知",
+    "tags": "有料note 告知 記事 販売 教材 予約 集客 導線",
+    "sources": [
+      "https://note.com/tama_6400/n/na218af370bac"
+    ],
+    "locator": "第3段階と発売3日目の数字。収納の説明は仮例。",
+    "basis": "author_report",
+    "scope": "acquisition",
+    "checked": "2026-12-20",
+    "staff": null,
+    "hours": null,
+    "paidReach": null,
+    "followersBeforeApprox": null,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "報告時のXはフォロワー300人台。投稿直前値は不明。",
+    "observed": "制作中に関連話題を投稿し、反応のある部分を深めてから発売。",
+    "limit": "発売初日と3日目で集計対象も期間も違う。流入元が混在し、新作の購入率は不明。",
+    "repeat": "同条件の再試行は未確認。",
+    "test": "先に視聴者が返信を選ぶ版と、最初から結果を見せる版で同じ練習へ誘導。翌日の続編から練習を開始した人数と、新作単体の購入を別計測",
+    "needs": "自作素材・導線ごとの計測",
+    "hypothesis": "以前に自分が選んだ答えが後でどうなるか気になると、発売日に続きを開くか。",
+    "outcome": {
+      "kind": "journey",
+      "attributable": false
+    },
+    "journey": [
+      {
+        "label": "X 告知投稿",
+        "window": "発売3日目時点",
+        "impressions": 58789,
+        "linkClicks": 4150
+      },
+      {
+        "label": "note 新作のみ",
+        "window": "発売24時間",
+        "copies": 39
+      },
+      {
+        "label": "note 過去記事・マガジン含む",
+        "window": "3日間",
+        "copies": 56
+      }
+    ]
+  },
+  {
+    "id": "solo/spotlight",
+    "event": "noteの公式選出後に読者と既刊の動きが分かれた例",
+    "tags": "読書 Kindle 小説 note 出版 エッセイ 集客 導線",
+    "sources": [
+      "https://note.com/a_kawasaki1926/n/nb9a96366cda8"
+    ],
+    "locator": "9月6日公開から9月13日の記録、公式選出と既刊の記述。",
+    "basis": "author_report",
+    "scope": "acquisition",
+    "checked": "2026-12-20",
+    "staff": null,
+    "hours": null,
+    "paidReach": null,
+    "followersBeforeApprox": 66,
+    "comparison": null,
+    "metrics": {},
+    "baseline": "通常はスキ10件でも多いという本人の回想。",
+    "observed": "公式掲載後に反応が増加。プロフィールを介した書籍への導線は追跡できていない。",
+    "limit": "公式推薦による露出あり。スキ、フォロー、読まれたページ、購入は別々。経路別売上は不明。",
+    "repeat": "同条件の再試行は未確認。",
+    "test": "同じ創作の末尾で著者紹介を先に置く版と父の一頁を置く版を比較。試し読み完了・著者フォロー・既刊購入を別記。公式掲載前後も分ける",
+    "needs": "自作素材・導線ごとの計測",
+    "hypothesis": "書き手が好きな人と物語に入りたい人が、同じ末尾で別の行き先を選ぶか。",
+    "outcome": {
+      "kind": "journey",
+      "attributable": false
+    },
+    "journey": [
+      {
+        "label": "note 公開翌日",
+        "window": "2026-09-07",
+        "likesApprox": 20
+      },
+      {
+        "label": "note 公式注目記事に選出",
+        "window": "2026-09-08 17時頃",
+        "likesApprox": 80
+      },
+      {
+        "label": "note 記事",
+        "window": "2026-09-13 13時30分",
+        "likes": 592
+      },
+      {
+        "label": "note アカウント",
+        "window": "本人の前後比較",
+        "followersBefore": 66,
+        "followersAfter": 152
+      },
+      {
+        "label": "既刊とKU対象3作",
+        "window": "2026-09-08以降",
+        "copies": 1,
+        "readPagesApprox": 900
+      }
+    ]
   }
 ]
