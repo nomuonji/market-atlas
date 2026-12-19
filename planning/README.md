@@ -181,3 +181,11 @@ creativeContrast は same_topic（同一題材）、recut（再編集）、repos
     echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"英会話の教材","outcome":"journey"}' | node planning/cli/main.mjs
 
 acquisitionEvidence は指標横断の資料一覧。sceneTransfers は依頼テーマに合う未検証の試作。reference.journey の各行は独立した集計で、同一人物を追跡していない。表示とクリックが同じ投稿に属する行だけ表示100回あたりのクリックを算出する。全経路の報酬、販売対象が重なる期間集計を合算しない。公式掲載の影響は limit も確認する。
+
+## 制作条件を付けて検索・審査・記録
+
+    echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"婚活の集客動画","project":"series1","maxPeople":1,"noFace":true}' | node planning/cli/main.mjs
+
+制作候補は sceneTransfers から選ぶ。maxPeople は同一人物の複数役を許す必要人数の上限。noFace は顔を映さない指定。「一人で」「顔出しなし」も検出する。verifiedSolo は元の作者報告に対する別条件。production は撮り方の仮説。referenceFit=analogy は異分野からの転用。briefStatus=no_matching_trial なら該当する試作はない。調査資料に制作条件は適用しない。
+
+同じ検索で draft.case に候補IDを入れる。opening、choice、payoff、action、test、change は自分の案で記述し、test に比較条件と指標を含める。structure_only は形式確認のみ。実績が得られたら既存の measurement で trial に transfer/… のID、variant に A または B、metric に「次行動完了」を指定する。分母は同じ条件で導線を見た人数、分子は action を完了した人数。プロジェクト・公開物・測定期間・出典を明記する。sceneTransfers[].measurements から同じ project で読み返せる。試作の座標は成果未検証のまま扱う。

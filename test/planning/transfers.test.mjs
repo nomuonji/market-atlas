@@ -48,3 +48,29 @@ test('acquisition steps keep denominators local and independent of diffusion',()
  assert.equal(run('文具',{outcome:'journey',exclude:[x.sources[0]]}).sceneTransfers.length,0)
  assert.equal(run('読書',{outcome:'journey',verifiedSolo:true}).sceneTransfers.length,0)
 })
+test('generic acquisition tags never substitute for the requested topic',()=>{
+ for(const topic of ['婚活','不倫','漢方','司法書士','文具','英会話','USCPA']){
+  const r=run(topic+'の集客動画')
+  assert.ok(r.sceneTransfers.some(c=>c.topics.includes(topic)))
+  assert.ok(!r.acquisitionEvidence.some(c=>c.matched.join('')==='集客'))
+  if(topic==='漢方'){
+   assert.deepEqual(r.individual,[])
+   assert.equal(r.sceneTransfers[0].referenceFit,'analogy')
+  }
+ }
+ assert.equal(run('登山の集客動画').briefStatus,'no_matching_trial')
+})
+test('crew constraints apply before limit and affect audit eligibility',()=>{
+ const goal='婚活の集客動画'
+ const [a,b,c]=run(goal).sceneTransfers
+ const only=run(goal+'を一人で顔出しなしで作る')
+ assert.deepEqual(only.sceneTransfers.map(x=>x.id),[a.id,b.id])
+ assert.deepEqual(run(goal,{noFace:true,exclude:[a.id,b.id]}).sceneTransfers,[])
+ assert.deepEqual(run(goal,{maxPeople:1,exclude:[a.id,b.id]}).sceneTransfers,[])
+ const draft={case:a.id,opening:a.opening,choice:a.question,payoff:a.payoff,action:a.action,test:a.control+'版と比較し'+a.measure,change:'表情を画面に出さずに指だけで演じる'}
+ assert.equal(run(goal,{draft}).audit.status,'structure_only')
+ assert.ok(run(goal,{draft:{...draft,case:c.id},maxPeople:1}).audit.missing.includes('case'))
+ assert.ok(run(goal,{draft:{...draft,opening:'婚活を解説します'}}).audit.issues.includes('generic_opening'))
+ assert.ok(run(goal,{draft:{...draft,test:'頑張って投稿する'}}).audit.issues.includes('missing_metric'))
+ assert.ok(run(goal,{draft:{...draft,action:'仮'}}).audit.issues.includes('placeholder'))
+})
