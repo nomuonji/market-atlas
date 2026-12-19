@@ -4,6 +4,9 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
 const {axes,profiles}=JSON.parse(read('../public/data/public-taste-space-jp-v0.4.json'))
 const refs=JSON.parse(read('data/solo.json'))
 const notes={
+ 'pillow':['前歯の合図','hlhhm','食卓から始まる','専門知識不要','指の動きと鏡','気遣いを発見','手の意味を読み替える'],
+ 'curtain':['送別会のリボン','hlmhm','拍手で場面を示す','技能不要','文字と手元を見る','隠れた名前の発見','幹事の意図を読む'],
+ 'reprint':['来年度のカバー','hlmmh','家族の会話で入る','試験知識不要','表紙と音声','付け替えの意外性','合否と家族への嘘を推測'],
  'last-train':['二軒目と終電','hlmhm','初デートの一言から入れる','専門技法は不要','表情と画面の文字を合わせる','誘いと手元が食い違う','行動の意味を読み直す'],
  'second-chair':['断った理由','hllmh','会話だけで始まる','専門知識不要','過去の事情を読む','時系列を巻き戻す','失礼さの判断を組み直す'],
  'missing-half':['当番表の半分','hmlmh','紙を折る日常動作','当番と実負担の区別が要る','表と履歴を読む','重ねると偏りが現れる','公平の基準を問い直す'],
@@ -25,6 +28,9 @@ const lenses=[
  ['企画','試作を最小構成で撮る場合の制作仮説。','実演人数|声か手元のみ|一人の演技|二人以上','編集負荷|一場面|前後の切替|同期・合成','小道具|不要|一点|複数']
 ]
 const scores={
+ 'pillow':['hlm mmh hhm hmh','失敗を隠す／分担なし／本人が対処','食事ごと／二人／今伝える必要','口元が鍵／仕草の意味が逆転／意図のずれ','二人／鏡を挟む／海苔と鏡'],
+ 'curtain':['hml lhh hhm hhm','幹事の体面／役割の違い／選択なし','送別の節目／参加者多数／今隠す','リボンが鍵／祝福の裏に再利用／気まずさ','複数人／前景と背景を同期／花束'],
+ 'reprint':['hlm lmm hhm mmh','家族に隠す／分担なし／一人で決断','試験の節目／親子／発表後','カバーが鍵／処分から偽装へ／認識差','手元と声／玄関へ切替／複数の本'],
  'last-train':['hlm mmh hhm mmm','笑顔で帰宅の意図を伏せる／分担はない／自分で列車を選ぶ','デートごと／二人／発車までに選ぶ','検索画面が鍵／誘いと逆の行動／意図の差','一人の顔／手元に切替／スマホ'],
  'second-chair':['mhh mhm lhh lmm','失礼に見える／前回の負担／同席の可否','誘う機会ごと／友人を含む／日程調整','会話で成立／断った意味が逆転／支払いを巡る対立','声で再現／回想に切替／伝票'],
  'missing-half':['lhh hhm hhh lhh','人目より分担／偏る夜間対応／当番の交渉','連日の当番／家族と介護対象者／当番の予定','表が鍵／平等が覆る／負担の争い','手元のみ／履歴を重ねる／表と端末'],
@@ -37,7 +43,7 @@ for(const plan of plans){
  plan.extra=Array.from(bands.replaceAll(' ',''),(b,i)=>({band:({l:'low',m:'mid',h:'high'})[b],reason:why[i]}))
  if(plan.extra.length!==12||plan.extra.some(x=>!x.band||!x.reason))throw Error(plan.id)
  const ref=refs.find(r=>r.id===plan.source)
- plan.reference={metrics:ref.metrics,repeat:ref.repeat,outcome:ref.outcome}
+ plan.reference={creativeContrast:ref.creativeContrast,hypothesis:ref.hypothesis,limit:ref.limit,metrics:ref.metrics,repeat:ref.repeat,outcome:ref.outcome}
 }
 const data=JSON.stringify({lenses,axes,rows:[...profiles,...plans],catalog:evidence([...profiles,...plans],refs)}).replaceAll('<','\\u003c')
 writeFileSync('market-atlas-lens.html',read('lens.html').replace('/*DATA*/',()=>data))
