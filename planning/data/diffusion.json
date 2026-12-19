@@ -1,0 +1,96 @@
+[
+  {
+    "id": "jp/monitoring",
+    "tags": "動画 UGC カバー サムネ 音源 二次創作 モニタリング 歌ってみた",
+    "event": "2025年 Billboard JAPAN 年間UGC首位「モニタリング」",
+    "sources": [
+      "https://www.billboard-japan.com/d_news/detail/156213/2",
+      "https://www.billboard-japan.com/charts/detail?a=ugc_year&year=2025",
+      "https://www.billboard-japan.com/charts/detail?a=hot100_year&year=2025"
+    ],
+    "locator": "2025/12/05 年間UGC記事本文、両年間チャート1〜10位",
+    "observed": "週間首位26回。複数のキャラクターによる歌唱カバーが左目の眼帯を含むサムネイルを踏襲。記事が紹介した一例は1520万再生。",
+    "preserved": "曲と、顔に置く識別可能な視覚記号",
+    "changed": "歌い手・声・キャラクター",
+    "comparison": {
+      "unit": "top10_overlap",
+      "n": 10,
+      "common": [
+        {
+          "title": "APT.",
+          "hot": 3,
+          "ugc": 4
+        },
+        {
+          "title": "怪獣",
+          "hot": 7,
+          "ugc": 7
+        }
+      ],
+      "examples": [
+        {
+          "title": "ライラック",
+          "hot": 1,
+          "ugc": 11
+        },
+        {
+          "title": "オトノケ",
+          "hot": 16,
+          "ugc": 3
+        }
+      ]
+    },
+    "limit": "UGC順位は投稿人数ではない。人気歌い手の影響があり、構図の因果効果は不明。日本の年間チャート一時点のみ。",
+    "test": "総合上位とUGC上位を別に採取。投稿者規模を揃え、音のみ継承と画面も継承の各群で、さらに別の作者が派生作を出した割合を比べる。"
+  },
+  {
+    "id": "jp/hakata",
+    "tags": "声 音声 音源 CM 公募 参加 歌唱 アレンジ 伯方の塩",
+    "event": "伯方の塩 二代目声優オーディション 2019",
+    "sources": [
+      "https://hakatanoshio.co.jp/campaign/20190917_audition/",
+      "https://www.atpress.ne.jp/news/188505"
+    ],
+    "locator": "主催者結果発表の総評・特別賞、新設賞及び7月12日告知",
+    "observed": "最終2639投稿。原音階を維持しギターと声色を変えた作品や、同じ応募者による複数のジングルが選評に記録された。",
+    "preserved": "耳慣れた短い商品名",
+    "changed": "声色・伴奏・曲調。一人で複数版を制作した例あり。",
+    "comparison": null,
+    "limit": "企業主催の賞付き公募。2639人とは限らず、自然拡散や通常作比は判定不能。受賞作に選択偏りあり。",
+    "test": "同一作者の複数応募をまとめ、公式募集前後と締切後で応募タグ外の独立した派生投稿を数える。"
+  },
+  {
+    "id": "jp/nico-links",
+    "tags": "音楽 動画 イラスト 二次創作 被引用 参照 ニコニコ",
+    "event": "2008年ニコニコ動画 初音ミク関連動画の参照ネットワーク",
+    "sources": [
+      "https://mtg.upf.edu/files/hamasaki08uxtv.pdf"
+    ],
+    "locator": "Hamasakiほか §5.1–5.2、Table 2",
+    "observed": "タグ付き36709本のうち3000再生超7138本を分析。動画説明から12507リンクを抽出。",
+    "preserved": "先行する音源や画像への参照を説明欄のリンクで追跡",
+    "changed": "作者区分をまたぐ参照と同区分内の参照がある。",
+    "comparison": {
+      "unit": "inlinks_per_creator",
+      "groups": [
+        {
+          "category": "W",
+          "creators": 284,
+          "links": 590
+        },
+        {
+          "category": "I",
+          "creators": 529,
+          "links": 487
+        },
+        {
+          "category": "C",
+          "creators": 642,
+          "links": 267
+        }
+      ]
+    },
+    "limit": "W=作曲、I=イラスト、C=歌唱制作の単独区分。リンクは二次利用の代理指標。再生下限・タグ分類・時代に依存し、現在のSNSには直接一般化できない。",
+    "test": "最近の同一媒体で引用元URLから派生作をたどり、単なる言及と素材再利用を手作業で分ける。"
+  }
+]
