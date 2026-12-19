@@ -30,9 +30,10 @@ def select(q,norm,limit):
     matches=[]
     outcome=q.get('outcome')
     comparative=q.get('comparisonOnly',False)
-    if outcome not in (None,'netFollowers','projects','follows','subscribers') or type(comparative)!=bool:
+    if outcome not in (None,'netFollowers','projects','follows','subscribers','copies','downloads') or type(comparative)!=bool:
         raise ValueError('invalid outcome filter')
     for row in rows:
+        if row.get('scope')=='acquisition' and q.get('purpose')!='acquisition' and not outcome: continue
         if row['id'] in excluded or excluded.intersection(row['sources']): continue
         if outcome and row.get('outcome',{}).get('kind')!=outcome: continue
         c=row.get('comparison')
@@ -50,15 +51,19 @@ def select(q,norm,limit):
                 derived['vsFirst']=[round(x['views']/c['baseline'],3) if c['baseline'] else None for x in row['series']]
                 derived['followsPer1000Viewers']=[round(x['follows']*1000/x['viewers'],3)
                     if x.get('viewers') and 'follows' in x else None for x in row['series']]
+            if c['kind']=='install_pair':
+                derived['downloadsPer10000ImpressionsApprox']=[
+                    round(10000*x['downloads']/x['impressions'],2) if x['impressions'] else None
+                    for x in row['series']]
             row['derived']=derived
         followers=row['followersBeforeApprox']
         if ceiling is not None and (followers is None or followers>ceiling): continue
         if q.get('verifiedSolo') and not (row['staff']==1 and row['paidReach'] is False): continue
         keys=[w for w in row['tags'].split() if norm(w) in goal]
         broad=goal in ('バズ','拡散','全件','個人','小規模','個人のバズ')
-        if not broad and not keys and norm(row['id']) not in goal: continue
+        if not outcome and not broad and not keys and norm(row['id']) not in goal: continue
         matches.append(dict(row,matched=keys,tier='individual_candidate'))
-    matches.sort(key=lambda r:(r['followersBeforeApprox'] is None,-len(r['matched']),r['followersBeforeApprox'] or 0))
+    matches.sort(key=lambda r:(not bool(r.get('scope')=='acquisition' and q.get('purpose')=='acquisition'),r['followersBeforeApprox'] is None,-len(r['matched']),r['followersBeforeApprox'] or 0))
     if comparative or outcome: return matches[:limit],[]
     refs=[dict(r,tier='background') for r in background(q,norm,limit)]
     return matches[:limit],refs
