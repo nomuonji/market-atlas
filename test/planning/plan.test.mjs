@@ -151,3 +151,18 @@ for scenario in ('ok','size','revision','receipt'):
 `],{encoding:'utf8'})
  assert.equal(r.status,0,r.stderr)
 })
+test('media index separates sound uses, video views and observed creative references',t=>{
+ const db=pool(t)
+ const rows=[['sound','123','20','5K','2x'],['long','abcdefghijk',10,3,220],['sound','456','2','4K','3x']]
+ const sync={op:'media',base:0,rows,at:'2026-12-19'}
+ call(sync,db)
+ const query={...q,goal:'音源',mediaKind:'sound'}
+ const first=call(query,db).media[0]
+ assert.equal(first.metrics.videosPerDay,'20')
+ assert.equal(first.basis,'metadata')
+ assert.equal(call({...query,mediaPage:1},db).media[0].id,'sound/456')
+ call({...sync,base:1,rows:[...rows,rows[0]]},db,2)
+ call({op:'sync',base:1,batches:[],posts:[]},db)
+ assert.equal(call(query,db).media[0].id,first.id)
+ assert.equal(call({...q,goal:'ライブ配信'}).media[0].kind,'live')
+})
