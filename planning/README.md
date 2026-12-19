@@ -51,3 +51,13 @@ echo '{"schema":1,"mode":"review","goal":"嫉妬","originalRef":"demo"}' | node 
 - records は id, owner, rev, family, locator, at, note, rights, basis。owner は atlas / pool / buzz / trial / improvement。転載は family を揃える。buzz は receipt に確認済みの取得証跡参照。数値には metric, value, unit, window、率には denominator、売上には payment=settled 必須。列挙値は schema.sql、実例は test/planning/plan.test.mjs を参照。
 - pairs は id, a, b, difference, limits。links は market と pair を結び、tags と場面・読み・反証・演出を plan.py の contrast に沿って付ける。frontier は topic, revision, cursor, next_question, next_source, resume_when。発見しただけの素材は結合しなくてよい。
 - 全版をSQLiteに保存し、検索用テーブルは毎回再構築。小規模向け。権限失効時は旧DBの利用を止め、履歴・関連付けを含め再認可したデータだけで新DBを作る。旧版復元で失効資料を戻さない。自動同期・失効検知・外部API接続は未実装。
+
+## 連作での重複・ボツ管理
+
+集客依頼にはシリーズ共通の project を指定。省略時は正規化した goal を使う。永続DBの書込手順で次の形式を送る。
+
+```json
+{"op":"decision","base":1,"project":"series","case":"girl","verdict":"reject","reason":"同じ対立構図が続いた","output":"v1"}
+```
+
+used は同じシリーズで後順位、reject は create の creative からその参照作品を除外、reset は解除。最後の判断を適用。review では取得候補に残る作品の判断理由を表示。作品単位なので別作品の似た演出は別途点検する。既存 feedback は人物と試作対への評価として独立。公開参照6件のうち後発3件には固定の転用案を付けていない。受賞と反応値を区別する。
