@@ -32,6 +32,9 @@ def select(q,norm,limit):
     if origin not in (None,'original','quote'):
         raise ValueError('invalid postOrigin')
     outcome=q.get('outcome')
+    contrast=q.get('creativeContrast')
+    if contrast not in (None,'all','same_topic','recut','repost'):
+        raise ValueError('invalid creative contrast')
     comparative=q.get('comparisonOnly',False)
     if outcome not in (None,'netFollowers','projects','follows','subscribers','copies','downloads') or type(comparative)!=bool:
         raise ValueError('invalid outcome filter')
@@ -40,6 +43,8 @@ def select(q,norm,limit):
         if row.get('scope')=='acquisition' and q.get('purpose')!='acquisition' and not outcome: continue
         if row['id'] in excluded or excluded.intersection(row['sources']): continue
         if outcome and row.get('outcome',{}).get('kind')!=outcome: continue
+        pair=row.get('creativeContrast')
+        if contrast and (not pair or contrast not in ('all',pair['kind'])): continue
         c=row.get('comparison')
         if comparative and not c: continue
         if c:
@@ -70,7 +75,7 @@ def select(q,norm,limit):
     matches.sort(key=lambda r:(not bool(r.get('scope')=='acquisition' and q.get('purpose')=='acquisition'),r['followersBeforeApprox'] is None,-len(r['matched']),r['followersBeforeApprox'] or 0))
     selected=[r for r in matches if r.get('scope')=='acquisition'][:limit]
     selected.extend([r for r in matches if r.get('scope')!='acquisition'][:limit])
-    if comparative or outcome or origin: return selected,[]
+    if comparative or outcome or origin or contrast: return selected,[]
     refs=[dict(r,tier='background') for r in background(q,norm,limit)]
     return selected,refs
 
