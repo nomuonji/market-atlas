@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "loop_issue": "MY-70",
+  "rounds": "21-25",
+  "observed_date": "2026-12-19",
+  "my66_stop_maintained": true,
+  "media_read_boundary": "text_only_read; non_text_90_items_remain_unviewed",
+  "owner_eval": "unmeasured",
+  "live_metrics": "unmeasured",
+  "cases": [
+    {
+      "id": "jp-disaster-phasefree-2026",
+      "domain": "防災・フェーズフリー",
+      "is_pr": false,
+      "source_url": "https://note.com/royal_crocus8023/n/n90d5dd12784c",
+      "published_date": "2026-09-28",
+      "author": "TBI 東京防災情報誌",
+      "exposure_denominator": "UNKNOWN",
+      "concrete_scene": "被災地の停電・断水後にフェーズフリー物資が届くが、届いても「使ったことがないので使い方がよくわからない」と避難所で使われていない現場報告（パネルディスカッション第2部）。",
+      "intervention": "「非常時にも使えるか」より先に「今日から1週間、日常で1つだけ使う」テストで動く備蓄かどうか判定する。",
+      "counterexample_or_boundary": "被災後に届くフェーズフリーは通常の防災用品と同じ位置になる。動画本編（YouTube）は未視聴。",
+      "attribution_note": "非広告・現場パネルレポート（自腹検証500点超の編集長メモ含む）"
+    },
+    {
+      "id": "jp-disaster-rollingstock-pr-2026",
+      "domain": "防災・ローリングストック（PR対照）",
+      "is_pr": true,
+      "source_url": "https://note.com/royal_hare2050/n/n5b09995d78b3",
+      "published_date": "2026-12-01",
+      "author": "HS",
+      "exposure_denominator": "UNKNOWN",
+      "concrete_scene": "5年保存の乾パンや謎の非常食セットを押し入れの奥にしまい込み、存在を忘れて賞味期限切れにした失敗談。",
+      "intervention": "普段の生活で消費しながら補充するローリングストックを基本としつつ、簡易トイレだけは例外として10〜15年保存の割り切り枠に置く。",
+      "counterexample_or_boundary": "記事全体が楽天アフィリエイト（#PR）とスーパーSALE買い回り誘導を含む。商業バイアスを切り離して「トイレ例外」の境界設計のみ参照。",
+      "attribution_note": "PR/広告区分（#PR表記・楽天リンクあり）。非広告の royal_crocus8023 と同テーマ対照用。"
+    },
+    {
+      "id": "jp-farmer-threads-2026",
+      "domain": "一次産業・Threads継続運用",
+      "is_pr": false,
+      "source_url": "https://note.com/hasunonakamura/n/nf31dd90a1d0c",
+      "published_date": "2026-10-15",
+      "author": "ハスの中村｜小さな農家の発信と届け方",
+      "exposure_denominator": "UNKNOWN",
+      "concrete_scene": "2025年11月からゴースト投稿1日1回＋新スレッド1日1回＋コメント1日10回を継続。「れんこん／蓮根／レンコン／ハス」だけでなく「穴」でも検索し、相手の話を受け取ってからコメントする。",
+      "intervention": "立ち返る1語（蓮根）を軸にし、正面キーワード外の連想ワードで会話へ参加。再生数と純フォロワー数の両方を観測し、購入導線（公式LINE）は別役割（妻）で分離。",
+      "counterexample_or_boundary": "著者自身が「同じ回数で同じ結果になる一般法則ではない」と明示。実投稿の個別数値やインサイト生データは非公開。",
+      "attribution_note": "非広告・小規模農家の実践記録"
+    },
+    {
+      "id": "jp-house-flow-tradeoff-2026",
+      "domain": "注文住宅・間取り動線（トレードオフ反例）",
+      "is_pr": false,
+      "source_url": "https://note.com/kyu_fs_home/n/nc08b062e8b4f",
+      "published_date": "2026-04-22",
+      "author": "kyu｜こだわり施主の家づくり裏側",
+      "exposure_denominator": "UNKNOWN",
+      "concrete_scene": "旧居では脱衣所に服を置くスペースがなくクローゼットが家の対角線上にあるため、脱衣所に服の山ができ風呂上がりに全裸で闊歩する日常が発生。",
+      "intervention": "間取り図に朝の起床〜夜の就寝の行動を赤ペンで書き込み、洗濯動線（洗う・干す・しまう）は隣接集約。一方で人気の「キッチン横並び」は開放感とダイニングの見え方のためあえて却下。",
+      "counterexample_or_boundary": "「動線の効率がすべてではない」という意図的な非最適選択。記事末尾に仕事・取材相談メールアドレスの記載あり。",
+      "attribution_note": "非広告・施主個人の体験記録"
+    }
+  ],
+  "unreadable_boundaries": [
+    {
+      "source_url": "https://note.com/chizu_quest/n/n4d524953af05",
+      "status": "browse_error",
+      "note": "個人開発の告知後流入停止記事。アクセス不可のため未読境界として記録。"
+    },
+    {
+      "source_url": "https://note.com/iritec/n/nd06b5dea88fa",
+      "status": "browse_error",
+      "note": "個人開発リリース200人獲得記事。アクセス不可のため未読境界として記録。"
+    }
+  ],
+  "cumulative_rule_added": {
+    "rule_number": 6,
+    "title": "万能な最適解ではなく、意図的な例外・捨てる効率の境界線を示す",
+    "evidence": "防災のローリングストックにおける『簡易トイレだけは10〜15年保存で割り切る例外』、住宅動線における『洗濯動線は最短化するがキッチン横並びは見え方のため却下』。"
+  },
+  "creative_concepts": [
+    {
+      "id": "concept-09-disaster-7day-test",
+      "title": "買っただけで安心していた防災グッズ、今日から1週間だけ日常で使うテスト",
+      "silent_hook_12chars": "非常食、使い方知らない",
+      "genre": "防災・暮らし",
+      "exception_boundary": "簡易トイレだけは日常使用できないため『10〜15年保存の例外枠』として切り離す。",
+      "media_adaptations": {
+        "text_x": "避難所に届いた防災グッズが使われない最大の理由は『使い方がわからない』から。今日から1週間、防災リュックから1つだけ日常へ出すテスト。ただし簡易トイレだけは例外で割り切る。",
+        "short_video": "無音冒頭テロップ『非常食、使い方知らない』→押し入れから1つ取り出す手元→1週間日常で使用→最後に『例外：トイレだけは10年保存でOK』。",
+        "four_koma": "1コマ：山積み防災リュックでドヤ顔 / 2コマ：停電ごっこで電源ボタンが分からない / 3コマ：1週間日常で使うテスト開始 / 4コマ：簡易トイレだけ箱に戻して『君は例外』。",
+        "participatory": "『あなたの家の防災グッズ、今日1週間だけ日常に持ち出すならどれ？』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    },
+    {
+      "id": "concept-10-adjacent-word-entry",
+      "title": "正面ワードで競わない、『穴』から入るコメント参加設計",
+      "silent_hook_12chars": "レンコン、穴で検索する",
+      "genre": "SNS運用・一次産業",
+      "exception_boundary": "定型文の連投ではなく、相手の投稿意図を受け取ってから返す前提。",
+      "media_adaptations": {
+        "text_x": "れんこん農家が『れんこん』だけでなく『穴』でも検索して会話に参加している話。正面ワードは競合だらけでも、形状・日常の連想語なら初見の人と出会える。",
+        "short_video": "無音冒頭テロップ『レンコン、穴で検索する』→検索欄で『れんこん→ハス→穴』と打ち替える画面→共感コメントを1件返す手元。",
+        "four_koma": "1コマ：『れんこん』投稿が埋もれる / 2コマ：『穴』で検索してみる / 3コマ：別界隈の投稿にひとこと共感 / 4コマ：プロフィールに飛んできて『本当にれんこん農家だ』。",
+        "participatory": "『あなたの仕事や趣味、正面ワード以外の“連想ワード”で検索するなら何？』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    },
+    {
+      "id": "concept-11-deliberate-inefficiency",
+      "title": "最強の洗濯動線を組んだあと、あえて『効率の悪いキッチン』を選んだ理由",
+      "silent_hook_12chars": "最強動線、1つだけ捨てた",
+      "genre": "住まい・間取り",
+      "exception_boundary": "毎日苦痛な洗濯動線は最短化するが、家族がくつろぐ空間の見え方は効率より優先する。",
+      "media_adaptations": {
+        "text_x": "脱衣所とクローゼットが家の対角線上で風呂上がりに全裸闊歩していたから洗濯動線は最短にした。でも人気のキッチン横並びは開放感のためにあえて却下。『ここは最短・ここは捨てる』の境界線。",
+        "short_video": "無音冒頭テロップ『最強動線、1つだけ捨てた』→間取り図に赤ペンで朝の動きを引く→洗濯3歩に短縮→キッチン横並びだけバツ印をつける。",
+        "four_koma": "1コマ：脱衣所に服の山→全裸ダッシュ / 2コマ：赤ペンで間取り図を添削 / 3コマ：洗濯3ステップを隣接化 / 4コマ：キッチン横並びは『空間が好きだから』とあえて不採用。",
+        "participatory": "『あなたの家や仕事で、効率は落ちるけどあえて手放したくない配置・習慣は？』"
+      },
+      "eval_status": "owner_eval_and_live_metrics_unmeasured"
+    }
+  ]
+}
