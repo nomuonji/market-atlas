@@ -147,3 +147,5 @@ market=JP の依頼では discovery も確認する。data/jp_*.json の scenes�
     echo '{"schema":1,"mode":"research","purpose":"diffusion","goal":"全件","comparisonOnly":true}' | node planning/cli/main.mjs
 
 comparisonOnly は本人報告の比較値がある事例。outcome は netFollowers（日別純増）または projects（案件）。先に指標と母数を読み、reportedRatio は単純比、rateRatio は表示あたりの件数比。経過時間が違う比較は因果や同条件での再現実績を示さない。期間中の規模 followersPeriodApprox は直前値と別で、maxFollowers 判定には使わない。案件の発生と動画からの直接成約は区別する。出典は作者の公開記事で、外部投稿の独立計測や動画の実視聴ではない。
+
+連続投稿の比較には outcome=follows（投稿別フォロー）または subscribers（期間末の登録者総数）を指定する。series は時系列で、vsFirst は初回との比較。初回を通常作中央値とみなさない。followsPer1000Viewers は再生回数ではなく閲覧者数を分母にする。投稿別の数が取れないときは null。全ての比較候補を取得する場合は limit=20 を指定。
