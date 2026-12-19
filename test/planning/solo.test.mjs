@@ -22,3 +22,16 @@ test('unknown audience is not zero, and follow-up failure is retained',()=>{
  assert.equal(get({maxFollowers:1000}).individual.length,0)
  assert.equal(get({exclude:['solo/wash'],maxFollowers:1500}).individual.length,0)
 })
+
+test('separate same-author response intensity from downstream results',()=>{
+ const r=get({outcome:'netFollowers'}).individual[0]
+ assert.equal(r.derived.reportedRatio,40)
+ assert.equal(r.derived.rateRatio,32.28)
+ assert.equal(r.outcome.value,0)
+ assert.equal(r.outcome.attributable,false)
+ assert.equal(get({outcome:'projects',maxFollowers:500}).status,'empty')
+ const v=get({outcome:'projects'}).individual[0]
+ assert.equal(v.derived.reportedRatio,162.5)
+ assert.equal(v.comparison.matchedWindow,false)
+ assert.equal(get({goal:'伯方の塩',comparisonOnly:true}).status,'empty')
+})
