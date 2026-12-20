@@ -19,3 +19,10 @@ affiliate は offerUrl（省略時は offer）に商品直URLを指定。sources
     echo '{"phase":"draft","seed":{"scene":"倒産した秘密結社の再就職面接","role":"元戦闘員","prop":"職務経歴書","desire":"負け続けた年月を誰かに正当に評価してほしい","barrier":"敗北は実績欄に書けない","hook":"世界征服は未達ですが、部下の生還率は去年も100％でした。","paidExperience":"履歴書の裏に残る元部下の推薦状と、面接官が採用理由を書き直した赤字原稿を読む","control":"悪の組織の面白い求人票だけを読む","rejectIf":"同じ価格・流入条件で、推薦状を含む版の購入率が求人票版を上回らない"}}' | node planning/cli/main.mjs --invent
 
 出力を既存研究記録に保存してから、3つの問いで派生案を考え、競合と購入者の声を調べる。再度 --invent に {"phase":"compare","draft":前段の出力,"sources":[]} を渡す。sources は上記仕様。購入者と共通する動機の根拠を bridge に記載。同等供給は sameOffer:true。比較結果は探索用に限る。保存時刻・根拠・原案の改変の有無は運用者が確認。以降は独立して --edge の全条件を適用し、隣接商品を自分の販売実績としない。
+
+## 身近な物を残す企画をゼロから比較する
+
+    echo '{"phase":"explore","input":{"scene":"実家の取り壊し","buyer":"実家を明け渡すきょうだい","prop":"台所の柱","loss":"毎朝そこを通るだけで家族の背の順が分かった感覚"}}' | node planning/cli/main.mjs --invent
+
+場所・遺品・家の記録向け。場面、買い手、物、失う感覚のみ入力。痕跡・二人の記憶・経路の3方向は問いの出発点。価格・形式・訪問数は仮置き。物理的に不可能な案や対象外は除外し、他分野は既存draftを使う。
+出力を保存し、後から同じCLIへ {"phase":"select","original":保存した出力,"history":[],"sources":[]} を送る。各資料はcompareと同形式に加えideaにdetail/duet/routeを指定。他案へ証拠を流用しない。forThisOffer:true は同じ提供内容への支払いを確認した場合のみ。historyには過去のideas要素を入れる。同一buyerとmechanismの完全一致を既出とし、言い換えは別途確認。investigateは次の調査対象で、採用順位ではない。nextがあれば市場モデル・企画原典・販売条件・実測を補い--edgeで検査する。

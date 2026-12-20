@@ -16,6 +16,7 @@ function draft(seed){
 }
 module.exports=function invent(x){
  if(!x||Array.isArray(x))throw Error('input')
+ if(['explore','select'].includes(x.phase))return require('./options.cjs')(x,module.exports)
  if(x.phase==='draft'){
   if(Object.keys(x).some(k=>!['phase','seed'].includes(k)))throw Error('blind phase')
   return {phase:'draft',decision:'発想のみ',...draft(x.seed)}
@@ -29,7 +30,7 @@ module.exports=function invent(x){
  const paid=usable.filter(s=>s.sameNeed===true&&typeof s.bridge==='string'&&s.bridge.trim()&&
   (s.kind==='buyerReview'||(['sale','settled'].includes(s.kind)&&Number.isInteger(s.count)&&s.count>0)))
  const overlaps=usable.filter(s=>s.sameOffer===true)
- const controls=usable.filter(s=>s.role==='alternative'&&paid.some(p=>p.url!==s.url))
+ const controls=usable.filter(s=>s.role==='alternative'&&!paid.includes(s)&&paid.some(p=>p.url!==s.url))
  const decision=overlaps.length?'差別化を再検討':!paid.length?'支払理由を調査':!controls.length?'代替を調査':'--edgeで要審査'
  return {phase:'compare',original,decision,paid,overlaps,controls,ignored:x.sources.length-usable.length}
 }
