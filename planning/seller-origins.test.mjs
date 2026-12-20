@@ -17,3 +17,16 @@ test('seller evidence is distinct from buyer accounts',()=>{
  assert.equal(query('--sellers','贈答','ＲＥＤＤＩＴ')[0].name,'Potato Parcel')
  assert.ok(query('--motives','買い直し').some(x=>x.name==='遺影の作り直し'))
 })
+
+test('pair search retains contrary reports and separate source locators',()=>{
+ const all=query('--pairs')
+ assert.equal(new Set(all.map(x=>x.id)).size,all.length)
+ for(const r of all){
+  assert.ok(r.promise && r.buyer && r.contrast && r.limit && r.locator && r.buyerLocator && r.contrastLocator)
+  assert.notEqual(r.buyerLocator,r.contrastLocator)
+  assert.ok([r.url,r.reviewUrl].every(u=>new URL(u).protocol==='https:'))
+ }
+ assert.equal(query('--pairs','匿名','署名')[0].id,'potato')
+ assert.equal(query('--pairs','匿名','十三回忌').length,0)
+ assert.equal(query('--pairs','体型')[0].id,'shed')
+})
