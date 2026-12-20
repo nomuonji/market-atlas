@@ -24,8 +24,8 @@ module.exports=function invent(x){
  const original=draft(x.draft.seed)
  if(JSON.stringify(original.variants)!==JSON.stringify(x.draft.variants))throw Error('variant mismatch')
  const usable=x.sources.filter(s=>s&&typeof s.fact==='string'&&s.fact.trim()&&
-  typeof s.url==='string'&&/^https?:\\/\\//.test(s.url)&&URL.canParse(s.url)&&
-  /^\\d{4}-\\d{2}-\\d{2}$/.test(s.date)&&Number.isFinite(Date.parse(s.date))&&new Date(s.date).toISOString().startsWith(s.date))
+  typeof s.url==='string'&&/^https?:\/\//.test(s.url)&&URL.canParse(s.url)&&
+  /^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Number.isFinite(Date.parse(s.date))&&new Date(s.date).toISOString().startsWith(s.date))
  const paid=usable.filter(s=>s.sameNeed===true&&typeof s.bridge==='string'&&s.bridge.trim()&&
   (s.kind==='buyerReview'||(['sale','settled'].includes(s.kind)&&Number.isInteger(s.count)&&s.count>0)))
  const overlaps=usable.filter(s=>s.sameOffer===true)
