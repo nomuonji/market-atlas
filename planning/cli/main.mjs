@@ -1,7 +1,14 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-if (process.argv[2] === '--sellers') {
+if (process.argv[2] === '--pairs') {
+  const {readFileSync} = await import('node:fs')
+  const rows = JSON.parse(readFileSync(new URL('../data/buyer-seller.json',import.meta.url),'utf8'))
+  const norm = s=>s.normalize('NFKC').toLowerCase()
+  const terms = process.argv.slice(3).map(norm)
+  const items = rows.filter(r=>terms.every(t=>norm([r.id,r.name,r.tags,r.promise,r.buyer,r.contrast,r.implication].join(' ')).includes(t)))
+  console.log(JSON.stringify({items,limits:'同一商品内の別々のレビュー。implication は仮説。客の比率や利益は不明。'}))
+} else if (process.argv[2] === '--sellers') {
   const {readFileSync} = await import('node:fs')
   const rows = JSON.parse(readFileSync(new URL('../data/seller-origins.json',import.meta.url),'utf8'))
   const normalize = s=>s.normalize('NFKC').toLowerCase()

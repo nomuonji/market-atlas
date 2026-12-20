@@ -38,3 +38,11 @@ affiliate は offerUrl（省略時は offer）に商品直URLを指定。sources
     node planning/cli/main.mjs --sellers stage=profit
 
 stage は inquiry（依頼）、usage（利用）、orders（注文）、sales（販売）、profit（利益）。複数条件はAND。前回の --motives は購入者側のまま。両者は別標本で、同じ客と見なさない。発想後の比較で、誰がどこで商品に出会ったか、開業前に必要だった資産と発見経路を読む。例として枕カバー初日販売は8年間の読者形成が先行している。初日の完売に近い結果だけで新規出店を推奨しない。初回客を特定できないケースで後の報道を初客の流入元に置き換えない。
+
+## 同じ商品の売り文句と購入者の声
+
+    node planning/cli/main.mjs --pairs
+    node planning/cli/main.mjs --pairs 匿名
+    node planning/cli/main.mjs --pairs 結婚式 原稿
+
+promise は商品側の説明。buyer と contrast は同じ商品・サービスに対する別の声。contrast は不満に限らず別の用途や評価軸を含む。両方の掲載箇所と商品一致を確認し、implication の仮説を変える情報を探す。ランキングや割合の推計に使わない。例：匿名ギフトで送り主が分からない状態は、意図した匿名なら成功、署名の欠落なら失敗。
