@@ -30,3 +30,11 @@ affiliate は offerUrl（省略時は offer）に商品直URLを指定。sources
 ## 実取引から商売の工夫を調べる
 
 需要発掘時は node planning/cli/main.mjs --motives で全件、末尾に「買い直し」「結婚式」「再注文」などを付けて絞り込む。複数語はAND。発明型では原案を保存した後に使う。observed は商品欄と購入者の記述の要約、interpretation は編集仮説。例えば遺影では葬儀直前の作成と法事前の作り直しで、探索時期も買い手の優先順位も変わる。出品者の発案経緯、獲得経路、利益は未確認。転載・同一動機の人数への換算はしない。
+
+## 売り手が需要を発見した経緯
+
+    node planning/cli/main.mjs --sellers
+    node planning/cli/main.mjs --sellers 贈答 Reddit
+    node planning/cli/main.mjs --sellers stage=profit
+
+stage は inquiry（依頼）、usage（利用）、orders（注文）、sales（販売）、profit（利益）。複数条件はAND。前回の --motives は購入者側のまま。両者は別標本で、同じ客と見なさない。発想後の比較で、誰がどこで商品に出会ったか、開業前に必要だった資産と発見経路を読む。例として枕カバー初日販売は8年間の読者形成が先行している。初日の完売に近い結果だけで新規出店を推奨しない。初回客を特定できないケースで後の報道を初客の流入元に置き換えない。

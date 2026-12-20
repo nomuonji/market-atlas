@@ -1,0 +1,110 @@
+[
+  {
+    "name": "ウナギトラベル",
+    "tags": "代理体験 趣味 旅行 ぬいぐるみ",
+    "observed": "自分のぬいぐるみを友人が海外で撮影。国内にいながら写真を受け取る経験から、旅に出にくい人にも提供できると考えた。",
+    "channel": "趣味のブログが友人の参加を促す。NHK放映後に問い合わせ増。",
+    "stage": "usage",
+    "outcome": "2014年の取材で累計約500人が利用と代表者が回答。",
+    "interpretation": "写真を撮る側から、留守番して写真を待つ側へ移ったことで価値に気づいた。",
+    "limit": "利用者数は入金数ではない。初の有料客の経路は不明。",
+    "urls": [
+      "https://litora.jp/29678/",
+      "https://next.rikunabi.com/journal/20140726/"
+    ],
+    "locator": "起業理由／認知が広がった契機",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "レンタルなんもしない人",
+    "tags": "値付け 同席 有料化 需要過多",
+    "observed": "何もしない人を貸すと告知。依頼が対応枠を超え、断る負担が生じた。",
+    "channel": "Twitterで初告知の翌日に依頼。",
+    "stage": "inquiry",
+    "outcome": "本人によれば有料化後に依頼が激減し、対応量は適正化。",
+    "interpretation": "料金が断る作業を減らす。問い合わせ最大化が逆効果になる事例。",
+    "limit": "初回依頼は有料取引の証拠ではない。受注率と利益は不明。",
+    "urls": [
+      "https://contents.oricon.co.jp/special/61360/",
+      "https://www.1101.com/n/s/nanmoshinai/2020-05-08.html"
+    ],
+    "locator": "初告知翌日／有料化後の依頼数",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "Ship Snow, Yo!",
+    "tags": "季節 贈答 ニュース 雪",
+    "observed": "大雪の除雪中に、雪自体を売れるかと考えた。記録的大雪の土地から雪を発送。",
+    "channel": "公開初日BostInno、翌朝Boston Globe、その後全国報道。",
+    "stage": "orders",
+    "outcome": "運営者の回想で注文規模が10から50、100、200へ拡大。",
+    "interpretation": "雪の産地と発生日が贈り物の話題になる。",
+    "limit": "期間の異なる数字を合計しない。季節性・送料・融解リスクがあり利益不明。",
+    "urls": [
+      "https://medium.com/%40kylewaring/how-i-launched-a-snow-shipping-company-4cdc02167fbb"
+    ],
+    "locator": "Bostonの吹雪から初期報道まで",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "Shed Defender",
+    "tags": "犬 抜け毛 反転 動画",
+    "observed": "座席やソファのカバーに愛犬が絡まるため、犬の側に着せる服を開発。",
+    "channel": "Facebook広告を見た動物媒体The Dodoが動画化し、取材依頼が急増。",
+    "stage": "sales",
+    "outcome": "創業者の取材時点の申告は累計3万着超、売上170万米ドル超。",
+    "interpretation": "保護する家具ごとに買う負担を、移動する一匹の側で解く。",
+    "limit": "累計売上を動画単独の効果としない。広告費と利益は未確認。",
+    "urls": [
+      "https://www.starterstory.com/stories/the-shed-defender-70k-per-month-selling-onesies-for-dogs"
+    ],
+    "locator": "創業者紹介・HarleyとThe Dodoの段落",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "Danielle Oakey Shop",
+    "tags": "既存読者 小ロット 布 在庫 枕カバー",
+    "observed": "手元の1,300米ドルを生地・縫製・包装などに使い、初回24枚を用意。",
+    "channel": "開店前に8年のブログ歴とSNS読者。Etsyで開始。",
+    "stage": "sales",
+    "outcome": "本人によれば初日に24枚のほぼ全数を販売。利益を追加仕入れに回した。",
+    "interpretation": "仕入れの前に読者がいた。少量販売を次の仕入れ資金に変えた。",
+    "limit": "完売数は非開示。無名の新店舗での再現性や純利益は不明。",
+    "urls": [
+      "https://www.starterstory.com/stories/danielle-oakey-shop"
+    ],
+    "locator": "first run／launch day／reinvestment",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "Potato Parcel",
+    "tags": "贈答 匿名 ミーム 郵便",
+    "observed": "切手を貼ったジャガイモの投稿を見て、匿名メッセージを載せて郵送する注文サイトを一晩で作った。",
+    "channel": "翌朝にRedditの複数コミュニティで紹介。後に地域報道へ働きかけ。",
+    "stage": "sales",
+    "outcome": "北テキサス大学記事は初日約2,500米ドルの売上、別媒体は2日目約2,000米ドルの注文と記載。",
+    "interpretation": "笑って見た人が次は誰かを驚かせる送り主になれる。",
+    "limit": "報道間で日と指標が違う。合算禁止。話題の寿命と投稿先の規約に依存。",
+    "urls": [
+      "https://northtexan.unt.edu/issues/2025-spring/art-of-virality.html",
+      "https://sidehustleschool.com/episode/984/"
+    ],
+    "locator": "2015年の投稿／開始直後の注文",
+    "checked": "2026-12-21"
+  },
+  {
+    "name": "Bingo Card Creator",
+    "tags": "教師 教材 印刷 検索広告 ソフトウェア",
+    "observed": "教師向けにビンゴカードの印刷ソフトを販売。",
+    "channel": "運営者はページ改善、検索対策、顧客対応、AdWordsの最適化を列挙。",
+    "stage": "profit",
+    "outcome": "2007年の本人報告で総収入約10,500米ドル、費用4,280米ドル、利益約6,200米ドル。広告費1,724米ドルは費用内。",
+    "interpretation": "購入前の検索から印刷まで一作業に絞り、獲得費を含めて評価できる。",
+    "limit": "初客の流入元と本人の労働原価は不明。現在の広告単価には転用不可。",
+    "urls": [
+      "https://microisvjournal.wordpress.com/tag/stats/"
+    ],
+    "locator": "2007年の収支・改善点一覧",
+    "checked": "2026-12-21"
+  }
+]
