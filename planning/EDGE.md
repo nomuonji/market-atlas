@@ -46,3 +46,10 @@ stage は inquiry（依頼）、usage（利用）、orders（注文）、sales�
     node planning/cli/main.mjs --pairs 結婚式 原稿
 
 promise は商品側の説明。buyer と contrast は同じ商品・サービスに対する別の声。contrast は不満に限らず別の用途や評価軸を含む。両方の掲載箇所と商品一致を確認し、implication の仮説を変える情報を探す。ランキングや割合の推計に使わない。例：匿名ギフトで送り主が分からない状態は、意図した匿名なら成功、署名の欠落なら失敗。
+
+## 表紙制作で外注に移る条件と自作に戻る条件
+
+    node planning/cli/main.mjs --cover-decisions Kindle
+    node planning/cli/main.mjs --cover-decisions decision=outsource 同人
+
+decision は当該制作時点の行動（outsource 外注、diy 自作、intent 意向のみ）。資料ごとの個別観測で、無料ツールの利用・費用ゼロを一律に仮定しない。implication は仮説。cost が null なら金額未確認。依頼予定の予算、制作総額、複数成果物の合算を単品成約額にしない。既刊の再投資と2冊目の自作を両方見て、次の発注が起きない条件も残す。

@@ -30,3 +30,12 @@ test('pair search retains contrary reports and separate source locators',()=>{
  assert.equal(query('--pairs','匿名','十三回忌').length,0)
  assert.equal(query('--pairs','体型')[0].id,'shed')
 })
+
+test('cover decisions separate spend, intent and returning to DIY',()=>{
+ const covers=(...terms)=>query('--cover-decisions',...terms)
+ assert.ok(covers('Kindle','decision=diy').some(r=>r.observed.includes('1冊目')))
+ assert.ok(covers('decision=intent').some(r=>r.cost===null))
+ assert.equal(covers('decision=outsource','未発注').length,0)
+ assert.equal(covers('decision=outsource','一括')[0].cost.scope.length,3)
+ assert.equal(covers('decision=outsource','紙質')[0].cost,null)
+})

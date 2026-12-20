@@ -1,0 +1,82 @@
+[
+  {
+    "decision": "outsource",
+    "tags": "Kindle 既刊 売上 再投資",
+    "observed": "時間がなくCanvaで自作して出版。ある程度売れた段階で表紙を外注した。ほかの本は自作のまま。",
+    "context": "試験勉強仲間のSNS上の作品を見て、ココナラで依頼。",
+    "implication": "売れるか分からない初版より、反応の出た既刊を改める時に打診する。",
+    "limit": "紹介リンクあり。増収の因果は不明。同名の出品3926655は販売0件で、当該注文とは紐付けない。",
+    "locator": "自作ではなくココナラを利用した理由・デザイナーの探し方",
+    "url": "https://note.com/shikaku_kakomon/n/nebc8a6eb4fcf",
+    "checked": "2026-12-21",
+    "counterUrl": "https://coconala.com/services/3926655",
+    "cost": null
+  },
+  {
+    "decision": "diy",
+    "tags": "Kindle 二冊目 自作 AI",
+    "observed": "1冊目はココナラに依頼。2冊目はAIイラストとデザインツールで5案を退け自作。",
+    "context": "想定読者に合う雰囲気を本人が選んだ。",
+    "implication": "初回の外注客を定期客として数えない。",
+    "limit": "価格が理由で離れたとは書かれていない。",
+    "locator": "没案と完成版",
+    "url": "https://note.com/aiko_novels/n/n20399001167a",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "decision": "intent",
+    "tags": "Kindle 予算 未発注",
+    "observed": "自作可能だが約5千円で制作できる人に頼みたいと記載。",
+    "context": "ココナラで検討。",
+    "implication": "予算表明と購入は分ける。",
+    "limit": "記事時点の意向のみ。",
+    "locator": "依頼したい条件",
+    "url": "https://note.com/amo4595/n/nab50af77c346",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "decision": "outsource",
+    "tags": "同人 初版 紙質",
+    "observed": "自作を考えたが構想が浮かばず専門家に依頼。紙質と世界観を踏まえた提案を評価。",
+    "context": "印刷条件・背幅を事前に用意。",
+    "implication": "紙の色の出方まで含めて相談を受ける。",
+    "limit": "制作総額約23000円は表紙単価ではない。",
+    "locator": "4.表紙を依頼する",
+    "url": "https://note.com/midwinter_1032/n/n273f7c6c3ad8",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "decision": "outsource",
+    "tags": "同人 日程 分業 空き枠",
+    "observed": "絵は知り合い、デザインはココナラ。候補2人のうちイラスト完成と空きが重なった人に依頼。",
+    "context": "絵の完成日と受付枠の一致。",
+    "implication": "空き枠だけでなく素材の最終受領日を提示する。",
+    "limit": "発注額不明。納期だけで選ばれたとは限らない。",
+    "locator": "表紙デザインの依頼について",
+    "url": "https://note.com/3yon/n/n9fe072bb7400",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "decision": "outsource",
+    "tags": "同人 原稿 集中 一括 販促",
+    "observed": "表紙、サンプル画像、イベントのお品書きを外注。デザイン費は約4万円と本人が報告。",
+    "context": "資料準備や連絡は増えたが、デザインに悩む時間を減らし原稿に集中できた。",
+    "implication": "表紙単体と販売準備一式を分け、発注者が用意する資料も明示する。",
+    "limit": "複数制作物の合計。単一業者への支払額・表紙単価・外注による増収は不明。",
+    "locator": "制作費の内訳・デザイン作業",
+    "url": "https://note.com/sasataushio/n/n2d6954202907",
+    "checked": "2026-12-21",
+    "cost": {
+      "approxJPY": 40000,
+      "scope": [
+        "表紙",
+        "サンプル画像",
+        "お品書き"
+      ]
+    }
+  }
+]

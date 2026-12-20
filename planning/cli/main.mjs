@@ -1,7 +1,16 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-if (process.argv[2] === '--pairs') {
+if (process.argv[2] === '--cover-decisions') {
+  const {readFileSync} = await import('node:fs')
+  const rows = JSON.parse(readFileSync(new URL('../data/cover-decisions.json',import.meta.url),'utf8'))
+  const norm = s=>s.normalize('NFKC').toLowerCase()
+  const terms = process.argv.slice(3).map(norm)
+  const items = rows.filter(r=>terms.every(t=>t.startsWith('decision=')
+    ? r.decision===t.slice(9)
+    : norm([r.tags,r.observed,r.context,r.implication].join(' ')).includes(t)))
+  console.log(JSON.stringify({items,limits:'当人の記述。外注・自作・検討を分離。cost は明示範囲の総額。標本比率を成約率としない。'}))
+} else if (process.argv[2] === '--pairs') {
   const {readFileSync} = await import('node:fs')
   const rows = JSON.parse(readFileSync(new URL('../data/buyer-seller.json',import.meta.url),'utf8'))
   const norm = s=>s.normalize('NFKC').toLowerCase()
