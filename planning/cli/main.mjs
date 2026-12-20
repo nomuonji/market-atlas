@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-if (process.argv[2] === '--edge') {
-  const {default: evaluate} = await import('../edge.cjs')
+if (['--edge','--invent'].includes(process.argv[2])) {
+  const {default: evaluate} = await import(process.argv[2] === '--invent' ? '../invent.cjs' : '../edge.cjs')
   try {
     const {readFileSync} = await import('node:fs')
     console.log(JSON.stringify(evaluate(JSON.parse(readFileSync(0,'utf8')))))
