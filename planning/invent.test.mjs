@@ -19,3 +19,18 @@ test('adjacency never approves a business',()=>{
  assert.equal(run(review,{...alt,sameOffer:true}).decision,'差別化を再検討')
  assert.deepEqual(run(review).original.seed,seed)
 })
+
+test('specific options keep history and evidence separate',()=>{
+ const input={scene:'引越し',buyer:'家族',prop:'柱',loss:'成長の跡'}
+ const original=invent({phase:'explore',input})
+ assert.throws(()=>invent({phase:'explore',input,sources:[]}))
+ const choose=(e,history=[])=>invent({phase:'select',original,history,sources:[{...review,idea:'detail',...e},{...alt,idea:'detail'}]})
+ const t=choose({})
+ assert.equal(t.results[0].decision,'転用先の支払いを調査')
+ assert.equal(t.results[1].paid.length,0)
+ assert.equal(t.results[0].next,null)
+ assert.equal(choose({forThisOffer:true}).results[0].next.offer,original.ideas[0].offer)
+ assert.equal(choose({sameOffer:true}).investigate.includes('detail'),false)
+ assert.equal(choose({},[original.ideas[0]]).results[0].decision,'既出')
+ assert.throws(()=>invent({phase:'select',sources:[],original:{...original,ideas:[]}}))
+})
