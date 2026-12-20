@@ -1,0 +1,125 @@
+[
+  {
+    "id": "mystery",
+    "edge": "初読の推理記録",
+    "sources": [
+      {
+        "url": "https://coconala.com/services/1314736",
+        "kind": "sale",
+        "count": 23,
+        "fact": "小説の逐次感想の商品別販売実績。出品者累計を除外。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/4543173",
+        "kind": "sale",
+        "count": 0,
+        "fact": "関連出品の販売表示0件。露出・期間不明。",
+        "role": "alternative",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/4462177",
+        "kind": "listing",
+        "fact": "隣接するサービスの出品。取引未判定。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://www.fiverr.com/phillip_ed/beta-read-your-psychological-thriller-mystery-or-suspense-novel",
+        "kind": "listing",
+        "fact": "推理の時点と理由を記録する出品。初読ログ自体は差にならない。",
+        "role": "alternative",
+        "sameOffer": true,
+        "date": "2026-12-20",
+        "sameNeed": false
+      }
+    ]
+  },
+  {
+    "id": "wedding",
+    "edge": "卓別の会話カード",
+    "sources": [
+      {
+        "url": "https://coconala.com/services/162064",
+        "kind": "sale",
+        "count": 173,
+        "fact": "結婚新聞の商品別販売実績。出品者累計を除外。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/3608258",
+        "kind": "sale",
+        "count": 0,
+        "fact": "関連出品の販売表示0件。露出・期間不明。",
+        "role": "alternative",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/4577273",
+        "kind": "listing",
+        "fact": "隣接するサービスの出品。取引未判定。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://www.etsy.com/listing/1355252976/printable-wedding-conversation-starters",
+        "kind": "listing",
+        "fact": "汎用会話カード168枚。卓別編集への支払いは未確認。",
+        "role": "alternative",
+        "sameOffer": false,
+        "date": "2026-12-20",
+        "sameNeed": false
+      }
+    ]
+  },
+  {
+    "id": "fiction",
+    "edge": "架空人物の生活資料",
+    "sources": [
+      {
+        "url": "https://coconala.com/services/2038003",
+        "kind": "sale",
+        "count": 8,
+        "fact": "夢手紙の商品別販売実績。出品者累計を除外。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/572605",
+        "kind": "sale",
+        "count": 0,
+        "fact": "関連出品の販売表示0件。露出・期間不明。",
+        "role": "alternative",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://coconala.com/services/3709029",
+        "kind": "listing",
+        "fact": "隣接するサービスの出品。取引未判定。",
+        "role": "competitor",
+        "date": "2026-12-20",
+        "sameNeed": false
+      },
+      {
+        "url": "https://booth.pm/ja/items/387527",
+        "kind": "listing",
+        "fact": "無料の探索者紹介PSD。手書きへの評価はPDFの需要を保証しない。",
+        "role": "alternative",
+        "sameOffer": false,
+        "date": "2026-12-20",
+        "sameNeed": false
+      }
+    ]
+  }
+]
