@@ -23,3 +23,16 @@ test('reject unknown cases and distinguish sales from listing counts',()=>{
  }
  assert.equal(evaluate({reward:100,fees:0,cost:0,acquisition:0,minutes:60,hourly:100}).decision,'見送り')
 })
+test('affiliate: a related purchase cannot qualify another SKU',()=>{
+ const offer='https://shop.test/ring?sku=1'
+ const review={url:'https://shop.test/ring?sku=2',kind:'buyerReview',sameNeed:true,date:'2026-12-21',fact:'buyer chose a temporary ring',role:'competitor'}
+ const x={offer,route:'affiliate',reward:90,fees:0,cost:0,acquisition:0,minutes:1,hourly:600,reached:5}
+ for(const key of 'buyer modelId planId hook cta edge channel period currency advantageEvidence reachSource basis'.split(' '))x[key]=key
+ const run=r=>evaluate({...x,sources:[r,{...review,url:'https://other.test/item',role:'alternative',sameNeed:false}]})
+ assert.equal(run(review).evidence,'adjacent')
+ assert.equal(run(review).decision,'保留')
+ assert.equal(run({...review,url:offer+'&utm_source=test'}).decision,'正式審査へ')
+ assert.equal(run({...review,productUrl:offer,sameNeed:false}).evidence,'none')
+ assert.equal(run({...review,productUrl:offer}).evidence,'target')
+ assert.equal(evaluate({...x,offer:'bad',sources:[review]}).decision,'保留')
+})
