@@ -1,7 +1,16 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-if (process.argv[2] === '--motives') {
+if (process.argv[2] === '--sellers') {
+  const {readFileSync} = await import('node:fs')
+  const rows = JSON.parse(readFileSync(new URL('../data/seller-origins.json',import.meta.url),'utf8'))
+  const normalize = s=>s.normalize('NFKC').toLowerCase()
+  const terms = process.argv.slice(3).map(normalize)
+  const items = rows.filter(row=>terms.every(t=>t.startsWith('stage=')
+    ? row.stage===t.slice(6)
+    : normalize([row.name,row.tags,row.observed,row.channel,row.outcome,row.interpretation].join(' ')).includes(t)))
+  console.log(JSON.stringify({items,limits:'取材・自己申告による当時の観測。stageは記録の種類で、利益や再現性の保証ではない。'}))
+} else if (process.argv[2] === '--motives') {
   const {readFileSync} = await import('node:fs')
   const rows = JSON.parse(readFileSync(new URL('../data/purchase-motives.json', import.meta.url),'utf8'))
   const terms = process.argv.slice(3).map(t=>t.normalize('NFKC'))
