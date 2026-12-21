@@ -1,0 +1,38 @@
+[
+  {
+    "name": "CRIMPiT",
+    "tags": "調理器具 繁忙期",
+    "decision": "outsource",
+    "context": "自宅発送8か月から専用倉庫へ。ブラックフライデーには箱を10段積みし、作業と駐車の場所が不足。",
+    "observed": "ShipBobに発送を委託。",
+    "implication": "ピーク時に保管できない箱数を聞く。",
+    "locator": "ShipBob 導入事例 Moving from in-house（共同創業者と財務責任者）",
+    "url": "https://www.shipbob.com/blog/crimpit/",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "name": "KiwiCo",
+    "tags": "子ども向け工作キット 繁忙期",
+    "decision": "retain",
+    "context": "組み立てから発送まで自社で担当。創業者によれば外注する競合の年末締切後も発送できた。",
+    "observed": "取材時も自社倉庫を継続。",
+    "implication": "委託先の締切後に受けた注文の粗利が内製の追加費用を上回るか確認。",
+    "locator": "Foundr #687 Sandra Oh Lin 15:19–17:06",
+    "url": "https://pod.wave.co/podcast/the-foundr-podcast-with-nathan-chan/687-i-broke-every-dtc-rule-and-built-a-1-billion-brand-from-my-garage",
+    "checked": "2026-12-21",
+    "cost": null
+  },
+  {
+    "name": "Prymal",
+    "tags": "コーヒークリーマー 倉庫管理 WMS",
+    "decision": "return",
+    "context": "製造、発送2拠点、遠隔チームが分散。供給の混乱で創業者に調整が集中。",
+    "observed": "発送を内製に戻しShipBobの倉庫管理ソフトを導入。",
+    "implication": "委託をやめても在庫管理機能には需要が残るか検証。",
+    "locator": "ShipBob 導入事例 The catalyst（創業者 Courtney Lee）",
+    "url": "https://www.shipbob.com/blog/prymal-merchant-plus/",
+    "checked": "2026-12-21",
+    "cost": null
+  }
+]

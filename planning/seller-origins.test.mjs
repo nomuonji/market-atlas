@@ -39,3 +39,11 @@ test('cover decisions separate spend, intent and returning to DIY',()=>{
  assert.equal(covers('decision=outsource','一括')[0].cost.scope.length,3)
  assert.equal(covers('decision=outsource','紙質')[0].cost,null)
 })
+
+test('seasonal demand admits opposite choices and software survives insourcing',()=>{
+ const peak=query('--fulfillment','繁忙期')
+ assert.ok(peak.some(r=>r.name==='CRIMPiT' && r.decision==='outsource'))
+ assert.ok(peak.some(r=>r.name==='KiwiCo' && r.decision==='retain'))
+ assert.deepEqual(query('--fulfillment','decision=return','ＷＭＳ').map(r=>r.name),['Prymal'])
+ assert.equal(query('--fulfillment','decision=outsource','KiwiCo').length,0)
+})
