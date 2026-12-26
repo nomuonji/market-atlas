@@ -51,7 +51,7 @@ const status=E('p',undefined,'digital-note'),cards=E('div'),editor=E('details');
 status.setAttribute('role','status');
 cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;overflow-wrap:anywhere';
 const fields=['判断したいこと','通常案','観測を見て変えた点・見送る条件','次に測る指標・期間'];
-editor.append(E('summary','企画メモを書く・保存する'));
+editor.append(E('summary','企画メモを書く・保存する（Markdown / JSON）'));
 const inputs=fields.map((title,i)=>{
  const label=E('label',title),input=E('textarea');
  input.rows=2;input.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:5px 0 14px';
@@ -59,7 +59,7 @@ const inputs=fields.map((title,i)=>{
  label.append(input);editor.append(label);return input;
 });
 const save=E('button','出典付きメモを保存（Markdown）');
-save.type='button';editor.append(save,E('p','入力と選択はこのページ内だけに保持します。再読み込み前に保存してください。','digital-note'));
+save.type='button';editor.append(save,E('p','入力と選択はこのページ内だけに保持します。後日再開する場合はJSONで保存してください。','digital-note'));
 board.append(E('h3','観測を比較して企画に使う'),status,cards,editor);
 ageNote.after(board);
 // Presentation routes over observed-search rows. These are task prompts, not inferred personas.
@@ -311,6 +311,39 @@ for(const [title,subset,note] of [
 const resetPicks=E('button','選択を解除');resetPicks.type='button';
 resetPicks.onclick=()=>{picked.clear();repaint()};
 board.insertBefore(resetPicks,cards);
+
+const resume=E('input'),resumeLabel=E('label','保存した企画を再開（JSON）　'),resumeNote=E('p','','digital-note');
+resume.type='file';resume.accept='.json,application/json';resume.id='decision-resume';resume.style.maxWidth='100%';
+resumeNote.setAttribute('role','status');resumeLabel.append(resume);
+board.insertBefore(resumeLabel,examples);board.insertBefore(resumeNote,examples);
+function decodeReview(doc){
+ if(doc?.schema!=='market-atlas/decision-v1'||!Array.isArray(doc.items)||doc.items.length<1||doc.items.length>4)throw Error();
+ const string=x=>{if(typeof x!=='string')throw Error();return x};
+ const memo=fields.map(f=>string(doc.memo[f])),states=new Map();
+ for(const item of doc.items){
+  // Never inject a URL or a claim supplied by the imported document.
+  const r=rows.find(row=>JSON.stringify(row)===JSON.stringify(item.observation));
+  if(!r||states.has(r))throw Error();
+  const plan=propose(r),m=item.measurement;
+  if(!Object.keys(plan).every(k=>plan[k]===item.hypothesis[k]))throw Error();
+  const values=countNames.map(k=>m.counts[k]===null?'':string(m.counts[k]));
+  states.set(r,{plan,values,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
+ }
+ return {memo,states};
+}
+resume.onchange=async()=>{
+ const file=resume.files[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  const {memo,states}=decodeReview(JSON.parse(await file.text()));
+  if((picked.size||inputs.some(el=>el.value)||reviews.size)&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  picked.clear();reviews.clear();exampleNote.textContent='';
+  for(const [r,s] of states){picked.add(r);reviews.set(r,s)}
+  inputs.forEach((el,i)=>{el.value=memo[i]});editor.open=true;repaint();
+  resumeNote.textContent=states.size+'件を再開しました。実績の差は入力値から再計算しました。';
+ }catch{resumeNote.textContent='読み込めません。現在の観測・企画と一致する保存用JSON（2MB以内）を選んでください。'}
+ finally{resume.value=''}
+};
 
 function warning(){
  const a=[...picked];
