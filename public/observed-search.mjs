@@ -44,6 +44,54 @@ function renderAgeMatrix(){
  matrixHost.replaceChildren(table);
 }
 
+// Keep only references to the loaded public rows. No storage or network writes.
+const picked=new Set(),board=E('section',undefined,'observed-relation-panel');
+board.id='decision-board';
+const status=E('p',undefined,'digital-note'),cards=E('div'),editor=E('details');
+status.setAttribute('role','status');
+cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;overflow-wrap:anywhere';
+const fields=['判断したいこと','通常案','観測を見て変えた点・見送る条件','次に測る指標・期間'];
+editor.append(E('summary','企画メモを書く・保存する'));
+const inputs=fields.map((title,i)=>{
+ const label=E('label',title),input=E('textarea');
+ input.rows=2;input.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:5px 0 14px';
+ input.placeholder=['例：初回の告知を出す媒体は？','観測を見る前の候補と理由','候補を変えない場合も理由を残す','例：公開後7日間の申込数と訪問者数'][i];
+ label.append(input);editor.append(label);return input;
+});
+const save=E('button','出典付きメモを保存（Markdown）');
+save.type='button';editor.append(save,E('p','入力と選択はこのページ内だけに保持します。再読み込み前に保存してください。','digital-note'));
+board.append(E('h3','観測を比較して企画に使う'),status,cards,editor);
+ageNote.after(board);
+function warning(){
+ const a=[...picked];
+ if(a.length<2)return a.length?'別の検索結果からも追加できます。':'検索結果から最大4件を選べます。検索を変えても選択は残ります。';
+ const diff=[['source','資料'],['period','時期'],['base','分母'],['metric','指標']].filter(([k])=>new Set(a.map(r=>r[k])).size>1).map(x=>x[1]);
+ return (diff.length?diff.join('・')+'が異なります。数値の単純比較はできません。':'表示上の調査条件は共通です。')+' 同じ人の行動や購入意向は推定できません。';
+}
+function evidence(r){
+ return [r.names.join(' × '),r.metric+' '+r.value,r.sourceLabel+' · '+r.period,'分母：'+r.base,r.extra,r.limitations,r.attribution].filter(Boolean);
+}
+save.onclick=()=>{
+ const sections=[fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),
+ ...[...picked].map((r,i)=>['## '+(i+1)+'  '+evidence(r).join('\n'),r.sourceUrl,r.licenseUrl,r.contentsLicenseUrl,r.datasetFile&&new URL('data/'+r.datasetFile,location.href).href].filter(Boolean).join('\n'))];
+ const a=E('a');a.href=URL.createObjectURL(new Blob([sections.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
+ a.download='market-atlas.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function repaint(){
+ status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
+ for(const r of picked){
+  const card=E('article',undefined,'topology-panel'),remove=E('button','外す'),link=E('a','原典を開く');
+  link.href=r.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';
+  remove.type='button';remove.onclick=()=>{picked.delete(r);repaint()};
+  card.append(...evidence(r).map((line,i)=>E(i===0?'h4':i===1?'strong':'p',line,i>1?'digital-note':undefined)),link,E('span','　'),remove);
+  appendAttribution(card,r);cards.append(card);
+ }
+ for(const b of host.querySelectorAll('[data-pick]')){
+  const active=picked.has(rows[Number(b.dataset.pick)]);
+  b.disabled=!active&&picked.size>=4;b.textContent=active?'比較から外す':'比較に追加';b.setAttribute('aria-pressed',String(active));
+ }
+}
+
 function render(){
  const found=searchRows(rows,q.value,market.value,age.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
  page=Math.max(0,Math.min(page,pages-1));const start=page*pageSize,shown=found.slice(start,start+pageSize);
@@ -64,8 +112,11 @@ function render(){
    jump.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:open-taste-profile',{detail:{id:profile.id}})));
    item.append(jump,E('p','同一作品名の接続のみ。利用理由・共同選好の証明ではありません。','digital-note'));
   }
-  item.append(detail);host.append(item);
+  const pick=E('button');pick.type='button';pick.dataset.pick=rows.indexOf(r);
+  pick.onclick=()=>{if(picked.has(r))picked.delete(r);else if(picked.size<4)picked.add(r);repaint()};
+  item.append(detail,pick);host.append(item);
  }
+ repaint();
 }
 function resetSearch(){page=0;render()}
 function renderHobbyMatrix(){
