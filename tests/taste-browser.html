@@ -73,6 +73,22 @@ async function run(){try{
   $('decision-editor').querySelectorAll('button')[1].click();
   const data=JSON.parse(await downloadBlob.text());
   assert(data.items.length===4&&data.items.every(x=>x.observation.sourceUrl&&x.hypothesis.stop&&x.measurement.result==='未測定'),'decision JSON separates observations and proposed tests');
+  const restore=$('decision-resume'),originalConfirm=win.confirm;
+  const loadReview=async doc=>{
+   const dt=new win.DataTransfer();
+   dt.items.add(new win.File([JSON.stringify(doc)],'review.json',{type:'application/json'}));
+   restore.files=dt.files;await restore.onchange();
+  };
+  try{
+   win.confirm=()=>true;
+   data.items[0].measurement.decision='次回検証';
+   data.items[0].measurement.result='改変された判定';
+   await loadReview(data);
+   assert(planner.querySelector('details input:last-of-type')&&[...planner.querySelectorAll('input')].some(x=>x.value==='次回検証')&&!planner.textContent.includes('改変された判定'),'resume recalculates from counts');
+   data.items[0].observation.sourceUrl='https://example.invalid/';
+   await loadReview(data);
+   assert(board.textContent.includes('読み込めません')&&board.querySelectorAll('article').length===4,'reject replaced evidence without losing work');
+  }finally{win.confirm=originalConfirm}
  }finally{win.HTMLAnchorElement.prototype.click=oldClick;win.URL.createObjectURL=oldURL}
  for(let i=0;i<4;i++)board.querySelector('article button').click();
  assert(board.querySelector('details > button').disabled&&!chooseRow().disabled,'clear restores selection');
