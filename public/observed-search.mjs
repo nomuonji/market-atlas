@@ -435,7 +435,7 @@ const studio=E('section',undefined,'observed-relation-panel');
 studio.id='offer-studio';studio.style.overflowWrap='anywhere';
 const formGrid=E('div'),results=E('div'),preview=E('div'),toolsLine=E('div',undefined,'digital-controls');
 formGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px';
-studio.append(E('p','MARKET ATLAS / PLAN','eyebrow'),E('h3','商品から集客案と採算を組み立てる'),E('p','下の検索結果を比較に追加すると、選んだ観測ごとに案を作ります。入力内容は外部に送信しません。','digital-note'),toolsLine,formGrid,results,preview);
+studio.append(E('p','MARKET ATLAS / PLAN','eyebrow'),E('h3','商品から集客案と採算を組み立てる'),E('p','商品名と困りごとから資料を探し、関連する観測だけを集客案に使います。入力内容は外部に送信しません。','digital-note'),toolsLine,formGrid,results,preview);
 routeLine.before(studio);
 const specs=[
  ['audience','届けたい人','初めて洋書を読む人'],['problem','どこで困るか','知らない単語のたびに話を見失う'],['product','売るもの・納品物','短編の対訳と読み方の解説'],['channel','集客する場所','読書ブログ、動画など'],
@@ -469,6 +469,7 @@ function economics(b){
  return note;
 }
 /** Match only a topic expressed in the product or problem. Channel alone never qualifies. */
+/** Match only a topic expressed in the product or problem. Channel alone never qualifies. */
 function matchOffer(rows,b) {
   if (!Array.isArray(rows) || !b || !['audience','problem','product','channel'].every(k=>typeof b[k]==='string'))
     throw new TypeError('検索条件が必要です');
@@ -477,7 +478,7 @@ function matchOffer(rows,b) {
   if (!query) return [];
   const generic=new Set(['x','line','youtube','instagram','tiktok','facebook','twitter','pixiv','netflix',
     'amazon prime video','hulu','disney+','da zn','その他','black','white','jasmine','chocolate',
-    'redis','react','python']); // Common words and channels require a domain context.
+    'redis','react','python','amazon prime video','u-next・paravi（原典表記）','hulu','dazn','youtube premium','dアニメストア','disney+','abemaプレミアム','wowowオンデマンド','j:comオンデマンド','line（旧twitter）','x（旧twitter）']); // Common words and channels require a domain context.
   const rules={
     'hobby-sns':{cue:/趣味.{0,12}(投稿|共有|sns|媒体|発信)|(?:投稿|共有|発信).{0,12}趣味|hobby.{0,12}(post|share)/, label:'趣味の投稿先と利用状況', note:'趣味別利用率は個人の投稿意向を示さない'},
     nps:{cue:/国立公園|米国.{0,8}公園|アメリカ.{0,8}公園|national parks?/,label:'米国公園の来訪記録',note:'来訪は延べ回数'},
@@ -486,20 +487,20 @@ function matchOffer(rows,b) {
     ev:{cue:/電気自動車|プラグインハイブリッド|ev車|bev|phev|電動車|electric vehicle/,label:'米国州別の新車名義取引',note:'取引件数は購買意向ではない'},
     rail:{cue:/英国.{0,10}鉄道|イギリス.{0,10}鉄道|鉄道.{0,10}(移動|路線)|地域間鉄道|rail journeys/,label:'英国の地域間鉄道移動',note:'両方向合計で目的・方向は不明'},
     reading:{cue:/洋書|英語の本|英文読書|英語読書|対訳|翻訳書|書籍|読書|電子書籍|オーディオブック|audiobook|ebook|novel/,label:'書籍の媒体別貸出',note:'貸出は読者数・購入・翻訳需要を示さない'},
-    developer:{cue:/開発|プログラミング|データベース|クラウド構成|ソフトウェア|技術スタック|developer|programming|database|cloud/,label:'開発技術の同一回答内利用',note:'同一案件での利用とは限らない'},
+    developer:{cue:/開発|プログラミング|データベース|クラウド構成|ソフトウェア|技術スタック|developer|programming|database|cloud|(?:python|react|redis|javascript|typescript).{0,10}(入門|教材|学習|コード|実装)/,label:'開発技術の同一回答内利用',note:'同一案件での利用とは限らない'},
     coloan:{cue:/図書館.{0,10}(貸出|小説|著者|書籍)|洋書|英語の本|翻訳書|小説|読書|library books/,label:'図書館研究の公表クラスタ',note:'個別の直接併貸・翻訳需要は不明'},
     navigation:{cue:/文化記事.{0,10}(回遊|リンク)|文化作品.{0,10}関連|文化横断|作家.{0,10}関連情報|作品間リンク/,label:'文化記事間の公開リンク遷移',note:'遷移は嗜好を示さない'},
     pokemon:{cue:/ポケモン|pok[eé]mon|モンスターストライク|パズル＆ドラゴンズ|ツムツム/,label:'作品利用者を起点とする媒体併用',note:'逆方向の率は不明'},
     svod:{cue:/動画配信|定額動画|動画サブスク|配信サービスの契約|svod|ストリーミング.{0,8}契約/,label:'有料動画サービスの利用構成',note:'作品嗜好や契約料金は不明'},
     retail:{cue:/小売.{0,8}(併買|注文)|通販.{0,8}(併買|注文)|商品.{0,8}併買|買い物かご|バスケット分析|market basket/,label:'英国小売の同一注文内併買',note:'過去の注文から現在の需要は推定できない'},
-    game:{cue:/ゲーム|マインクラフト|スプラトゥーン|ゼルダ|マリオカート|minecraft|gaming|video games?/,label:'対象ゲーム利用者の作品別プレイ率',note:'併遊や購入は不明'},
+    game:{cue:/ゲーム|ポケモン|マインクラフト|スプラトゥーン|ゼルダ|マリオカート|minecraft|gaming|video games?/,label:'対象ゲーム利用者の作品別プレイ率',note:'併遊や購入は不明'},
     media:{cue:/年代別.{0,8}媒体利用|媒体利用率|年代別.{0,8}メディア利用|メディア利用率|media usage by age/,label:'年代別の媒体利用率',note:'自己申告の利用率で併用や成約は不明'}
   };
   const namedAliases={
     'minecraft':['マインクラフト'],'the midnight library':['ミッドナイト・ライブラリー'],
     'norwegian wood':['ノルウェイの森'],'convenience store woman':['コンビニ人間'],
     'amazon web services (aws)':['aws'],'postgresql':['ポスグレ'],
-    'tesla model y':['テスラ モデルy','モデルy'],'pokemon go':['ポケモンgo']
+    'tesla model y':['テスラ モデルy','モデルy'],'pokémon go':['ポケモンgo','ポケモン go']
   };
   const explicit=(name)=>{
     const n=norm(name);
@@ -518,19 +519,23 @@ function matchOffer(rows,b) {
   for(const r of rows){
     if(!r||!Array.isArray(r.names)||!Object.hasOwn(rules,r.source))continue;
     const rule=rules[r.source];
-    const named=r.names.map(explicit).find(Boolean);
+    let named=r.names.map(explicit).find(Boolean);
     const context=rule.cue.test(query)&&(!rule.row||rule.row.test(norm(r.names.join(' '))));
     // A common technology word needs explicit development context.
-    const tech= r.source==='developer' && rule.cue.test(query) && r.names.some(n=>query.includes(norm(n)));
-    if(!named&&!context&&!tech)continue;
+    const tech= r.source==='developer' && rule.cue.test(query) && r.names.find(n=>query.includes(norm(n)));
+    if(!named && tech) named=norm(tech);
+    if(!named&&!context)continue;
     const reason=named
       ? `商品・悩みの「${named}」が観測対象「${r.names.join(' / ')}」と一致。 ${rule.label}。 ${rule.note}。`
       : `商品・悩みの分野が「${rule.label}」に対応。対象は「${r.names.join(' / ')}」。 ${rule.note}。`;
     results.push({r,reason,score:named?2:1});
   }
-  return results.sort((a,b)=>b.score-a.score).map(({r,reason})=>({r,reason}));
+  // When a specific target is named, avoid filling that source with other
+  // records from the same broad domain.
+  const namedSources=new Set(results.filter(x=>x.score===2).map(x=>x.r.source));
+  return results.filter(x=>x.score===2 || !namedSources.has(x.r.source))
+    .sort((a,b)=>b.score-a.score).map(({r,reason})=>({r,reason}));
 }
-
 const rollup=E('details'),profitSummary=E('summary','通常案と提案の損益を比較する'),profitFields=E('div'),profitOutput=E('p');
 rollup.id='profit-compare';rollup.style.cssText='background:white;padding:14px;border-radius:9px;margin:12px 0';
 profitSummary.style.cssText='cursor:pointer;font-weight:bold';
@@ -581,6 +586,7 @@ function recommendRows(b,matches){
  }
  suggestions.append(E('h4','商品と接点のある観測'),E('p','語句の一致から候補を選びました。購入実績を示すものではありません。','digital-note'));
  const available=matches.filter(x=>!picked.has(x.r));
+ if(picked.size>=4)suggestions.append(E('p','4件選択中。別の候補に切り替えるには、下の比較欄から選択を解除してください。'));
  for(const {r,reason} of [...matches.filter(x=>picked.has(x.r)),...available].slice(0,4)){
   const line=E('div'),btn=E('button',picked.has(r)?'外す':'案に使う');
   line.style.cssText='padding:10px 0;border-top:1px solid #b7cec5;overflow-wrap:anywhere';
@@ -618,7 +624,7 @@ function drawOffer(){
  results.replaceChildren(E('h4',economics(b)),E('p',repair(b)),E('p','入力した費用のみを引いた試算です。販売は1人1件を想定。観測の利用率を購入率に換算していません。','digital-note'));
  preview.replaceChildren();
  if(!picked.size||!ideas.length){
-  preview.append(E('p',!picked.size?'候補の「案に使う」で選択できます。':'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
+  preview.append(E('p',!picked.size?(matches.length?'候補の「案に使う」で選択できます。':'商品名と困りごとを入力して資料を探してください。'):'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
  }
  preview.append(E('p','以下は企画の仮説です。選んだ集団と想定顧客が一致するか、配信前に確認してください。','digital-note'));
  for(const x of ideas){
@@ -635,7 +641,7 @@ const demoButton=E('button','入力例を試す ｜ 読書教材'),jumpSave=E('b
 toolsLine.append(demoButton,jumpSave);
 jumpSave.onclick=()=>{editor.open=true;editor.scrollIntoView({block:'center'})};
 demoButton.onclick=()=>{
- if((picked.size||Object.values(briefNow()).some(Boolean)||actual.period.value)&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
+ if((picked.size||Object.values(briefNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
  for(const [k,el] of Object.entries(actual))el.value=k==='kind'?'予測':'';
  const sample=['洋書の最初の章で挫折する人','単語を調べるたびに筋を忘れる','短編1作の対訳と段落別の読解メモ','読書ブログ','980','180','4800','500','8'];
  specs.forEach(([k],i)=>{entry[k].value=sample[i]});
@@ -669,7 +675,7 @@ resume.onchange=async()=>{
  try{
   if(file.size>2000000)throw Error();
   const {memo,states,brief,costsByChannel}=decodeReview(JSON.parse(await file.text()));
-  if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
   for(const [k,v] of Object.entries(brief))entry[k].value=v;
   for(const [k,v] of Object.entries(costsByChannel))actual[k].value=v;
   rollup.open=!!costsByChannel.period;
