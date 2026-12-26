@@ -350,7 +350,7 @@ function showPlan(r){
 const exportJson=E('button','企画と実績をJSONで保存');
 exportJson.type='button';editor.append(exportJson);
 exportJson.onclick=()=>{
- const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
+ const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),brief:briefNow(),economics:economics(briefNow()),offers:offers(briefNow()),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
   const s=stateFor(r);
   return {observation:r,hypothesis:s.plan,measurement:{costs:s.costs,periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
  })};
@@ -381,6 +381,137 @@ const resume=E('input'),resumeLabel=E('label','保存した企画を再開（JSO
 resume.type='file';resume.accept='.json,application/json';resume.id='decision-resume';resume.style.maxWidth='100%';
 resumeNote.setAttribute('role','status');resumeLabel.append(resume);
 board.insertBefore(resumeLabel,examples);board.insertBefore(resumeNote,examples);
+/** Draft content and an offer test from a public observation and a user brief. */
+function offerIdeas(r, brief) {
+  if (!r || !Array.isArray(r.names) || !r.names.length ||
+      !r.names.every(n => typeof n === 'string' && n.trim())) throw new TypeError('観測行が必要です');
+  if (!brief || !['audience','problem','product','price','channel'].every(k => typeof brief[k] === 'string'))
+    throw new TypeError('企画条件が必要です');
+  const [a,b] = r.names;
+  const audience=brief.audience.trim()||'対象者', problem=brief.problem.trim()||'選び方に迷うこと';
+  const product=brief.product.trim()||'詳しい手順書', price=brief.price.trim()||'価格未定', channel=brief.channel.trim()||'指定媒体';
+  const scenes = {
+    'hobby-sns': b
+      ? [`${a}の記録を${b}で共有するとき、誰に見せる？`, `架空の${a}の記録を使い、公開先を「自分だけ／仲間／全体」から選ぶ例を${b}向けに示す。趣味別の利用率は個人の投稿意向を示さない。`, '公開範囲の説明だけの版と、選択例付きの版で案内への反応を比べる。']
+      : [`${a}に記録を載せる前に、公開先を一度確認しよう。`, `${a}を想定した架空の記録を示し、公開範囲を選ぶ手順を一画面ずつ見せる。全体利用率から対象者の行動は決めない。`, '媒体名を出さない同じ手順と比較する。'],
+    nps: [`${a}に行くなら、立ち寄り先をどう決める？`, `${a}を題材に、架空の訪問時間を置いて案内図から立ち寄り先を選ぶ例を示す。来訪回数は実人数ではないと添える。`, '目印付きの案内図と文章だけの案内で、同じ立ち寄り先の選択を比べる。'],
+    cinema: [`${r.period}年のフランス上映記録で、${a}をどう探す？`, `作品名、公開日、入場を集計した年をカードに分け、指定年の記録を選ぶ例を示す。入場回数は人数や好みを示さない。`, '公開日順だけの一覧と、集計年を明示した一覧を比べる。'],
+    pos: b
+      ? [`${a}と${b}を注文するとき、追加候補をどう見せる？`, `同一レシートの観測を紹介し、架空の注文画面で${b}を候補に出す例を見せる。併買は推薦の効果を示さない。`, '候補を先頭に出す版と通常の順序の版を比べる。']
+      : [`${a}を探す注文画面、商品名だけで選べる？`, `${a}の注文頻度を観測範囲とともに紹介し、架空のメニューで商品説明を開いて選ぶ例を示す。`, '説明付きと商品名だけのメニューを比べる。'],
+    ev: [`${a}を調べるとき、${r.metric}の条件を確認できている？`, `車種と動力方式を別欄に置き、ワシントン州の初回名義取引の対象期間を表示する。販売や個人の好みには換算しない。`, '同じ情報を文章だけで示す版と、照合表で示す版を比べる。'],
+    rail: [`${a}と${b}の移動案内で、両地点をすぐ確認できる？`, '両地点を地図に置き、両方向合計の推計という条件を示す。架空の移動課題で出発地と目的地を選ぶ例を出す。', '同じ地名を文章だけで示す版と地図版を比べる。'],
+    reading: [`${a}を借りるなら、どの媒体を選ぶ？`, `${b}の書誌を示し、紙・電子・音声の貸出構成を同じ書籍の記録で見せる。貸出回数を読者数や購入数に変換しない。`, '媒体名だけの一覧と、媒体別の説明を添えた一覧を比べる。'],
+    developer: [`${a}と${b}の役割を、構成図で確認できる？`, `両設問への回答内での利用記録を示し、架空の構成図に${a}と${b}の役割を置く。同一案件での利用を断定しない。`, '同じ役割を文章一覧で示す版と構成図版を比べる。'],
+    coloan: [`${a}を手がかりに、図書館の公表リストを辿れる？`, `${a}の掲載区分を原資料で確認する手順を見せる。クラスタ掲載を直接の併貸や読者の好みと扱わない。`, '区分付きの索引と著者名だけの索引を比べる。'],
+    navigation: [`${a}から${b}へ、関連情報はどこから辿れる？`, `${a}から${b}への公開リンク遷移を紹介し、架空の解説ページで関連リンクを辿る例を示す。遷移を嗜好とみなさない。`, '本文内リンクと索引だけの案内で、指定ページへの到達を比べる。'],
+    pokemon: [`${a}の利用者から見た${b}の併用記録、方向を確認できる？`, `${a}を起点とした公表率を示し、逆向きの率とは区別する。二つの作品・媒体を混同しない案内例を出す。`, '起点を明記した図と文章だけの説明を比べる。'],
+    svod: b
+      ? [`${a}と${b}の組合せを確認するとき、利用数の条件は？`, 'ちょうど2種類利用する回答者の組合せとして紹介し、架空の視聴予定からサービスを整理する例を示す。個人の契約料金は推定しない。', 'サービス別の整理と通常の一覧を比べる。']
+      : [`${a}の単独利用構成は、どの回答者が基準？`, 'ちょうど1種類利用する回答者の構成として図示し、架空の予定を整理する例を示す。', '回答条件を見出しに示す版と本文に示す版を比べる。'],
+    retail: [`${a}と${b}がのどちらを先に選ぶ？`, '過去の英国小売注文の併買例を示し、二商品の候補表示を架空画面で比較する。現在の需要や推薦効果は未確認とする。', '関連候補のまとめ表示と通常の一覧を比べる。'],
+    game: [`${a}のプレイ率を見る前に、回答者の条件を確認しよう。`, `${r.base}の公表値を示し、作品名と対象条件をカードで照合する。未掲載作品や購買・併遊は推定しない。`, '条件付きカードと作品名だけの一覧で、対象条件の正答を比べる。'],
+    media: [`${a}の利用率を、どの年代の回答として読む？`, `${r.base}の自己申告値と調査時点を示し、媒体選びの架空例を一つ出す。併用や購買は推定しない。`, '年代と時点を明示したカードと文章だけの説明を比べる。']
+  };
+  if (!Object.hasOwn(scenes,r.source)) throw new RangeError('未対応の出典');
+  const [hook,content,comparison]=scenes[r.source];
+  const amount=/^\d+$/.test(price)?Number(price).toLocaleString('ja-JP')+'円':'価格未定';
+  const cta='「'+product+'」の中身と提供条件を見る（'+amount+'）';
+  if(r.source==='reading'&&/洋書|英語|対訳/.test(audience+product+problem)){
+   return {hook:problem+'。辞書を開く前に、次の一文を読んでみる。',
+    free:channel+'の試し読み用の例文。「The ferry had left. Mina folded the ticket and walked back to the hotel.」\nferry を調べずに、ミナは乗れたかを考える。切符を畳んでホテルに戻る動作から、出発に間に合わなかったと読める。次に対訳を開いて答え合わせする。貸出資料は試し読みの形式選びにだけ使う。',
+    cta,alternative:'同じ英文で、対訳を先に見せる版と推測してから開く版を比較。7日間、各版の閲覧者あたりの購入数と粗利を記録する。'};
+  }
+  return {
+    hook:problem+'。'+hook,
+    free:channel+'で'+audience+'に向けて、最初の1例を無料で公開。'+content+' 最後に「'+product+'」の見本を見せ、無料でできる部分と購入後に使える部分を分ける。',
+    cta,
+    alternative:comparison+' 同じ期間・配信枠・価格で、閲覧者あたりの購入件数と粗利を比較する。'
+  };
+}
+
+// User-controlled assumptions stay in this tab and the explicit exports.
+const studio=E('section',undefined,'observed-relation-panel');
+studio.id='offer-studio';studio.style.overflowWrap='anywhere';
+const formGrid=E('div'),results=E('div'),preview=E('div'),toolsLine=E('div',undefined,'digital-controls');
+formGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px';
+studio.append(E('p','MARKET ATLAS / PLAN','eyebrow'),E('h3','商品から集客案と採算を組み立てる'),E('p','下の検索結果を比較に追加すると、選んだ観測ごとに案を作ります。入力内容は外部に送信しません。','digital-note'),toolsLine,formGrid,results,preview);
+routeLine.before(studio);
+const specs=[
+ ['audience','届けたい人','初めて洋書を読む人'],['problem','どこで困るか','知らない単語のたびに話を見失う'],['product','売るもの・納品物','短編の対訳と読み方の解説'],['channel','集客する場所','読書ブログ、動画など'],
+ ['price','販売単価（円）','980'],['unit','1件ごとの費用（円）','手数料・原価・対応工数'],['fixed','固定費（円）','制作工数・広告費など'],['visits','見込訪問者数','500'],['orders','見込販売件数','8']
+];
+const entry={};
+for(const [k,title,hint] of specs){
+ const label=E('label',title),el=E('input');el.placeholder=hint;el.id='offer-'+k;
+ el.style.cssText='display:block;width:100%;padding:10px;box-sizing:border-box;min-width:0;background:white;color:var(--ink);border:1px solid #a8bcb2;border-radius:6px;font:inherit';
+ el.maxLength=180;if(specs.findIndex(x=>x[0]===k)>=4)el.inputMode='numeric';
+ el.oninput=drawOffer;entry[k]=el;label.append(el);formGrid.append(label);
+}
+const briefNow=()=>Object.fromEntries(specs.map(([k])=>[k,entry[k].value.trim()]));
+function economics(b){
+ const raw=[b.price,b.unit,b.fixed,b.visits,b.orders];
+ if(raw.slice(0,3).some(v=>!v))return '単価・費用を入力すると必要販売数が出ます。費用なしは0を入力。';
+ if(raw.some(x=>x!==''&&(!/^\d+$/.test(x)||Number(x)>1e9)))return '金額・件数は0〜10億の整数で入力してください。';
+ const [price,unit,fixed,visits,orders]=raw.map(Number),margin=price-unit;
+ if(margin<=0)return '販売は見送り。1件あたりの差額は'+margin+'円。単価または原価を見直してください。';
+ const need=Math.floor(fixed/margin)+1;
+ let note='1件あたり '+margin.toLocaleString('ja-JP')+'円 ｜ 黒字化まで '+need.toLocaleString('ja-JP')+'件';
+ if(b.visits!==''){
+  if(!visits||need>visits)note+=' ｜ 1人1件では訪問者数が不足';
+  else note+=' ｜ 必要購入率 '+(100*need/visits).toLocaleString('ja-JP',{maximumFractionDigits:4,roundingMode:'ceil'})+'%';
+ }
+ if(b.orders!==''){
+  if(b.visits!==''&&orders>visits)return note+' ｜ 見込販売件数が訪問者数を超えています。';
+  const profit=BigInt(margin)*BigInt(orders)-BigInt(fixed);
+  note+=' ｜ 見込損益 '+profit.toLocaleString('ja-JP')+'円'+(profit<=0n?'。現条件では黒字になりません。':'');
+ }
+ return note;
+}
+function offers(b){
+ if(!b.audience||!b.problem||!b.product)return [];
+ return [...picked].map(r=>{
+  const label=r.names.join(' × ')+' ｜ '+r.metric+' '+r.value+' ｜ '+r.base;
+  if(r.source==='pos'&&r.names.length===2&&!(Number(/lift ([0-9.]+)/.exec(r.extra)?.[1])>1))return {label,hold:propose(r).action};
+  return {label,...offerIdeas(r,b)};
+ });
+}
+const offerNames={label:'参照した観測',hook:'入口',free:'無料で見せる内容',cta:'購入への案内',alternative:'比較する案',hold:'見送り'};
+function offerSummary(){
+ const b=briefNow();
+ if(!Object.values(b).some(Boolean))return '';
+ return ['## 集客案と採算（仮説）',...specs.map(([k,name])=>name+'：'+(b[k]||'未入力')),economics(b),...offers(b).map(x=>Object.entries(x).map(([k,v])=>offerNames[k]+'：'+v).join('\n'))].join('\n');
+}
+function drawOffer(){
+ const b=briefNow(),ideas=offers(b);
+ results.replaceChildren(E('h4',economics(b)),E('p','入力した費用のみを引いた試算です。販売は1人1件を想定。観測の利用率を購入率に換算していません。','digital-note'));
+ preview.replaceChildren();
+ if(!picked.size||!ideas.length){
+  preview.append(E('p',!picked.size?'比較例を選ぶか、下の検索で根拠を追加してください。':'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
+ }
+ preview.append(E('p','以下は企画の仮説です。選んだ集団と想定顧客が一致するか、配信前に確認してください。','digital-note'));
+ for(const x of ideas){
+  const block=E('details');block.open=ideas.length===1;
+  const summary=E('summary',x.label);summary.style.cssText='font-weight:bold;cursor:pointer;padding:10px 0';block.append(summary);
+  for(const [k,v] of Object.entries(x)){
+   if(k==='label')continue;
+   const line=E('p');line.append(E('strong',offerNames[k]+'　'),document.createTextNode(v));block.append(line);
+  }
+  preview.append(block);
+ }
+}
+const demoButton=E('button','入力例を試す ｜ 読書教材'),jumpSave=E('button','企画を保存する');
+toolsLine.append(demoButton,jumpSave);
+jumpSave.onclick=()=>{editor.open=true;editor.scrollIntoView({block:'center'})};
+demoButton.onclick=()=>{
+ if((picked.size||Object.values(briefNow()).some(Boolean))&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
+ const sample=['洋書の最初の章で挫折する人','単語を調べるたびに筋を忘れる','短編1作の対訳と段落別の読解メモ','読書ブログ','980','180','4800','500','8'];
+ specs.forEach(([k],i)=>{entry[k].value=sample[i]});
+ picked.clear();exampleNote.textContent='';
+ const match=rows.find(r=>r.source==='reading'&&r.names[0]==='The Women'&&r.metric.startsWith('電子書籍'));
+ if(match)picked.add(match);repaint();
+};
+
 function decodeReview(doc){
  if(doc?.schema!=='market-atlas/decision-v1'||!Array.isArray(doc.items)||doc.items.length<1||doc.items.length>4)throw Error();
  const string=x=>{if(typeof x!=='string')throw Error();return x};
@@ -396,14 +527,16 @@ function decodeReview(doc){
   const costs=m.costs===undefined?undefined:[string(m.costs[0]),string(m.costs[1])];
   states.set(r,{plan,values,costs,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
  }
- return {memo,states};
+ const brief=Object.fromEntries(specs.map(([k])=>[k,doc.brief===undefined?'':string(doc.brief[k])]));
+ return {memo,states,brief};
 }
 resume.onchange=async()=>{
  const file=resume.files[0];if(!file)return;
  try{
   if(file.size>2000000)throw Error();
-  const {memo,states}=decodeReview(JSON.parse(await file.text()));
-  if((picked.size||inputs.some(el=>el.value)||reviews.size)&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  const {memo,states,brief}=decodeReview(JSON.parse(await file.text()));
+  if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  for(const [k,v] of Object.entries(brief))entry[k].value=v;
   picked.clear();reviews.clear();exampleNote.textContent='';
   for(const [r,s] of states){picked.add(r);reviews.set(r,s)}
   inputs.forEach((el,i)=>{el.value=memo[i]});editor.open=true;repaint();
@@ -422,12 +555,13 @@ function evidence(r){
  return [r.names.join(' × '),r.metric+' '+r.value,r.sourceLabel+' · '+r.period,'分母：'+r.base,r.extra,r.limitations,r.attribution].filter(Boolean);
 }
 save.onclick=()=>{
- const sections=[fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),choiceNote([...picked]),
+ const sections=[offerSummary(),fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),choiceNote([...picked]),
  ...[...picked].map((r,i)=>['## '+(i+1)+'  '+evidence(r).join('\n'),...planLines(r),r.sourceUrl,r.licenseUrl,r.contentsLicenseUrl,r.datasetFile&&new URL('data/'+r.datasetFile,location.href).href].filter(Boolean).join('\n'))];
  const a=E('a');a.href=URL.createObjectURL(new Blob([sections.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
  a.download='market-atlas.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function repaint(){
+ jumpSave.disabled=!picked.size;drawOffer();
  recommend.textContent=choiceNote([...picked]);status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
  draftArea.replaceChildren();exportJson.disabled=!picked.size;
  resetPicks.hidden=!picked.size;examples.hidden=!!picked.size;examples.style.display=picked.size?'none':'';
@@ -441,7 +575,7 @@ function repaint(){
  }
  for(const b of host.querySelectorAll('[data-pick]')){
   const active=picked.has(rows[Number(b.dataset.pick)]);
-  b.nextElementSibling.hidden=!active;b.disabled=!active&&picked.size>=4;b.textContent=active?'比較から外す':'比較に追加';b.setAttribute('aria-pressed',String(active));
+  b.nextElementSibling.href=entry.product.value.trim()?'#offer-studio':'#decision-board';b.nextElementSibling.hidden=!active;b.disabled=!active&&picked.size>=4;b.textContent=active?'比較から外す':'比較に追加';b.setAttribute('aria-pressed',String(active));
  }
 }
 
@@ -467,7 +601,7 @@ function render(){
   }
   const pick=E('button');pick.type='button';pick.dataset.pick=rows.indexOf(r);
   pick.onclick=()=>{exampleNote.textContent='';if(picked.has(r))picked.delete(r);else if(picked.size<4)picked.add(r);repaint()};
-  const view=E('a','企画案を見る');view.href='#decision-board';view.hidden=!picked.has(r);
+  const view=E('a','企画案を見る');view.href=entry.product.value.trim()?'#offer-studio':'#decision-board';view.hidden=!picked.has(r);
   item.append(detail,pick,view);host.append(item);
  }
  repaint();
