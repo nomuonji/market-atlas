@@ -47,11 +47,11 @@ function renderAgeMatrix(){
 // Keep only references to the loaded public rows. No storage or network writes.
 const picked=new Set(),board=E('section',undefined,'observed-relation-panel');
 board.id='decision-board';
-const status=E('p',undefined,'digital-note'),cards=E('div'),editor=E('details');
+const status=E('p',undefined,'digital-note'),cards=E('div'),editor=E('details');editor.id='decision-editor';
 status.setAttribute('role','status');
 cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;overflow-wrap:anywhere';
 const fields=['判断したいこと','通常案','観測を見て変えた点・見送る条件','次に測る指標・期間'];
-editor.append(E('summary','企画メモを書く・保存する'));
+editor.append(E('summary','企画メモを書く・保存する（Markdown / JSON）'));
 const inputs=fields.map((title,i)=>{
  const label=E('label',title),input=E('textarea');
  input.rows=2;input.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:5px 0 14px';
@@ -59,9 +59,292 @@ const inputs=fields.map((title,i)=>{
  label.append(input);editor.append(label);return input;
 });
 const save=E('button','出典付きメモを保存（Markdown）');
-save.type='button';editor.append(save,E('p','入力と選択はこのページ内だけに保持します。再読み込み前に保存してください。','digital-note'));
+save.type='button';editor.append(save,E('p','入力と選択はこのページ内だけに保持します。後日再開する場合はJSONで保存してください。','digital-note'));
 board.append(E('h3','観測を比較して企画に使う'),status,cards,editor);
 ageNote.after(board);
+// Presentation routes over observed-search rows. These are task prompts, not inferred personas.
+export function audienceRoutes(rows) {
+  const definitions = [
+    ['趣味の話題をSNSで探す', '最も熱中する趣味ごとのSNS利用率。趣味群が分母で、投稿率やSNS利用者の趣味構成は分からない。', r => r.source === 'hobby-sns' && r.metric === '最も熱中する趣味別SNS利用率'],
+    ['普段使う媒体を確認する', '調査の年代別媒体利用率を参照する。個人の併用や媒体間の移動は分からない。', r => r.source === 'media'],
+    ['ゲームを遊ぶ作品を調べる', '対象ゲーム利用者の作品別プレイ率を参照する。未掲載の作品・群は不明で、購入率ではない。', r => r.source === 'game'],
+    ['ゲームから別の作品・媒体へ関心を広げる', '指定作品の利用者を起点にした併用率を参照する。逆方向の率や移行の因果は分からない。', r => r.source === 'pokemon'],
+    ['動画サービスの組合せを検討する', '有料動画サービスの利用種類数別に公表された組合せを参照する。異なる種類数の分母は別。', r => r.source === 'svod'],
+    ['本を読む媒体を選ぶ', '選定書籍の紙・電子・音声の貸出構成を参照する。貸出回数であり利用者数ではない。', r => r.source === 'reading'],
+    ['図書館で次の本を探す', '公表された貸出クラスタ・著者表の所属を参照する。個々の併貸関係や人数は不明。', r => r.source === 'coloan'],
+    ['作品から関連する文化をたどる', '公表された方向付き閲覧遷移を参照する。閲覧回数は好みや同一人物の購買を示さない。', r => r.source === 'navigation'],
+    ['映画館で作品を選ぶ', 'フランスの掲載作品の年別入場回数を参照する。入場回数は鑑賞者数や全市場シェアとは異なる。', r => r.source === 'cinema'],
+    ['飲食店で注文を組み合わせる', 'インドネシアの対象店舗のレシートを参照する。個人の好みや推薦の効果は分からない。', r => r.source === 'pos' && r.metric === '同一レシート内併買'],
+    ['買い物かごの商品を組み合わせる', '英国小売の同一注文内の併買を参照する。顧客の恒常的な好みは推定しない。', r => r.source === 'retail'],
+    ['開発環境の技術を組み合わせる', '両設問に回答した人の過去1年の利用を参照する。技術の推奨や採用因果は分からない。', r => r.source === 'developer'],
+    ['鉄道で地域間を移動する', '地域間の両方向合計の移動推計を参照する。旅行目的や個人の移動方向は分からない。', r => r.source === 'rail'],
+    ['公園や文化施設を訪れる', '米国NPSの施設別来訪回数を参照する。同一人物の再訪や訪問先の組合せは不明。', r => r.source === 'nps'],
+    ['新車の電動車種を比較する', '米国ワシントン州の初回名義取引を参照する。個人の購入意向や販売台数とは異なる。', r => r.source === 'ev']
+  ];
+  if (!Array.isArray(rows)) return [];
+  return definitions.map(([title, context, matches]) => ({
+    title, context, rows: rows.filter(r => r && matches(r))
+  })).filter(route => route.rows.length);
+}
+
+/** Public observation to a proposed, unvalidated comparison. No I/O or inferred purchases. */
+function propose(r) {
+  if (!r || !Array.isArray(r.names) || !r.names.length || !r.names.every(n => typeof n === 'string' && n.trim()) ||
+      typeof r.metric !== 'string' || typeof r.base !== 'string') throw new TypeError('観測行が必要です');
+  const [a, b] = r.names;
+  if(r.source==='hobby-sns'&&b)return {
+    scene:a+'を最も熱中する趣味とした層での'+b+'利用率は'+r.value+'。発信頻度は不明。',
+    action:b+'で「'+a+'を始めてから最初に買い直したもの」をテーマに、買う前の確認表へ案内する。',
+    control:'同じ媒体と確認表で「'+a+'の初心者向け持ち物一覧」を入口にする。',
+    stop:'確認表の保存率が上がらなければ、買い直しを切り口にした連載は保留。',
+    metric:'確認表を保存した人数／案内ページを訪れた人数'
+  };
+  const bySource = {
+    'hobby-sns': () => [
+      `${a}の利用を想定した共有画面で、記録の公開範囲を選ぶ場面を作る。`,
+      `架空の記録を${a}向け画面に表示し、公開範囲を選んでもらう。`,
+      '同じ記録を汎用共有画面で表示し、同じ公開範囲を選んでもらう。',
+      '媒体向け画面で正答率が改善せず、誤公開が増えたら採用しない。',
+      '公開範囲の正答人数／各版の課題表示人数'
+    ],
+    nps: () => [
+      `${a}を訪れる想定で、現地の案内を見て立ち寄り先を決める場面を作る。`,
+      '架空の訪問条件を提示し、案内図から指定の立ち寄り先を探してもらう。',
+      '同じ条件・案内先で、地図に目印を付けない版を使う。',
+      '目印ありで正しく到達する割合が改善せず、誤案内が増えたら見送る。',
+      '指定地点を正しく選んだ人数／各版の案内表示人数'
+    ],
+    cinema: () => [
+      `${a}（${r.period}年のフランス上映実績）を題材に、上映作品を探す場面を作る。`,
+      '同じ作品情報を使い、上映年と公開日を区別して目的の年の記録を選んでもらう。',
+      '同じ作品情報を公開日順にだけ並べ、同じ年の記録を選んでもらう。',
+      '年を明示した版で年の誤選択が減らなければ採用を保留する。',
+      '指定年の記録を正しく選んだ人数／各版の課題表示人数'
+    ],
+    pos: () => b ? [
+      `${a}と${b}を含む注文例を題材に、追加注文の選択画面を試作する。`,
+      '架空の注文に商品を一つ追加する課題を出し、候補を並べて選んでもらう。',
+      `同じ候補を同じ価格で表示し、${b}を先頭に固定しない版と比較する。`,
+      '併買候補を先に出しても指定商品の選択完了率が改善しない、または誤選択が増えたら見送る。',
+      '指定商品を正しく追加した人数／各版の課題表示人数'
+    ] : [
+      `${a}を注文する架空の客向けに、商品を探す画面を作る。`,
+      '同じ商品候補を表示し、指定商品を追加する課題を出す。',
+      '同じ候補を商品名だけで表示し、商品説明を付ける版と比較する。',
+      '説明を付けても正答率が改善せず、選択時間が延びたら採用しない。',
+      '指定商品を正しく追加した人数／各版の課題表示人数'
+    ],
+    ev: () => [
+      `${a}の${r.metric}を調べる人向けに、車種と動力方式を照合する場面を作る。`,
+      '架空の比較表で車種と動力方式を別欄に表示し、指定条件に合う行を選んでもらう。',
+      '同じ車種・方式の情報を一行の説明文にまとめた版と比較する。',
+      '別欄表示で条件の取り違えが減らなければ採用を保留する。',
+      '車種と方式を正しく照合した人数／各版の課題表示人数'
+    ],
+    rail: () => [
+      `${a}と${b}の間を移動する想定で、行き先を確認する案内を作る。`,
+      '架空の出発地と目的地を提示し、両地点を地図上で選んでもらう。',
+      '同じ地名・条件を文章だけで提示し、同じ二地点を選んでもらう。',
+      '地図版で地点の取り違えが減らなければ採用しない。方向別需要は判定しない。',
+      '二地点を正しく選んだ人数／各版の課題表示人数'
+    ],
+    reading: () => [
+      `${a}（${b}）を借りる場面で、${r.metric}の区分を確認する画面を作る。`,
+      '同じ書誌の紙・電子・音声の選択肢を示し、指定媒体を選んでもらう。',
+      '同じ選択肢を媒体名の説明なしで並べた版と比較する。',
+      '媒体説明を付けても誤選択が減らなければ採用を保留する。',
+      '指定媒体を正しく選んだ人数／各版の課題表示人数'
+    ],
+    developer: () => [
+      `${a}と${b}が同一回答に現れた。連携経験や需要は未確認。`,
+      `${a}と${b}を併用するときの構成例と切り分け手順を記事冒頭に置く。`,
+      `同じ記事で各技術の単独説明から始める。`,
+      `構成例の保存率が増えなければ併用記事の追加を見送る。`,
+      `構成例を保存した人数／記事閲覧者数`
+    ],
+    coloan: () => [
+      `${a}が掲載された公表リストを題材に、図書館の探索画面を作る。`,
+      '公表リストの区分を示し、架空の探索課題で該当する区分を選んでもらう。',
+      '同じ著者名を区分なしの一覧で提示し、同じ探索課題を出す。',
+      '区分表示で探索正答率が改善しなければ採用しない。直接の併貸は推定しない。',
+      '該当区分を正しく選んだ人数／各版の課題表示人数'
+    ],
+    navigation: () => [
+      `${a}から${b}への遷移を手がかりに、次に読む記事を選ぶ。`,
+      `${a}の記事末に、${b}との関係を説明した関連記事リンクを置く。`,
+      `同じ位置に同じリンクを記事名だけで表示する。`,
+      `遷移先の読了率が上がらなければ説明文の展開を止める。`,
+      `遷移先まで読み終えた人数／リンクを表示した人数`
+    ],
+    pokemon: () => [
+      `${a}の利用者を想定し、${b}との併用を紹介する画面を試作する。`,
+      '架空の案内で二つの媒体・作品の違いを示し、指定の案内先を選んでもらう。',
+      '同じ案内先を並べ、起点の作品との関係説明を省いた版と比較する。',
+      '関係説明で案内先の正答率が改善しなければ採用を保留する。逆方向の利用率は推定しない。',
+      '指定案内先を正しく選んだ人数／各版の課題表示人数'
+    ],
+    svod: () => b ? [
+      `${a}と${b}を利用する想定で、動画サービスの利用先を整理する画面を作る。`,
+      '架空の視聴予定を示し、指定作品の案内先を選んでもらう。',
+      '同じ案内先をサービス別に分けず一覧表示する版と比較する。',
+      'サービス別表示で案内先の正答率が改善しなければ採用しない。',
+      '指定案内先を正しく選んだ人数／各版の課題表示人数'
+    ] : [
+      `${a}のみ利用する想定で、動画サービスの案内画面を作る。`,
+      '架空の視聴予定を示し、指定サービスの案内先を選んでもらう。',
+      '同じ案内先をサービス名の見出しなしで表示する版と比較する。',
+      '見出しありで案内先の正答率が改善しなければ採用を保留する。',
+      '指定案内先を正しく選んだ人数／各版の課題表示人数'
+    ],
+    retail: () => [
+      `${a}と${b}の同一注文記録を題材に、商品候補の見せ方を試す。`,
+      '架空の買い物課題で、関連候補をまとめて表示し、指定商品を選んでもらう。',
+      '同じ商品候補を通常の一覧で表示し、同じ課題を出す。',
+      'まとめ表示で指定商品の選択完了率が改善せず、誤選択が増えたら見送る。',
+      '指定商品を正しく選んだ人数／各版の課題表示人数'
+    ],
+    game: () => [
+      `${r.base}で${a}の${r.metric}は${r.value}。ゲーム紹介の題材候補。`,
+      `${a}を久しぶりに遊ぶ人向けに「再開した最初の10分」を紹介する。`,
+      `普段の紹介作品で同じ長さ・構成の再開ガイドを作り、同じ掲載枠で分ける。`,
+      `読了率が伸びない場合はプレイ率だけで連載を決めない。`,
+      `記事を最後まで読んだ人数／記事を開いた人数`
+    ],
+    media: () => [
+      `${r.base}の媒体利用調査で${a}は${r.value}。告知先の候補にする。`,
+      `${a}で同じ説明会の短い告知を出し、専用リンクから申込完了まで追う。`,
+      `従来媒体で同じ素材・予算・期間・申込ページを使う。`,
+      `申込単価が下がらなければ配分を増やさない。申込ゼロは保留。`,
+      `申込完了者数／告知経由の訪問者数。費用と申込単価は判断欄に記録`
+    ]
+  };
+  if (!Object.hasOwn(bySource, r.source)) throw new RangeError('未対応の出典');
+  const [scene, action, control, stop, metric] = bySource[r.source]();
+  return {scene, action, control, stop, metric};
+}
+
+// A route is a view of the original observations, never a synthetic person.
+const routes=audienceRoutes(rows),route=E('select'),routeHelp=E('p',undefined,'digital-note');
+route.id='audience-route';
+const routeLabel=E('label','行動から探す'),routeLine=E('div',undefined,'digital-controls');
+route.append(new Option('すべての場面',''),...routes.map((x,i)=>new Option(x.title+'（'+x.rows.length+'件）',String(i))));
+routeLabel.append(route);routeLine.append(routeLabel);
+q.closest('.digital-controls').before(routeLine,routeHelp);
+route.onchange=()=>{
+ q.value='';market.value='all';age.value='all';
+ routeHelp.textContent=routes[route.value]?.context||'';market.disabled=route.value!=='';age.disabled=route.value!==''&&!['media','game'].includes(routes[route.value]?.rows[0]?.source);
+ resetSearch();renderAgeMatrix();
+};
+const draftArea=E('div'),reviews=new Map();
+draftArea.id='experiment-plans';
+board.insertBefore(draftArea,editor);
+function stateFor(r){
+ if(!reviews.has(r))reviews.set(r,{plan:propose(r),values:['','','',''],open:false,period:'',notes:''});
+ return reviews.get(r);
+}
+function verdict(state){
+ const raw=state.values;
+ if(raw.every(x=>x===''))return '未測定';
+ if(raw.some(x=>x===''))return '入力途中。両案の対象数と達成数が必要です。';
+ const [a,b,c,d]=raw.map(Number);
+ if(raw.some(x=>!/^\d+$/.test(x)||!Number.isSafeInteger(Number(x)))||!a||!c||b>a||d>c)return '入力エラー。対象数は正の整数、達成数は対象数以下の非負整数で入力してください。';
+ const delta=(d/c-b/a)*100;
+ const fmt=x=>x.toFixed(2);
+ return '通常案 '+fmt(100*b/a)+'% ／ 提案 '+fmt(100*d/c)+'% ／ 差 '+(delta>0?'+':'')+fmt(delta)+'ポイント。'+(Math.abs(delta)<.005?'表示精度では同率。':delta>0?'提案が上回りました。':'提案の改善は見られません。')+' 観測差のみ。因果・有意差は未判定。';
+}
+const headings={scene:'想定場面',control:'通常案',action:'試す案',metric:'評価指標',stop:'見送り条件'};
+const countNames=['通常案の対象数','通常案の達成数','提案の対象数','提案の達成数'];
+function planLines(r){
+ const s=stateFor(r);
+ return [...Object.entries(headings).map(([k,h])=>h+'：'+s.plan[k]),'測定期間・達成条件：'+(s.period||'未設定'),...s.values.map((x,i)=>countNames[i]+'：'+(x||'未入力')),verdict(s),'判断と理由：'+(s.notes||'保留')];
+}
+function showPlan(r){
+ const s=stateFor(r),box=E('details');
+ box.style.cssText='padding:14px 0;border-bottom:1px solid #b8c9c4;overflow-wrap:anywhere';
+ box.open=s.open;box.ontoggle=()=>{if(box.isConnected)s.open=box.open};
+ const summary=E('summary','企画案と検証 ｜ '+r.names.join(' × ')+' · '+r.value);
+ summary.style.cssText='cursor:pointer;font-weight:bold';
+ box.append(summary,E('p','以下は観測から作った仮説です。効果や需要は未確認です。','digital-note'));
+ for(const [k,h] of Object.entries(headings)){
+  const line=E('p');line.append(E('strong',h+'　'),document.createTextNode(s.plan[k]));box.append(line);
+ }
+ const result=E('p',verdict(s));result.setAttribute('role','status');
+ const grid=E('div');grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px';
+ function field(parent,name,value,update,numeric=false){
+  const label=E('label',name),el=E('input');el.value=value;
+  el.style.cssText='display:block;width:100%;box-sizing:border-box;padding:9px;margin:5px 0 10px;font:inherit;min-width:0';
+  if(numeric)el.inputMode='numeric';
+  el.oninput=()=>{update(el.value);result.textContent=verdict(s)};
+  label.append(el);parent.append(label);
+ }
+ box.append(E('h4','実施後の比較'),E('p','同じ期間・条件で、対象ごとに達成を1回まで数えます。割合で測れない指標は判断欄に記録してください。','digital-note'));
+ field(box,'測定期間・何を達成とするか',s.period,v=>{s.period=v});
+ countNames.forEach((name,i)=>field(grid,name,s.values[i],v=>{s.values[i]=v},true));
+ box.append(grid,result);field(box,'採用・保留・見送りと理由',s.notes,v=>{s.notes=v});
+ draftArea.append(box);
+}
+const exportJson=E('button','企画と実績をJSONで保存');
+exportJson.type='button';editor.append(exportJson);
+exportJson.onclick=()=>{
+ const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),items:[...picked].map(r=>{
+  const s=stateFor(r);
+  return {observation:r,hypothesis:s.plan,measurement:{periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
+ })};
+ const a=E('a');a.download='market-atlas.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+const examples=E('div',undefined,'digital-controls');
+const exampleNote=E('p',undefined,'digital-note');
+board.insertBefore(examples,status);board.insertBefore(exampleNote,status);
+for(const [title,subset,note] of [
+ ['50代への動画告知',rows.filter(r=>r.source==='media'&&r.base==='50代 330人'&&['YouTube','Instagram','TikTok'].includes(r.names[0])),'利用率ではYouTubeが先行。まず従来の告知先と同予算・同期間の申込単価を比較します。'],
+ ['20代女性のゲーム紹介',rows.filter(r=>r.source==='game'&&r.base==='女性20代 100人（対象ゲーム利用者）'),'掲載された作品のプレイ率を比較。同じ構成の紹介記事で読了率を測ります。未掲載作品は不明です。']
+]){
+ if(subset.length<2||subset.length>4)continue;
+ const b=E('button','比較例 ｜ '+title);b.type='button';
+ b.onclick=()=>{
+  if(picked.size)return;
+  subset.forEach(r=>picked.add(r));exampleNote.textContent=note;
+  repaint();
+ };
+ examples.append(b);
+}
+const resetPicks=E('button','選択を解除');resetPicks.type='button';
+resetPicks.onclick=()=>{picked.clear();repaint()};
+board.insertBefore(resetPicks,cards);
+
+const resume=E('input'),resumeLabel=E('label','保存した企画を再開（JSON）　'),resumeNote=E('p','','digital-note');
+resume.type='file';resume.accept='.json,application/json';resume.id='decision-resume';resume.style.maxWidth='100%';
+resumeNote.setAttribute('role','status');resumeLabel.append(resume);
+board.insertBefore(resumeLabel,examples);board.insertBefore(resumeNote,examples);
+function decodeReview(doc){
+ if(doc?.schema!=='market-atlas/decision-v1'||!Array.isArray(doc.items)||doc.items.length<1||doc.items.length>4)throw Error();
+ const string=x=>{if(typeof x!=='string')throw Error();return x};
+ const memo=fields.map(f=>string(doc.memo[f])),states=new Map();
+ for(const item of doc.items){
+  // Never inject a URL or a claim supplied by the imported document.
+  const r=rows.find(row=>JSON.stringify(row)===JSON.stringify(item.observation));
+  if(!r||states.has(r))throw Error();
+  const plan=propose(r),m=item.measurement;
+  if(!Object.keys(plan).every(k=>plan[k]===item.hypothesis[k]))throw Error();
+  const values=countNames.map(k=>m.counts[k]===null?'':string(m.counts[k]));
+  states.set(r,{plan,values,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
+ }
+ return {memo,states};
+}
+resume.onchange=async()=>{
+ const file=resume.files[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  const {memo,states}=decodeReview(JSON.parse(await file.text()));
+  if((picked.size||inputs.some(el=>el.value)||reviews.size)&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  picked.clear();reviews.clear();exampleNote.textContent='';
+  for(const [r,s] of states){picked.add(r);reviews.set(r,s)}
+  inputs.forEach((el,i)=>{el.value=memo[i]});editor.open=true;repaint();
+  resumeNote.textContent=states.size+'件を再開しました。実績の差は入力値から再計算しました。';
+ }catch{resumeNote.textContent='読み込めません。現在の観測・企画と一致する保存用JSON（2MB以内）を選んでください。'}
+ finally{resume.value=''}
+};
+
 function warning(){
  const a=[...picked];
  if(a.length<2)return a.length?'別の検索結果からも追加できます。':'検索結果から最大4件を選べます。検索を変えても選択は残ります。';
@@ -73,27 +356,30 @@ function evidence(r){
 }
 save.onclick=()=>{
  const sections=[fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),
- ...[...picked].map((r,i)=>['## '+(i+1)+'  '+evidence(r).join('\n'),r.sourceUrl,r.licenseUrl,r.contentsLicenseUrl,r.datasetFile&&new URL('data/'+r.datasetFile,location.href).href].filter(Boolean).join('\n'))];
+ ...[...picked].map((r,i)=>['## '+(i+1)+'  '+evidence(r).join('\n'),...planLines(r),r.sourceUrl,r.licenseUrl,r.contentsLicenseUrl,r.datasetFile&&new URL('data/'+r.datasetFile,location.href).href].filter(Boolean).join('\n'))];
  const a=E('a');a.href=URL.createObjectURL(new Blob([sections.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
  a.download='market-atlas.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function repaint(){
  status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
+ draftArea.replaceChildren();exportJson.disabled=!picked.size;
+ resetPicks.hidden=!picked.size;examples.hidden=!!picked.size;examples.style.display=picked.size?'none':'';
+ if(!picked.size)exampleNote.textContent='';
  for(const r of picked){
   const card=E('article',undefined,'topology-panel'),remove=E('button','外す'),link=E('a','原典を開く');
   link.href=r.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';
-  remove.type='button';remove.onclick=()=>{picked.delete(r);repaint()};
+  remove.type='button';remove.onclick=()=>{exampleNote.textContent='';picked.delete(r);repaint()};
   card.append(...evidence(r).map((line,i)=>E(i===0?'h4':i===1?'strong':'p',line,i>1?'digital-note':undefined)),link,E('span','　'),remove);
-  appendAttribution(card,r);cards.append(card);
+  appendAttribution(card,r);cards.append(card);showPlan(r);
  }
  for(const b of host.querySelectorAll('[data-pick]')){
   const active=picked.has(rows[Number(b.dataset.pick)]);
-  b.disabled=!active&&picked.size>=4;b.textContent=active?'比較から外す':'比較に追加';b.setAttribute('aria-pressed',String(active));
+  b.nextElementSibling.hidden=!active;b.disabled=!active&&picked.size>=4;b.textContent=active?'比較から外す':'比較に追加';b.setAttribute('aria-pressed',String(active));
  }
 }
 
 function render(){
- const found=searchRows(rows,q.value,market.value,age.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
+ const found=searchRows(routes[route.value]?.rows??rows,q.value,market.value,age.value),pages=Math.max(1,Math.ceil(found.length/pageSize));
  page=Math.max(0,Math.min(page,pages-1));const start=page*pageSize,shown=found.slice(start,start+pageSize);
  host.replaceChildren();
  ageNote.textContent=age.value==='all'?'年代の指定は、年代別の公表値がある媒体利用（2024年）とゲーム作品（2026年）を対象にします。':age.value+'代：媒体利用 '+found.filter(r=>r.source==='media').length+'観測／ゲーム作品 '+found.filter(r=>r.source==='game').length+'観測。媒体は年代別調査、ゲームは月1回以上プレイする男女別の上位作品。別年・別標本のため共同選好や同一人物の行動ではありません。70代のゲームは対象外です。';
@@ -113,8 +399,9 @@ function render(){
    item.append(jump,E('p','同一作品名の接続のみ。利用理由・共同選好の証明ではありません。','digital-note'));
   }
   const pick=E('button');pick.type='button';pick.dataset.pick=rows.indexOf(r);
-  pick.onclick=()=>{if(picked.has(r))picked.delete(r);else if(picked.size<4)picked.add(r);repaint()};
-  item.append(detail,pick);host.append(item);
+  pick.onclick=()=>{exampleNote.textContent='';if(picked.has(r))picked.delete(r);else if(picked.size<4)picked.add(r);repaint()};
+  const view=E('a','企画案を見る');view.href='#decision-board';view.hidden=!picked.has(r);
+  item.append(detail,pick,view);host.append(item);
  }
  repaint();
 }
@@ -132,7 +419,7 @@ function renderHobbyMatrix(){
  table.append(body);host.replaceChildren(table);
  note.textContent=groupRows.length+'条件率／'+(groups.length*services.length-groupRows.length)+'未取得セル。行・列のボタンで同じ観測を逆方向から探せますが、分母は常に趣味の回答者。全体7946人は各行の分母ではありません。';
 }
-$('nps-search-button')?.addEventListener('click',()=>{q.value='';market.value='outdoor-visits';age.value='all';resetSearch();renderAgeMatrix();q.focus();$('observed-search').scrollIntoView({block:'start'});});
+$('nps-search-button')?.addEventListener('click',()=>{route.value='';market.disabled=age.disabled=false;routeHelp.textContent='';q.value='';market.value='outdoor-visits';age.value='all';resetSearch();renderAgeMatrix();q.focus();$('observed-search').scrollIntoView({block:'start'});});
 previous.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});
 q.addEventListener('input',resetSearch);market.addEventListener('change',resetSearch);age.addEventListener('change',()=>{resetSearch();renderAgeMatrix()});
 
