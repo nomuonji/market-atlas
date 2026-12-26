@@ -88,7 +88,7 @@ export function audienceRoutes(rows) {
 }
 
 /** Public observation to a proposed, unvalidated comparison. No I/O or inferred purchases. */
-function propose(r) {
+function originalPlan(r) {
   if (!r || !Array.isArray(r.names) || !r.names.length || !r.names.every(n => typeof n === 'string' && n.trim()) ||
       typeof r.metric !== 'string' || typeof r.base !== 'string') throw new TypeError('観測行が必要です');
   const [a, b] = r.names;
@@ -224,6 +224,54 @@ function propose(r) {
 }
 
 // A route is a view of the original observations, never a synthetic person.
+// Reuse the original plan on restore. New plans add an explicit evidence gate.
+function propose(r){
+ const [a,b]=r.names,p=originalPlan(r);
+ const plan=(action,control,metric,stop)=>Object.assign(p,{action,control,metric,stop});
+ const pair=r.names.join(' × ');
+ const headline=(action,control,goal='記事を最後まで読んだ人数／記事を開いた人数')=>
+  plan(action,control,goal,'掲載位置と期間をそろえ、達成率が通常案以下なら横展開しない。母数不足なら保留。');
+ switch(r.source){
+  case 'pos': if(b){
+   const lift=Number(/lift ([0-9.]+)/.exec(r.extra)?.[1]);
+   const weak=!Number.isFinite(lift)||lift<=1;
+   p.scene=pair+' は同時注文 '+r.value+'。'+(Number.isFinite(lift)?'独立に選ばれる場合の期待件数に対して '+lift+' 倍。':'独立時との比は不明。');
+   return plan(weak?'セット推薦は見送り。'+a+'と'+b+'を別々に載せたまま、時間帯・店舗別の併買を確認する。':a+'の注文時だけ'+b+'を同じ価格で追加候補に出す。','通常の単品メニューを維持。値引きはしない。',a+'と'+b+'の両方を含む注文数／'+a+'を含む注文数','独立時の期待件数を上回る傾向が別期間でも確認できるまで推薦枠を使わない。');
+  }
+  return headline(a+'の注文がある時間帯に、商品説明を一行添えたメニューを試す。',a+'の価格と位置を固定し、名前だけを表示。','対象商品を含む注文数／メニュー提示後の全注文数');
+  case 'retail':return plan(a+'の詳細ページに、関連商品として'+b+'を1点だけ表示する。','同じ価格・在庫条件で関連枠を表示しない。','両商品を注文した訪問者数／最初の商品を閲覧した訪問者数','両方を買う割合が上がっても、訪問者あたり粗利が落ちれば見送り。');
+  case 'reading':return headline(a+'の予約画面で「'+r.metric.replace('の貸出構成比','')+'」を先頭に試す。','同じ蔵書で現在の表示順を保つ。すでに先頭なら変更を見送る。','予約を完了した人数／予約画面を開いた人数');
+  case 'coloan':return headline(a+'の著者ページから「'+r.value+'」の一覧に案内する。個別の併読推薦は保留。','同じ位置から著者の五十音順一覧へ案内する。','次の著者を開いた人数／著者ページ訪問者数');
+  case 'nps':return headline(a+'の訪問案内で、滞在可能な時間から回り方を選ぶ目次を先に置く。','同じ情報を地点名順に並べる。','行程を保存した人数／案内ページの訪問者数');
+  case 'cinema':return headline(a+'の紹介記事を「フランスでの年内入場 '+r.value+'」から始め、集計年と公開日も併記する。','同じ作品の記事をあらすじから始める。数値は後段に置く。');
+  case 'rail':return headline(a+'と'+b+'の間の乗換案内で、両方向を切り替えるボタンを冒頭に置く。','同じ案内で出発地・到着地を毎回選ぶ。','経路を表示した人数／案内を開いた人数');
+  case 'ev':return headline(a+'の比較表で充電環境ごとの確認事項を価格より先に置く。','同じ項目を価格から掲載する。','比較表を保存した人数／比較表を開いた人数');
+  case 'svod':return headline(pair+'の視聴予定を作品ごとに並べ、次の更新前に見たい作品を選ぶ表を提供する。','同じ作品をサービス名順に並べた一覧を提供する。','視聴予定を保存した人数／一覧を開いた人数');
+  case 'pokemon':return headline(a+'の紹介記事から「'+b+'も使う人向け」の関連ガイドへ案内する。','同じ位置に同じガイドへの題名だけのリンクを置く。','ガイドを読了した人数／リンクを表示した人数');
+  case 'hobby-sns':if(!b)return headline(a+'向けの告知から、体験会の日程表へ直接案内する。','同じ告知から団体のトップページへ案内する。','予約完了者数／告知から訪問した人数');break;
+ }
+ return p;
+}
+function choiceNote(list){
+ if(!list.length)return '';
+ if(list.some(r=>r.source==='pos'&&r.names.length===2&&Number(/lift ([0-9.]+)/.exec(r.extra)?.[1])<=1))
+  return 'セット推薦は保留。注文数だけで選ぶと、単品の人気を組合せの強さと取り違えます。';
+ const [r]=list;
+ if(list.length<2)return '企画案を開くと、比較対象・評価指標・見送り条件を確認できます。';
+ if(list.some(x=>['source','base','period','sourceUrl'].some(k=>x[k]!==r[k])))return '比較は保留。調査・分母・期間をそろえて選び直してください。';
+ if(r.source==='reading'&&list.every(x=>x.names.join()===r.names.join())){
+  const ordered=list.slice().sort((x,y)=>parseFloat(y.value)-parseFloat(x.value));
+  return r.names[0]+'の選択した媒体の内訳：'+ordered.map(x=>x.metric+' '+x.value).join('、')+'。貸出構成から予約画面の初期順を試し、予約完了率で検証します。';
+ }
+ if(list.some(x=>x.metric!==r.metric))return '指標が異なるので順位は付けません。';
+ if(r.source==='coloan')return '同じ分類でも、この著者同士を一緒に借りた人数は不明。個別推薦の根拠には使いません。';
+ if(!['media','game','hobby-sns','pokemon'].includes(r.source))return '件数は掲載規模の参考です。反応率や購入率の優劣は判定できません。';
+ const sorted=list.slice().sort((x,y)=>parseFloat(y.value)-parseFloat(x.value));
+ const [x,y]=sorted,gap=parseFloat(x.value)-parseFloat(y.value);
+ const name=t=>t.names.at(-1);
+ return '選択内の上位2件：'+name(x)+' '+x.value+'、'+name(y)+' '+y.value+'。差は'+gap.toFixed(1)+'ポイント。'+(gap===0?'同率のため両方を試す。':'利用実績を優先する場合の試験候補は'+name(x)+'。')+' 統計的な差・広告効果は未確認。';
+}
+
 const routes=audienceRoutes(rows),route=E('select'),routeHelp=E('p',undefined,'digital-note');
 route.id='audience-route';
 const routeLabel=E('label','行動から探す'),routeLine=E('div',undefined,'digital-controls');
@@ -250,21 +298,30 @@ function verdict(state){
  if(raw.some(x=>!/^\d+$/.test(x)||!Number.isSafeInteger(Number(x)))||!a||!c||b>a||d>c)return '入力エラー。対象数は正の整数、達成数は対象数以下の非負整数で入力してください。';
  const delta=(d/c-b/a)*100;
  const fmt=x=>x.toFixed(2);
- return '通常案 '+fmt(100*b/a)+'% ／ 提案 '+fmt(100*d/c)+'% ／ 差 '+(delta>0?'+':'')+fmt(delta)+'ポイント。'+(Math.abs(delta)<.005?'表示精度では同率。':delta>0?'提案が上回りました。':'提案の改善は見られません。')+' 観測差のみ。因果・有意差は未判定。';
+ return '通常案 '+fmt(100*b/a)+'% ／ 提案 '+fmt(100*d/c)+'% ／ 差 '+(delta>0?'+':'')+fmt(delta)+'ポイント。'+(Math.abs(delta)<.005?'表示精度では同率。':delta>0?'提案が上回りました。':'提案の改善は見られません。')+' 観測差のみ。因果・有意差は未判定。'+(state.period?.trim()?'':' 期間・達成条件が未入力のため採否は保留。');
 }
 const headings={scene:'想定場面',control:'通常案',action:'試す案',metric:'評価指標',stop:'見送り条件'};
 const countNames=['通常案の対象数','通常案の達成数','提案の対象数','提案の達成数'];
+function costResult(s){
+ if(!s.costs?.some(Boolean))return '申込単価は未測定';
+ if(s.costs.some(x=>!/^\d+$/.test(x)||!Number.isSafeInteger(Number(x)))||s.values.some(x=>x==='')||verdict(s).includes('入力エラー'))return '費用と両案の有効な実績が必要です。';
+ const [n,m]=[Number(s.values[1]),Number(s.values[3])];
+ if(!n||!m)return '申込ゼロのため単価比較は保留。';
+ const a=s.costs[0]/n,b=s.costs[1]/m;
+ return '申込単価：通常案 '+a.toFixed(2)+'円 ／ 提案 '+b.toFixed(2)+'円。'+(b>=a?'単価は下がらず、配分増は見送り。':'単価は低下。条件をそろえて再検証。');
+}
 function planLines(r){
  const s=stateFor(r);
- return [...Object.entries(headings).map(([k,h])=>h+'：'+s.plan[k]),'測定期間・達成条件：'+(s.period||'未設定'),...s.values.map((x,i)=>countNames[i]+'：'+(x||'未入力')),verdict(s),'判断と理由：'+(s.notes||'保留')];
+ return [...Object.entries(headings).map(([k,h])=>h+'：'+s.plan[k]),'測定期間・達成条件：'+(s.period||'未設定'),...s.values.map((x,i)=>countNames[i]+'：'+(x||'未入力')),verdict(s),...(r.source==='media'?['費用（通常案／提案）：'+(s.costs||[]).join('／'),costResult(s)]:[]),'判断と理由：'+(s.notes||'保留')];
 }
 function showPlan(r){
  const s=stateFor(r),box=E('details');
  box.style.cssText='padding:14px 0;border-bottom:1px solid #b8c9c4;overflow-wrap:anywhere';
  box.open=s.open;box.ontoggle=()=>{if(box.isConnected)s.open=box.open};
- const summary=E('summary','企画案と検証 ｜ '+r.names.join(' × ')+' · '+r.value);
+ const summary=E('summary','企画案と検証 ｜ '+r.names.join(' × ')+' · '+r.value+' ｜ '+r.metric+' · '+r.base);
  summary.style.cssText='cursor:pointer;font-weight:bold';
  box.append(summary,E('p','以下は観測から作った仮説です。効果や需要は未確認です。','digital-note'));
+ if(s.plan.action!==propose(r).action)box.append(E('p','旧版の保存案です。現在の判断：'+propose(r).action));
  for(const [k,h] of Object.entries(headings)){
   const line=E('p');line.append(E('strong',h+'　'),document.createTextNode(s.plan[k]));box.append(line);
  }
@@ -280,22 +337,30 @@ function showPlan(r){
  box.append(E('h4','実施後の比較'),E('p','同じ期間・条件で、対象ごとに達成を1回まで数えます。割合で測れない指標は判断欄に記録してください。','digital-note'));
  field(box,'測定期間・何を達成とするか',s.period,v=>{s.period=v});
  countNames.forEach((name,i)=>field(grid,name,s.values[i],v=>{s.values[i]=v},true));
- box.append(grid,result);field(box,'採用・保留・見送りと理由',s.notes,v=>{s.notes=v});
+ box.append(grid,result);if(r.source==='media'){
+  const costBox=E('div'),cpa=E('p');cpa.setAttribute('role','status');
+  const costs=s.costs??=['',''];
+  ['通常案の費用（円）','提案の費用（円）'].forEach((label,i)=>field(costBox,label,costs[i],v=>{costs[i]=v},true));
+  const refresh=()=>{cpa.textContent=costResult(s)};
+  box.addEventListener('input',refresh);refresh();box.append(costBox,cpa);
+ }
+ field(box,'採用・保留・見送りと理由',s.notes,v=>{s.notes=v});
  draftArea.append(box);
 }
 const exportJson=E('button','企画と実績をJSONで保存');
 exportJson.type='button';editor.append(exportJson);
 exportJson.onclick=()=>{
- const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),items:[...picked].map(r=>{
+ const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
   const s=stateFor(r);
-  return {observation:r,hypothesis:s.plan,measurement:{periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
+  return {observation:r,hypothesis:s.plan,measurement:{costs:s.costs,periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
  })};
  const a=E('a');a.download='market-atlas.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 const examples=E('div',undefined,'digital-controls');
-const exampleNote=E('p',undefined,'digital-note');
+const exampleNote=E('p',undefined,'digital-note'),recommend=E('p');recommend.id='choice-note';board.insertBefore(recommend,status);
 board.insertBefore(examples,status);board.insertBefore(exampleNote,status);
 for(const [title,subset,note] of [
+ ['コーヒーのセット販売',rows.filter(r=>r.source==='pos'&&r.names.length===2&&r.names[0]==='Americano'),'同時注文数と、単品の注文頻度から期待される件数を比較します。'],
  ['50代への動画告知',rows.filter(r=>r.source==='media'&&r.base==='50代 330人'&&['YouTube','Instagram','TikTok'].includes(r.names[0])),'利用率ではYouTubeが先行。まず従来の告知先と同予算・同期間の申込単価を比較します。'],
  ['20代女性のゲーム紹介',rows.filter(r=>r.source==='game'&&r.base==='女性20代 100人（対象ゲーム利用者）'),'掲載された作品のプレイ率を比較。同じ構成の紹介記事で読了率を測ります。未掲載作品は不明です。']
 ]){
@@ -324,10 +389,12 @@ function decodeReview(doc){
   // Never inject a URL or a claim supplied by the imported document.
   const r=rows.find(row=>JSON.stringify(row)===JSON.stringify(item.observation));
   if(!r||states.has(r))throw Error();
-  const plan=propose(r),m=item.measurement;
-  if(!Object.keys(plan).every(k=>plan[k]===item.hypothesis[k]))throw Error();
+  const m=item.measurement;
+  const plan=[propose(r),originalPlan(r)].find(p=>Object.keys(p).every(k=>p[k]===item.hypothesis[k]));
+  if(!plan)throw Error();
   const values=countNames.map(k=>m.counts[k]===null?'':string(m.counts[k]));
-  states.set(r,{plan,values,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
+  const costs=m.costs===undefined?undefined:[string(m.costs[0]),string(m.costs[1])];
+  states.set(r,{plan,values,costs,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
  }
  return {memo,states};
 }
@@ -355,13 +422,13 @@ function evidence(r){
  return [r.names.join(' × '),r.metric+' '+r.value,r.sourceLabel+' · '+r.period,'分母：'+r.base,r.extra,r.limitations,r.attribution].filter(Boolean);
 }
 save.onclick=()=>{
- const sections=[fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),
+ const sections=[fields.map((f,i)=>f+'：'+(inputs[i].value.trim()||'未記入')).join('\n'),warning(),choiceNote([...picked]),
  ...[...picked].map((r,i)=>['## '+(i+1)+'  '+evidence(r).join('\n'),...planLines(r),r.sourceUrl,r.licenseUrl,r.contentsLicenseUrl,r.datasetFile&&new URL('data/'+r.datasetFile,location.href).href].filter(Boolean).join('\n'))];
  const a=E('a');a.href=URL.createObjectURL(new Blob([sections.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
  a.download='market-atlas.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function repaint(){
- status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
+ recommend.textContent=choiceNote([...picked]);status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
  draftArea.replaceChildren();exportJson.disabled=!picked.size;
  resetPicks.hidden=!picked.size;examples.hidden=!!picked.size;examples.style.display=picked.size?'none':'';
  if(!picked.size)exampleNote.textContent='';
