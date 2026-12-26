@@ -350,7 +350,7 @@ function showPlan(r){
 const exportJson=E('button','企画と実績をJSONで保存');
 exportJson.type='button';editor.append(exportJson);
 exportJson.onclick=()=>{
- const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),brief:briefNow(),economics:economics(briefNow()),offers:offers(briefNow()),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
+ const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),brief:briefNow(),costsByChannel:capture(),profitComparison:profitText(briefNow(),capture()),adjustments:repair(briefNow()),economics:economics(briefNow()),offers:offers(briefNow()),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
   const s=stateFor(r);
   return {observation:r,hypothesis:s.plan,measurement:{costs:s.costs,periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
  })};
@@ -439,7 +439,7 @@ studio.append(E('p','MARKET ATLAS / PLAN','eyebrow'),E('h3','商品から集客�
 routeLine.before(studio);
 const specs=[
  ['audience','届けたい人','初めて洋書を読む人'],['problem','どこで困るか','知らない単語のたびに話を見失う'],['product','売るもの・納品物','短編の対訳と読み方の解説'],['channel','集客する場所','読書ブログ、動画など'],
- ['price','販売単価（円）','980'],['unit','1件ごとの費用（円）','手数料・原価・対応工数'],['fixed','固定費（円）','制作工数・広告費など'],['visits','見込訪問者数','500'],['orders','見込販売件数','8']
+ ['price','販売単価（円）','980'],['unit','1件ごとの費用（円）','手数料・原価・対応工数'],['fixed','共通固定費（円）','制作工数など。配信費は別途'],['visits','見込訪問者数','500'],['orders','見込販売件数','8']
 ];
 const entry={};
 for(const [k,title,hint] of specs){
@@ -468,26 +468,157 @@ function economics(b){
  }
  return note;
 }
-function offers(b){
+/** Match only a topic expressed in the product or problem. Channel alone never qualifies. */
+function matchOffer(rows,b) {
+  if (!Array.isArray(rows) || !b || !['audience','problem','product','channel'].every(k=>typeof b[k]==='string'))
+    throw new TypeError('検索条件が必要です');
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+  const query=norm(b.product+' '+b.problem);
+  if (!query) return [];
+  const generic=new Set(['x','line','youtube','instagram','tiktok','facebook','twitter','pixiv','netflix',
+    'amazon prime video','hulu','disney+','da zn','その他','black','white','jasmine','chocolate',
+    'redis','react','python']); // Common words and channels require a domain context.
+  const rules={
+    'hobby-sns':{cue:/趣味.{0,12}(投稿|共有|sns|媒体|発信)|(?:投稿|共有|発信).{0,12}趣味|hobby.{0,12}(post|share)/, label:'趣味の投稿先と利用状況', note:'趣味別利用率は個人の投稿意向を示さない'},
+    nps:{cue:/国立公園|米国.{0,8}公園|アメリカ.{0,8}公園|national parks?/,label:'米国公園の来訪記録',note:'来訪は延べ回数'},
+    cinema:{cue:/映画館|映画鑑賞|映画興行|映画作品|映画選び|映画の上映|cinema|box office/,label:'フランス映画館の上映年別入場記録',note:'入場回数は人数や購入意向ではない'},
+    pos:{cue:/コーヒー|珈琲|エスプレッソ|カフェラテ|カフェの注文|coffee|espresso|latte/,row:/coffee|espresso|latte|americano|cappuccino|moca|shakencano|コーヒー/,label:'飲食店POSの商品注文',note:'注文記録は推薦効果を示さない'},
+    ev:{cue:/電気自動車|プラグインハイブリッド|ev車|bev|phev|電動車|electric vehicle/,label:'米国州別の新車名義取引',note:'取引件数は購買意向ではない'},
+    rail:{cue:/英国.{0,10}鉄道|イギリス.{0,10}鉄道|鉄道.{0,10}(移動|路線)|地域間鉄道|rail journeys/,label:'英国の地域間鉄道移動',note:'両方向合計で目的・方向は不明'},
+    reading:{cue:/洋書|英語の本|英文読書|英語読書|対訳|翻訳書|書籍|読書|電子書籍|オーディオブック|audiobook|ebook|novel/,label:'書籍の媒体別貸出',note:'貸出は読者数・購入・翻訳需要を示さない'},
+    developer:{cue:/開発|プログラミング|データベース|クラウド構成|ソフトウェア|技術スタック|developer|programming|database|cloud/,label:'開発技術の同一回答内利用',note:'同一案件での利用とは限らない'},
+    coloan:{cue:/図書館.{0,10}(貸出|小説|著者|書籍)|洋書|英語の本|翻訳書|小説|読書|library books/,label:'図書館研究の公表クラスタ',note:'個別の直接併貸・翻訳需要は不明'},
+    navigation:{cue:/文化記事.{0,10}(回遊|リンク)|文化作品.{0,10}関連|文化横断|作家.{0,10}関連情報|作品間リンク/,label:'文化記事間の公開リンク遷移',note:'遷移は嗜好を示さない'},
+    pokemon:{cue:/ポケモン|pok[eé]mon|モンスターストライク|パズル＆ドラゴンズ|ツムツム/,label:'作品利用者を起点とする媒体併用',note:'逆方向の率は不明'},
+    svod:{cue:/動画配信|定額動画|動画サブスク|配信サービスの契約|svod|ストリーミング.{0,8}契約/,label:'有料動画サービスの利用構成',note:'作品嗜好や契約料金は不明'},
+    retail:{cue:/小売.{0,8}(併買|注文)|通販.{0,8}(併買|注文)|商品.{0,8}併買|買い物かご|バスケット分析|market basket/,label:'英国小売の同一注文内併買',note:'過去の注文から現在の需要は推定できない'},
+    game:{cue:/ゲーム|マインクラフト|スプラトゥーン|ゼルダ|マリオカート|minecraft|gaming|video games?/,label:'対象ゲーム利用者の作品別プレイ率',note:'併遊や購入は不明'},
+    media:{cue:/年代別.{0,8}媒体利用|媒体利用率|年代別.{0,8}メディア利用|メディア利用率|media usage by age/,label:'年代別の媒体利用率',note:'自己申告の利用率で併用や成約は不明'}
+  };
+  const namedAliases={
+    'minecraft':['マインクラフト'],'the midnight library':['ミッドナイト・ライブラリー'],
+    'norwegian wood':['ノルウェイの森'],'convenience store woman':['コンビニ人間'],
+    'amazon web services (aws)':['aws'],'postgresql':['ポスグレ'],
+    'tesla model y':['テスラ モデルy','モデルy'],'pokemon go':['ポケモンgo']
+  };
+  const explicit=(name)=>{
+    const n=norm(name);
+    if(n.length<4||generic.has(n)||/^(x|line|instagram|youtube|tiktok|facebook|twitter|pixiv|netflix)([（(:：]|$)/.test(n))return null;
+    const terms=[n,...(namedAliases[n]||[])];
+    return terms.find(t=>{
+      t=norm(t);
+      if(/^[a-z0-9 .()+-]+$/.test(t)){
+        const escaped=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        return new RegExp('(^|[^a-z0-9])'+escaped+'($|[^a-z0-9])','i').test(query);
+      }
+      return query.includes(t);
+    })||null;
+  };
+  const results=[];
+  for(const r of rows){
+    if(!r||!Array.isArray(r.names)||!Object.hasOwn(rules,r.source))continue;
+    const rule=rules[r.source];
+    const named=r.names.map(explicit).find(Boolean);
+    const context=rule.cue.test(query)&&(!rule.row||rule.row.test(norm(r.names.join(' '))));
+    // A common technology word needs explicit development context.
+    const tech= r.source==='developer' && rule.cue.test(query) && r.names.some(n=>query.includes(norm(n)));
+    if(!named&&!context&&!tech)continue;
+    const reason=named
+      ? `商品・悩みの「${named}」が観測対象「${r.names.join(' / ')}」と一致。 ${rule.label}。 ${rule.note}。`
+      : `商品・悩みの分野が「${rule.label}」に対応。対象は「${r.names.join(' / ')}」。 ${rule.note}。`;
+    results.push({r,reason,score:named?2:1});
+  }
+  return results.sort((a,b)=>b.score-a.score).map(({r,reason})=>({r,reason}));
+}
+
+const rollup=E('details'),profitSummary=E('summary','通常案と提案の損益を比較する'),profitFields=E('div'),profitOutput=E('p');
+rollup.id='profit-compare';rollup.style.cssText='background:white;padding:14px;border-radius:9px;margin:12px 0';
+profitSummary.style.cssText='cursor:pointer;font-weight:bold';
+profitFields.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px';
+rollup.append(profitSummary,E('p','同じ商品・同じ期間でどちらか一方を実施した場合を比べます。上の固定費には共通の制作費だけを入れ、配信費は下で別に計上してください。','digital-note'),profitFields,profitOutput);
+studio.insertBefore(rollup,preview);
+const actual={};
+for(const [key,name] of [['kind','数字の区分'],['period','比較期間'],['a','通常案の媒体'],['b','提案の媒体'],['av','通常案の訪問者数'],['bv','提案の訪問者数'],['an','通常案の販売件数'],['bn','提案の販売件数'],['ac','通常案の配信費（円）'],['bc','提案の配信費（円）']]){
+ const label=E('label',name),el=E(key==='kind'?'select':'input');
+ el.id='profit-'+key;el.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px;font:inherit;border:1px solid #a8bcb2;border-radius:6px';
+ if(key==='kind')el.append(new Option('予測','予測'),new Option('実測','実測'));
+ else if(key.length===2)el.inputMode='numeric';
+ label.append(el);label.style.minWidth='0';profitFields.append(label);actual[key]=el;
+ el.oninput=()=>{profitOutput.textContent=profitText(briefNow(),capture())};
+}
+function capture(){return Object.fromEntries(Object.entries(actual).map(([k,v])=>[k,v.value.trim()]))}
+function money(n){return n.toLocaleString('ja-JP')+'円'}
+function validNum(v){return /^\d+$/.test(v)&&Number(v)<=1e9}
+function profitText(b,x){
+ const all=[b.price,b.unit,b.fixed,x.av,x.bv,x.an,x.bn,x.ac,x.bc];
+ if(!all.every(validNum)||!x.period||!x.a||!x.b)return '比較は保留。期間・媒体・単価・費用・両案の件数を入力してください。';
+ if(+x.an>+x.av||+x.bn>+x.bv)return '訪問者数を販売件数が超えています。';
+ const margin=BigInt(b.price)-BigInt(b.unit);
+ const pa=margin*BigInt(x.an)-BigInt(b.fixed)-BigInt(x.ac);
+ const pb=margin*BigInt(x.bn)-BigInt(b.fixed)-BigInt(x.bc);
+ const delta=pb-pa;
+ return x.kind+' ｜ '+x.a+' '+money(pa)+' ／ '+x.b+' '+money(pb)+' ｜ 提案の差額 '+(delta>0n?'+':'')+money(delta)+'。'+
+ (x.kind!=='実測'?'予測だけで配分は変えません。':pb<=0n?'提案は黒字にならないため拡大は保留。':delta<=0n?'提案への切替は見送り。':'提案が黒字かつ通常案を上回りました。流入条件の違いも確認してください。');
+}
+function repair(b){
+ if(![b.price,b.unit,b.fixed,b.orders].every(validNum))return '';
+ const n=+b.orders,u=+b.unit,p=+b.price,f=+b.fixed;
+ if(b.visits!==''&&(!validNum(b.visits)||n>+b.visits))return '';
+ if(!n)return '販売ゼロでは固定費を回収できません。先に1件の購入を確かめてください。';
+ const minPrice=u+Math.floor(f/n)+1;
+ if(p<minPrice){
+  const extra=p>u?Math.floor(f/(p-u))+1-n:null;
+  return '黒字化の選択肢 ｜ '+n+'件のままなら最低単価 '+money(minPrice)+'（あと'+money(minPrice-p)+'）。'+(extra?'単価を維持するならあと'+extra+'件。固定費だけを変えるなら上限 '+money(BigInt(p-u)*BigInt(n)-1n)+'。':'単価が原価以下なので販売数だけでは改善しません。');
+ }
+ return '追加費用の上限 ｜ '+n+'件で黒字を保てる追加予算は '+money(BigInt(p-u)*BigInt(n)-BigInt(f)-1n)+'。';
+}
+const suggestions=E('div');suggestions.id='offer-suggestions';studio.insertBefore(suggestions,preview);
+function recommendRows(b,matches){
+ suggestions.replaceChildren();
+ if(!b.product)return;
+ if(!matches.length){
+  suggestions.append(E('p','商品に結びつく観測がありません。市場の裏付けは保留し、先に「'+b.product+'」を検討した人が、代わりに何を選んだかを確認してください。'));return;
+ }
+ suggestions.append(E('h4','商品と接点のある観測'),E('p','語句の一致から候補を選びました。購入実績を示すものではありません。','digital-note'));
+ const available=matches.filter(x=>!picked.has(x.r));
+ for(const {r,reason} of [...matches.filter(x=>picked.has(x.r)),...available].slice(0,4)){
+  const line=E('div'),btn=E('button',picked.has(r)?'外す':'案に使う');
+  line.style.cssText='padding:10px 0;border-top:1px solid #b7cec5;overflow-wrap:anywhere';
+  btn.type='button';btn.disabled=!picked.has(r)&&picked.size>=4;
+  btn.onclick=()=>{if(picked.has(r))picked.delete(r);else if(picked.size<4)picked.add(r);exampleNote.textContent='';repaint()};
+  const link=E('a','原典');link.href=r.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';
+  line.append(E('strong',r.names.join(' × ')+'　'+r.value),E('p',reason+' ｜ '+r.metric+' · '+r.base,'digital-note'),btn,E('span','　'),link);
+  suggestions.append(line);
+ }
+}
+
+function offers(b,matches=matchOffer(rows,b)){
  if(!b.audience||!b.problem||!b.product)return [];
  return [...picked].map(r=>{
   const label=r.names.join(' × ')+' ｜ '+r.metric+' '+r.value+' ｜ '+r.base;
   if(r.source==='pos'&&r.names.length===2&&!(Number(/lift ([0-9.]+)/.exec(r.extra)?.[1])>1))return {label,hold:propose(r).action};
-  return {label,...offerIdeas(r,b)};
+  const hit=matches.find(x=>x.r===r);
+  if(!hit)return {label,hold:'商品との接点を確認できません。この資料を販売の根拠から除外します。'};
+  if(validNum(b.price)&&validNum(b.unit)&&+b.price<=+b.unit)return {label,hold:'単価が原価以下です。条件を見直すまで購入案内を保留します。'};
+  return {label,reason:hit.reason,...offerIdeas(r,b)};
  });
 }
-const offerNames={label:'参照した観測',hook:'入口',free:'無料で見せる内容',cta:'購入への案内',alternative:'比較する案',hold:'見送り'};
+const offerNames={reason:'接点',label:'参照した観測',hook:'入口',free:'無料で見せる内容',cta:'購入への案内',alternative:'比較する案',hold:'見送り'};
 function offerSummary(){
  const b=briefNow();
  if(!Object.values(b).some(Boolean))return '';
- return ['## 集客案と採算（仮説）',...specs.map(([k,name])=>name+'：'+(b[k]||'未入力')),economics(b),...offers(b).map(x=>Object.entries(x).map(([k,v])=>offerNames[k]+'：'+v).join('\n'))].join('\n');
+ return ['## 集客案と採算（仮説）',...specs.map(([k,name])=>name+'：'+(b[k]||'未入力')),economics(b),repair(b),profitText(b,capture()),...offers(b).map(x=>Object.entries(x).map(([k,v])=>offerNames[k]+'：'+v).join('\n'))].join('\n');
 }
 function drawOffer(){
- const b=briefNow(),ideas=offers(b);
- results.replaceChildren(E('h4',economics(b)),E('p','入力した費用のみを引いた試算です。販売は1人1件を想定。観測の利用率を購入率に換算していません。','digital-note'));
+ const b=briefNow(),matches=matchOffer(rows,b),ideas=offers(b,matches);
+ recommendRows(b,matches);
+ profitOutput.textContent=profitText(b,capture());
+ const canSave=picked.size||b.product;
+ jumpSave.disabled=save.disabled=exportJson.disabled=!canSave;
+ results.replaceChildren(E('h4',economics(b)),E('p',repair(b)),E('p','入力した費用のみを引いた試算です。販売は1人1件を想定。観測の利用率を購入率に換算していません。','digital-note'));
  preview.replaceChildren();
  if(!picked.size||!ideas.length){
-  preview.append(E('p',!picked.size?'比較例を選ぶか、下の検索で根拠を追加してください。':'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
+  preview.append(E('p',!picked.size?'候補の「案に使う」で選択できます。':'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
  }
  preview.append(E('p','以下は企画の仮説です。選んだ集団と想定顧客が一致するか、配信前に確認してください。','digital-note'));
  for(const x of ideas){
@@ -504,16 +635,17 @@ const demoButton=E('button','入力例を試す ｜ 読書教材'),jumpSave=E('b
 toolsLine.append(demoButton,jumpSave);
 jumpSave.onclick=()=>{editor.open=true;editor.scrollIntoView({block:'center'})};
 demoButton.onclick=()=>{
- if((picked.size||Object.values(briefNow()).some(Boolean))&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
+ if((picked.size||Object.values(briefNow()).some(Boolean)||actual.period.value)&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
+ for(const [k,el] of Object.entries(actual))el.value=k==='kind'?'予測':'';
  const sample=['洋書の最初の章で挫折する人','単語を調べるたびに筋を忘れる','短編1作の対訳と段落別の読解メモ','読書ブログ','980','180','4800','500','8'];
  specs.forEach(([k],i)=>{entry[k].value=sample[i]});
  picked.clear();exampleNote.textContent='';
- const match=rows.find(r=>r.source==='reading'&&r.names[0]==='The Women'&&r.metric.startsWith('電子書籍'));
+ const match=matchOffer(rows,briefNow()).find(x=>x.r.source==='reading')?.r;
  if(match)picked.add(match);repaint();
 };
 
 function decodeReview(doc){
- if(doc?.schema!=='market-atlas/decision-v1'||!Array.isArray(doc.items)||doc.items.length<1||doc.items.length>4)throw Error();
+ if(doc?.schema!=='market-atlas/decision-v1'||!Array.isArray(doc.items)||(!doc.items.length&&!doc.brief?.product)||doc.items.length>4)throw Error();
  const string=x=>{if(typeof x!=='string')throw Error();return x};
  const memo=fields.map(f=>string(doc.memo[f])),states=new Map();
  for(const item of doc.items){
@@ -528,15 +660,19 @@ function decodeReview(doc){
   states.set(r,{plan,values,costs,period:string(m.periodAndEvent),notes:string(m.decision),open:true});
  }
  const brief=Object.fromEntries(specs.map(([k])=>[k,doc.brief===undefined?'':string(doc.brief[k])]));
- return {memo,states,brief};
+ const costsByChannel=Object.fromEntries(Object.keys(actual).map(k=>[k,doc.costsByChannel?string(doc.costsByChannel[k]):k==='kind'?'予測':'']));
+ if(!['予測','実測'].includes(costsByChannel.kind))throw Error();
+ return {memo,states,brief,costsByChannel};
 }
 resume.onchange=async()=>{
  const file=resume.files[0];if(!file)return;
  try{
   if(file.size>2000000)throw Error();
-  const {memo,states,brief}=decodeReview(JSON.parse(await file.text()));
+  const {memo,states,brief,costsByChannel}=decodeReview(JSON.parse(await file.text()));
   if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
   for(const [k,v] of Object.entries(brief))entry[k].value=v;
+  for(const [k,v] of Object.entries(costsByChannel))actual[k].value=v;
+  rollup.open=!!costsByChannel.period;
   picked.clear();reviews.clear();exampleNote.textContent='';
   for(const [r,s] of states){picked.add(r);reviews.set(r,s)}
   inputs.forEach((el,i)=>{el.value=memo[i]});editor.open=true;repaint();
@@ -547,6 +683,7 @@ resume.onchange=async()=>{
 
 function warning(){
  const a=[...picked];
+ if(!a.length&&entry.product.value.trim())return '商品条件だけでも保存できます。市場根拠は未選択です。';
  if(a.length<2)return a.length?'別の検索結果からも追加できます。':'検索結果から最大4件を選べます。検索を変えても選択は残ります。';
  const diff=[['source','資料'],['period','時期'],['base','分母'],['metric','指標']].filter(([k])=>new Set(a.map(r=>r[k])).size>1).map(x=>x[1]);
  return (diff.length?diff.join('・')+'が異なります。数値の単純比較はできません。':'表示上の調査条件は共通です。')+' 同じ人の行動や購入意向は推定できません。';
@@ -561,9 +698,9 @@ save.onclick=()=>{
  a.download='market-atlas.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 function repaint(){
- jumpSave.disabled=!picked.size;drawOffer();
- recommend.textContent=choiceNote([...picked]);status.textContent=picked.size+' / 4　'+warning();save.disabled=!picked.size;cards.replaceChildren();
- draftArea.replaceChildren();exportJson.disabled=!picked.size;
+ drawOffer();
+ recommend.textContent=choiceNote([...picked]);status.textContent=picked.size+' / 4　'+warning();cards.replaceChildren();
+ draftArea.replaceChildren();
  resetPicks.hidden=!picked.size;examples.hidden=!!picked.size;examples.style.display=picked.size?'none':'';
  if(!picked.size)exampleNote.textContent='';
  for(const r of picked){
