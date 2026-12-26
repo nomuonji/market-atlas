@@ -38,6 +38,26 @@ async function run(){try{
  assert(observationCards().length===40,'observed first page');
  assert($('observed-search-count').textContent.includes('614観測'),'all 614 observations loaded');
  assert($('observed-search-prev').disabled&&!$('observed-search-next').disabled,'first page boundaries');
+ const board=$('decision-board'), chooseRow=()=>d.querySelector('#observed-search-results [data-pick][aria-pressed="false"]');
+ for(const term of ['Yellowstone','YouTube','Netflix','Pokémon']){
+  osq(term);assert(chooseRow(),'choice for '+term);chooseRow().click();
+ }
+ osq('');assert(chooseRow().disabled&&board.querySelectorAll('article').length===4,'comparison cap across searches');
+ assert(board.textContent.includes('異なります')&&board.querySelectorAll('article a').length>=4,'comparison sources and warning');
+ board.querySelector('summary').click();board.querySelector('textarea').value='媒体選択';
+ assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'comparison fits mobile');
+ const win=frame.contentWindow, oldClick=win.HTMLAnchorElement.prototype.click, oldURL=win.URL.createObjectURL;
+ let downloadBlob;
+ try{
+  win.URL.createObjectURL=blob=>{downloadBlob=blob;return 'blob:mock'};
+  win.HTMLAnchorElement.prototype.click=()=>{};
+  board.querySelector('details > button').click();
+  const exported=await downloadBlob.text();
+  assert(['媒体選択','Yellowstone','YouTube','分母','https://'].every(s=>exported.includes(s)),'export retains scope and sources');
+ }finally{win.HTMLAnchorElement.prototype.click=oldClick;win.URL.createObjectURL=oldURL}
+ for(let i=0;i<4;i++)board.querySelector('article button').click();
+ assert(board.querySelector('details > button').disabled&&!chooseRow().disabled,'clear restores selection');
+ board.querySelector('summary').click();
  let total=observationCards().length;
  for(let i=1;i<16;i++){$('observed-search-next').click();total+=observationCards().length;}
  assert(total===614&&observationCards().length===14&&$('observed-search-next').disabled,'all observations reachable across 16 pages');
