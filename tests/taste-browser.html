@@ -47,6 +47,12 @@ async function run(){try{
  const studio=$('offer-studio');
  studio.querySelector('button').click();
  assert(studio.textContent.includes('7件')&&studio.textContent.includes('1,600円')&&studio.querySelector('details'),'sample produces a priced offer');
+ assert($('offer-suggestions').textContent.includes('原典')&&studio.textContent.includes('1,599円'),'offer source and exact profit headroom');
+ const fillOffer=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new frame.contentWindow.Event('input'))};
+ fillOffer('offer-orders','4');assert(studio.textContent.includes('1,381円')&&studio.textContent.includes('あと3件'),'price floor and volume shortfall');
+ fillOffer('offer-orders','8');
+ for(const [k,v] of Object.entries({kind:'実測',period:'7日間',a:'A',b:'B',av:100,bv:200,an:10,bn:12,ac:500,bc:3000}))fillOffer('profit-'+k,v);
+ assert($('profit-compare').textContent.includes('-900円')&&$('profit-compare').textContent.includes('切替は見送り'),'more sales can mean less profit');
  const unit=$('offer-unit');unit.value='980';unit.dispatchEvent(new frame.contentWindow.Event('input'));
  assert(studio.textContent.includes('販売は見送り'),'no scale with zero margin');
  unit.value='180';unit.dispatchEvent(new frame.contentWindow.Event('input'));
@@ -95,7 +101,7 @@ async function run(){try{
   };
   try{
    win.confirm=()=>true;
-   assert(data.brief.price==='980'&&data.offers.length===4&&data.economics.includes('1,600円'),'brief travels with evidence');
+   assert(data.brief.price==='980'&&data.offers.length===4&&data.offers.every(x=>x.hold&&!x.cta)&&data.costsByChannel.bn==='12'&&data.economics.includes('1,600円'),'brief travels with evidence');
    unit.value='0';
    data.items[0].measurement.decision='次回検証';
    data.items[0].measurement.result='改変された判定';
@@ -107,7 +113,7 @@ async function run(){try{
   }finally{win.confirm=originalConfirm}
  }finally{win.HTMLAnchorElement.prototype.click=oldClick;win.URL.createObjectURL=oldURL}
  for(let i=0;i<4;i++)board.querySelector('article button').click();
- assert(board.querySelector('details > button').disabled&&!chooseRow().disabled,'clear restores selection');
+ assert(!board.querySelector('details > button').disabled&&!chooseRow().disabled,'clear restores selection');
  $('decision-editor').querySelector('summary').click();
  let total=observationCards().length;
  for(let i=1;i<16;i++){$('observed-search-next').click();total+=observationCards().length;}
