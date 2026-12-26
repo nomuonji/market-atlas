@@ -49,6 +49,16 @@ async function run(){try{
  assert(studio.textContent.includes('7件')&&studio.textContent.includes('1,600円')&&studio.querySelector('details'),'sample produces a priced offer');
  assert($('offer-suggestions').textContent.includes('原典')&&studio.textContent.includes('1,599円'),'offer source and exact profit headroom');
  const fillOffer=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new frame.contentWindow.Event('input'))};
+ const initialProduct=$('offer-product').value,initialProblem=$('offer-problem').value;
+ fillOffer('offer-product','北海道の国立公園ガイド');fillOffer('offer-problem','日帰りの順番');
+ assert(!$('offer-suggestions').querySelector('a'),'foreign visitation not domestic evidence');
+ fillOffer('offer-product','法律英語の対訳教材');fillOffer('offer-problem','契約の例外が読めない');
+ assert(!$('offer-suggestions').querySelector('a')&&studio.textContent.includes('unless'),'specialist copy without book loans');
+ fillOffer('offer-product','USCPA英単語帳');fillOffer('offer-problem','除外条件を見落とす');
+ for(const [k,v] of Object.entries({source:'test',period:'2日',views:'30',next:'0'}))fillOffer('flow-'+k,v);
+ assert(studio.textContent.includes('EXCEPT')&&studio.textContent.includes('注文 未計測')&&studio.textContent.includes('直接遷移の記録なし'),'missing purchase and zero clicks distinct');
+ fillOffer('flow-next','31');assert(studio.textContent.includes('順序が逆'),'reject mixed funnel');
+ fillOffer('flow-next','0');fillOffer('offer-product',initialProduct);fillOffer('offer-problem',initialProblem);
  fillOffer('offer-orders','4');assert(studio.textContent.includes('1,381円')&&studio.textContent.includes('あと3件'),'price floor and volume shortfall');
  fillOffer('offer-orders','8');
  for(const [k,v] of Object.entries({kind:'実測',period:'7日間',a:'A',b:'B',av:100,bv:200,an:10,bn:12,ac:500,bc:3000}))fillOffer('profit-'+k,v);
@@ -102,11 +112,11 @@ async function run(){try{
   try{
    win.confirm=()=>true;
    assert(data.brief.price==='980'&&data.offers.length===4&&data.offers.every(x=>x.hold&&!x.cta)&&data.costsByChannel.bn==='12'&&data.economics.includes('1,600円'),'brief travels with evidence');
-   unit.value='0';
+   unit.value='0';fillOffer('flow-next','10');
    data.items[0].measurement.decision='次回検証';
    data.items[0].measurement.result='改変された判定';
    await loadReview(data);
-   assert(unit.value==='180'&&planner.querySelector('details input:last-of-type')&&[...planner.querySelectorAll('input')].some(x=>x.value==='次回検証')&&!planner.textContent.includes('改変された判定'),'resume recalculates from counts');
+   assert($('flow-next').value==='0'&&unit.value==='180'&&planner.querySelector('details input:last-of-type')&&[...planner.querySelectorAll('input')].some(x=>x.value==='次回検証')&&!planner.textContent.includes('改変された判定'),'resume recalculates from counts');
    data.items[0].observation.sourceUrl='https://example.invalid/';
    await loadReview(data);
    assert(board.textContent.includes('読み込めません')&&board.querySelectorAll('article').length===4,'reject replaced evidence without losing work');

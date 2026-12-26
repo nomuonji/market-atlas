@@ -350,7 +350,7 @@ function showPlan(r){
 const exportJson=E('button','企画と実績をJSONで保存');
 exportJson.type='button';editor.append(exportJson);
 exportJson.onclick=()=>{
- const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),brief:briefNow(),costsByChannel:capture(),profitComparison:profitText(briefNow(),capture()),adjustments:repair(briefNow()),economics:economics(briefNow()),offers:offers(briefNow()),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
+ const data={schema:'market-atlas/decision-v1',createdAt:new Date().toISOString(),brief:briefNow(),funnel:funnelNow(),nextSteps:nextMove(briefNow(),funnelNow()),costsByChannel:capture(),profitComparison:profitText(briefNow(),capture()),adjustments:repair(briefNow()),economics:economics(briefNow()),offers:offers(briefNow()),memo:Object.fromEntries(fields.map((f,i)=>[f,inputs[i].value])),warning:warning(),comparison:choiceNote([...picked]),items:[...picked].map(r=>{
   const s=stateFor(r);
   return {observation:r,hypothesis:s.plan,measurement:{costs:s.costs,periodAndEvent:s.period,counts:Object.fromEntries(countNames.map((k,i)=>[k,s.values[i]||null])),result:verdict(s),decision:s.notes}};
  })};
@@ -417,7 +417,7 @@ function offerIdeas(r, brief) {
   const [hook,content,comparison]=scenes[r.source];
   const amount=/^\d+$/.test(price)?Number(price).toLocaleString('ja-JP')+'円':'価格未定';
   const cta='「'+product+'」の中身と提供条件を見る（'+amount+'）';
-  if(r.source==='reading'&&/洋書|英語|対訳/.test(audience+product+problem)){
+  if(r.source==='reading'&&/洋書|英語|対訳/.test(audience+product+problem)&&!/代名詞|指示語/.test(problem)){
    return {hook:problem+'。辞書を開く前に、次の一文を読んでみる。',
     free:channel+'の試し読み用の例文。「The ferry had left. Mina folded the ticket and walked back to the hotel.」\nferry を調べずに、ミナは乗れたかを考える。切符を畳んでホテルに戻る動作から、出発に間に合わなかったと読める。次に対訳を開いて答え合わせする。貸出資料は試し読みの形式選びにだけ使う。',
     cta,alternative:'同じ英文で、対訳を先に見せる版と推測してから開く版を比較。7日間、各版の閲覧者あたりの購入数と粗利を記録する。'};
@@ -476,6 +476,9 @@ function matchOffer(rows,b) {
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
   const query=norm(b.product+' '+b.problem);
   if (!query) return [];
+  const specialist=/法律英語|法務英語|契約英語|契約書|司法書士|登記演習|uscpa|米国公認会計士|医療英語|医学英語/.test(query);
+  const domestic=/北海道|日本国内|国内旅行|日本の|日本全国|沖縄|東京都|大阪府|都道府県|日本市場/.test(query);
+  const gameDev=/ゲーム開発|ゲーム制作|ゲームプログラミング/.test(query);
   const generic=new Set(['x','line','youtube','instagram','tiktok','facebook','twitter','pixiv','netflix',
     'amazon prime video','hulu','disney+','da zn','その他','black','white','jasmine','chocolate',
     'redis','react','python','amazon prime video','u-next・paravi（原典表記）','hulu','dazn','youtube premium','dアニメストア','disney+','abemaプレミアム','wowowオンデマンド','j:comオンデマンド','line（旧twitter）','x（旧twitter）']); // Common words and channels require a domain context.
@@ -518,12 +521,16 @@ function matchOffer(rows,b) {
   const results=[];
   for(const r of rows){
     if(!r||!Array.isArray(r.names)||!Object.hasOwn(rules,r.source))continue;
+    if(specialist&&['reading','coloan'].includes(r.source))continue;
+    if(domestic&&['nps','rail','ev','cinema','pos','retail'].includes(r.source))continue;
+    if(gameDev&&['game','pokemon'].includes(r.source))continue;
     const rule=rules[r.source];
     let named=r.names.map(explicit).find(Boolean);
     const context=rule.cue.test(query)&&(!rule.row||rule.row.test(norm(r.names.join(' '))));
     // A common technology word needs explicit development context.
     const tech= r.source==='developer' && rule.cue.test(query) && r.names.find(n=>query.includes(norm(n)));
     if(!named && tech) named=norm(tech);
+    if(!named&&r.source==='developer'&&!/開発技術の併用|技術スタック|開発環境の組合せ/.test(query))continue;
     if(!named&&!context)continue;
     const reason=named
       ? `商品・悩みの「${named}」が観測対象「${r.names.join(' / ')}」と一致。 ${rule.label}。 ${rule.note}。`
@@ -598,6 +605,64 @@ function recommendRows(b,matches){
  }
 }
 
+// Only visitor input is used here. A missing downstream event is never imputed.
+const flow=E('details'),flowBody=E('div'),flowResult=E('div'),flowFields={};
+flow.id='offer-funnel';flow.style.cssText='background:white;border-radius:10px;padding:14px;margin:12px 0';
+const flowTitle=E('summary','手元の実績から次の施策を決める');
+flowTitle.style.cssText='cursor:pointer;font-weight:bold';
+flowBody.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px';
+flow.append(flowTitle,E('p','同じ集計期間・同じ経路の件数を入力します。空欄は未計測。ページ表示と注文を人数ベースの購入率に変換しません。','digital-note'),flowBody);
+studio.insertBefore(flow,results);studio.insertBefore(flowResult,results);
+for(const [k,title] of [['source','集計元・ページ'],['period','集計期間'],['views','入口の表示回数'],['next','商品詳細への直接遷移'],['sales','経路を確認できた注文数']]){
+ const el=E('input'),label=E('label',title);el.id='flow-'+k;
+ el.style.cssText='display:block;width:100%;padding:9px;box-sizing:border-box;font:inherit;border:1px solid #a8bcb2;border-radius:6px';
+ if(!['source','period'].includes(k))el.inputMode='numeric';
+ el.oninput=drawOffer;flowFields[k]=el;label.append(el);flowBody.append(label);
+}
+function funnelNow(){return Object.fromEntries(Object.entries(flowFields).map(([k,el])=>[k,el.value.trim()]))}
+function nextMove(b,f){
+ if(!b.product||!b.problem||!b.audience)return [];
+ if(validNum(b.price)&&validNum(b.unit)&&+b.price<=+b.unit)return ['商品単価が原価以下のため販売案は保留。費用か価格を先に修正してください。'];
+ const q=b.product+' '+b.problem;
+ const action=['自分の商材で試す案（仮説）',b.audience+' ｜ '+b.product+' ｜ '+(b.channel||'掲載先未指定')];
+ if(Object.values(f).some(Boolean)){
+  if(!f.source||!f.period||!validNum(f.views)||[f.next,f.sales].some(x=>x!==''&&!validNum(x)))return ['集計元・期間・入口の表示回数を確認してください。件数は非負整数で入力します。'];
+  if((f.next!==''&&+f.next>+f.views)||(f.sales!==''&&f.next!==''&&+f.sales>+f.next))return ['件数の順序が逆です。再読込や別経路の混在を確認するまで比較は保留します。'];
+  action.push(f.source+' ｜ '+f.period+' ｜ 表示 '+f.views+'回 → 詳細 '+(f.next===''?'未計測':f.next+'回')+' → 注文 '+(f.sales===''?'未計測':f.sales+'件'));
+  if(!+f.views)return action.concat('入口の表示がありません。集計設定と掲載場所を確認し、商品や価格の良否は保留します。');
+  if(f.next==='')return action.concat('商品詳細への遷移を計測できるよう、入口別のリンクを用意してください。現状では離脱箇所を特定できません。');
+  if(+f.next===0)action.push('直接遷移の記録なし。まずリンクと計測を確認し、値下げの前に入口で見せる無料例を変えます。注文の有無は推定できません。');
+  else if(f.sales==='')action.push('詳細への移動は確認済み。購入の計測ができるまで広告費の増額は保留します。');
+  else if(!+f.sales)action.push('詳細には到達し、記録された注文はゼロ。購入前に内容と価格の両方が分かる見本を詳細ページの先頭で試します。');
+  else action.push('経路別の注文を確認。販路別の費用と一緒に下の損益欄で比較してください。');
+ }
+ const law=/法律英語|契約英語|法務英語|契約書/.test(q), cpa=/uscpa|米国公認会計士/i.test(q);
+ let hook,free,cta;
+ if(law){
+  hook='「事前に知らせる」は、どこまでの話？';
+  free='架空の例文：Give notice before sharing the draft unless the recipient is on the review team. まず原則を囲み、unless の後を隠す。次に「審査チームの一員に渡す場合」を戻して、誰が例外かを選んでもらう。';
+  cta='例外の範囲をもう一問練習する';
+ }else if(cpa){
+  hook='選択肢を読む前に、設問の最後の一語を確認。';
+  free='練習例：All of the following are included in the report EXCEPT… 先に「含まれるもの／含まれないもの」を選び、EXCEPT が正答の向きを反転させる箇所を色で示す。';
+  cta='設問で迷う英語の例をもう一問見る';
+ }else if(/司法書士|登記演習/.test(q)){
+  hook='書けなかった欄より先に、見落とした一行を探す。';
+  free='練習問題から一欄を空けた答案と短い事例を見せる。自力で埋めた後、根拠になった事例文の一行と誤答の理由を開けるようにする。';
+  cta='解説付きの演習見本を開く';
+ }else if(/洋書|英文読書|対訳/.test(q)){
+  hook=b.problem+'。一文だけで試す。';
+  free=/代名詞|指示語/.test(q)?'Mina put the ticket in her bag. It was already torn. 「破れていたもの」を選び、前後の文がないと断定できない理由を説明する。':'The last train had left. Mina called a taxi. 何に乗れなかったかを選んでから対訳を開く。';
+  cta='別の段落で読み方を試す';
+ }else{
+  hook=b.problem+'。購入前に、まず一例を確認。';
+  free='「'+b.product+'」から、'+b.audience+'が「'+b.problem+'」と感じる場面の見本を1つ公開。迷う箇所と判断後の違いを並べ、購入しなくても一度試せるようにする。';
+  cta='見本と提供範囲を見る';
+ }
+ const metric=+f.next>0&&f.sales!==''?'経路別の注文数と配信費を引いた利益':'入口の表示回数と詳細への直接遷移件数';
+ return action.concat('入口 ｜ '+hook,'無料例 ｜ '+free,'案内 ｜ '+cta+' → '+b.product+(validNum(b.price)?'（'+money(+b.price)+'）':''),'比較 ｜ 同じ商品・同じ価格で「商品名だけの案内」と「無料例の直後の案内」を同じ期間で比較。確認項目は'+metric+'。');
+}
+
 function offers(b,matches=matchOffer(rows,b)){
  if(!b.audience||!b.problem||!b.product)return [];
  return [...picked].map(r=>{
@@ -606,6 +671,7 @@ function offers(b,matches=matchOffer(rows,b)){
   const hit=matches.find(x=>x.r===r);
   if(!hit)return {label,hold:'商品との接点を確認できません。この資料を販売の根拠から除外します。'};
   if(validNum(b.price)&&validNum(b.unit)&&+b.price<=+b.unit)return {label,hold:'単価が原価以下です。条件を見直すまで購入案内を保留します。'};
+  if(hit.reason.startsWith('商品・悩みの分野')&&r.source!=='reading')return {label,reason:hit.reason,hold:'分野のみの一致です。特定の商品や作品の反応を、今回の購買根拠には使いません。'};
   return {label,reason:hit.reason,...offerIdeas(r,b)};
  });
 }
@@ -613,10 +679,14 @@ const offerNames={reason:'接点',label:'参照した観測',hook:'入口',free:
 function offerSummary(){
  const b=briefNow();
  if(!Object.values(b).some(Boolean))return '';
- return ['## 集客案と採算（仮説）',...specs.map(([k,name])=>name+'：'+(b[k]||'未入力')),economics(b),repair(b),profitText(b,capture()),...offers(b).map(x=>Object.entries(x).map(([k,v])=>offerNames[k]+'：'+v).join('\n'))].join('\n');
+ return ['## 集客案と採算（仮説）',...specs.map(([k,name])=>name+'：'+(b[k]||'未入力')),economics(b),repair(b),profitText(b,capture()),...nextMove(b,funnelNow()),...offers(b).map(x=>Object.entries(x).map(([k,v])=>offerNames[k]+'：'+v).join('\n'))].join('\n');
 }
 function drawOffer(){
  const b=briefNow(),matches=matchOffer(rows,b),ideas=offers(b,matches);
+ const lines=nextMove(b,funnelNow());
+ flowResult.replaceChildren(...lines.map((line,i)=>E(i?'p':'h4',line)));
+ flowResult.style.cssText=lines.length?'padding:12px 16px;background:white;border-left:4px solid var(--accent);margin:12px 0':'';
+ 
  recommendRows(b,matches);
  profitOutput.textContent=profitText(b,capture());
  const canSave=picked.size||b.product;
@@ -624,7 +694,7 @@ function drawOffer(){
  results.replaceChildren(E('h4',economics(b)),E('p',repair(b)),E('p','入力した費用のみを引いた試算です。販売は1人1件を想定。観測の利用率を購入率に換算していません。','digital-note'));
  preview.replaceChildren();
  if(!picked.size||!ideas.length){
-  preview.append(E('p',!picked.size?(matches.length?'候補の「案に使う」で選択できます。':'商品名と困りごとを入力して資料を探してください。'):'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
+  preview.append(E('p',!picked.size?(matches.length?'候補の「案に使う」で選択できます。':b.product?'手元の実績を入力すると、次の施策を絞り込めます。':'商品名と困りごとを入力して資料を探してください。'):'届けたい人・困りごと・売るものを入力すると集客案が出ます。'));return;
  }
  preview.append(E('p','以下は企画の仮説です。選んだ集団と想定顧客が一致するか、配信前に確認してください。','digital-note'));
  for(const x of ideas){
@@ -641,8 +711,9 @@ const demoButton=E('button','入力例を試す ｜ 読書教材'),jumpSave=E('b
 toolsLine.append(demoButton,jumpSave);
 jumpSave.onclick=()=>{editor.open=true;editor.scrollIntoView({block:'center'})};
 demoButton.onclick=()=>{
- if((picked.size||Object.values(briefNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
+ if((picked.size||Object.values(briefNow()).some(Boolean)||Object.values(funnelNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('商品の入力欄と比較対象を教材の例に切り替えますか？'))return;
  for(const [k,el] of Object.entries(actual))el.value=k==='kind'?'予測':'';
+ for(const el of Object.values(flowFields))el.value='';
  const sample=['洋書の最初の章で挫折する人','単語を調べるたびに筋を忘れる','短編1作の対訳と段落別の読解メモ','読書ブログ','980','180','4800','500','8'];
  specs.forEach(([k],i)=>{entry[k].value=sample[i]});
  picked.clear();exampleNote.textContent='';
@@ -668,15 +739,18 @@ function decodeReview(doc){
  const brief=Object.fromEntries(specs.map(([k])=>[k,doc.brief===undefined?'':string(doc.brief[k])]));
  const costsByChannel=Object.fromEntries(Object.keys(actual).map(k=>[k,doc.costsByChannel?string(doc.costsByChannel[k]):k==='kind'?'予測':'']));
  if(!['予測','実測'].includes(costsByChannel.kind))throw Error();
- return {memo,states,brief,costsByChannel};
+ const funnel=Object.fromEntries(Object.keys(flowFields).map(k=>[k,doc.funnel?string(doc.funnel[k]):'']));
+ return {memo,states,brief,costsByChannel,funnel};
 }
 resume.onchange=async()=>{
  const file=resume.files[0];if(!file)return;
  try{
   if(file.size>2000000)throw Error();
-  const {memo,states,brief,costsByChannel}=decodeReview(JSON.parse(await file.text()));
-  if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
+  const {memo,states,brief,costsByChannel,funnel}=decodeReview(JSON.parse(await file.text()));
+  if((picked.size||inputs.some(el=>el.value)||reviews.size||Object.values(briefNow()).some(Boolean)||Object.values(funnelNow()).some(Boolean)||Object.entries(capture()).some(([k,v])=>k!=='kind'&&v))&&!confirm('選択と入力を保存ファイルの内容に置き換えますか？'))return;
   for(const [k,v] of Object.entries(brief))entry[k].value=v;
+  for(const [k,v] of Object.entries(funnel))flowFields[k].value=v;
+  flow.open=Object.values(funnel).some(Boolean);
   for(const [k,v] of Object.entries(costsByChannel))actual[k].value=v;
   rollup.open=!!costsByChannel.period;
   picked.clear();reviews.clear();exampleNote.textContent='';
