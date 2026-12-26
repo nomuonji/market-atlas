@@ -39,12 +39,28 @@ async function run(){try{
  assert($('observed-search-count').textContent.includes('614観測'),'all 614 observations loaded');
  assert($('observed-search-prev').disabled&&!$('observed-search-next').disabled,'first page boundaries');
  const board=$('decision-board'), chooseRow=()=>d.querySelector('#observed-search-results [data-pick][aria-pressed="false"]');
+ const planner=$('experiment-plans'),routeSelect=$('audience-route');
+ assert(routeSelect.options.length===16,'fifteen activity routes');
+ change('audience-route','1');
+ assert($('observed-search-count').textContent.includes('42観測'),'age media route');
+ change('audience-route','');
+ board.querySelector('.digital-controls button').click();
+ assert(planner.querySelectorAll('details').length===3&&board.textContent.includes('83.0%'),'same-sample media example');
+ const trial=planner.querySelector('details');trial.open=true;
+ const entries=trial.querySelectorAll('input');
+ const setEntry=(i,n)=>{entries[i].value=n;entries[i].dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))};
+ ['7日間','100','2','100','5'].forEach((n,i)=>setEntry(i,n));
+ assert(trial.textContent.includes('+3.00ポイント'),'rate comparison');
+ setEntry(4,'101');assert(trial.textContent.includes('入力エラー'),'reject impossible conversions');
+ setEntry(4,'0');assert(trial.textContent.includes('-2.00ポイント'),'zero is measured');
+ osq('no-match-at-all');assert(planner.textContent.includes('-2.00ポイント'),'measurement survives filtering');
+ board.querySelector(':scope > button').click();osq('');
  for(const term of ['Yellowstone','YouTube','Netflix','Pokémon']){
   osq(term);assert(chooseRow(),'choice for '+term);chooseRow().click();
  }
  osq('');assert(chooseRow().disabled&&board.querySelectorAll('article').length===4,'comparison cap across searches');
  assert(board.textContent.includes('異なります')&&board.querySelectorAll('article a').length>=4,'comparison sources and warning');
- board.querySelector('summary').click();board.querySelector('textarea').value='媒体選択';
+ $('decision-editor').querySelector('summary').click();board.querySelector('textarea').value='媒体選択';
  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+2,'comparison fits mobile');
  const win=frame.contentWindow, oldClick=win.HTMLAnchorElement.prototype.click, oldURL=win.URL.createObjectURL;
  let downloadBlob;
@@ -54,10 +70,13 @@ async function run(){try{
   board.querySelector('details > button').click();
   const exported=await downloadBlob.text();
   assert(['媒体選択','Yellowstone','YouTube','分母','https://'].every(s=>exported.includes(s)),'export retains scope and sources');
+  $('decision-editor').querySelectorAll('button')[1].click();
+  const data=JSON.parse(await downloadBlob.text());
+  assert(data.items.length===4&&data.items.every(x=>x.observation.sourceUrl&&x.hypothesis.stop&&x.measurement.result==='未測定'),'decision JSON separates observations and proposed tests');
  }finally{win.HTMLAnchorElement.prototype.click=oldClick;win.URL.createObjectURL=oldURL}
  for(let i=0;i<4;i++)board.querySelector('article button').click();
  assert(board.querySelector('details > button').disabled&&!chooseRow().disabled,'clear restores selection');
- board.querySelector('summary').click();
+ $('decision-editor').querySelector('summary').click();
  let total=observationCards().length;
  for(let i=1;i<16;i++){$('observed-search-next').click();total+=observationCards().length;}
  assert(total===614&&observationCards().length===14&&$('observed-search-next').disabled,'all observations reachable across 16 pages');
