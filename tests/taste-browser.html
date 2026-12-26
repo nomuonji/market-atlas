@@ -44,6 +44,13 @@ async function run(){try{
  change('audience-route','1');
  assert($('observed-search-count').textContent.includes('42観測'),'age media route');
  change('audience-route','');
+ const studio=$('offer-studio');
+ studio.querySelector('button').click();
+ assert(studio.textContent.includes('7件')&&studio.textContent.includes('1,600円')&&studio.querySelector('details'),'sample produces a priced offer');
+ const unit=$('offer-unit');unit.value='980';unit.dispatchEvent(new frame.contentWindow.Event('input'));
+ assert(studio.textContent.includes('販売は見送り'),'no scale with zero margin');
+ unit.value='180';unit.dispatchEvent(new frame.contentWindow.Event('input'));
+ board.querySelector(':scope > button').click();
  const presets=board.querySelectorAll('.digital-controls button');
  presets[0].click();
  assert(planner.textContent.includes('0.29 倍')&&planner.textContent.includes('セット推薦は見送り')&&$('choice-note').textContent.includes('保留'),'negative lift blocks bundle');
@@ -88,10 +95,12 @@ async function run(){try{
   };
   try{
    win.confirm=()=>true;
+   assert(data.brief.price==='980'&&data.offers.length===4&&data.economics.includes('1,600円'),'brief travels with evidence');
+   unit.value='0';
    data.items[0].measurement.decision='次回検証';
    data.items[0].measurement.result='改変された判定';
    await loadReview(data);
-   assert(planner.querySelector('details input:last-of-type')&&[...planner.querySelectorAll('input')].some(x=>x.value==='次回検証')&&!planner.textContent.includes('改変された判定'),'resume recalculates from counts');
+   assert(unit.value==='180'&&planner.querySelector('details input:last-of-type')&&[...planner.querySelectorAll('input')].some(x=>x.value==='次回検証')&&!planner.textContent.includes('改変された判定'),'resume recalculates from counts');
    data.items[0].observation.sourceUrl='https://example.invalid/';
    await loadReview(data);
    assert(board.textContent.includes('読み込めません')&&board.querySelectorAll('article').length===4,'reject replaced evidence without losing work');
