@@ -216,3 +216,15 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋人の連絡","romanc
 ~~~
 
 `romanceAudience` に版、場面、通常案との差、反証、次の行動、背景資料、検証方法を返す。場面は原文を読んだ担当者が選ぶ。未指定や目的不一致の場合は UNKNOWN。購買を推定しない。公開投影の調査対象と各場面の需要は別で、実測成果は未取得。
+
+### 恋愛の仕入れ先を確認する
+
+`node planning/cli/main.mjs --romance-watch` は公開 RSS の候補を取得する。取得失敗は失敗として表示し、保存や投稿はしない。生活カテゴリの人気記事と匿名日記の新着には異なる選択偏りがある。タイトル一致は発見用で、品質や実体験の証拠にはしない。Q&A と日記は原ページの本文・更新を確認し、広告、AI回答、転載、権利、不明点を分ける。原文の再配布はしない。
+
+`planning/data/romance-sources.json` は原典の位置と確認日、場面、反証を記録する。質問と回答者の推測は分ける。異なる人の記述を一人の体験に合成しない。公開ビルドには含めない。
+
+```sh
+echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanceScene":"schedule-reply-cost","romanceIntent":"observe"}' | node planning/cli/main.mjs
+```
+
+`romanceAudience.reviewedSources` に原典と場面の比較を返す。新規候補は原典確認後に担当者が追加する。関連場面が違う場合は選択しない。公開後の反応、購入、収益は未測定。既存の計測条件と承認を維持する。

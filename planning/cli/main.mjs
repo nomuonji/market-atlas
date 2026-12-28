@@ -1,6 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
+if (process.argv[2] === '--romance-watch') {
+  const run = spawnSync('python3', ['-B', fileURLToPath(new URL('../romance_sources.py', import.meta.url)), 'watch'], {stdio:'inherit'})
+  process.exitCode = run.status ?? 3
+} else {
 const fulfillment = process.argv[2] === '--fulfillment'
 if (fulfillment || process.argv[2] === '--cover-decisions') {
   const {readFileSync} = await import('node:fs')
@@ -46,4 +50,6 @@ if (fulfillment || process.argv[2] === '--cover-decisions') {
 } else {
 const run = spawnSync('python3', ['-B', fileURLToPath(new URL(process.env.PLANNING_DB ? '../pool.py' : '../plan.py', import.meta.url))], {stdio:'inherit'})
 process.exitCode = run.status ?? 3
+}
+
 }
