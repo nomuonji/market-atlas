@@ -42,10 +42,10 @@ test('relocation panel observations retain their denominators and remain backgro
 
 import {spawnSync} from 'node:child_process';
 test('planning uses the selected scene and refuses an incompatible intent',()=>{
-  function run(intent) {
+  function run(intent, scene='contact-initiation') {
     const env={...process.env};delete env.PLANNING_DB;delete env.PLANNING_SNAPSHOT;
     const r=spawnSync('node',['planning/cli/main.mjs'],{encoding:'utf8',env,
-      input:JSON.stringify({schema:1,mode:'create',market:'JP',goal:'恋人の連絡',romanceScene:'contact-initiation',romanceIntent:intent})});
+      input:JSON.stringify({schema:1,mode:'create',market:'JP',goal:'恋人の連絡',romanceScene:scene,romanceIntent:intent})});
     assert.equal(r.status,0,r.stderr || r.stdout);
     return JSON.parse(r.stdout).romanceAudience;
   }
@@ -53,4 +53,8 @@ test('planning uses the selected scene and refuses an incompatible intent',()=>{
   assert.equal(selected.decision.id,'contact-initiation');
   assert.ok(selected.evidence.every(e=>e.source.url && e.observation.limits));
   assert.equal(run('compare').status,'UNKNOWN');
+  const relocation=run('converse','career-reciprocity');
+  assert.equal(relocation.decision.id,'career-reciprocity');
+  assert.ok(relocation.evidence.some(e=>e.source.id==='jilpt-tenkin-2024'));
+  assert.equal(run('observe','career-reciprocity').status,'UNKNOWN');
 });
