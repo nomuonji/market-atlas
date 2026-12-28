@@ -65,3 +65,13 @@ test('payment disclosure does not infer a request or a purchase route',()=>{
   assert.notEqual(scene.content,selectRomanceDecision(data,'payment-change','converse').content);
   assert.equal(selectRomanceDecision(data,'payment-disclosure','compare'),null);
 });
+
+test('age preferences remain separate from observed married couples',()=>{
+  const scene=selectRomanceDecision(data,'age-preference-reciprocity','observe');
+  assert.equal(scene.status,'HYPOTHESIS');
+  assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
+  const observations=scene.evidenceIds.map(id=>data.observations.find(o=>o.id===id));
+  assert.deepEqual(observations.map(o=>[o.value,o.n]),[[17.4,2444],[27.8,9394]]);
+  assert.ok(observations.every(o=>o.kind==='REPORTED' && o.limits.includes('希望')));
+  assert.equal(data.sources.find(s=>s.id===observations[0].sourceId).kind,'publisher_report');
+});
