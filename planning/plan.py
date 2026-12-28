@@ -211,6 +211,9 @@ def run(q,doc):
         if acquisition: result['status']='partial'
         result['diffusion']=diffusion
         result['instruction']='制作候補はsceneTransfersとsceneExperiments。後者は創作。choicesを選んでからclueを見せ、counterで別の可能性を確認する。空なら該当試作なし。他の資料は制作条件を未確認。referenceFit=analogyは他分野の類推。sceneTransfersは未検証の創作。referenceの観測と限界を読み、市場側の場面に合わせて改作する。個人の拡散はindividualの通常・突出・再試行を対照。集客はacquisitionEvidenceで初回と再訪、流入経路を確認。未記録は不明。販売数だけで拡散や新規獲得を判定しない。backgroundは補助。試作・体験談は拡散根拠に含めない。'+result['instruction']
+    if q.get('market') == 'JP' and ('romanceScene' in q or any(t in goal for t in ('恋愛','恋人','婚活','交際','夫婦'))):
+        from romance_audience import select as select_romance
+        result['romanceAudience'] = select_romance(q)
     db.close()
     return result
 if __name__=='__main__':

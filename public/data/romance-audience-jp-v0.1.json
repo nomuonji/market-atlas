@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "id": "jp-romance-audience",
+  "release": "0.1.0",
+  "marketId": "jp-romance",
+  "region": "JP",
+  "checkedAt": "2026-12-28",
+  "scope": "恋愛記事の編集判断。公開調査と個別の編集仮説を分ける。性別による心理推定や人口比の推定には使わない。",
+  "sources": [
+    {
+      "id": "ibj-2024",
+      "kind": "survey",
+      "publisher": "IBJ結婚みらい研究所",
+      "title": "独身男性が望む結婚相手の働き方「妻がフルタイム勤務」が5割と最多",
+      "url": "https://www.ibjapan.jp/mirai-lab/survey-report/230/",
+      "period": "2024-11-01〜2024-11-05",
+      "population": "ブライダルネットで婚活中の男女",
+      "method": "インターネット調査",
+      "sampleN": 1655,
+      "limits": "サービス利用者の回答。性別ごとの設問分母は本文で確認できない。一般人口、実際の家事分担、購入率を表さない。"
+    },
+    {
+      "id": "pileup-2026",
+      "kind": "survey",
+      "publisher": "パイルアップ",
+      "title": "エンタメリサーチ vol.10",
+      "url": "https://pile-up.jp/report/010.php",
+      "period": "2026-07-01〜2026-07-05",
+      "population": "恋愛リアリティーショー視聴経験のある10〜40代の男女",
+      "method": "インターネット調査",
+      "sampleN": 600,
+      "limits": "視聴経験者を対象とした調査。調査員の解釈と回答を区別する。vol.11も同じ調査期間・条件で独立標本とみなさない。"
+    },
+    {
+      "id": "abema-2026",
+      "kind": "publisher_report",
+      "publisher": "AbemaTV",
+      "title": "「ABEMA」オリジナル番組、2026年4月の月間視聴者数が前年比約150％へと伸長",
+      "url": "https://abematv.co.jp/posts/58822115/",
+      "period": "2026-05-13まで",
+      "population": "公式SNSの『ラブパワーキングダム2』関連動画",
+      "method": "配信者の公表した延べ再生数",
+      "sampleN": null,
+      "limits": "公式SNS関連動画の合計再生数。重複視聴・配信条件・購入・読者属性は不明。番組の娯楽上の反応を相談需要に換算しない。"
+    },
+    {
+      "id": "bridalnet-price",
+      "kind": "price_page",
+      "publisher": "ブライダルネット",
+      "title": "料金について",
+      "url": "https://www.bridalnet.co.jp/price/",
+      "period": "2026-12-28確認",
+      "population": "掲載プラン",
+      "method": "事業者の料金表",
+      "sampleN": null,
+      "limits": "決済方法で料金が異なる。料金は変更され得る。掲載は購入・紹介報酬の証拠ではない。"
+    },
+    {
+      "id": "coconala-category",
+      "kind": "price_page",
+      "publisher": "ココナラ",
+      "title": "恋愛相談・専門アドバイス",
+      "url": "https://coconala.com/categories/50",
+      "period": "2026-12-28確認",
+      "population": "恋愛相談カテゴリの掲載サービス",
+      "method": "運営事業者のカテゴリ表示",
+      "sampleN": null,
+      "limits": "最低価格の案内。個別価格、時間、相談内容、成約・紹介報酬は別途確認が必要。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "ibj-fulltime-men",
+      "sourceId": "ibj-2024",
+      "kind": "OBSERVED",
+      "locator": "理想とする結婚後の働き方",
+      "label": "男性が両者フルタイムを理想と回答",
+      "value": 51.9,
+      "unit": "%",
+      "denominator": "男性回答者、設問別人数未確認",
+      "n": null,
+      "limits": "理想の自己申告。実際の分担や収入の観測ではない。"
+    },
+    {
+      "id": "ibj-fulltime-women",
+      "sourceId": "ibj-2024",
+      "kind": "OBSERVED",
+      "locator": "理想とする結婚後の働き方",
+      "label": "女性が両者フルタイムを理想と回答",
+      "value": 45.9,
+      "unit": "%",
+      "denominator": "女性回答者、設問別人数未確認",
+      "n": null,
+      "limits": "理想の自己申告。男性回答との個別ペア比較はできない。"
+    },
+    {
+      "id": "ibj-money-concern",
+      "sourceId": "ibj-2024",
+      "kind": "OBSERVED",
+      "locator": "結婚後の生活に対して最も不安なこと",
+      "label": "将来の家計や経済的な負担を選択",
+      "value": 38.2,
+      "unit": "%",
+      "denominator": "婚活中の回答者、設問別人数未確認",
+      "n": null,
+      "limits": "調査対象内の回答。支出やサービス購入は測っていない。"
+    },
+    {
+      "id": "ibj-communication-concern",
+      "sourceId": "ibj-2024",
+      "kind": "OBSERVED",
+      "locator": "結婚後の生活に対して最も不安なこと",
+      "label": "パートナーとのコミュニケーションを選択",
+      "value": 20.4,
+      "unit": "%",
+      "denominator": "婚活中の回答者、設問別人数未確認",
+      "n": null,
+      "limits": "相談希望や有料相談の利用率は不明。"
+    },
+    {
+      "id": "pileup-clips",
+      "sourceId": "pileup-2026",
+      "kind": "OBSERVED",
+      "locator": "Q8 普段見ていない作品を視聴するきっかけ、複数回答",
+      "label": "切り抜き動画を視聴のきっかけに選択",
+      "value": 24.8,
+      "unit": "%",
+      "denominator": "視聴経験者600名の複数回答",
+      "n": 600,
+      "limits": "自己申告のきっかけ。実際のクリックやサイト流入は不明。"
+    },
+    {
+      "id": "pileup-theme",
+      "sourceId": "pileup-2026",
+      "kind": "OBSERVED",
+      "locator": "Q4 今後見たいテーマ、複数回答",
+      "label": "未経験者限定が最多。非日常的な条件も支持",
+      "value": null,
+      "unit": null,
+      "denominator": "視聴経験者600名の複数回答",
+      "n": 600,
+      "limits": "掲載本文の順位と要約。個別テーマの割合・共同選択・理由は未確認。"
+    },
+    {
+      "id": "abema-plays",
+      "sourceId": "abema-2026",
+      "kind": "REPORTED",
+      "locator": "脚注2 公式SNS投稿の関連動画合計",
+      "label": "ラブパワーキングダム2関連動画の総再生",
+      "value": 170000000,
+      "unit": "回以上",
+      "denominator": "延べ再生。視聴者数不明",
+      "n": null,
+      "limits": "事業者公表。異なる投稿・重複再生を含み、記事の閲覧率や購入を推定できない。"
+    },
+    {
+      "id": "ibj-housework",
+      "sourceId": "ibj-2024",
+      "kind": "OBSERVED",
+      "locator": "家事・育児の分担について",
+      "label": "得意分野に応じた分担が最多",
+      "value": null,
+      "unit": null,
+      "denominator": "婚活中の回答者、設問別人数未確認",
+      "n": null,
+      "limits": "理想の回答。実際の作業量、負担、満足度は不明。"
+    },
+    {
+      "id": "pileup-top-five",
+      "sourceId": "pileup-2026",
+      "kind": "OBSERVED",
+      "locator": "Q2 最も好きな作品",
+      "label": "調査で男女の上位5作品が一致",
+      "value": null,
+      "unit": null,
+      "denominator": "視聴経験者600名の単一回答、男女別人数未確認",
+      "n": null,
+      "limits": "上位作品の一致。個々の好みや回答比率の一致は示さない。"
+    }
+  ],
+  "offers": [
+    {
+      "id": "bridalnet",
+      "sourceId": "bridalnet-price",
+      "name": "ブライダルネット",
+      "terms": "Web決済の月会員プラン3,980円/月、原則3ヶ月以上。アプリ内決済は別料金。無料プランも掲載。",
+      "payer": "利用者",
+      "limit": "公式提示条件。紹介契約・購入実績・紹介報酬は未確認。"
+    },
+    {
+      "id": "coconala",
+      "sourceId": "coconala-category",
+      "name": "ココナラの恋愛相談カテゴリ",
+      "terms": "カテゴリは500円からと案内。電話相談などは分単位の掲載価格もある。",
+      "payer": "相談を選ぶ利用者",
+      "limit": "掲載価格と実際の成約は別。個別の条件と提供品質、紹介報酬は未確認。"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "peer-reframing",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "支払いの話を友人にした後、同じ連絡の見え方が変わる場面",
+      "question": "友人の評価を挟む前後で何を同じに保つか",
+      "counter": "本人が以前から違和感を持っていた可能性",
+      "content": "同じ連絡を、友人の一言の前後に置く観察記事",
+      "next": "支払いや相談の申込へ直結させず、評価の影響を扱う関連記事へ",
+      "evidenceIds": [],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "割り勘が好きか嫌いかを聞く",
+      "rejectWhen": "友人への相談が先に起きていない場面"
+    },
+    {
+      "id": "payment-change",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "交際途中でそれまでの支払い方を変える場面",
+      "question": "変更前の合意と今の予算をどう共有するか",
+      "counter": "反応の理由は金額、急な変更、説明不足など複数あり得る",
+      "content": "前回と今回の会計を並べ、変更理由を話せる場面を示す",
+      "next": "希望者に予算の伝え方を扱う無料記事を案内",
+      "evidenceIds": [
+        "ibj-money-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "男女のどちらが払うべきかを論じる",
+      "rejectWhen": "支払い方に変化や事前の合意がない場面"
+    },
+    {
+      "id": "budget-control",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "外食の価格帯が上がり、負担割合を変えてもつらい場面",
+      "question": "負担割合と店を選ぶ予算を別々に話せるか",
+      "counter": "所得や節約の事情、店選びへの参加度は未確認",
+      "content": "会計の前に店を決める場面を置き、総額と分担を分ける",
+      "next": "希望者に予算と店選びを話す無料の関連記事を案内",
+      "evidenceIds": [
+        "ibj-money-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "半額ずつにすれば解決するとする",
+      "rejectWhen": "店の予算を自由に選べて負担の問題がない場面"
+    },
+    {
+      "id": "reciprocity",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "普段の支払いと喧嘩後の追加の頼みが重なる場面",
+      "question": "謝罪、贈り物、日頃の負担をどう切り分けるか",
+      "counter": "当日の支払いへの反応だけで継続的な不満は分からない",
+      "content": "贈り物を求める前後の受け取り方を描く",
+      "next": "関係の中で期待が変わる場面の関連記事へ",
+      "evidenceIds": [
+        "ibj-communication-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "奢る側と奢られる側の損得を整理する",
+      "rejectWhen": "追加の依頼や謝罪の文脈がない場面"
+    },
+    {
+      "id": "career-tradeoff",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "勤務地の選択が二人の仕事と生活拠点に影響する場面",
+      "question": "双方の仕事、収入、移動の条件を何から並べるか",
+      "counter": "家族の事情や働き方など、片側の記述にない条件もある",
+      "content": "昇進の知らせのあとに、双方の生活拠点を同じ順で検討する",
+      "next": "希望者に勤務地を話し合う無料の整理記事を案内",
+      "evidenceIds": [
+        "ibj-fulltime-men",
+        "ibj-fulltime-women"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "収入の高い勤務地を選ぶべきとする",
+      "rejectWhen": "双方の生活拠点に影響しない場面"
+    },
+    {
+      "id": "planned-labor",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "献立と買い出しの後に当日の外食予定が入る場面",
+      "question": "予定変更に伴う準備と食材を誰が調整するか",
+      "counter": "外食そのものへの不満や仕事上の事情もあり得る",
+      "content": "予定表と買い出し済みの食材を並べて双方の都合を示す",
+      "next": "希望者に予定変更と家事の調整を扱う無料記事を案内",
+      "evidenceIds": [
+        "ibj-communication-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "外食する人と家で食べる人のどちらが正しいか決める",
+      "rejectWhen": "食事の準備がまだ始まっていない場面"
+    },
+    {
+      "id": "contact-initiation",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "返信は来るが、いつも片方から連絡を始める場面",
+      "question": "返信の有無と連絡を始める負担をどう分けて読むか",
+      "counter": "会った時の態度や連絡手段の違いがあり、相手の意図は未確認",
+      "content": "返信の速さを扱う案から、誰が連絡を始めたかを比べる案へ変える",
+      "next": "連絡頻度を話す選択肢を含む関連記事へ",
+      "evidenceIds": [
+        "ibj-communication-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "返信までの時間を比べる",
+      "rejectWhen": "連絡を始める側に偏りがない場面"
+    },
+    {
+      "id": "housework-threshold",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "担当を決めず、気づいた側が先に家事をする場面",
+      "question": "作業量と、気になり始める時点をどう分けるか",
+      "counter": "本人が現状に納得している場合もあり、不満とは限らない",
+      "content": "同じ部屋で家事を始める時点の違いを描く",
+      "next": "家事の担当と基準を扱う関連記事へ",
+      "evidenceIds": [
+        "ibj-housework"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "家事の回数を数えて不公平と判定する",
+      "rejectWhen": "本人が負担を訴えているのに受容していると仮定する場合"
+    },
+    {
+      "id": "service-choice",
+      "status": "HYPOTHESIS",
+      "intent": "compare",
+      "trigger": "成人の読者が自分から婚活手段や費用の比較を求める場面",
+      "question": "月額、期間、決済方法、退会条件を公式情報で確かめるか",
+      "counter": "交際中の会話や娯楽目的だけならサービス比較は不要",
+      "content": "料金と条件を公式情報で確認し、無料の選択肢も提示する",
+      "next": "希望者だけ公式料金ページへ。紹介契約・報酬は未確認",
+      "evidenceIds": [
+        "ibj-money-concern"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "婚活サービスを一律に勧める",
+      "rejectWhen": "本人が料金やサービス比較を求めていない場面"
+    },
+    {
+      "id": "entertainment-scene",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "恋愛の場面を人間観察として楽しむ場面",
+      "question": "自分に近い状況と普段見ない状況のどちらを見たいか",
+      "counter": "作品や出演者そのものへの関心でも説明できる",
+      "content": "一つの架空場面を複数の受け取り方で描く",
+      "next": "次の観察記事へ。相談や婚活登録は求めない",
+      "evidenceIds": [
+        "pileup-theme",
+        "pileup-top-five",
+        "pileup-clips"
+      ],
+      "limit": "参照調査は背景資料。場面の需要・効果・購買は未検証。",
+      "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
+      "baseline": "恋愛番組の人気を男女差で説明する",
+      "rejectWhen": "特定の番組や娯楽への関心が確認できない場面"
+    }
+  ],
+  "measurement": {
+    "baseline": "同じ場面を一般的な男女差として説明する通常案",
+    "informed": "場面の条件と複数の解釈を先に示す案",
+    "controls": "同じ媒体、対象、題材、配信期間、表示条件、制作予算。可能なら無作為割付。",
+    "cost": "両案とも追加取材と制作の実時間・外注費を記録。事前に見積もりを同条件に揃える。",
+    "reach": "記事表示人数、読了人数、7日以内の関連記事閲覧人数。人数と延べ表示を混ぜない。",
+    "conversion": "希望者の公式リンク遷移人数、確認できた承認成約、確定報酬、制作費。計測不可は不明。",
+    "profit": "確定報酬−制作費−広告費。紹介契約と帰属が未確認なら利益を推計しない。",
+    "status": "未実施"
+  }
+}
