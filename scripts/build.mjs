@@ -1,3 +1,4 @@
+import {validateRomanceAudience} from '../public/romance-audience-model.mjs';
 import {validateBridges} from '../public/cultural-bridges-model.mjs';
 import {validateMotives} from '../public/human-motives-model.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -41,6 +42,7 @@ const hobbySns=await read('jp-hobby-sns-2026-v0.1.json');errors.push(...validate
 const bridges=await read('jp-public-cultural-bridges-v0.1.json');errors.push(...validateBridges(bridges));if(catalog.datasets.find(d=>d.id===bridges.id)?.version!==bridges.release)errors.push('cultural bridges catalog mismatch');
 const motives=await read('jp-human-motives-2024-26-v0.1.json');errors.push(...validateMotives(motives));if(catalog.datasets.find(d=>d.id===motives.id)?.version!==motives.release)errors.push('human motives catalog mismatch');
 const human=await read('jp-human-context-2026-v0.1.json');errors.push(...validateHumanContext(human));if(catalog.datasets.find(d=>d.id===human.id)?.version!==human.release)errors.push('human context catalog mismatch');if(!errors.length)groupOptions(human,hobbySns);
+const romanceAudience=await read('romance-audience-jp-v0.1.json');errors.push(...validateRomanceAudience(romanceAudience));if(catalog.datasets.find(d=>d.id===romanceAudience.id)?.version!==romanceAudience.release)errors.push('romance audience catalog mismatch');
 if(errors.length)throw Error(errors.join('\n'));
 const rawInputs=await Promise.all(sources.map(s=>readFile(new URL('../public/data/'+s.file,import.meta.url))));
 const observedRows=rawInputs.flatMap((buf,i)=>rowsFor(sources[i],JSON.parse(buf.toString('utf8'))));

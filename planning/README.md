@@ -206,3 +206,13 @@ draft.case には返されたIDを使う。measurement にも生成時と同じ 
 
 ### 行動の読み違いを企画にする
 JP の create で cut が auto または all のとき sceneExperiments を確認。婚活・職場・司法書士・飲食店の場面を収録。scene は素材、reference は演出の参考、opening 以降は未検証の創作。choices の二択を先に見せ、clue で予想を揺らし、counter で別の可能性も残す。本人の心理を推定しない。compose 指定時は sceneTransfers の reading を使う。画面での選択は集計しない。公開後の次行動完了は trial に企画 id を指定して記録し、同一案件で比較する。
+
+## 恋愛コンテンツの市場判断
+
+日本向けの恋愛記事では公開投影 `jp-romance-audience` を場面単位で参照できる。
+
+~~~sh
+echo '{"schema":1,"mode":"create","market":"JP","goal":"恋人の連絡","romanceScene":"contact-initiation","romanceIntent":"observe"}' | node planning/cli/main.mjs
+~~~
+
+`romanceAudience` に版、場面、通常案との差、反証、次の行動、背景資料、検証方法を返す。場面は原文を読んだ担当者が選ぶ。未指定や目的不一致の場合は UNKNOWN。購買を推定しない。公開投影の調査対象と各場面の需要は別で、実測成果は未取得。

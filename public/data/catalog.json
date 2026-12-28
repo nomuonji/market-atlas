@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.1.0",
+  "release": "0.1.1",
   "status": "research_prototype",
   "description": "公開資料から独自整理した限定比較。内部モデル・個人事例・購買予測は含まない。",
   "datasets": [
@@ -293,6 +293,16 @@
       "evidence": "documented_public_program",
       "limitations": "組織の企画・実施報告のみ。個人の嗜好、鑑賞者数、共同消費、来場・購買・因果・現在の提供状況は不明。",
       "usage": "関心の入口と実名の文化的関係を探索。実施報告と企画発表を分離。"
+    },
+    {
+      "id": "jp-romance-audience",
+      "version": "0.1.0",
+      "title": "恋愛コンテンツの読者と選択",
+      "path": "romance-audience-jp-v0.1.json",
+      "page": "../#romance-audience",
+      "evidence": "editorial_hypothesis",
+      "limitations": "公開調査と事業者表示を背景にした編集仮説。記事需要・購入・収益の実績は未測定。",
+      "usage": "場面ごとに読者の問い、代替説明、次の行動と検証方法を選ぶ。"
     }
   ]
 }
