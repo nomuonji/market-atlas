@@ -75,3 +75,10 @@ test('age preferences remain separate from observed married couples',()=>{
   assert.ok(observations.every(o=>o.kind==='REPORTED' && o.limits.includes('希望')));
   assert.equal(data.sources.find(s=>s.id===observations[0].sourceId).kind,'publisher_report');
 });
+
+test('disclosure discomfort has no invented survey or purchase evidence',()=>{
+  const scene=selectRomanceDecision(data,'experience-disclosure','observe');
+  assert.deepEqual(scene.evidenceIds,[]);
+  assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
+  assert.ok(scene.limit.includes('未確認'));
+});
