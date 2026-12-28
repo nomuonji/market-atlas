@@ -296,7 +296,7 @@
     },
     {
       "id": "jp-romance-audience",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "title": "恋愛コンテンツの読者と選択",
       "path": "romance-audience-jp-v0.1.json",
       "page": "../#romance-audience",
