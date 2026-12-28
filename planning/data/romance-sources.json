@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "feeds": [
+    {
+      "id": "hatena-life",
+      "kind": "discovery",
+      "url": "https://b.hatena.ne.jp/hotentry/life.rss",
+      "selection": "生活カテゴリのブックマーク人気順。言及の手掛かり。",
+      "limits": "利用者と掲載選択に偏り。賛否や購買を表さない。"
+    },
+    {
+      "id": "anond",
+      "kind": "first_person_candidates",
+      "url": "https://anond.hatelabo.jp/rss",
+      "selection": "匿名投稿の新着。具体的な経緯の候補を探す。",
+      "limits": "投稿者・実体験・性別は検証できない。反応数は取得しない。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "yahoo-qa",
+      "kind": "question",
+      "route": "検索と回答の原ページ",
+      "use": "実際の質問と後日更新を読む",
+      "limits": "回答は推測や生成AIを含み得る。閲覧数は累積で需要比率ではない。",
+      "role": "primary_questions"
+    },
+    {
+      "id": "note",
+      "kind": "diary",
+      "route": "著者の記事を原ページで確認",
+      "use": "自己申告の経緯と本人による解釈を区別",
+      "limits": "体験の真偽や代表性は未検証。広告・有料部分は別扱い。",
+      "role": "secondary_diary"
+    },
+    {
+      "id": "anond",
+      "kind": "anonymous",
+      "route": "RSSで候補発見後、原文と関連返信を確認",
+      "use": "対立する論点と文脈の発見",
+      "limits": "創作・転載の可能性。返信は同じ系列として扱う。",
+      "role": "discovery_with_context"
+    },
+    {
+      "id": "ibj",
+      "kind": "survey",
+      "route": "運営者の調査原典",
+      "use": "対象を限定した背景の確認",
+      "limits": "事業者の利用者調査。個々の気持ちや記事反応の証拠にしない。",
+      "role": "background_only"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "schedule-reply-cost",
+      "intent": "observe",
+      "trigger": "返信を待つ間に、週末の候補や店の予約を決められない場面",
+      "question": "返信までの長さと、その間に決められない予定を分けると読み方が変わるか",
+      "counter": "相手の仕事や返答の習慣も考えられる。返信後の意図や交際の成否は分からない。",
+      "content": "日付だけ決まった場合と、候補日も未確定の場合を分けて描く。待つ側と予定を決める側の見方を併記する。",
+      "next": "希望があれば、候補日を確定する連絡と雑談の違いを整理した関連記事を案内。",
+      "baseline": "返信が遅い理由を好意の有無だけで説明する",
+      "rejectWhen": "予定の調整が発生していない場面",
+      "evidenceIds": [
+        "qa-2026",
+        "qa-2023",
+        "qa-2022",
+        "diary-2026"
+      ],
+      "limit": "別々の自己申告。男女差、反応の原因、需要、購入は未測定。",
+      "marketScene": "date-scheduling",
+      "change": "返信速度による好意判定から、日付・場所・予約のうち何が未確定かを比べる構成に変更。",
+      "comparison": "候補日も未確定の例と、日付だけ確定した例を分ける。既に複数回会った例は初回の解釈に混ぜない。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "qa-2026",
+      "source": "yahoo-qa",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333242733",
+      "checkedAt": "2026-12-28",
+      "period": "2026-12-04〜07",
+      "locator": "質問本文と質問者の12月7日更新",
+      "basis": "reported",
+      "rights": "link",
+      "family": "yahoo-qa-2026",
+      "context": "質問者は男性と記述。約1か月のやり取り後、日程を尋ねて4日未読と記し、後日返信が来たと更新。",
+      "limit": "相手の事情と返信内容は不明。回答者の推測は本人の事情を示さない。"
+    },
+    {
+      "id": "qa-2023",
+      "source": "yahoo-qa",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12276248022",
+      "checkedAt": "2026-12-28",
+      "period": "2023-02",
+      "locator": "質問本文と質問者の返信",
+      "basis": "reported",
+      "rights": "link",
+      "family": "yahoo-qa-2023",
+      "context": "質問者は女性と記述。会う日は決まったが夕食の提案後に返信がなく、場所・時間・予約が決まらないと説明。",
+      "limit": "相手の意図とその後は不明。表示閲覧数は比較可能な露出数ではない。"
+    },
+    {
+      "id": "qa-2022",
+      "source": "yahoo-qa",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13266752793",
+      "checkedAt": "2026-12-28",
+      "period": "2022-08",
+      "locator": "質問本文とお礼コメント",
+      "basis": "reported",
+      "rights": "link",
+      "family": "yahoo-qa-2022",
+      "context": "5回以上会った相手の仕事で予定が流れ、次の週末の提案に返事がないため再連絡を検討。",
+      "limit": "既に会った回数が異なる。相手の心理や再会の結果は不明。"
+    },
+    {
+      "id": "diary-2026",
+      "source": "note",
+      "url": "https://note.com/emikon_happy/n/n4121928ab113",
+      "checkedAt": "2026-12-28",
+      "period": "2026-09-17",
+      "locator": "予定調整を断った経緯と後悔についての記述",
+      "basis": "reported",
+      "rights": "link",
+      "family": "note-2026",
+      "context": "投稿者は会う前の予定調整で待つ負担を感じて断り、後から丁寧な返信を見て迷ったと振り返る。",
+      "limit": "本人の回顧。実体験の独立確認と読者反応の比較はできていない。"
+    }
+  ]
+}
