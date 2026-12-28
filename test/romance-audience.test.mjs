@@ -82,3 +82,11 @@ test('disclosure discomfort has no invented survey or purchase evidence',()=>{
   assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
   assert.ok(scene.limit.includes('未確認'));
 });
+
+test('payment framing keeps public viewpoints distinct from money survey evidence',()=>{
+  const scene=selectRomanceDecision(data,'payment-framing','observe');
+  assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
+  assert.deepEqual(scene.evidenceIds,['ibj-money-concern']);
+  assert.ok(scene.evidenceRole.includes('直接測っていない'));
+  assert.notEqual(scene.content,selectRomanceDecision(data,'payment-change','converse').content);
+});
