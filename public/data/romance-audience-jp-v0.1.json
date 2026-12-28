@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jp-romance-audience",
-  "release": "0.1.1",
+  "release": "0.1.2",
   "marketId": "jp-romance",
   "region": "JP",
   "checkedAt": "2026-12-28",
@@ -518,6 +518,23 @@
       "evidenceRole": "この場面に直接対応する観測は未確認。",
       "baseline": "同行する側の性別だけで負担や満足度を決める",
       "rejectWhen": "同行や仕事の変更が話題になっていない場面"
+    },
+    {
+      "id": "payment-disclosure",
+      "status": "HYPOTHESIS",
+      "intent": "observe",
+      "trigger": "相手が負担する予定の費用を具体的に伝え、受け手が支払いを求められているのか迷う場面",
+      "question": "金額の共有、負担の相談、別の支払いへの期待をどう区別して受け取るか",
+      "counter": "金額の共有に請求の意図がない場合もある。食事など別の支払いを双方がどう数えているかは未確認。",
+      "content": "支払うと申し出た人が金額を伝えた後の受け取りを描き、実際に頼まれたことと推測を分ける",
+      "next": "希望する読者に、費用を話し合う場面の関連記事を案内",
+      "evidenceIds": [
+        "ibj-money-concern"
+      ],
+      "limit": "調査は婚活中の回答者の背景資料。発言の意図、読者の選好、記事効果は未測定。",
+      "evidenceRole": "結婚相手への金銭面の不安を扱う調査であり、金額を伝えた意図を測ったものではない。",
+      "baseline": "支払い額の大小だけで不満の理由を説明する",
+      "rejectWhen": "金額が共有されていない、または明示的な請求だけが問題の場面"
     }
   ],
   "measurement": {
