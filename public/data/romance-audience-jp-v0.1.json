@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jp-romance-audience",
-  "release": "0.1.0",
+  "release": "0.1.1",
   "marketId": "jp-romance",
   "region": "JP",
   "checkedAt": "2026-12-28",
@@ -66,6 +66,18 @@
       "method": "運営事業者のカテゴリ表示",
       "sampleN": null,
       "limits": "最低価格の案内。個別価格、時間、相談内容、成約・紹介報酬は別途確認が必要。"
+    },
+    {
+      "id": "jilpt-tenkin-2024",
+      "kind": "panel_study",
+      "publisher": "労働政策研究・研修機構 Japan Labor Issues",
+      "title": "Japanese Wives’ Decisions on Co-Residence and Employment Choices upon Husbands’ Workplace Relocation (Tenkin)",
+      "url": "https://www.jil.go.jp/english/jli/documents/2024/046-01.pdf",
+      "period": "JPSC 1994〜2019年、比較は2000年代と2010年代",
+      "population": "夫の転勤を報告した既婚女性。表1は前年に夫と同居していた回答者",
+      "method": "SEKIJIMA Kozue・ABE Mayukoによるパネル調査の分析。表1は転勤時点の観測",
+      "sampleN": null,
+      "limits": "未婚の交際者や現在の転勤者全体を代表しない。同じ人の複数回の転勤を別観測とする。年齢構成が異なり、記述統計は無加重。 同居の継続を同行とみなすため、移動そのものは直接確認していない。"
     }
   ],
   "observations": [
@@ -176,6 +188,30 @@
       "denominator": "視聴経験者600名の単一回答、男女別人数未確認",
       "n": null,
       "limits": "上位作品の一致。個々の好みや回答比率の一致は示さない。"
+    },
+    {
+      "id": "jilpt-follow-2000s",
+      "sourceId": "jilpt-tenkin-2024",
+      "kind": "OBSERVED",
+      "locator": "表1(B)・本文 p.10、前年就業者に限定",
+      "label": "2000年代に夫との同居継続を同行とみなした割合は約60%",
+      "value": 60,
+      "unit": "%前後",
+      "denominator": "2000年代に夫が転勤し、前年に同居・就業していた妻の観測",
+      "n": 84,
+      "limits": "論文本文の概数。少数の観測による無加重の記述比較。転勤の原因や個人の意向、交際中の男女差は推定できない。"
+    },
+    {
+      "id": "jilpt-follow-2010s",
+      "sourceId": "jilpt-tenkin-2024",
+      "kind": "OBSERVED",
+      "locator": "表1(B)・本文 p.10、前年就業者に限定",
+      "label": "2010年代に夫との同居継続を同行とみなした割合は約40%",
+      "value": 40,
+      "unit": "%前後",
+      "denominator": "2010年代に夫が転勤し、前年に同居・就業していた妻の観測",
+      "n": 99,
+      "limits": "論文本文の概数。少数の観測による無加重の記述比較。転勤の原因や個人の意向、交際中の男女差は推定できない。"
     }
   ],
   "offers": [
@@ -367,6 +403,121 @@
       "evidenceRole": "背景資料。各場面の選好・効果を直接測定したものではない。",
       "baseline": "恋愛番組の人気を男女差で説明する",
       "rejectWhen": "特定の番組や娯楽への関心が確認できない場面"
+    },
+    {
+      "id": "career-reciprocity",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "一度の勤務地の譲歩と、次の転勤への同行が交換条件になる場面",
+      "question": "それぞれが譲った内容と、次に生じる仕事上の費用をどう比べるか",
+      "counter": "転職の話が最初に誰から出たか、異動が確定しているかで受け止め方は変わる",
+      "content": "今回の勤務地変更と将来の退職・転居を分け、取り戻せるものを二人で並べる",
+      "next": "希望者に仕事と居住地の条件を話す無料の整理記事を案内",
+      "evidenceIds": [
+        "jilpt-follow-2000s",
+        "jilpt-follow-2010s"
+      ],
+      "limit": "調査は背景資料。場面の需要・記事の効果・購入は未測定。",
+      "evidenceRole": "集団の背景を示す資料。個別の動機や場面の需要を直接測定していない。",
+      "baseline": "一度ずつ譲れば公平とする",
+      "rejectWhen": "次の転勤や同行の約束が話題になっていない場面"
+    },
+    {
+      "id": "career-after-move",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "同行して転居した後、次の異動を見越して働き方を選ぶ場面",
+      "question": "今の仕事を選ぶ期間と、次に移る場合の影響をどう話すか",
+      "counter": "次の異動時期や再就職の可能性、別居の希望はまだ分からない",
+      "content": "転居前の選択と転居後の仕事探しを時系列で分け、次の異動が未確定であることを示す",
+      "next": "希望者に仕事と居住地の選択肢を整理する無料記事を案内",
+      "evidenceIds": [
+        "jilpt-follow-2000s",
+        "jilpt-follow-2010s"
+      ],
+      "limit": "調査は背景資料。場面の需要・記事の効果・購入は未測定。",
+      "evidenceRole": "集団の背景を示す資料。個別の動機や場面の需要を直接測定していない。",
+      "baseline": "正社員か非正規かの二択だけで判断する",
+      "rejectWhen": "まだ転居しておらず、転居後の仕事探しが話題になっていない場面"
+    },
+    {
+      "id": "date-choice",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "行き先を聞く側と、希望を伝える側が選択の負担を違って受け取る場面",
+      "question": "希望を尊重することと、一緒に候補を出すことをどう分けるか",
+      "counter": "希望が浮かばない、相手の負担が気になる、選ぶのが好きなど複数の説明がある",
+      "content": "候補を出す人と決める人を分け、二択を試したときの双方の感じ方を示す",
+      "next": "希望者に候補の出し方を話す無料記事を案内",
+      "evidenceIds": [
+        "ibj-communication-concern"
+      ],
+      "limit": "調査は背景資料。場面の需要・記事の効果・購入は未測定。",
+      "evidenceRole": "集団の背景を示す資料。個別の動機や場面の需要を直接測定していない。",
+      "baseline": "いつも誘う人と受け身な人の性格だけで説明する",
+      "rejectWhen": "双方が希望を出す負担を感じておらず、選択に困っていない場面"
+    },
+    {
+      "id": "commitment-timing",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "数回会った段階で交際を提案する時期と気持ちの進み方がずれる場面",
+      "question": "好意の有無と、交際を決める時期をどう分けて伝えるか",
+      "counter": "会う前からの関係や交際の意味によって必要な時間は異なる",
+      "content": "会った回数だけで結論を決めず、今の気持ちと次に会う希望を分けて示す",
+      "next": "希望者に交際前の意思確認を扱う無料記事を案内",
+      "evidenceIds": [],
+      "limit": "調査は背景資料。場面の需要・記事の効果・購入は未測定。",
+      "evidenceRole": "集団の背景を示す資料。個別の動機や場面の需要を直接測定していない。",
+      "baseline": "3回目で告白するかどうかを一律の正解にする",
+      "rejectWhen": "交際の提案や気持ちを決める時期が論点になっていない場面"
+    },
+    {
+      "id": "date-scheduling",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "先々のデートの日程を決める安心と、予定が埋まる息苦しさがぶつかる場面",
+      "question": "会う頻度、日程を決める時期、変更のしやすさをどう分けるか",
+      "counter": "勤務予定が未確定、体調が変わりやすい、連絡で後から決められるなど条件が異なる",
+      "content": "早めに決める日と後から決める日を分け、変更時の連絡方法を示す",
+      "next": "希望者に予定の決め方を話す無料記事を案内",
+      "evidenceIds": [
+        "ibj-communication-concern"
+      ],
+      "limit": "調査は背景資料。日程の好みや記事の効果は未測定。",
+      "evidenceRole": "結婚後の不安に関する背景。デートの予定の好みを測定した資料ではない。",
+      "baseline": "いつも先に決めるか、すべて当日決めるかの二択にする",
+      "rejectWhen": "日程の決定時期や変更に負担がない場面"
+    },
+    {
+      "id": "career-communication",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "転勤を淡々と伝える側と、気持ちを受け取りにくい側がすれ違う場面",
+      "question": "知らせる内容と、本人がどう感じているかをどう分けて伝えるか",
+      "counter": "淡々とした話し方には仕事上の制約や性格も関わり得る。謝罪を求める程度は人によって異なる",
+      "content": "異動の知らせ、本人の希望、相手の生活への影響を別々に話す場面を示す",
+      "next": "希望者に転勤を伝える際の確認事項を扱う無料記事を案内",
+      "evidenceIds": [],
+      "limit": "対話や役割の選好は未測定。個別の取材から男女全体の傾向や記事需要は推定しない。",
+      "evidenceRole": "この場面に直接対応する観測は未確認。",
+      "baseline": "落ち着いた話し方を仕事優先の証拠とみなす",
+      "rejectWhen": "異動の伝え方や受け止めに食い違いがない場面"
+    },
+    {
+      "id": "career-following-partner",
+      "status": "HYPOTHESIS",
+      "intent": "converse",
+      "trigger": "相手の赴任に同行するために仕事を離れる場面",
+      "question": "同行する本人の仕事と家庭で担うことをどう確かめるか",
+      "counter": "海外赴任と国内転勤では就労条件が異なる。同行後の経験も人によって異なる",
+      "content": "退職前の仕事、同行中の生活、再就職の選択を時系列で示す",
+      "next": "希望者に居住地と働き方の選択を話す無料記事を案内",
+      "evidenceIds": [],
+      "limit": "対話や役割の選好は未測定。個別の取材から男女全体の傾向や記事需要は推定しない。",
+      "evidenceRole": "この場面に直接対応する観測は未確認。",
+      "baseline": "同行する側の性別だけで負担や満足度を決める",
+      "rejectWhen": "同行や仕事の変更が話題になっていない場面"
     }
   ],
   "measurement": {

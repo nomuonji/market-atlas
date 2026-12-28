@@ -16,18 +16,18 @@ export function validateRomanceAudience(d) {
     let url;
     try { url = new URL(s.url); } catch {}
     if (url?.protocol !== 'https:' || url.username || url.password ||
-        !['survey','publisher_report','price_page'].includes(s.kind) ||
+        !['survey','panel_study','publisher_report','price_page'].includes(s.kind) ||
         !s.publisher || !s.period || !s.population || !s.method || !s.limits ||
         (s.sampleN !== null && (!Number.isInteger(s.sampleN) || s.sampleN < 1))) errors.push('source: ' + s.id);
   }
   for (const o of d.observations) {
     const source = sources.get(o.sourceId);
     if (!source || source.kind === 'price_page' ||
-        o.kind !== (source.kind === 'survey' ? 'OBSERVED' : 'REPORTED') ||
+        o.kind !== (source.kind === 'publisher_report' ? 'REPORTED' : 'OBSERVED') ||
         !o.locator || !o.label || !o.denominator || !o.limits ||
         (o.n !== null && (!Number.isInteger(o.n) || o.n < 1 || (source.sampleN && o.n > source.sampleN))) ||
         (o.value !== null && (!Number.isFinite(o.value) || o.value < 0 || !o.unit)) ||
-        (o.unit === '%' && o.value > 100)) errors.push('observation: ' + o.id);
+        (['%', '%前後'].includes(o.unit) && o.value > 100)) errors.push('observation: ' + o.id);
   }
   for (const o of d.offers) {
     if (sources.get(o.sourceId)?.kind !== 'price_page' || !o.name || !o.terms || !o.payer || !o.limit) errors.push('offer: ' + o.id);
