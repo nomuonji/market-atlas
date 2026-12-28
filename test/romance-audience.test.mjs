@@ -101,3 +101,30 @@ test('wedding ritual roles separates an illustrative interview from measured evi
   const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url)));
   assert.equal(catalog.datasets.find(d=>d.id===data.id).version,data.release);
 });
+
+test('surname administration and identity remain separate unmeasured accounts',()=>{
+  const scene=selectRomanceDecision(data,'surname-identity-and-administration','converse');
+  assert.equal(scene.status,'HYPOTHESIS');
+  assert.equal(selectRomanceDecision(data,scene.id,'observe'),null);
+  assert.deepEqual(scene.evidenceIds,[]);
+  assert.ok(scene.evidenceRole.includes('https://gakusei-kichi.com/?p=51938'));
+  assert.ok(scene.evidenceRole.includes('https://www.fnn.jp/articles/-/661712?display=full'));
+  assert.ok(scene.limit.includes('測定しておらず'));
+  const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url)));
+  assert.equal(catalog.datasets.find(d=>d.id===data.id).version,data.release);
+});
+
+test('phone use and private messages require purpose and timing to be distinguished',()=>{
+  const scene=selectRomanceDecision(data,'partner-phone-privacy-and-consent','converse');
+  assert.equal(scene.status,'HYPOTHESIS');
+  assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
+  assert.deepEqual(scene.evidenceIds,[]);
+  for(const url of ['https://note.com/sonomanma22/n/naf1700be27ad',
+    'https://news.mynavi.jp/article/housekeeping-62/',
+    'https://note.com/fufu_saikochiku/n/n5c091a303383']) assert.ok(scene.evidenceRole.includes(url));
+  assert.ok(scene.limit.includes('測定していない'));
+  const surname=selectRomanceDecision(data,'surname-identity-and-administration','converse');
+  assert.deepEqual(surname.evidenceIds,[]);
+  const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url)));
+  assert.equal(catalog.datasets.find(d=>d.id===data.id).version,data.release);
+});

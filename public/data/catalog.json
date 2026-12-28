@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.1.5",
+  "release": "0.1.6",
   "status": "research_prototype",
   "description": "公開資料から独自整理した限定比較。内部モデル・個人事例・購買予測は含まない。",
   "datasets": [
@@ -296,7 +296,7 @@
     },
     {
       "id": "jp-romance-audience",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "title": "恋愛コンテンツの読者と選択",
       "path": "romance-audience-jp-v0.1.json",
       "page": "../#romance-audience",
