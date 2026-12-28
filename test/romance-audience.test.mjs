@@ -58,3 +58,10 @@ test('planning uses the selected scene and refuses an incompatible intent',()=>{
   assert.ok(relocation.evidence.some(e=>e.source.id==='jilpt-tenkin-2024'));
   assert.equal(run('observe','career-reciprocity').status,'UNKNOWN');
 });
+
+test('payment disclosure does not infer a request or a purchase route',()=>{
+  const scene=selectRomanceDecision(data,'payment-disclosure','observe');
+  assert.equal(scene.status,'HYPOTHESIS');
+  assert.notEqual(scene.content,selectRomanceDecision(data,'payment-change','converse').content);
+  assert.equal(selectRomanceDecision(data,'payment-disclosure','compare'),null);
+});
