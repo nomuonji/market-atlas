@@ -90,3 +90,14 @@ test('payment framing keeps public viewpoints distinct from money survey evidenc
   assert.ok(scene.evidenceRole.includes('直接測っていない'));
   assert.notEqual(scene.content,selectRomanceDecision(data,'payment-change','converse').content);
 });
+
+test('wedding ritual roles separates an illustrative interview from measured evidence',()=>{
+  const scene=selectRomanceDecision(data,'wedding-ritual-roles','converse');
+  assert.equal(scene.status,'HYPOTHESIS');
+  assert.equal(selectRomanceDecision(data,scene.id,'compare'),null);
+  assert.deepEqual(scene.evidenceIds,[]);
+  assert.ok(scene.evidenceRole.includes('https://wasedalinks.com/interview/1132/'));
+  assert.ok(scene.limit.includes('測っていない'));
+  const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url)));
+  assert.equal(catalog.datasets.find(d=>d.id===data.id).version,data.release);
+});
