@@ -1,21 +1,5 @@
 {
   "schema": 1,
-  "feeds": [
-    {
-      "id": "hatena-life",
-      "kind": "discovery",
-      "url": "https://b.hatena.ne.jp/hotentry/life.rss",
-      "selection": "生活カテゴリのブックマーク人気順。言及の手掛かり。",
-      "limits": "利用者と掲載選択に偏り。賛否や購買を表さない。"
-    },
-    {
-      "id": "anond",
-      "kind": "first_person_candidates",
-      "url": "https://anond.hatelabo.jp/rss",
-      "selection": "匿名投稿の新着。具体的な経緯の候補を探す。",
-      "limits": "投稿者・実体験・性別は検証できない。反応数は取得しない。"
-    }
-  ],
   "sources": [
     {
       "id": "yahoo-qa",
@@ -36,7 +20,7 @@
     {
       "id": "anond",
       "kind": "anonymous",
-      "route": "RSSで候補発見後、原文と関連返信を確認",
+      "route": "新着一覧から原文を手動で確認",
       "use": "対立する論点と文脈の発見",
       "limits": "創作・転載の可能性。返信は同じ系列として扱う。",
       "role": "discovery_with_context"
@@ -71,6 +55,62 @@
       "marketScene": "date-scheduling",
       "change": "返信速度による好意判定から、日付・場所・予約のうち何が未確定かを比べる構成に変更。",
       "comparison": "候補日も未確定の例と、日付だけ確定した例を分ける。既に複数回会った例は初回の解釈に混ぜない。"
+    },
+    {
+      "id": "payment-framing",
+      "intent": "observe",
+      "trigger": "会計を引き受けた後の反応や支払い方をめぐり、配慮の受け取りがずれる場面",
+      "question": "金額、前回の負担、申し出への応答を分けると何が食い違うか",
+      "counter": "支払いを素直に受け取ることを配慮と考える場合もある。相手の意図は未確認。",
+      "content": "支払った額と、申し出をどう受け取ったかを分けて描く。",
+      "next": "希望する読者には費用の決め方を話す場面を案内。",
+      "baseline": "奢りか割り勘かだけで性格を判断する",
+      "rejectWhen": "会計や配慮のやり取りがない場面",
+      "evidenceIds": [
+        "qa-payment-2026",
+        "qa-payment-2025",
+        "qa-payment-male-2026"
+      ],
+      "marketScene": "payment-framing",
+      "limit": "別々の相談。男女全体の好みや購入意思は未測定。",
+      "change": "金額の二択から、前回の負担と申し出への反応に焦点を移す。",
+      "comparison": "女性が前回のお礼に支払った例と、男性が初回に支払い後から送金された例を分ける。相談者の推測と相手の意図を区別する。"
+    },
+    {
+      "id": "planned-labor",
+      "intent": "converse",
+      "trigger": "買い出しと献立を済ませた後に当日の外食予定が入る場面",
+      "question": "食事を用意する前の手間と当日の誘いへの裁量をどう話すか",
+      "counter": "翌日に回せる家庭もある。食材、勤務、頻度や連絡時刻によって負担は変わる。",
+      "content": "事前の段取りと当日の予定変更を分け、連絡する時刻や繰り越せる条件を並べる。",
+      "next": "双方が望む場合、夕食の要否を伝える時刻と例外の扱いを話す。",
+      "baseline": "料理を休めるかどうかだけで負担を判断する",
+      "rejectWhen": "事前準備や予定変更がない場面",
+      "evidenceIds": [
+        "qa-meals-2026"
+      ],
+      "marketScene": "planned-labor",
+      "limit": "一件の自己申告と別の回答者の意見。家庭一般の傾向は不明。",
+      "change": "調理時間に加えて献立と買い出しの時点を描く。",
+      "comparison": "繰り越せる条件と、準備済みで困る条件を区別する。"
+    },
+    {
+      "id": "partner-phone-privacy-and-consent",
+      "intent": "converse",
+      "trigger": "端末の閲覧と私的な連絡を読む許可の範囲が食い違う場面",
+      "question": "通知が見えたこと、端末を開いたこと、私信を読む許可をどう分けるか",
+      "counter": "端末を使う許可があっても私信の閲覧許可とは限らない。相手の意図は本人に確認が必要。",
+      "content": "通知、端末の利用、私信の閲覧を順に分け、許可された範囲を話す問いを示す。",
+      "next": "希望する二人が、緊急時も含めて読んでよい範囲を各自確認する。",
+      "baseline": "パスコードを知っていることだけで許可の範囲を決める",
+      "rejectWhen": "私信の閲覧や同意の範囲が論点でない場面",
+      "evidenceIds": [
+        "qa-phone-2026"
+      ],
+      "marketScene": "partner-phone-privacy-and-consent",
+      "limit": "本人による説明と第三者の意見。実際の許可や反応の分布は不明。",
+      "change": "通知の偶然の表示と私信の閲覧を分ける。",
+      "comparison": "許可を求める場合と、尋ねず読む場合を分けて扱う。"
     }
   ],
   "evidence": [
@@ -125,6 +165,97 @@
       "family": "note-2026",
       "context": "投稿者は会う前の予定調整で待つ負担を感じて断り、後から丁寧な返信を見て迷ったと振り返る。",
       "limit": "本人の回顧。実体験の独立確認と読者反応の比較はできていない。"
+    },
+    {
+      "id": "qa-payment-2026",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333540413",
+      "period": "2026-12-18",
+      "locator": "質問本文と回答欄",
+      "context": "女性と記す質問者は、前回遠方から来た相手に二度目の食事代を出した。感謝や申し出の受け取り方に違和感を持った。",
+      "limit": "相手の意図は不明。回答者の意見を交際相手本人の説明とみなさない。",
+      "source": "yahoo-qa",
+      "checkedAt": "2026-12-29",
+      "basis": "reported",
+      "rights": "link",
+      "family": "qa-payment-2026"
+    },
+    {
+      "id": "qa-payment-2025",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12322294867",
+      "period": "2025-11-16",
+      "locator": "質問本文と質問者の追記",
+      "context": "女性と記す質問者は、初回費用を割り勘に設定する人の印象を質問。自身は支払い方を相談すると設定し、会計時に相手から少なめの金額を示された経験も追記した。",
+      "limit": "個別の自己申告。回答者の価値判断と実際の交際結果を区別する。",
+      "source": "yahoo-qa",
+      "checkedAt": "2026-12-29",
+      "basis": "reported",
+      "rights": "link",
+      "family": "qa-payment-2025"
+    },
+    {
+      "id": "qa-meals-2026",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333448488",
+      "period": "2026-12-14",
+      "locator": "質問本文、回答者による翌日への繰越しの説明",
+      "context": "同棲中と記す質問者は献立と買い出しと調理を担当。彼氏の急な外食をめぐり、事前の段取りと予定の自由に食い違いがあると説明。別の回答者は翌日に回す例を挙げた。",
+      "limit": "彼氏の見解は質問者による記述。回答者は別人で、同じ家庭の反応ではない。",
+      "source": "yahoo-qa",
+      "checkedAt": "2026-12-29",
+      "basis": "reported",
+      "rights": "link",
+      "family": "qa-meals-2026"
+    },
+    {
+      "id": "qa-phone-2026",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10331416920",
+      "period": "2026-09-17",
+      "locator": "質問本文と回答欄",
+      "context": "彼氏に携帯を見られたと記す質問者は、異性からの連絡を見た後に閲覧されたらしいと説明し、事前に尋ねてほしかったと述べる。回答には閲覧の経緯を重視する意見もある。",
+      "limit": "相手の実際の意図や端末の許可範囲は未確認。回答者は本人ではない。",
+      "source": "yahoo-qa",
+      "checkedAt": "2026-12-29",
+      "basis": "reported",
+      "rights": "link",
+      "family": "qa-phone-2026"
+    },
+    {
+      "id": "qa-payment-male-2026",
+      "source": "yahoo-qa",
+      "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11333354846",
+      "checkedAt": "2026-12-29",
+      "period": "2026-12-09",
+      "locator": "質問本文と回答欄",
+      "basis": "reported",
+      "rights": "link",
+      "family": "qa-payment-male-2026",
+      "context": "男性と記す質問者は初回の食事代を出した。相手は後で自分の分を送金し、質問者はその意味を気にしていた。",
+      "limit": "相手本人が送金した理由や次の約束は不明。別の相談者との比較は同一ペアの比較ではない。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "yahoo-qa",
+      "url": "https://chiebukuro.yahoo.co.jp/category/2078675272/question/list",
+      "use": "恋愛相談の質問本文と質問者の追記を確認。回答は別人の意見として読む。",
+      "limits": "相談者の自己申告。回答は推測やAI生成を含み得る。"
+    },
+    {
+      "id": "note",
+      "url": "https://note.com/",
+      "use": "検索欄で「婚活 返信 待つ」などを検索し、本人が経緯を振り返る記事を読む。",
+      "limits": "自己選択された回顧。広告や転載を区別し、本人の解釈を相手の意図とみなさない。"
+    },
+    {
+      "id": "anond",
+      "url": "https://anond.hatelabo.jp/",
+      "use": "新着を見て具体的な出来事を探し、本文と関連する反応を別々に確認。",
+      "limits": "匿名で実体験・属性は検証できない。反応は同一系列の可能性がある。"
+    },
+    {
+      "id": "hatena-life",
+      "url": "https://b.hatena.ne.jp/hotentry/life",
+      "use": "生活カテゴリから話題を発見し、リンク先の原文とブックマークコメントを区別。",
+      "limits": "利用者・掲載選択に偏り。ブックマーク数は恋愛市場全体の賛否や購買を示さない。"
     }
   ]
 }
