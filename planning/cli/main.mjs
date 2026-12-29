@@ -2,8 +2,8 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 if (process.argv[2] === '--romance-watch') {
-  const run = spawnSync('python3', ['-B', fileURLToPath(new URL('../romance_sources.py', import.meta.url)), 'watch'], {stdio:'inherit'})
-  process.exitCode = run.status ?? 3
+  console.error('RSS自動取得は廃止しました。仕入れ先は planning/README.md を参照してください。')
+  process.exitCode = 2
 } else {
 const fulfillment = process.argv[2] === '--fulfillment'
 if (fulfillment || process.argv[2] === '--cover-decisions') {
