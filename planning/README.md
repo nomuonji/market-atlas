@@ -217,14 +217,26 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋人の連絡","romanc
 
 `romanceAudience` に版、場面、通常案との差、反証、次の行動、背景資料、検証方法を返す。場面は原文を読んだ担当者が選ぶ。未指定や目的不一致の場合は UNKNOWN。購買を推定しない。公開投影の調査対象と各場面の需要は別で、実測成果は未取得。
 
-### 恋愛の仕入れ先を確認する
+### 恋愛の仕入れ先から企画まで
 
-`node planning/cli/main.mjs --romance-watch` は公開 RSS の候補を取得する。取得失敗は失敗として表示し、保存や投稿はしない。生活カテゴリの人気記事と匿名日記の新着には異なる選択偏りがある。タイトル一致は発見用で、品質や実体験の証拠にはしない。Q&A と日記は原ページの本文・更新を確認し、広告、AI回答、転載、権利、不明点を分ける。原文の再配布はしない。
+自動収集・定期実行・投稿は行わない。[仕入れ先と原典](data/romance-sources.json) を見て、人が場面を選ぶ。質問者の記述、回答者の意見、編集側の仮説を分ける。
 
-`planning/data/romance-sources.json` は原典の位置と確認日、場面、反証を記録する。質問と回答者の推測は分ける。異なる人の記述を一人の体験に合成しない。公開ビルドには含めない。
+1. [Yahoo!知恵袋の恋愛相談](https://chiebukuro.yahoo.co.jp/category/2078675272/question/list) では「初回 会計」「夕飯 当日 外食」「スマホ 勝手に」などを検索。質問と追記を先に読み、回答を交際相手本人の証言にしない。
+2. [note](https://note.com/) では「婚活 返信 待つ」などで本人の振り返りを探す。[はてな匿名ダイアリー](https://anond.hatelabo.jp/) と [はてなブックマークの暮らし](https://b.hatena.ne.jp/hotentry/life) は話題の発見に使い、原文・反応・広告や転載を分けて確認する。[IBJ の調査](https://www.ibjapan.jp/mirai-lab/survey-report/230/) は婚活利用者の背景資料として読む。
+3. 下表から場面と intent を選び、既存の市場判断を取得する。原典の事例と市場モデルの仮説は別々に扱う。
 
-```sh
+| 原典の例 | romanceScene | romanceIntent | 企画で分ける点 |
+| --- | --- | --- | --- |
+| [日程調整](https://note.com/emikon_happy/n/n4121928ab113)・[相談](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12276248022) | `schedule-reply-cost` | `observe` | 日付が決まった後も店や時間を決められない負担。 |
+| [二度目の会計](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333540413)・[初回の送金](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11333354846)・[初回の設定](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12322294867) | `payment-framing` | `observe` | 金額、前回の負担、申し出への応答を分ける。 |
+| [同棲中の食事](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333448488) | `planned-labor` | `converse` | 買い出し済みの段取りと、急な誘いへの対応を分ける。 |
+| [携帯を見られた相談](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10331416920) | `partner-phone-privacy-and-consent` | `converse` | 通知が見えることと、私信を読む許可を分ける。 |
+
+例えば予定調整なら以下を実行し、出力の `romanceAudience.reviewedSources` と `marketReference` を確認する。
+
+~~~sh
 echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanceScene":"schedule-reply-cost","romanceIntent":"observe"}' | node planning/cli/main.mjs
-```
+~~~
 
-`romanceAudience.reviewedSources` に原典と場面の比較を返す。新規候補は原典確認後に担当者が追加する。関連場面が違う場合は選択しない。公開後の反応、購入、収益は未測定。既存の計測条件と承認を維持する。
+4. `romanceAudience` の出力を既存の市場企画の判断材料にし、非公開の企画メモへ原典 URL、実際に起きたこと、異なる受け止め、場面 ID と市場モデルの版、反証、次に読ませたい内容を移す。別々の投稿を同じ二人の実話に合成しない。性別は本人が記した場合に限り、その事例の範囲で扱う。
+5. コンテンツの保存先は企画メモ。公開や送客は別判断とし、読了・反応・購入の実績は未測定とする。新しい場面は原典を確認してから既存の `romance-sources.json` に手動で追記する。
