@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    33
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "JPDAの2025年賞ページ、受賞写真2点、月桂冠上撰の現行ラベル画像、KAAKAの説明を確認。",
+    "きょうの日本酒は金賞、haccoba 田んぼシリーズは銀賞。1,000応募・35入賞は全体の選考数で、各作品の投票や購買を示さない。",
+    "作品間でメーカー・商品・撮影条件が異なる。比較は視覚構成の観察で、効果の因果推定ではない。",
+    "創作は珈琲の架空の飲み比べ。元の画像・ロゴ・意匠は流用しない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/package-design/sake-roast-transfer-2025",
+      "domain": "日本酒・パッケージデザイン",
+      "source_url": "https://www.jpda.or.jp/award/7509.html",
+      "published_at": "2024-09-18",
+      "ad_status": "official_contest",
+      "basis": "official_awards_and_design_photographs",
+      "media_viewed": true,
+      "media_note": "JPDAのきょうの日本酒とhaccoba 田んぼシリーズの写真、KAAKAの写真、月桂冠上撰のラベル画像を確認。中身や購買行動は未観測。",
+      "media_sources": [
+        "https://www.jpda.or.jp/wp-content/uploads/2024/09/25G_2T-001_w1200.jpg",
+        "https://www.jpda.or.jp/wp-content/uploads/2024/09/25S_2T-005_w1200.jpg",
+        "https://www.kaaka.co.jp/wp-content/uploads/2026/07/11061501_fin_04.jpg",
+        "https://www.gekkeikan.co.jp/products/lib/images/type04/josen/img_02.png"
+      ],
+      "additional_sources": [
+        {
+          "url": "https://www.kaaka.co.jp/portfolio/%E3%81%8D%E3%82%87%E3%81%86%E3%81%AE%E6%97%A5%E6%9C%AC%E9%85%92/",
+          "kind": "designer_first_party",
+          "note": "180ml瓶、瓶首の説明用紙筒、フロスト加工を制作側が説明。"
+        },
+        {
+          "url": "https://www.gekkeikan.co.jp/products/type04/josen/",
+          "kind": "provider_description",
+          "note": "上撰の瓶ラベルは大正期頃の意匠を継承すると説明。比較は同一メーカーの通常作ではない。"
+        }
+      ],
+      "concrete_scene": "きょうの日本酒は淡色の瓶と白い首札を横に並べ、中央の共通図形を反復。haccobaは緑瓶に方眼と田園色の帯。月桂冠上撰の画像は赤い縁と中央の縦書き。写真とラベルの提示条件は異なる。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "きょうの日本酒は金賞、haccoba 田んぼシリーズは銀賞",
+        "entriesTotal": 1000,
+        "prizeTotal": 35
+      },
+      "counterexample_or_boundary": "審査結果は消費者の好みや販売増を測らない。180mlの小容量と説明札の寄与は切り分けられない。",
+      "generic_ai_baseline": "日本酒の包装を紹介し、容量とデザインの特徴を順に説明する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/coffee/blind-roast-reveal",
+      "source_case_id": "jp/package-design/sake-roast-transfer-2025",
+      "genre": "珈琲・飲み比べ",
+      "title": "先に飲んでから焙煎を開く",
+      "generic_ai_baseline": "同じ3杯の焙煎名を先に示し、特徴を説明してから飲み比べる。",
+      "comparison": "創作案は A/B/C の札を先に置き、選んだ後で焙煎名を開示する。通常案は焙煎名を読んでから味を比較する。小さな単位を並べて違いを見せる観察を、別の遊びへ転用した。",
+      "exception_boundary": "架空の比較例。Bが深煎り、選択者が普段浅煎りを好む設定は演出であり実測ではない。焙煎で味が一意に決まるとは限らない。",
+      "artifact": "planning/artifacts/blind-roast-reveal.svg",
+      "baseline_artifact": "planning/artifacts/roast-label-first.svg",
+      "media_adaptations": {
+        "text": "いつも浅煎りを選ぶ人が、名前を伏せた三杯では B を選ぶ。札を返すと深煎りだった。",
+        "short_video": "同じ条件の三杯を A/B/C で提示。飲んで B に札を置き、札を返して焙煎名を見せる。12秒、無音でも順序を追える構図。",
+        "four_koma": "三杯を伏せる。Bを選ぶ。Bの札を返す。普段の好みと今日の選択を並べる。",
+        "long_video": "同じ豆と抽出条件を記録し、先に選ぶ版と名前を先に読む版を別々に試す。選択者の順序を入れ替える。",
+        "audio": "札を返す音とカップを置く音を収録。焙煎名は後で読み上げ、味覚の差を音だけで断定しない。",
+        "participatory": "札を伏せたまま一杯を選んでもらい、開示後に選び直すかを聞く。回答は参加者の自己報告。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ三杯・同じ12秒・同じ画材で焙煎名を先に提示する版",
+        "metrics": [
+          "結末到達数/動画開始数",
+          "選択を明記した回答数/参加表示数",
+          "開示後に選択を変えた人数/回答者数"
+        ],
+        "limits": "実験・公開は未実施。順序と配信条件を記録し、回答者を一般人口へ外挿しない。"
+      },
+      "audience": {
+        "hypothesis": "自宅で豆や抽出を比べる人。名前を伏せた選択に関心を持つ可能性。",
+        "model_ref": "public-taste-space-jp",
+        "model_version": "0.4.0",
+        "profile_ref": "coffee-brew",
+        "limits": "プロファイルは編集仮説。日本の自家抽出層の反応や購買率は未測定。"
+      },
+      "evaluation": {
+        "hook": "伏せた札から焙煎を予想する余地がある。通常案は最初に特徴が分かる。",
+        "specificity": "選択、札の反転、普段の好みの提示を同じ三杯で示す。",
+        "audience_fit": "飲み比べ経験者には差が伝わる可能性。初心者には抽出条件の説明が必要。",
+        "originality": "選択順とラベル開示の組合せ。既存のブラインドテイスティング自体は既知。",
+        "feasibility": "三杯と裏返せる紙札で撮影可能。同じ条件を揃えられない場合は比較を控える。",
+        "comparison_type": "同じ画材と4コマによる編集比較。別モデルの通常AI案との実測比較や視聴効果は未検証。"
+      }
+    }
+  ]
+}
