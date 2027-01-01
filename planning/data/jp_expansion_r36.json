@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    36
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "MoN Takanawaの公式ページと掲載写真2点を確認。舞台写真には複数の大型画面、別写真には着彩原稿と開いた本が見える。公演映像・音声・来場者の反応は未確認。",
+    "同じ作品を紙で読む経路を対照として記録。通常の紙面の反応・同条件の比較実績は不明。",
+    "会計英語の創作を同じ順序で読む練習に転用。原作の絵・台詞・音声は使用しない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/live/mangalogue-hinotori-2026",
+      "domain": "漫画・ライブ公演",
+      "source_url": "https://montakanawa.jp/special/mangalogue_hinotori/",
+      "published_at": null,
+      "ad_status": "official_exhibitor",
+      "basis": "official_description_and_photographs",
+      "media_viewed": true,
+      "media_note": "公式の舞台写真と原稿・本の写真を確認。動画や音声、実際の観客の反応は未確認。",
+      "media_sources": [
+        "https://montakanawa.jp/special/mangalogue_hinotori/common/images/special/mangalogue_hinotori/outline-slider-01.webp",
+        "https://montakanawa.jp/special/mangalogue_hinotori/common/images/special/mangalogue_hinotori/outline-slider-02.webp"
+      ],
+      "additional_sources": [
+        {
+          "url": "https://tezukaosamu.net/jp/manga/399.html",
+          "kind": "publisher_work_page",
+          "note": "同じ作品の通常の漫画としての紹介。全ページは未読。"
+        },
+        {
+          "url": "https://montakanawa.jp/programs/mangalogue_hinotori/",
+          "kind": "official_program",
+          "note": "主催・会期・料金・予約案内。一般4,500円・5,500円の表示。販売数は不明。"
+        }
+      ],
+      "concrete_scene": "公式説明ではカメラを備えたロボットアームの視線を大型画面に映し、観客が同じ流れで漫画をたどる。写真では舞台画面と着彩原稿を確認できる。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "2026年4月22日〜5月16日開催の有料予約公演。来場者数・売上・反応は未確認。"
+      },
+      "counterexample_or_boundary": "通常の漫画は各自の速度で読める。公演の反応や購入増分は不明。写真から演出の時間順・音を推定しない。",
+      "generic_ai_baseline": "作品のあらすじと見どころを最初から文章で紹介する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/learning/shared-gaze-accounting",
+      "title": "金曜、もう入金された？",
+      "source_case_id": "jp/live/mangalogue-hinotori-2026",
+      "genre": "会計英語の共読練習",
+      "generic_ai_baseline": "英文と日本語の解説をまとめて提示し、最後に確認問題を置く。",
+      "comparison": "仕事の完了と入金予定を同じ英文で示す。順に読む版は後半を開いてから答え、全文先出し版は冒頭で両文を見せる。",
+      "exception_boundary": "場面と英文は創作。共読による学習・共有・収益の増分は未検証。",
+      "artifact": "planning/artifacts/shared-gaze-reading.html",
+      "baseline_artifact": "planning/artifacts/shared-gaze-reading.html",
+      "baseline_mode": "?mode=baseline",
+      "media_adaptations": {
+        "text": "仕事は金曜に完了、入金は月曜予定。どの語で区別したか尋ねる。",
+        "short_video": "前半と後半を順に表示し、金曜時点の答えを選んでから解説する。",
+        "four_koma": "質問、前半、後半、答えの順に配置する。",
+        "participatory": "同じ画面で二人が答えの根拠を話し、後半を開く。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ英文・問い・解説を冒頭から提示する全文先出し版",
+        "metrics": [
+          "問いへの回答人数/練習開始人数",
+          "正答人数/回答人数",
+          "会計英語の記事を開いた人数/練習開始人数"
+        ],
+        "limits": "試作は送信・集計なし。実施時は表示条件と集計単位を揃え、共有・購入を回答率と混同しない。"
+      },
+      "audience": {
+        "hypothesis": "友人の多さを重視しXで発信する人のうち、会計英語を一緒に読みたい学習者。",
+        "model_ref": "jp-human-motives-2024-26",
+        "model_version": "0.1.0",
+        "relation_ref": "friends-x",
+        "limits": "モデルは友人の多さを重視する人のX発信傾向。英語学習者の共読需要や購入意向は直接測っていない。"
+      },
+      "evaluation": {
+        "hook": "金曜の入金を尋ね、返答の後半で判断の根拠が変わる。",
+        "specificity": "finished と will pay の時点を区別し、仕事の完了と入金予定を分ける。",
+        "audience_fit": "読みの根拠を話したい人向け。全文をすぐ確認したい人には先出し版が向く。",
+        "originality": "同じ視線で読む着想を二人の英文の確認に転用。学習効果と独自性の網羅調査は未確認。",
+        "feasibility": "外部素材を使わない単一HTML。現時点で公開・計測は行わない。",
+        "comparison_type": "同じ英文・問い・解説による編集比較。独立評価と実反応は未取得。"
+      }
+    }
+  ]
+}
