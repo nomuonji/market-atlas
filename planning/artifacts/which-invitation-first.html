@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空けといた、どっち？｜二つの土曜日</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f0e8; color:#282a35; font:1rem/1.7 system-ui,sans-serif }
+main { max-width:53rem; margin:auto; padding:clamp(1rem,4vw,3rem) }
+article { background:#fffdf8; border:1px solid #d7c8b6; border-radius:1rem; padding:clamp(1rem,4vw,2.5rem) }
+h1 { margin:.3rem 0; font-size:clamp(1.8rem,5vw,3rem); line-height:1.25 }
+.eyebrow { color:#765039; font-weight:700; letter-spacing:.06em }
+.quote { background:#f3dfce; border-radius:.6rem; padding:.8rem 1rem; font-size:1.2rem; font-weight:700 }
+.tracks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1rem 0 }
+.track { border:1px solid #c9bbab; border-radius:.7rem; padding:.8rem; min-width:0; background:white }
+.track h2 { margin:0; font-size:1.15rem }
+ol { padding-left:1.25rem; margin:.5rem 0 }
+li { margin:.55rem 0; overflow-wrap:anywhere }
+time { display:block; color:#684a39; font-variant-numeric:tabular-nums; font-size:.85rem; font-weight:700 }
+button { font:inherit; font-weight:700; color:white; background:#684332; border:0; border-radius:.45rem; padding:.55rem .85rem; cursor:pointer }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible,a:focus-visible { outline:3px solid #16736c; outline-offset:3px }
+.controls,.answers { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+#feedback { padding:.8rem; background:#e6efdf; border-radius:.5rem }
+a { color:#684332 }
+[hidden] { display:none !important }
+@media(max-width:32rem) { .tracks { gap:.4rem } .track { padding:.5rem } }
+</style>
+</head>
+<body>
+<main><article>
+<p class="eyebrow">創作 · メッセージの順番を読む</p>
+<h1>空けといた、どっち？</h1>
+<p>土曜の誘いに、二人とも同じ返事をしました。予定を動かしたのは、誘いが届く前と後のどちらでしょう。</p>
+<p class="quote">「土曜、空けといた」</p>
+<p id="mode-label"></p>
+<div id="controls" class="controls" hidden>
+<button type="button" id="play">再生</button>
+<button type="button" id="next">次の時刻</button>
+<button type="button" id="rewind">最初に戻る</button>
+<span id="clock" role="status"></span>
+</div>
+<div class="tracks" aria-label="二つの記録">
+<section class="track"><h2>記録 A</h2>
+<ol>
+<li data-step="1"><time>19:00</time>「土曜、会わない？」が届く</li>
+<li data-step="2"><time>19:02</time>土曜の用事を日曜に移す</li>
+<li data-step="3"><time>19:05</time>「土曜、空けといた」と返信</li>
+</ol></section>
+<section class="track"><h2>記録 B</h2>
+<ol>
+<li data-step="1"><time>19:00</time>土曜の用事を日曜に移す</li>
+<li data-step="2"><time>19:02</time>「土曜、会わない？」が届く</li>
+<li data-step="3"><time>19:05</time>「土曜、空けといた」と返信</li>
+</ol></section>
+</div>
+<section aria-labelledby="question">
+<h2 id="question">誘いが届いてから予定を動かしたのは？</h2>
+<div class="answers">
+<button type="button" data-answer="A" disabled>記録 A</button>
+<button type="button" data-answer="B" disabled>記録 B</button>
+</div>
+<p id="feedback" role="status" hidden></p>
+<noscript><p>答えは A です。A は誘いの後に予定を動かしています。B は予定変更が先です。</p></noscript>
+</section>
+<p>順番から分かるのは出来事の前後までです。本人が予定を動かした理由や気持ちは、この記録だけでは分かりません。</p>
+<p><a href="?mode=guided">時刻を追う版</a> · <a href="?mode=baseline">全文を先に読む版</a></p>
+</article></main>
+<script>
+(function () {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const baseline = new URLSearchParams(location.search).get("mode") === "baseline";
+  const events = Array.from(document.querySelectorAll("[data-step]"));
+  const answers = Array.from(document.querySelectorAll("[data-answer]"));
+  const play = byId("play"), next = byId("next"), rewind = byId("rewind");
+  const feedback = byId("feedback");
+  let step = baseline ? 3 : 0, timer = null, selected = null;
+  function stop() {
+    if (timer !== null) { clearInterval(timer); timer = null; }
+  }
+  function render() {
+    events.forEach(event => { event.hidden = !baseline && Number(event.dataset.step) > step; });
+    byId("controls").hidden = baseline;
+    byId("mode-label").textContent = baseline ? "全文を先に読む版" : "時刻を追う版";
+    byId("clock").textContent = step === 0 ? "開始前" : "時刻 " + step + " / 3";
+    play.textContent = timer !== null ? "一時停止" : step === 3 ? "最初から再生" : "再生";
+    next.disabled = step === 3;
+    rewind.disabled = step === 0;
+    answers.forEach(button => {
+      button.disabled = step < 3;
+      button.setAttribute("aria-pressed", String(button.dataset.answer === selected));
+    });
+    feedback.hidden = selected === null || step < 3;
+    if (selected !== null) {
+      feedback.textContent = selected === "A"
+        ? "A です。19:00 に誘いが届き、19:02 に予定を動かしました。B は予定変更が先です。"
+        : "B は 19:00 に予定を動かし、誘いは 19:02 です。誘いが先なのは A です。";
+    }
+  }
+  function move(to) {
+    step = Math.max(0, Math.min(3, to));
+    if (step < 3) selected = null;
+    if (step === 3) stop();
+    render();
+  }
+  play.addEventListener("click", () => {
+    if (timer !== null) { stop(); render(); return; }
+    if (step === 3) { selected = null; move(0); }
+    timer = setInterval(() => move(step + 1), 1100);
+    render();
+  });
+  next.addEventListener("click", () => { stop(); move(step + 1); });
+  rewind.addEventListener("click", () => { stop(); selected = null; move(0); });
+  answers.forEach(button => button.addEventListener("click", () => {
+    if (step < 3) return;
+    selected = button.dataset.answer;
+    render();
+  }));
+  render();
+})();
+</script>
+</body>
+</html>
