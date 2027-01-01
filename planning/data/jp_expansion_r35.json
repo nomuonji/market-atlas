@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    35
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "富士工業Demoldの公式受賞記事と掲載写真を確認。展示全景の銀色パネルと露出した木材、持ち帰り箱を確認。",
+    "取外し可能な素材を触る行為が展示の見え方も変える。来場者数・購買増分は取得していない。",
+    "転用は架空の会計場面。原作の写真や造形を複製せず、札をずらすと前回の合意が分かる原案を制作。"
+  ],
+  "cases": [
+    {
+      "id": "jp/design/demold-alumi-forest-2026",
+      "domain": "展示・素材体験",
+      "source_url": "https://pro.fujioh.com/demold/good-design-award2026/",
+      "published_at": null,
+      "ad_status": "official_exhibitor",
+      "basis": "official_description_and_photographs",
+      "media_viewed": true,
+      "media_note": "公式掲載の展示全景と持ち帰り箱の写真を確認。確認した写真から来場者の行動は判断できない。",
+      "media_sources": [
+        "https://pro.fujioh.com/demold/demoldcms/wp-content/themes/demold/assets/img/good-design-award2026/gooddesign_img01.webp",
+        "https://pro.fujioh.com/demold/demoldcms/wp-content/themes/demold/assets/img/good-design-award2026/sec02_img03.webp"
+      ],
+      "additional_sources": [
+        {
+          "url": "https://www.g-mark.org/gallery/winners/39038",
+          "kind": "award_organizer",
+          "note": "受賞ギャラリーへの公式リンク。"
+        }
+      ],
+      "concrete_scene": "銀色の小さな金属パネルが柱を覆う。パネルを外すと木が見え、取り外したサンプルを箱に入れて持ち帰れる。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "2026年度グッドデザイン賞受賞。来場行動・売上は未確認。"
+      },
+      "counterexample_or_boundary": "建材見本市の展示事例。参加者の好みや購買への因果効果は測定されていない。",
+      "generic_ai_baseline": "素材の軽さと加工の特徴を説明パネルで紹介する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/relationship/receipt-context-reveal",
+      "source_case_id": "jp/design/demold-alumi-forest-2026",
+      "genre": "恋愛・会計の4コマ展示",
+      "title": "レシートの裏にある会計の食い違い",
+      "generic_ai_baseline": "前回の合意、今回の予算、次回の相談を最初から説明する。",
+      "comparison": "会計額だけを先に見せ、札をずらした後で前回の合意と今月の事情を読む。通常案は同じ情報を最初から提示する。",
+      "exception_boundary": "すべて架空の会話。支払者の性別や所得を推定しない。反応・購入は未検証。",
+      "artifact": "planning/artifacts/receipt-context-reveal.svg",
+      "baseline_artifact": "planning/artifacts/receipt-context-reveal-baseline.svg",
+      "media_adaptations": {
+        "text": "今月は各3,000円。前回は一人が負担。変更の理由と次回予算を分けて考える。",
+        "short_video": "今月の札を横に動かし、前回と事情を表示。最後に次の予算を尋ねる。",
+        "four_koma": "金額、札の移動、二つの論点、次回の相談の順に見せる。",
+        "long_video": "同じ会計額でも事前合意が異なる二つの架空場面を比べる。",
+        "participatory": "先に気になった点を選び、事情を見た後に選び直せるようにする。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ会計額・事情・四コマを最初から説明する版",
+        "metrics": [
+          "最終コマ到達人数/初回表示人数",
+          "選択し直した人数/初回回答人数",
+          "関連記事閲覧人数/最終コマ到達人数"
+        ],
+        "limits": "未公開。対象・表示条件・制作時間を揃え、反応と購入は分ける。"
+      },
+      "audience": {
+        "hypothesis": "交際中に支払い方が変わり、次の予算の話し方を探す成人。",
+        "model_ref": "jp-romance-audience",
+        "model_version": "0.1.6",
+        "decision_ref": "payment-change",
+        "limits": "モデルは編集仮説。個々の恋愛相談や性別全体の反応を予測しない。"
+      },
+      "evaluation": {
+        "hook": "同額でも前回との違いを隠し、札を動かすと事情が出る。",
+        "specificity": "6,000円を一人が払った前回と各3,000円の今回を比較。",
+        "audience_fit": "会計の変更を話し合いたい人向け。金額だけ知りたい人は通常案が向く。",
+        "originality": "物を外すと空間が変わる着想を、会計の文脈を開く紙面に転用。網羅的な独自性は未確認。",
+        "feasibility": "自作の静止画2枚と4コマで検討可能。公開・配信なし。",
+        "comparison_type": "同じ情報・四コマでの編集比較。独立モデル評価と実反応は未取得。"
+      }
+    }
+  ]
+}
