@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金曜、もう入金された？｜会計英語の共読</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#20313d; background:#edf2f0; font-family:system-ui,sans-serif; line-height:1.7 }
+main { max-width:48rem; margin:auto; padding:clamp(1rem,4vw,3rem) }
+article { padding:clamp(1rem,4vw,2.5rem); border:1px solid #b9c9c3; border-radius:1.2rem; background:#fff }
+h1 { font-size:clamp(1.65rem,5vw,2.65rem); line-height:1.3; margin:.3rem 0 1rem }
+.eyebrow { color:#35675f; font-weight:700; letter-spacing:.06em }
+.reading { padding:1rem; background:#e3f0eb; border-left:4px solid #26776b; border-radius:.35rem; margin:1rem 0 }
+.reading p { margin:.35rem 0; font-size:1.15rem }
+button, .link { font:inherit; font-weight:700; color:#fff; background:#21695d; border:0; border-radius:.5rem; padding:.65rem 1rem; cursor:pointer }
+button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #b45124; outline-offset:3px }
+fieldset { border:1px solid #b9c9c3; border-radius:.6rem; padding:1rem }
+label { display:block; padding:.45rem }
+a { color:#175d53 }
+#feedback { padding:.8rem; background:#f7eee0; border-radius:.5rem }
+[hidden] { display:none !important }
+</style>
+</head>
+<body>
+<main><article>
+<p class="eyebrow">会計英語 · 2人でも読める短い練習</p>
+<h1>金曜、もう入金された？</h1>
+<p>会計担当に尋ねられた仕事の状況を、英語で読みます。二人なら、同じ画面を見て、どの言葉で判断したか話してみましょう。</p>
+<p><strong>担当者</strong>　“Did we get paid on Friday?”</p>
+<section id="interactive" hidden>
+<p id="mode-label"></p>
+<div class="reading" aria-label="返答">
+<p lang="en">We finished the job on Friday.</p>
+<p id="second" lang="en" hidden>The client will pay on Monday.</p>
+</div>
+<button type="button" id="reveal">続きと問いを見る</button>
+<section id="question" hidden>
+<fieldset>
+<legend>金曜までに起きたことは？</legend>
+<label><input type="radio" name="answer" value="work"> 仕事が終わった</label>
+<label><input type="radio" name="answer" value="cash"> 入金された</label>
+<label><input type="radio" name="answer" value="both"> 両方起きた</label>
+</fieldset>
+<p id="feedback" role="status" hidden></p>
+<button type="button" id="restart" hidden>もう一度読む</button>
+</section>
+</section>
+<noscript><p>返答は <span lang="en">We finished the job on Friday. The client will pay on Monday.</span> です。金曜には仕事が終わり、入金は月曜の予定です。</p></noscript>
+<p><a href="?mode=guided">順に読む版</a> · <a href="?mode=baseline">全文を先に読む版</a></p>
+<p><a href="https://en.kokeniwa.net/blog/accounting-english-basics/">会計英語の読解練習へ</a></p>
+</article></main>
+<script>
+(function () {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const baseline = new URLSearchParams(location.search).get("mode") === "baseline";
+  const second = byId("second"), question = byId("question");
+  const reveal = byId("reveal"), restart = byId("restart"), feedback = byId("feedback");
+  const choices = Array.from(document.querySelectorAll('input[name="answer"]'));
+  byId("interactive").hidden = false;
+  byId("mode-label").textContent = baseline ? "全文を先に読む版" : "順に読む版";
+  function reset() {
+    second.hidden = !baseline;
+    question.hidden = true;
+    reveal.hidden = false;
+    feedback.hidden = true;
+    restart.hidden = true;
+    choices.forEach(choice => { choice.checked = false; });
+  }
+  reveal.addEventListener("click", () => {
+    second.hidden = false;
+    question.hidden = false;
+    reveal.hidden = true;
+    if (choices.length) choices[0].focus();
+  });
+  choices.forEach(choice => choice.addEventListener("change", () => {
+    if (!choice.checked) return;
+    feedback.textContent = choice.value === "work"
+      ? "仕事の完了は金曜、入金は月曜の予定です。finished と will pay を分けて読みます。"
+      : "will pay はこれからの支払いです。金曜に終わったのは仕事です。";
+    feedback.hidden = false;
+    restart.hidden = false;
+  }));
+  restart.addEventListener("click", () => { reset(); reveal.focus(); });
+  reset();
+})();
+</script>
+</body>
+</html>
