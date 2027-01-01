@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [31],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "公開された参加者本人の文章を確認。写真・図の内容は未確認。",
+    "反応数、露出分母、頒布額は不明。配置の効果は本人の印象であり、因果効果は未測定。",
+    "以下の企画は原文の転載ではなく、場面から作った未検証の創作。"
+  ],
+  "cases": [
+    {
+      "id": "jp/doujin-fair/table-layout",
+      "domain": "同人誌即売会・設営",
+      "source_url": "https://note.com/khalo_mmm/n/n4a80b68d40cc",
+      "published_at": "2026-10-16",
+      "ad_status": "non_ad",
+      "basis": "first_person_essay",
+      "media_viewed": false,
+      "media_note": "本文のみ確認。掲載された配置図と写真は未確認。",
+      "reaction": {"likes": null, "denominator": "UNKNOWN"},
+      "concrete_scene": "最初の出展では新刊が2冊あり、客の注文だけではどちらか分からず、小さな金銭トレイでも受け渡しに詰まった。次の出展では受け渡し位置を約15cm高くしたところ、本人は受け渡しが滑らかになったと記す。後の出展でもトレイを高く置く配置を継続した。",
+      "intervention": "机の上を再現し、客が本を指定して支払うまでに手が交差する箇所を見つけてから配置を変える。",
+      "counterexample_or_boundary": "本人の印象であり、列の長さや売上の変化は不明。机や会場の規則、利き手によって配置は変わる。",
+      "generic_ai_baseline": "値札を見やすくして、お釣りを用意し、机を整理する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/doujin-fair/hands-crossing",
+      "source_case_id": "jp/doujin-fair/table-layout",
+      "genre": "同人誌即売会・設営",
+      "title": "即売会の会計を手元だけで再現する",
+      "generic_ai_baseline": "値札を見やすくして、お釣りを用意し、机を整理する。",
+      "comparison": "通常案は整理の助言に留まる。新案は手の交差を見せ、観客が配置を選んだ後で同じ手順を再演する。集客効果は未測定。",
+      "exception_boundary": "手元の再演は創作。高さを変えれば必ず速くなるとは言えず、会場規則と安全性を先に確認する。",
+      "media_adaptations": {
+        "text": "本を渡す手と小銭を返す手が机の中央でぶつかる。あなたならトレイを左右どちらへ動かすか。答えを決めてから同じ注文をもう一度。",
+        "short_video": "無音で2冊の本とトレイを俯瞰。注文から釣銭までを手元だけで再演し、トレイの位置を変えて手の交差を見比べる。",
+        "four_koma": "1コマ目は2冊を並べる。2コマ目で客の指と会計の手が交差。3コマ目で配置を選び直す。4コマ目で同じ注文を再演。",
+        "long_video": "手元の同一手順を利き手と机幅だけ変えて撮影し、どの条件で配置の利点が消えるかを並べて示す。",
+        "audio": "本を置く音、硬貨の音、渡し直す音を順に録音。配置を変えた再演を続け、音だけでは位置が分からない限界も示す。",
+        "participatory": "机幅と利き手を固定し、左右どちらにトレイを置くか投票してから再演結果を見せる。"
+      },
+      "eval_status": {"owner_eval": "未取得", "live_metrics": "未測定", "basis": "fiction"}
+    }
+  ]
+}
