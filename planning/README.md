@@ -132,7 +132,7 @@ op=media に任意の research を追加。schema=1、ideas は [媒体固有ID,
 
 ## 国内研究バッチの横断検索
 
-market=JP の依頼では discovery も確認する。data/jp_*.json の scenes、cases を含む配列、concept を含む配列から、id のあるレコードを検索。事例は source_url が必要。scenes は非広告として記録された事例、promotions は公式や広告、drafts は創作、unclassified は要確認。各群に limit を適用。file と section から原資料に戻る。linkedDecision がある場合はその観測で decisions のどの一場面を変えるか決める。例えば記述式の見落としなら「どこを間違えたか」に加え「確認印をどこに置けば最後に目に入るか」を試す。観測だけから手法の効果や試験上の可否を断定しない。
+market=JP の依頼では discovery も確認する。data/jp_*.json の scenes、cases を含む配列、concept を含む配列から、id のあるレコードを検索。事例は source_url が必要。scenes は非広告として記録された事例、promotions は公式や広告、drafts は創作、unclassified は要確認。各群に limit を適用。file と section から原資料に戻る。創作に source_case_id がある場合は linkedSource に元事例の分類、URL、観測時点を返す。参照先が欠落・重複・除外されている創作は返さない。linkedDecision がある場合はその観測で decisions のどの一場面を変えるか決める。例えば記述式の見落としなら「どこを間違えたか」に加え「確認印をどこに置けば最後に目に入るか」を試す。観測だけから手法の効果や試験上の可否を断定しない。
 
 ## 個人が再現できる拡散の調査
 

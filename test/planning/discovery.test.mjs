@@ -22,3 +22,17 @@ test('subtopic discovery respects excluded records',()=>{
  const id=d[0].record.id
  assert.ok(!query('文学フリマ',[id]).discovery.scenes.some(x=>x.record.id===id))
 })
+test('linked creative concepts retain source provenance and honor source exclusions',()=>{
+ const id='concept/doujin-fair/hands-crossing'
+ const source='jp/doujin-fair/table-layout'
+ const url='https://note.com/khalo_mmm/n/n4a80b68d40cc'
+ const d=query(id).discovery.drafts.find(x=>x.record.id===id)
+ assert.ok(d)
+ assert.equal(d.linkedSource.group,'scenes')
+ assert.equal(d.linkedSource.record.id,source)
+ assert.equal(d.linkedSource.record.source_url,url)
+ assert.equal(d.record.eval_status.live_metrics,'未測定')
+ for (const excluded of [source,url]) {
+   assert.ok(!query(id,[excluded]).discovery.drafts.some(x=>x.record.id===id))
+ }
+})
