@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    34
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "日本新聞協会の2026年新聞広告賞ページと受賞資料PDFの画像3点、FGO公式告知を確認。",
+    "新聞広告大賞はアニプレックスの全国縦断広告。47都道府県で地域別に2日連続掲載。受賞資料で83人・95点と説明。",
+    "Xの25億超インプレッションは協会の記載。人数、購買、増分や広告単体の因果効果を表さない。",
+    "架空の忘れ物展で地域別公開の仕掛けを試作。作品のキャラクター・コピー・絵は使用しない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/newspaper/fgo-regional-series-2025",
+      "domain": "新聞広告・地域別キャンペーン",
+      "source_url": "https://www.pressnet.or.jp/adarc/pri/2026.html",
+      "published_at": "2026-09-02",
+      "ad_status": "official_contest",
+      "basis": "official_award_and_print_visuals",
+      "media_viewed": true,
+      "media_note": "受賞資料PDFで東京駅、鎌倉、五稜郭公園の3紙面を確認。個々の新聞実物と配信は未確認。",
+      "media_sources": [
+        "https://pressnet.or.jp/adarc/pri/pdf/nap2026_02.pdf"
+      ],
+      "additional_sources": [
+        {
+          "url": "https://news.fate-go.jp/2025/0620radio/",
+          "kind": "campaign_organizer",
+          "note": "公式告知は各都道府県の描き下ろし2枚と2日連続の解禁を案内。"
+        },
+        {
+          "url": "https://10th.fate-go.jp/",
+          "kind": "campaign_organizer",
+          "note": "公式の地域別企画ページ。地域ごとの公開案内を確認。"
+        }
+      ],
+      "concrete_scene": "東京駅は青空と駅舎にピンク髪の人物、鎌倉は夕景と海岸に金髪の人物、五稜郭公園は雪景色に黒髪の人物。共通タイトルと地域名を付け、異なる紙面を順次見られる構成。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "2026年新聞広告大賞。協会はXで25億超インプレッションと掲載",
+        "entriesTotal": 213,
+        "prizeTotal": 26
+      },
+      "counterexample_or_boundary": "既存ゲームの周年企画で、ファン基盤と全国配布の影響は分離できない。印象数は実人数、購買、ゲーム復帰の増分ではない。通常広告との同条件比較は未取得。",
+      "generic_ai_baseline": "全国共通の周年ポスターで登場人物と地域名を一覧紹介する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/local/forgotten-objects-series",
+      "source_case_id": "jp/newspaper/fgo-regional-series-2025",
+      "genre": "地域展示・参加型ポスター",
+      "title": "三つの町の忘れ物展",
+      "generic_ai_baseline": "傘・鍵・手帳を最初から一枚の全国共通ポスターで紹介する。",
+      "comparison": "地域別案では雨町の傘、坂町の鍵、港町の手帳を別々に見せる。別の町の紙面で同じ三角印に気づき、架空の三角修理室へつながる。通常案は冒頭で関係を明かす。",
+      "exception_boundary": "三つの町と修理室は架空。全国配布の再現や参加率、実際の集客効果は未検証。各紙面へ同じ案内からアクセスできる設計を想定。",
+      "artifact": "planning/artifacts/regional-forgotten-objects.svg",
+      "baseline_artifact": "planning/artifacts/regional-forgotten-objects-baseline.svg",
+      "media_adaptations": {
+        "text": "雨町の傘と坂町の鍵、港町の手帳に同じ三角印。三枚目で架空の修理室につながる。",
+        "short_video": "各町の物を順に映し、最後に共通の印を並べる。地域ごとに別版も用意。",
+        "four_koma": "傘、鍵、手帳を別のコマで見せ、四コマ目で修理室の印を開く。",
+        "long_video": "各町で物の持ち主を追う架空の短編を三本制作し、共通の印を最後に照合する。",
+        "audio": "各物を修理する音を別々に収録し、最後に同じ工房で直した設定を読み上げる。音源は未制作。",
+        "participatory": "三枚を見た人に共通点を尋ねる。紙面の閲覧と回答を別々に数える。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ三つの物・同じ四コマで最初から関係を示す共通版",
+        "metrics": [
+          "次の紙面を開いた数/初回紙面の表示数",
+          "共通印を回答した人数/回答者数",
+          "展示案内を開いた数/各紙面の表示数"
+        ],
+        "limits": "未公開の編集案。配信条件・地域・既存ファンの差を記録し、回答率と購入率を混同しない。"
+      },
+      "audience": {
+        "hypothesis": "地域ごとの紙面や展示物を見比べるのが好きな人。",
+        "model_ref": "jp-hobby-sns-2026",
+        "model_version": "0.1.0",
+        "limits": "趣味別SNS利用は地域別ポスターへの反応を直接測らない。参加意向は仮説。"
+      },
+      "evaluation": {
+        "hook": "雨町の傘に印を残し、別の町の紙面で同じ印が現れる。通常案は関係を最初に開示。",
+        "specificity": "三つの物と同じ印を、地域別の紙面と最後の修理室の場面で示す。",
+        "audience_fit": "物を見比べる人には参加余地がある。すぐ一覧が欲しい人には通常案が向く。",
+        "originality": "地域の物と修理印を組み合わせる。既存企画との網羅的な独自性調査は未実施。",
+        "feasibility": "三枚の自作図と共通案内で試作可能。配布費と配布許諾は別途確認。",
+        "comparison_type": "同一の物・四コマ・画材を使った編集比較。別モデルの実測比較、公開反応は未検証。"
+      }
+    }
+  ]
+}
