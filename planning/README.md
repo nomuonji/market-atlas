@@ -246,3 +246,9 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 第32周の `data/jp_expansion_r32.json` は文具女子博の公式受賞図版を確認した記録。応募図版は動作実証ではなく、投票数・購買は不明。独自の無音絵コンテ `artifacts/tomorrow-handoff.svg` と、同じ画材と4コマで作った通常案 `artifacts/tomorrow-baseline.svg` を比較する。手帳利用者への適合は仮説で、実際の反応は未測定。両図は `python3 -B planning/artifacts/tomorrow-handoff.py` で再生成できる。
 
 第33周は [日本パッケージデザイン大賞](https://www.jpda.or.jp/award/7509.html) の日本酒包装を比較し、架空の珈琲の札を選択後に返す [4コマ](artifacts/blind-roast-reveal.svg) と [名前を先に読む通常案](artifacts/roast-label-first.svg) を制作した。受賞は審査結果であり購買や視聴効果は未測定。図は独自制作で `python3 -B planning/artifacts/blind-roast-reveal.py` と `--baseline` で再生成できる。
+
+## 第34周 地域別紙面の公開順
+
+日本新聞協会の2026年新聞広告大賞と公式告知を照合し、東京駅・鎌倉・五稜郭公園の実際の紙面を確認した。全国の地域別紙面と段階的な公開を、架空の「三つの町の忘れ物展」に転用した。
+
+地域別案は三つのSVGと共通の印を見比べる構成、通常案は最初に関係を開示する同じ四場面。再生成は `node planning/artifacts/regional-forgotten-objects.mjs` と `node planning/artifacts/regional-forgotten-objects.mjs --baseline`。原作品の絵や文を複製しない。広告の表示回数は購入・実人数・因果効果を示さず、試作の反応と本人評価は未測定。
