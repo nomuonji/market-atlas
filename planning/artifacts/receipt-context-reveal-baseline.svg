@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 772" width="1080" height="772" font-family="system-ui, 'Noto Sans CJK JP', sans-serif">
+ <title>会計の事情を説明する通常案</title>
+ <rect width="1080" height="772" fill="#e7eee8"/>
+ <text x="24" y="40" font-size="27" fill="#243747" font-weight="700" text-anchor="start">会計変更の説明</text>
+ <text x="24" y="70" font-size="15" fill="#52665d" font-weight="500" text-anchor="start">架空の場面・編集比較用</text>
+ <g transform="translate(24 100)">
+   <rect width="506" height="304" rx="18" fill="#fff8e9" stroke="#a8b3ae" stroke-width="2"/>
+   <text x="20" y="34" font-size="21" fill="#243747" font-weight="700" text-anchor="start">01 状況</text>
+   <g transform="translate(148 63) scale(1)">
+  <path d="M0 0H206V144L196 137 186 144 176 137 166 144 156 137 146 144 136 137 126 144 116 137 106 144 96 137 86 144 76 137 66 144 56 137 46 144 36 137 26 144 16 137 0 144Z" fill="#fffdf5" stroke="#415460" stroke-width="2"/>
+  <path d="M15 39H191 M15 109H191" stroke="#237b72" stroke-dasharray="4 4" stroke-width="2"/>
+  <text x="15" y="28" font-size="16" fill="#243747" font-weight="500" text-anchor="start">先月は一人払い</text><text x="15" y="58" font-size="20" fill="#237b72" font-weight="700" text-anchor="start">今月 各3,000円</text><text x="15" y="88" font-size="16" fill="#243747" font-weight="500" text-anchor="start">更新費用がある</text>
+ </g>
+   <path d="M20 231H486" stroke="#c6c9bd"/>
+   <text x="22" y="265" font-size="17" fill="#243747" font-weight="600" text-anchor="start">変更の事情を最初に説明</text>
+  </g>
+<g transform="translate(550 100)">
+   <rect width="506" height="304" rx="18" fill="#fff8e9" stroke="#a8b3ae" stroke-width="2"/>
+   <text x="20" y="34" font-size="21" fill="#243747" font-weight="700" text-anchor="start">02 確認</text>
+   <g transform="translate(49 67) scale(0.74)">
+  <path d="M0 0H206V144L196 137 186 144 176 137 166 144 156 137 146 144 136 137 126 144 116 137 106 144 96 137 86 144 76 137 66 144 56 137 46 144 36 137 26 144 16 137 0 144Z" fill="#fffdf5" stroke="#415460" stroke-width="2"/>
+  <path d="M15 39H191 M15 109H191" stroke="#237b72" stroke-dasharray="4 4" stroke-width="2"/>
+  <text x="15" y="28" font-size="16" fill="#243747" font-weight="500" text-anchor="start">先月の会計</text><text x="15" y="58" font-size="20" fill="#237b72" font-weight="700" text-anchor="start">一人が6,000円</text><text x="15" y="88" font-size="16" fill="#243747" font-weight="500" text-anchor="start">その場では合意</text>
+ </g><path d="M218 119H269M257 108L269 119 257 130" fill="none" stroke="#237b72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(289 67) scale(0.74)">
+  <path d="M0 0H206V144L196 137 186 144 176 137 166 144 156 137 146 144 136 137 126 144 116 137 106 144 96 137 86 144 76 137 66 144 56 137 46 144 36 137 26 144 16 137 0 144Z" fill="#fffdf5" stroke="#415460" stroke-width="2"/>
+  <path d="M15 39H191 M15 109H191" stroke="#ab5239" stroke-dasharray="4 4" stroke-width="2"/>
+  <text x="15" y="28" font-size="16" fill="#243747" font-weight="500" text-anchor="start">今月の事情</text><text x="15" y="58" font-size="20" fill="#ab5239" font-weight="700" text-anchor="start">家賃の更新</text><text x="15" y="88" font-size="16" fill="#243747" font-weight="500" text-anchor="start">予算を見直す</text>
+ </g>
+   <path d="M20 231H486" stroke="#c6c9bd"/>
+   <text x="22" y="265" font-size="17" fill="#243747" font-weight="600" text-anchor="start">前回と今回を整理</text>
+  </g>
+<g transform="translate(24 424)">
+   <rect width="506" height="304" rx="18" fill="#fff8e9" stroke="#a8b3ae" stroke-width="2"/>
+   <text x="20" y="34" font-size="21" fill="#243747" font-weight="700" text-anchor="start">03 話し合い</text>
+   <rect x="38" y="66" width="206" height="112" rx="14" fill="#d5e9e5" stroke="#237b72" stroke-width="2"/>
+   <rect x="264" y="66" width="206" height="112" rx="14" fill="#f4dfc7" stroke="#ab5239" stroke-width="2"/>
+   <text x="141" y="105" font-size="20" fill="#237b72" font-weight="700" text-anchor="middle">金額の話</text>
+   <text x="141" y="142" font-size="16" fill="#243747" font-weight="500" text-anchor="middle">3,000円ずつ</text>
+   <text x="367" y="105" font-size="20" fill="#ab5239" font-weight="700" text-anchor="middle">変更の話</text>
+   <text x="367" y="142" font-size="16" fill="#243747" font-weight="500" text-anchor="middle">前回との違い</text>
+   <path d="M20 231H486" stroke="#c6c9bd"/>
+   <text x="22" y="265" font-size="17" fill="#243747" font-weight="600" text-anchor="start">金額と変更を話す</text>
+  </g>
+<g transform="translate(550 424)">
+   <rect width="506" height="304" rx="18" fill="#fff8e9" stroke="#a8b3ae" stroke-width="2"/>
+   <text x="20" y="34" font-size="21" fill="#243747" font-weight="700" text-anchor="start">04 次の予定</text>
+   <path d="M34 64H455V129H79L63 143V129H34Z" fill="#d5e9e5" stroke="#237b72" stroke-width="2"/>
+   <text x="51" y="103" font-size="19" fill="#243747" font-weight="600" text-anchor="start">次は一人3,000円くらいでどう？</text>
+   <path d="M121 145H475V203H439L426 215V203H121Z" fill="#f4dfc7" stroke="#ab5239" stroke-width="2"/>
+   <text x="138" y="181" font-size="19" fill="#243747" font-weight="600" text-anchor="start">先に店の予算を決めよう</text>
+   <path d="M20 231H486" stroke="#c6c9bd"/>
+   <text x="22" y="265" font-size="17" fill="#243747" font-weight="600" text-anchor="start">予算を決めてから店選び</text>
+  </g>
+ <text x="24" y="751" font-size="16" fill="#52665d" font-weight="500" text-anchor="start">前回の合意と今回の予算を分けて考える</text>
+ </svg>
