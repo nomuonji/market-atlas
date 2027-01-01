@@ -252,3 +252,9 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 日本新聞協会の2026年新聞広告大賞と公式告知を照合し、東京駅・鎌倉・五稜郭公園の実際の紙面を確認した。全国の地域別紙面と段階的な公開を、架空の「三つの町の忘れ物展」に転用した。
 
 地域別案は三つのSVGと共通の印を見比べる構成、通常案は最初に関係を開示する同じ四場面。再生成は `node planning/artifacts/regional-forgotten-objects.mjs` と `node planning/artifacts/regional-forgotten-objects.mjs --baseline`。原作品の絵や文を複製しない。広告の表示回数は購入・実人数・因果効果を示さず、試作の反応と本人評価は未測定。
+
+## 第37周 同じ返信に至る時刻
+
+[デイリーポータルZの逆再生クイズ](https://dailyportalz.jp/b/2008/07/05/a/) は本文で仕掛けを確認した。埋め込み映像と音声は未確認。二つの出来事を見比べる着想を、架空の誘いと予定変更を追う [参加型クイズ](artifacts/which-invitation-first.html) に転用した。リンク先に `?mode=baseline` を付けると同じ記録を全文表示する。
+
+[市場調査](https://pile-up.jp/report/010.php) は恋愛リアリティーショー視聴経験者600人への自己申告。切り抜き24.8%は視聴きっかけの複数回答で、試作の利用や購買は未測定。時刻から心情は推定しない。出典と比較条件は `data/jp_expansion_r37.json` に保存した。検証は `node --test test/planning/invitation-timeline.test.mjs`。

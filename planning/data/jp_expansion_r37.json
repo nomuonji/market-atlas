@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    37
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "デイリーポータルZの本文で、通常再生と逆再生を見分ける問い、背景の自転車で答えが分かるという作者の記述を確認。埋め込み動画・画像・音声は未確認。2008年の事例で、現在の人気は不明。",
+    "パイルアップの調査本文のQ8は、視聴経験者600人への複数回答。切り抜き動画24.8%は自己申告の視聴きっかけ。企画への反応や購入を表さない。",
+    "恋愛場面と時刻は創作。既存記事の画像・映像・文言は試作に使用していない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/editorial/reverse-video-quiz",
+      "domain": "映像クイズ・恋愛の場面",
+      "source_url": "https://dailyportalz.jp/b/2008/07/05/a/",
+      "published_at": null,
+      "ad_status": "editorial_sponsorship_unverified",
+      "basis": "article_text_only",
+      "media_viewed": false,
+      "media_note": "作者の本文を確認。埋め込み動画・画像・音声は未確認。広告・協賛の有無は未確認。",
+      "media_sources": [],
+      "additional_sources": [
+        {
+          "url": "https://pile-up.jp/report/010.php",
+          "kind": "survey",
+          "note": "Q8は恋愛リアリティーショー視聴経験者600人の複数回答。切り抜き24.8%。"
+        }
+      ],
+      "concrete_scene": "作者は通常再生と逆再生の映像を二択で示す。背景を通る自転車が答えの手掛かりになった例も本文で説明する。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "記事の閲覧数、回答者数、正答率、共有数は未確認。"
+      },
+      "counterexample_or_boundary": "本文に示された仕掛けの説明だけを参照した。動画の実際の見え方や、当時の反応、現在の人気は確認していない。",
+      "generic_ai_baseline": "映像の逆再生が自然に見える理由を文章で説明する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/romance/invitation-timeline",
+      "title": "空けといた、どっち？",
+      "source_case_id": "jp/editorial/reverse-video-quiz",
+      "genre": "恋愛メッセージの参加型クイズ",
+      "generic_ai_baseline": "同じ二つの予定記録を最初から一覧表示し、前後関係を解説する。",
+      "comparison": "同じ誘い・予定変更・返信を二通りに並べる。時刻を追って選ぶ版と全文を先に読む版を同じ問いで比較する。",
+      "exception_boundary": "メッセージと予定は創作。予定変更の理由や本人の気持ちは時系列だけでは分からない。実反応は未測定。",
+      "artifact": "planning/artifacts/which-invitation-first.html",
+      "baseline_artifact": "planning/artifacts/which-invitation-first.html",
+      "baseline_mode": "?mode=baseline",
+      "media_adaptations": {
+        "text": "同じ返信に至る二つの時系列を並べ、誘いと予定変更の前後を選ぶ。",
+        "short_video": "同じ時刻の二画面で通知と予定変更を交互に見せ、返信が出てから答えを選ぶ。",
+        "four_koma": "誘い、予定変更、返信、答えを時刻の違いが見える四コマにする。",
+        "participatory": "時刻を一段ずつ進め、答えた後に二つの順番を振り返る。"
+      },
+      "audience": {
+        "hypothesis": "恋愛リアリティーの短い場面をきっかけに続きを見たい人。",
+        "model_ref": "jp-romance-audience",
+        "model_version": "0.1.6",
+        "relation_ref": "pileup-clips",
+        "limits": "視聴経験者の自己申告によるきっかけ。恋愛メッセージの二択への需要や購買は未測定。",
+        "model_file": "romance-audience-jp-v0.1.json",
+        "model_source": "https://pile-up.jp/report/010.php"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ記録・問い・解説を全文表示する版",
+        "metrics": [
+          "回答人数/開始人数",
+          "正答人数/回答人数",
+          "次の練習を開いた人数/開始人数"
+        ],
+        "limits": "試作は送信・集計なし。配信する場合は同条件・同期間の重複を除いた人数で比較する。"
+      },
+      "evaluation": {
+        "hook": "同じ『空けといた』から二つの順番を選ぶ。全文版でも問いは成立する。",
+        "specificity": "通知、予定変更、返信の時刻を具体化し、理由の断定を避ける。",
+        "audience_fit": "短い恋愛場面を入口にする仮説。調査はこの企画の好みを測っていない。",
+        "originality": "逆再生クイズの対照の仕掛けを時系列の比較へ転用。類似企画の網羅調査は未実施。",
+        "feasibility": "外部素材不要の単一HTML。時刻操作と全文表示をテスト可能。",
+        "comparison_type": "同一内容の編集比較。本人評価と実測効果は未取得。"
+      }
+    }
+  ]
+}
