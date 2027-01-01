@@ -240,3 +240,7 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 
 4. `romanceAudience` の出力を既存の市場企画の判断材料にし、非公開の企画メモへ原典 URL、実際に起きたこと、異なる受け止め、場面 ID と市場モデルの版、反証、次に読ませたい内容を移す。別々の投稿を同じ二人の実話に合成しない。性別は本人が記した場合に限り、その事例の範囲で扱う。
 5. コンテンツの保存先は企画メモ。公開や送客は別判断とし、読了・反応・購入の実績は未測定とする。新しい場面は原典を確認してから既存の `romance-sources.json` に手動で追記する。
+
+## 画像を用いた比較例
+
+第32周の `data/jp_expansion_r32.json` は文具女子博の公式受賞図版を確認した記録。応募図版は動作実証ではなく、投票数・購買は不明。独自の無音絵コンテ `artifacts/tomorrow-handoff.svg` と、同じ画材と4コマで作った通常案 `artifacts/tomorrow-baseline.svg` を比較する。手帳利用者への適合は仮説で、実際の反応は未測定。両図は `python3 -B planning/artifacts/tomorrow-handoff.py` で再生成できる。

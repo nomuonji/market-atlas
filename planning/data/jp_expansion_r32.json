@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    32
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "文具女子博の公式受賞ページと3作品の掲載図を確認。画像は応募用の図版で、実物の動作確認ではない。",
+    "来場者投票を経た受賞。票数・投票者数・購入率・商品化の実績は不明。来場者の選択は一般人口の分布ではない。",
+    "企画と絵コンテは独自創作。原図・原文を転載しない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/stationery-competition/visual-reveal-2026",
+      "domain": "文具・手帳・文具女子博",
+      "source_url": "https://bungujoshi.com/news/20260904/",
+      "published_at": "2026-09-04",
+      "ad_status": "official_contest",
+      "basis": "official_awards_and_entry_diagrams",
+      "media_viewed": true,
+      "media_note": "公式ページのなぞりライト、パンチングファイル、桜咲くペンの応募図版を確認。試作品の動作や動画は未確認。",
+      "media_sources": [
+        "https://bungujoshi.com/wordpress/wp-content/uploads/2026/09/25af4ff5c4df2c32f4ce1bdc66ee6c68-522x370.png",
+        "https://bungujoshi.com/wordpress/wp-content/uploads/2026/09/908a334683e302a636a8c6147230b6a5-300x213.png",
+        "https://bungujoshi.com/wordpress/wp-content/uploads/2026/09/e07f28fefb2384e2fac5faeacc1587d4-300x212.png"
+      ],
+      "concrete_scene": "なぞりライトの図はクリップから紙へ補助線を投影。パンチングファイルは穴あけ部と綴じ具を同じ位置に図示。桜咲くペンの図は握る位置で柄が変わる構想を描く。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN"
+      },
+      "counterexample_or_boundary": "機能を理解しやすい図示と受賞は確認できるが、図の演出による得票差や購入意向は不明。",
+      "generic_ai_baseline": "便利な文具を3点紹介し、手帳の予定を整理するコツを説明する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/stationery/tomorrow-handoff",
+      "source_case_id": "jp/stationery-competition/visual-reveal-2026",
+      "genre": "文具・手帳",
+      "title": "明日の自分への引き継ぎ",
+      "generic_ai_baseline": "同じ手帳を使い、優先順位と翌日への繰り越し方法を字幕で紹介する。",
+      "comparison": "通常案は方法を先に説明。創作案では月曜の橙色の一枚を火曜へ移すと、火曜の下に既にある山が見える。説明なしの同尺で、先を予想した人が結末まで見るかを比較できる。",
+      "exception_boundary": "架空の手帳と付箋の演出。繰り越しが常に悪いとは限らず、実測効果や購買は未確認。",
+      "artifact": "planning/artifacts/tomorrow-handoff.svg",
+      "media_adaptations": {
+        "text": "月曜から火曜へ一枚移す。火曜をめくると、そこにも先客が七枚。",
+        "short_video": "真上から月曜の橙色の付箋を火曜へ移す。火曜の紙をめくると付箋の山が現れ、橙色が頂上に載る。無音で動きが伝わるか確認。",
+        "four_koma": "月曜の付箋を見せる。橙色を火曜へ移す。火曜の下の山を開く。頂上に橙色を置き、火曜の欄が埋まる。",
+        "long_video": "同じ架空の予定を、全部繰り越す版と三枚を取り下げる版で再演する。火曜の残量と選択の違いを見せる。",
+        "audio": "紙を剥がす音を一回、隠れた付箋を開く音を連続で録る。音だけでは日付と位置は伝わらないため別途確認する。",
+        "participatory": "火曜の欄を隠して月曜の一枚を移すか選んでもらい、選んだ後に火曜の山を開く。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ画材・尺・対象で整理方法を字幕で説明する版",
+        "metrics": [
+          "結末到達数/開始数",
+          "自分の繰り越し経験を語る返信数/表示数"
+        ],
+        "limits": "比較対象の配信先・時間・露出の差を記録。掲載や実験は未実施。"
+      },
+      "audience": {
+        "hypothesis": "手帳の予定を翌日に移す習慣がある人",
+        "model_ref": "jp-hobby-sns-2026",
+        "model_version": "0.1.0",
+        "limits": "趣味別SNS利用調査は手帳利用者の反応を直接測っていない。対象適合は仮説。"
+      },
+      "baseline_artifact": "planning/artifacts/tomorrow-baseline.svg",
+      "evaluation": {
+        "hook": "創作案は橙色の一枚がどこへ行くかを残す。通常案は冒頭で整理方法と目的が分かる。",
+        "specificity": "創作案は月曜から火曜への移動と隠れた山を同じ見開きで示す。通常案は優先順位の確認を明示する。",
+        "audience_fit": "手帳で予定を繰り越す人には状況が伝わる可能性。整理の手順を知りたい人には通常案が適する。",
+        "originality": "曜日を移した一枚と既存の山の対比。既存作品との網羅的な独自性調査は未実施。",
+        "feasibility": "同じ手帳と付箋で撮影可能。山の隠し方が不自然なら開示の驚きが弱くなる。",
+        "comparison_type": "同じ対象・画材・4コマの手作り比較。別モデル生成による通常AIの性能差や視聴効果は未検証。"
+      }
+    }
+  ]
+}
