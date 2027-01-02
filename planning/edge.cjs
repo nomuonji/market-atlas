@@ -23,6 +23,14 @@ function screen(x){
  if(rows.some(r=>r.sameOffer===true)&&!ref('advantageEvidence'))stop.push('同等供給あり・優位未立証')
  if(!ref('advantageEvidence'))missing.push('差の実証')
  if(!Number.isInteger(x.reached)||x.reached<=0||!ref('reachSource'))missing.push('自前の実到達')
+ // Distribution must identify who brings the buyer and who receives the reward.
+ // A channel name or an estimated audience alone cannot establish attribution.
+ const d=x.distribution
+ const present=v=>typeof v==='string'&&v.trim()&&!/^(unknown|未確認|不明|なし)$/i.test(v.trim())
+ for(const k of ['operator','payer','beneficiary','costBearer','permissionSource','attributionSource'])
+  if(!d||!present(d[k]))missing.push('流通根拠: '+k)
+ if(d&&d.permissionConfirmed!==true)missing.push('掲載・紹介の許可')
+ if(d&&d.attributionConfirmed!==true)missing.push('成果の帰属確認')
  const keys=['reward','fees','cost','acquisition','minutes','hourly']
  for(const k of keys)if(!Number.isFinite(x[k])||x[k]<0)missing.push(k)
  if(!ref('basis')||!['direct','affiliate'].includes(x.route))missing.push('商流・収支根拠')

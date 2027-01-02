@@ -299,3 +299,9 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 [調査記録](data/shadow-owner-study.json) は地下謎の主催者資料と参加者1件の記録、駅からハイキングの通常の行程案を区別する。条件の異なるイベント間の効果は比較できない。既存CLIは `test/planning/shadow-owner-cli.test.mjs` で実行し、参加型の国内事例と根拠の状態を確認する。今回の先頭候補「寿司打」は入力速度の企画で、併記された市場資料はキーボード選択を扱うため、展示ゲームへの直接の需要根拠には使わなかった。
 
 試作と説明先行版の効果は未測定。比較する場合は、別の二人組を同じ条件で割り当て、最後の共通問題の正答組数を開始組数で割る。動作検証は `node --test test/planning/shadow-owner*.test.mjs`。
+
+## 流通と報酬の確認
+
+`--edge` の入力に `distribution` を指定する。operator は流通担当、payer は支払者、beneficiary は報酬受取人、costBearer は獲得費用の負担者。permissionSource と attributionSource には掲載条件・成果帰属の根拠への参照を入れる。確認できた場合だけ permissionConfirmed と attributionConfirmed を true にする。非公開の契約情報は公開リポジトリに記入しない。
+
+この検査は入力の不足を検出する。許可や実際の帰属を独立に証明するものではない。reached と reachSource は自前の観測を使い、想定到達・クリック・承認済み報酬を区別する。根拠が不足する場合は保留する。
