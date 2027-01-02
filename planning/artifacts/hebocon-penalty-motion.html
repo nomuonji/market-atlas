@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動くと点が減るロボット｜24秒の映像試作</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1c293c;--ink:#f4f6f9;--muted:#b8c5d6;--gold:#ffca63;--blue:#63dfdd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 16px 40px}h1{font-size:clamp(25px,5vw,42px);line-height:1.2;margin:8px 0}h2{font-size:19px;margin:0 0 6px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.14em;font-weight:700}.sub,footer{color:var(--muted);font-size:14px}
+.player{background:var(--panel);border:1px solid #3c4e64;border-radius:18px;overflow:hidden;margin:20px 0}.stage{padding:18px;min-height:355px;display:grid;align-content:start;gap:12px;background:radial-gradient(ellipse at top,#304660,#172336 65%)}
+.scene-label{font-size:12px;color:var(--blue);letter-spacing:.1em}.stage svg{width:100%;max-height:220px;display:block}.score{font-weight:800;font-size:clamp(29px,6vw,54px);color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+#body{margin:0;color:var(--ink)}#control-card{padding:18px;border:1px solid #607189;border-radius:12px;background:#182335}
+.controls{padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink);border:1px solid #72849b;border-radius:8px;background:#26354b;padding:8px 12px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--blue)}#clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+details{margin:14px 0}summary{cursor:pointer;font-weight:700}li{margin:7px 0}a{color:var(--blue)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">企画試作 · 無音モーショングラフィック</div>
+<h1>動くと点が減るロボット</h1>
+<p class="sub">ヘボコンの公開ルールを参考にした架空の対戦です。実際の機体や映像は使用していません。</p>
+<section class="player" aria-label="24秒の映像試作">
+<div class="stage">
+<div id="scene-label" class="scene-label">場面 1 / 4</div>
+<h2 id="title">動くと点が減る</h2>
+<div id="visual">
+<svg viewBox="0 0 360 190" role="img" aria-label="架空のロボットと土俵を表す図">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#627790" stroke-width=".6"/></pattern></defs>
+<rect x="10" y="35" width="300" height="118" rx="8" fill="#263b52" stroke="#8194a8" stroke-width="2"/>
+<rect x="12" y="37" width="296" height="114" rx="7" fill="url(#grid)"/>
+<path d="M310 29V160" stroke="#ffca63" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="290" y="177" font-size="11" fill="#ffca63">場外</text>
+<g id="machine" transform="translate(32 76)">
+<rect x="4" y="17" width="57" height="31" rx="7" fill="#63dfdd" stroke="#0d2930" stroke-width="2"/>
+<path d="M12 17V8H48V17" fill="#a8f0e9" stroke="#0d2930" stroke-width="2"/>
+<circle cx="16" cy="49" r="8" fill="#111b2c" stroke="#9fb3c8" stroke-width="2"/>
+<circle cx="49" cy="49" r="8" fill="#111b2c" stroke="#9fb3c8" stroke-width="2"/>
+<circle id="sensor" cx="49" cy="13" r="5" fill="#71839a" stroke="#102233" stroke-width="2"/>
+</g>
+<g id="other" transform="translate(246 82)">
+<rect width="45" height="28" rx="6" fill="#ee8d77" stroke="#432622" stroke-width="2"/>
+<circle cx="10" cy="30" r="7" fill="#171c28" stroke="#a4afbe" stroke-width="2"/>
+<circle cx="35" cy="30" r="7" fill="#171c28" stroke="#a4afbe" stroke-width="2"/>
+</g>
+</svg>
+<div id="score" class="score">10 → 4</div>
+</div>
+<div id="control-card" hidden><p id="control-text"></p><div id="control-score" class="score"></div></div>
+<p id="body" aria-live="polite">自作の自動操縦が作動すると、勝った試合でも6点減点されます。</p>
+</div>
+<div class="controls">
+<button type="button" id="play">再生</button>
+<button type="button" id="restart">先頭へ</button>
+<input id="seek" type="range" min="0" max="24" step="0.1" value="0" aria-label="再生位置">
+<span id="clock">0 / 24秒</span>
+<label>比較 <select id="variant"><option value="visual">映像案</option><option value="control">説明カード案</option></select></label>
+</div>
+</section>
+<details><summary>全場面を文章で読む</summary>
+<ol>
+<li>自作の自動操縦が作動すると、勝った試合でも6点減点されます。</li>
+<li>1勝で10点。接触後に相手が場外へ出て勝った例。</li>
+<li>自作の自動操縦が作動した場合、該当機能1つに6点の減点。10点から4点に。</li>
+<li>自動操縦が完全に機能しなくても、接触後に相手が場外へ出て勝った例。該当機能の減点はなく10点。大会順位は累計得点で決まります。</li>
+</ol>
+</details>
+<footer>
+<p>ルール出典 <a href="https://hebocon.org/ja/rules">ヘボコン公式ルール</a>（2027年1月2日確認、CC BY 4.0）。説明を要約し、図と対戦例は新規作成しました。</p>
+<p>開催記録 <a href="https://hebocon.org/ja/archives/376">Makers Oasis 2025</a>。記事本文のみ確認。動画は未視聴です。</p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const scenes=[
+ {title:"動くと点が減る",body:"自作の自動操縦が作動すると、勝った試合でも6点減点されます。",score:"10 → 4"},
+ {title:"一勝で10点",body:"接触後に相手が場外へ。ここでは1勝として数えます。",score:"+10"},
+ {title:"自作の自動操縦が作動",body:"自作して使用した高度な機能1つに6点の減点。1勝分は4点です。",score:"10 − 6 = 4"},
+ {title:"別の試合では完全に故障",body:"自動操縦が全く機能せず、接触後に相手が場外へ。減点はなく10点です。大会順位は累計得点で決まります。",score:"10 − 0 = 10"}
+];
+const byId=id=>document.getElementById(id);
+const play=byId("play"),restart=byId("restart"),seek=byId("seek"),variant=byId("variant");
+let position=0,playing=false,origin=null,lastScene=-1,generation=0;
+function render(){
+ const index=Math.min(3,Math.floor(position/6)),scene=scenes[index];
+ if(index!==lastScene){
+  byId("scene-label").textContent="場面 "+(index+1)+" / 4";
+  byId("title").textContent=scene.title;
+  byId("body").textContent=scene.body;
+  byId("score").textContent=scene.score;
+  byId("control-text").textContent=scene.body;
+  byId("control-score").textContent=scene.score;
+  lastScene=index;
+ }
+ const control=variant.value==="control";
+ byId("visual").hidden=control;
+ byId("control-card").hidden=!control;
+ const phase=Math.min(1,(position%6)/4);
+ const machineX=index===0?32+Math.round(145*phase):index===1?80+Math.round(70*phase):80;
+ const otherX=index===3?246+Math.round(85*phase):246;
+ byId("machine").setAttribute("transform","translate("+machineX+" 76)");
+ byId("other").setAttribute("transform","translate("+otherX+" 82)");
+ byId("sensor").setAttribute("fill",index===0||index===2?"#ffca63":"#71839a");
+ seek.value=String(position);
+ byId("clock").textContent=Math.floor(position)+" / 24秒";
+ play.textContent=playing?"一時停止":position>=24?"もう一度":"再生";
+}
+function frame(time,token){
+ if(!playing||token!==generation)return;
+ if(origin===null)origin=time-position*1000;
+ position=Math.min(24,(time-origin)/1000);
+ if(position>=24){playing=false;origin=null;}
+ render();
+ if(playing)requestAnimationFrame(t=>frame(t,token));
+}
+play.addEventListener("click",()=>{
+ if(playing){playing=false;origin=null;generation++;render();return;}
+ if(position>=24)position=0;
+ playing=true;origin=null;const token=++generation;render();requestAnimationFrame(t=>frame(t,token));
+});
+restart.addEventListener("click",()=>{playing=false;origin=null;generation++;position=0;render();});
+seek.addEventListener("input",()=>{position=Math.max(0,Math.min(24,Number(seek.value)||0));origin=null;if(position>=24)playing=false;render();});
+variant.addEventListener("change",render);
+render();
+})();
+</script>
+</body>
+</html>
