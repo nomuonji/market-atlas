@@ -280,3 +280,12 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 ## 金曜が二回来る
 
 [4場面の絵コンテ](artifacts/friday-elsewhere.svg) は、東京とニューヨークで曜日がずれる瞬間から、期限の行き違いを描く。15秒の説明先行版、確認した公開事例の範囲、未測定の比較条件は `data/friday-elsewhere-study.json`。原投稿・配信効果は未検証。日時の照合は `node --test test/planning/friday-elsewhere.test.mjs`。
+
+
+## 影の持ち主
+
+[二人用の展示ゲーム](artifacts/shadow-owner.html) はブラウザで開く。案内係と観測係が端末を渡し、正面と上面の影から展示を特定する。説明先行版はリンクに `?mode=baseline` を付ける。どちらも最後に、二つの影だけでは識別できない場合を考える。通信やアカウントは不要。
+
+[調査記録](data/shadow-owner-study.json) は地下謎の主催者資料と参加者1件の記録、駅からハイキングの通常の行程案を区別する。条件の異なるイベント間の効果は比較できない。既存CLIは `test/planning/shadow-owner-cli.test.mjs` で実行し、参加型の国内事例と根拠の状態を確認する。今回の先頭候補「寿司打」は入力速度の企画で、併記された市場資料はキーボード選択を扱うため、展示ゲームへの直接の需要根拠には使わなかった。
+
+試作と説明先行版の効果は未測定。比較する場合は、別の二人組を同じ条件で割り当て、最後の共通問題の正答組数を開始組数で割る。動作検証は `node --test test/planning/shadow-owner*.test.mjs`。
