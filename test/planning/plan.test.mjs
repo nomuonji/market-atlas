@@ -92,6 +92,23 @@ test('new research surfaces across sessions without a market link, no zero or hi
   replace(3)
   assert.notEqual(read().id,'clip')
 })
+test('paired rates retain sample sizes and reject mixed evidence bases',t=>{
+  const db=pool(t)
+  const records=['clip','ordinary'].map((id,i)=>({id,owner:'buzz',receipt:'record',rev:'1',family:id,at:'2026-01-01',locator:id,rights:'internal',note:'比較資料',basis:'reported',metric:'save-rate',value:i?25:50,unit:'%',denominator:i?400:4,window:'24h',creator:'author',platform:'video',format:'short'}))
+  records[0].creative={title:'試験',opening:'筆箱を振る',payoff:'中身を開ける',move:'音で予想',tags:['文具'],control:'ordinary',limits:'広告差不明'}
+  call({op:'append',base:0,records},db)
+  const req={...q,goal:'文具の集客動画',limit:1}
+  const read=()=>call(req,db).creative[0]
+  assert.equal(read().ratio,2)
+  assert.equal(read().denominator,4)
+  assert.equal(read().controlDenominator,400)
+  assert.equal(read().sourceBasis,'reported')
+  assert.equal(read().controlBasis,'reported')
+  records[1].basis='observed'
+  call({op:'replace',base:1,snapshot:{records,links:[],pairs:[]}},db)
+  assert.equal(read().comparison,'unverified')
+  assert.ok(!('ratio' in read()))
+})
 test('project decisions persist, do not spill over and can be reset',t=>{
   const db=pool(t)
   const req={...q,goal:'権威の動画',project:'series',limit:1}
