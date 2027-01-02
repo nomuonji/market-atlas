@@ -7,29 +7,29 @@
 <main><p class="note">架空の車内展示をつくる試作</p><h1>次の車内展示、どれを残す？</h1>
 <p>降りるまであと一駅。展示できるのは一枚です。乗客として一票を選んでください。</p>
 <section id="stage"><h2 id="heading">候補を読む</h2><div id="cards"></div>
-<div id="actions"></div><button class="primary" id="next" hidden>次へ</button></section>
+<div id="actions"></div></section>
 <section id="transfer" hidden><h2>別の一枚を選ぶ</h2><p>次は図書館の返却口です。短い時間でも行動の場面が伝わる一枚は？</p>
 <div class="choices" id="answers"></div></section>
 <section id="done" hidden><h2>結果</h2><p id="result"></p><button id="save">結果を保存</button></section>
 <p class="note">候補と場面は新規の創作です。入力はこの画面内だけで処理し、保存は本人が選んだ場合のみ行います。</p></main>
 <script>
 // BEGIN CORE
-function initial(){return {phase:'vote',choice:null,answer:null}}
+function initial(variant='scene'){if(!['scene','label'].includes(variant))throw Error('variant');return {variant,phase:'vote',choice:null,answer:null}}
 function step(s,e){
  if(s.phase==='vote' && e.type==='vote' && ['a','b','c'].includes(e.id))return {...s,phase:'transfer',choice:e.id};
  if(s.phase==='transfer' && e.type==='answer' && ['a','b'].includes(e.id))return {...s,phase:'done',answer:e.id};
  throw Error('invalid transition');
 }
-function record(s){if(s.phase!=='done')throw Error('incomplete');return {schema:1,choice:s.choice,answer:s.answer,correct:s.answer==='b'}}
+function record(s){if(s.phase!=='done')throw Error('incomplete');return {schema:1,variant:s.variant,choice:s.choice,answer:s.answer,correct:s.answer==='b'}}
 const cards=[['a','傘を畳む人','親切な人がいました。'],['b','傘を畳む人','乗る前に、後ろの人の傘が畳まれるまで一歩待った。'],['c','傘の季節','雨の日には傘を持ちます。']];
 const answers=[['a','返却口には親切な人がいます。'],['b','本を返す人が、後ろの列に気づいて鞄を脇に寄せた。']];
 // END CORE
-let s=initial();
+let s=initial(new URLSearchParams(location.search).get('variant')||'scene');
 function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b)}
 function render(){
  document.querySelector('#cards').replaceChildren();document.querySelector('#actions').replaceChildren();document.querySelector('#answers').replaceChildren();
  if(s.phase==='vote'){
-  for(const [id,title,body] of cards){let a=document.createElement('article');let h=document.createElement('strong');h.textContent=title;let p=document.createElement('p');p.textContent=body;a.append(h,p);document.querySelector('#cards').append(a);button(document.querySelector('#actions'),'候補 '+id.toUpperCase()+' に投票',()=>{s=step(s,{type:'vote',id});render()})}
+  for(const [id,title,body] of cards){let a=document.createElement('article');let h=document.createElement('strong');h.textContent=title;let p=document.createElement('p');p.textContent=s.variant==='label'?({'a':'親切','b':'親切','c':'季節の風景'})[id]:body;a.append(h,p);document.querySelector('#cards').append(a);button(document.querySelector('#actions'),'候補 '+id.toUpperCase()+' に投票',()=>{s=step(s,{type:'vote',id});render()})}
  }else{
   document.querySelector('#stage').hidden=true;document.querySelector('#transfer').hidden=s.phase!=='transfer';
   if(s.phase==='transfer')for(const [id,label] of answers)button(document.querySelector('#answers'),label,()=>{s=step(s,{type:'answer',id});render()});
