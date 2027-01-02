@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>閉店後の呼び鈴</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#151923;color:#f2f3f7;line-height:1.65}
+body{margin:0}main{max-width:720px;margin:auto;padding:24px 18px 48px}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2;margin:.4em 0}
+h2{font-size:1.15rem;margin:0 0 8px}.label{color:#9db8ee;font-size:.82rem;letter-spacing:.08em}
+.card{border:1px solid #414b60;border-radius:16px;padding:16px;margin:14px 0;background:#202838}
+audio{width:100%;display:block;margin:10px 0}button,a{font:inherit}
+button{border:1px solid #7186ac;border-radius:9px;background:#283958;color:#f2f3f7;padding:9px 13px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8c5ff;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}small,.muted{color:#b2c0d6}a{color:#adc7ff}
+#result{min-height:1.8em}details{margin-top:16px}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div class="label">短い音の推理</div>
+<h1>閉店後の呼び鈴</h1>
+<p>店を閉めるとき、投函口のベルが鳴りました。鍵をかける前に封筒が入っていたのは、どちらの記録でしょう。</p>
+<p class="muted">紙の音が投函、短い金属音が施錠、響く音が通知です。音量を確かめてから再生してください。</p>
+<div id="records"></div>
+<div class="card">
+<h2>判断する</h2>
+<div class="actions"><button type="button" id="answer-a">記録A</button><button type="button" id="answer-b">記録B</button></div>
+<p id="result" role="status" aria-live="polite"></p>
+</div>
+<details><summary>文字で音の順番を確認する</summary><p id="transcript"></p></details>
+<p class="muted"><small>音はこの画面で合成した効果音です。記録と店は創作です。入力や再生状況は送信しません。</small></p>
+</main>
+<script>
+// BEGIN AUDIO CORE
+const SAMPLE_RATE=22050;
+const sequences={A:['paper','bell','lock'],B:['lock','paper','bell']};
+const labels={paper:'紙が滑る音',bell:'通知のベル',lock:'施錠の金属音'};
+function renderWave(cues){
+  const wave=new Float32Array(Math.round(SAMPLE_RATE*3.1));
+  for(let j=0;j<cues.length;j++){
+    const cue=cues[j];
+    if(!Object.prototype.hasOwnProperty.call(labels,cue))throw Error('Unknown cue');
+    const start=Math.round((0.24+j*0.91)*SAMPLE_RATE);
+    const duration=cue==='bell'?0.62:cue==='paper'?0.42:0.23;
+    let seed=cue==='paper'?1831:cue==='lock'?9343:6721,prev=0,low=0;
+    for(let i=0;i<Math.round(duration*SAMPLE_RATE)&&start+i<wave.length;i++){
+      const t=i/SAMPLE_RATE;
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const noise=seed/2147483648-1;
+      let value=0;
+      if(cue==='paper'){
+        const hp=noise-prev;prev=noise;low=0.78*low+0.22*hp;
+        const e=Math.sin(Math.PI*t/duration);
+        value=0.72*low*e*(0.58+0.42*Math.sin(73*t)**2);
+      }else if(cue==='lock'){
+        for(const [at,gain] of [[0,1],[0.063,0.7],[0.113,0.45]]){
+          const q=t-at;
+          if(q>=0)value+=gain*Math.min(1,q*1800)*Math.exp(-q*72)*(0.39*noise+0.28*Math.sin(2*Math.PI*370*q));
+        }
+      }else{
+        const attack=Math.min(1,t*900),e=Math.exp(-t*6.5);
+        value=0.43*attack*e*(Math.sin(2*Math.PI*1267*t)+0.42*Math.sin(2*Math.PI*1807*t)+0.22*Math.sin(2*Math.PI*2579*t));
+      }
+      wave[start+i]+=value;
+    }
+  }
+  let peak=0;for(const v of wave)peak=Math.max(peak,Math.abs(v));
+  if(peak>0.78)for(let i=0;i<wave.length;i++)wave[i]*=0.78/peak;
+  return wave;
+}
+function encodeWav(wave){
+  const buffer=new ArrayBuffer(44+wave.length*2),v=new DataView(buffer);
+  const put=(offset,s)=>{for(let i=0;i<s.length;i++)v.setUint8(offset+i,s.charCodeAt(i))};
+  put(0,'RIFF');v.setUint32(4,36+wave.length*2,true);put(8,'WAVE');put(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,SAMPLE_RATE,true);v.setUint32(28,SAMPLE_RATE*2,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,'data');v.setUint32(40,wave.length*2,true);
+  for(let i=0;i<wave.length;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,wave[i]))*32767),true);
+  return buffer;
+}
+// END AUDIO CORE
+const params=new URLSearchParams(location.search);
+const mode=params.get('mode')==='text'?'text':'audio';
+const reversed=params.get('order')==='ba';
+const records=reversed?{A:sequences.B,B:sequences.A}:sequences;
+const correct=reversed?'B':'A';
+const urls=[];
+const describe=cues=>cues.map(c=>labels[c]).join(' → ');
+for(const key of ['A','B']){
+  const card=document.createElement('section');card.className='card';
+  const title=document.createElement('h2');title.textContent='記録 '+key;card.append(title);
+  if(mode==='text'){
+    const p=document.createElement('p');p.textContent=describe(records[key]);card.append(p);
+  }else{
+    const audio=document.createElement('audio');audio.controls=true;audio.preload='none';
+    audio.setAttribute('aria-label','記録 '+key+' を再生');
+    const url=URL.createObjectURL(new Blob([encodeWav(renderWave(records[key]))],{type:'audio/wav'}));
+    urls.push(url);audio.src=url;
+    audio.addEventListener('play',()=>document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()}));
+    card.append(audio);
+  }
+  document.getElementById('records').append(card);
+}
+document.getElementById('transcript').textContent=['A','B'].map(k=>k+'　'+describe(records[k])).join(' ／ ');
+for(const key of ['A','B'])document.getElementById('answer-'+key.toLowerCase()).onclick=()=>{
+  document.getElementById('result').textContent=key===correct
+    ?'正解です。記録'+correct+'では紙が施錠より先です。'
+    :'記録'+key+'では施錠が先です。もう一度、紙の音との順番を比べてください。';
+};
+window.addEventListener('pagehide',event=>{if(!event.persisted)urls.forEach(u=>URL.revokeObjectURL(u))});
+</script>
+</body>
+</html>
