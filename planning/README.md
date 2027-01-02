@@ -1,4 +1,6 @@
 # 市場企画を使う
+
+[閉店後の呼び鈴](artifacts/letter-after-close.html) は合成効果音の順序を推理する試作。`?mode=text` で同じ情報の文字版、`order=ba` で提示順を交換できる。主催者資料と未測定の限界は `data/letter-after-close-study.json` に記録した。検証は `node --test test/planning/letter-after-close.test.mjs`。
 ## 集客・バズ企画の入口
 
 集客依頼では最初に以下を呼ぶ。DBの有無を問わず creative を読み、items の市場観測とは独立に着想を出す。市場統計や検索需要は対象と制約の確認に使う。
