@@ -19,7 +19,10 @@ test('the same instant crosses the calendar day, and the reply misses the fictio
 })
 test('storyboard exposes the dates, assumptions and unmeasured outcome',()=>{
  for(const text of ['金曜 09:00','木曜 19:00','金曜 17:00','土曜 23:00','視聴効果は未測定'])assert.ok(svg.includes(text),text)
- assert.equal(study.status,'unproduced')
+ assert.equal(study.status,'storyboard')
+ assert.equal(study.videoStatus,'unproduced')
+ assert.deepEqual(study.baseline.frames.map(x=>x.seconds),study.frames.map(x=>x.seconds))
+ assert.ok(svg.includes('by Friday.') && svg.includes('17:00 JST'))
  assert.equal(study.reference.basis,'reported')
  assert.equal(study.frames.length,4)
  assert.ok(study.test.includes('分母')&&study.counter.includes('架空'))
