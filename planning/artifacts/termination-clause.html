@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30日前の通知｜英文契約の読み合わせ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eee9;color:#213530;font:1rem/1.7 system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{margin-bottom:1.5rem}h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.22;margin:.35rem 0}
+h2{font-size:1.2rem;margin:0 0 .55rem}.eyebrow{font-size:.88rem;letter-spacing:.1em;font-weight:700;color:#46675d}
+.paper{background:#fffdf7;border:1px solid #aebdb1;border-radius:.8rem;padding:clamp(1rem,3vw,2rem);box-shadow:0 3px 12px #304b3420}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.card{border:1px solid #bdc9c0;border-radius:.6rem;padding:1rem;background:#f3f6ee}
+.card p{margin:.35rem 0}.en{font-family:Georgia,serif;font-size:1.12rem;line-height:1.55}
+mark{background:#f8df88;color:#302c1b;padding:0 .1em}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+button,a{font:inherit}button{cursor:pointer;color:#24443b;background:#fffdf7;border:1px solid #82968a;border-radius:.55rem;padding:.45rem .85rem}
+button[aria-pressed=true],#check{background:#275b4b;color:white;border-color:#275b4b}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #b35b27;outline-offset:3px}
+#feedback{border-left:4px solid #39735d;padding:.8rem 1rem;background:#e3f0df;border-radius:.25rem}
+#section8{border-left:3px solid #9b722d;padding:.6rem 1rem;background:#fcf1d4}
+.small{font-size:.9rem;color:#465e54}a{color:#275b4b}[hidden]{display:none!important}
+@media(max-width:38rem){.scene{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">創作教材 · 英文契約の読み合わせ</p>
+<h1>30日前の通知で、ピアノは返せる？</h1>
+<p>喫茶店が閉店を決めました。借りたピアノを返すため、店主は貸主に通知を送ります。英文の参照先をたどり、条件を確かめてください。</p>
+</header>
+<article class="paper">
+<h2>状況を選ぶ</h2>
+<div class="controls" aria-label="貸主の書面同意">
+<button type="button" data-scenario="missing">書面同意なし</button>
+<button type="button" data-scenario="signed">書面同意あり</button>
+</div>
+<div class="scene">
+<section class="card">
+<h2>店主の通知</h2>
+<p class="en" lang="en">We give 30 days' written notice of termination.</p>
+<p class="small">30日前に書面で解約を通知した。</p>
+</section>
+<section class="card">
+<h2>貸主の書面</h2>
+<p id="consent"></p>
+<p class="small">通知期間はどちらの状況でも満たしています。</p>
+</section>
+</div>
+<h2>契約書 第4条</h2>
+<p class="en" lang="en"><mark>Subject to Section 8</mark>, the renter may terminate this agreement on 30 days' written notice.</p>
+<div class="controls"><button type="button" id="reveal">参照先の第8条を開く</button></div>
+<section id="section8" hidden>
+<h2>契約書 第8条</h2>
+<p class="en" lang="en">Termination requires the owner's prior written consent.</p>
+<p class="small">解約には貸主の事前の書面同意が必要。</p>
+</section>
+<div id="quiz">
+<h2>この状況では？</h2>
+<div class="controls" aria-label="契約文上の判断">
+<button type="button" data-answer="yes">条件を満たす</button>
+<button type="button" data-answer="no">条件を満たさない</button>
+<button type="button" id="check" disabled>答えを確かめる</button>
+</div>
+</div>
+<p id="feedback" role="status" hidden></p>
+<p><button type="button" id="reset">最初の状況に戻す</button></p>
+<p class="small">架空の契約を使った英語学習用の例です。判断はここに示した二つの条文と状況に限ります。</p>
+<p class="small"><a href="?mode=guided">読み合わせ版</a> · <a href="?mode=baseline">答えを先に読む版</a></p>
+</article>
+</main>
+<script>
+(function(){
+  "use strict";
+  const el=id=>document.getElementById(id);
+  const scenarios=Array.from(document.querySelectorAll("[data-scenario]"));
+  const answers=Array.from(document.querySelectorAll("[data-answer]"));
+  const baseline=new URLSearchParams(location.search).get("mode")==="baseline";
+  let scenario="missing",answer=null,revealed=baseline,checked=baseline;
+  function render(){
+    const signed=scenario==="signed";
+    el("consent").textContent=signed?"通知前に書面で同意した。":"書面で同意していない。";
+    scenarios.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scenario===scenario)));
+    answers.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.answer===answer)));
+    el("section8").hidden=!revealed;
+    el("reveal").hidden=baseline||revealed;
+    el("quiz").hidden=baseline;
+    el("check").disabled=!answer;
+    el("feedback").hidden=!checked;
+    if(checked){
+      const correct=signed?"yes":"no";
+      const prefix=baseline?"":answer===correct?"判断は合っています。":"もう一度、第8条の条件を確認しましょう。";
+      el("feedback").textContent=prefix+(signed
+        ?" この例では通知と事前の書面同意がそろい、示された条件を満たします。"
+        :" この例では通知だけでは足りず、事前の書面同意が必要です。");
+    }
+  }
+  function reset(next){
+    scenario=next;answer=null;revealed=baseline;checked=baseline;render();
+  }
+  scenarios.forEach(b=>b.addEventListener("click",()=>reset(b.dataset.scenario)));
+  answers.forEach(b=>b.addEventListener("click",()=>{answer=b.dataset.answer;checked=false;render();}));
+  el("reveal").addEventListener("click",()=>{revealed=true;render();});
+  el("check").addEventListener("click",()=>{if(answer){revealed=true;checked=true;render();}});
+  el("reset").addEventListener("click",()=>reset("missing"));
+  render();
+})();
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ test('offline map keeps extra ratings on drafts only and links each draft to evi
    assert.equal(p.trial.basis,'fiction')
   }
   assert.ok(records[paths.find(p=>p.l.work==='jp/voice').index].names.includes('Facebook'))
-  for(const [work,label] of [['jp/letter-memory','読書（マンガ除く）'],['jp/metro-time-gate','マンガ']]){
+  for(const [work,label] of [['jp/letter-memory','読書（マンガ除く）'],['jp/metro-time-gate','マンガ'],['jp/fish-observation','読書（マンガ除く）']]){
    const path=paths.find(p=>p.l.work===work)
    assert.ok(path)
    const record=records[path.index]
