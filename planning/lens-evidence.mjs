@@ -9,7 +9,9 @@ const routes={
  'jp/voice':['guitar-practice','one-word','声色だけを変える試作と、声色を固定し会話を変える試作を対比する。'],
  'jp/loop':['suika-puzzle','mute','反復が途切れる一拍に注目させる。仕事の終わりを崩す一音に移す。'],
  'jp/name':['social-wordplay','second-chair','一つの席や名前を誰に渡すか。先に決めたルールを後から明かす。'],
- 'jp/nori':['cooking-demo','missing-half','日々の作業が消えた瞬間から、普段は数えない負担へ目を移す。']
+ 'jp/nori':['cooking-demo','missing-half','日々の作業が消えた瞬間から、普段は数えない負担へ目を移す。'],
+ 'jp/letter-memory':['social-wordplay','mute','会釈の繰り返しを、退室後にも続く仕事の身振りへ移す。'],
+ 'jp/metro-time-gate':['design-observer','missing-half','紙片を重ねる操作を、当番表と実負担を照合する場面へ移す。']
 }
 export function evidence(rows,solo){
  const jp=read('data/japan.json')
@@ -23,12 +25,14 @@ export function evidence(rows,solo){
   const work=jp.works.find(x=>x.id===l.work),report=jp.evidence.find(x=>x.work===l.work)
   const trial=jp.trials.find(x=>x.link===l.id)
   const pattern=jp.patterns.find(x=>x.id===trial.pattern)
-  const [model,to,why]=routes[l.work],plan='transfer/'+to
+  const route=routes[l.work]
+  if(!route)throw Error('Missing lens route: '+l.work)
+  const [model,to,why]=route,plan='transfer/'+to
   if(!ids.has(model)||!ids.has(plan)||!src.url||!work||!report||!pattern)throw Error(l.work)
   let index=records.findIndex(x=>x.sourceUrl===src.url&&o.rates&&x.names[0]===o.label&&o.rates[x.names[1]]!=null)
   if(index<0){
    if(o.rates)throw Error(l.rowId)
-   const base=cohort?cohort.label+' '+cohort.n+'人':o.population||o.scope||src.scope
+   const base=cohort?cohort.label+' '+cohort.n+'人':o.population||o.scope||src.population||src.scope
    index=records.push({source:'route-'+l.section,sourceLabel:o.condition?'人と媒体':'市場の観測',jp:true,
     names:[o.label||o.condition,o.media].filter(Boolean),metric:o.condition?'利用傾向':o.label,
     value:o.finding??String(o.value??o.rate)+(o.unit??'%'),base,period:o.period||src.period||src.surveyDate,
