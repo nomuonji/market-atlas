@@ -10,7 +10,7 @@ const study=JSON.parse(readFileSync('planning/data/shadow-owner-study.json','utf
 function boot(search=''){
  const el={innerHTML:'',focused:false,querySelector(){return {setAttribute(){},focus:()=>{this.focused=true}}},addEventListener(_type,fn){this.click=fn}}
  const api=runInNewContext(code+'\n;({pieces,rounds,match,newState,step})',
-  {document:{getElementById(){return el}},location:{search},URLSearchParams})
+  {document:{getElementById(){return el}},location:{search},URLSearchParams,Math:Object.assign(Object.create(Math),{random:()=>0.99999})})
  return {api,el}
 }
 function click(el,type,id,mode){
@@ -45,9 +45,11 @@ test('handoff hides the catalog and only an actual choice reveals the solution',
  assert.match(el.innerHTML,/第 2 \/ 4 問/)
 })
 test('all correct choices finish and reset; baseline exposes the answer up front',()=>{
- const {el}=boot()
+ const {api,el}=boot()
+ const deck=api.newState('game',()=>0.99999)
  click(el,'start')
- for(const id of ['B','C','A','D']){
+ for(const [i,r] of Array.from(api.rounds).entries()){
+  const id=api.match(r,deck.decks[i])[0].id;
   click(el,'pass');click(el,'ready');click(el,'choose',id);click(el,'next')
  }
  assert.match(el.innerHTML,/もう一つ考える/)
@@ -56,10 +58,12 @@ test('all correct choices finish and reset; baseline exposes the answer up front
  assert.match(el.innerHTML,/最後の問題は正解/)
  click(el,'reset')
  assert.match(el.innerHTML,/準備/)
- const baseline=boot('?mode=baseline').el
- click(baseline,'start')
- assert.match(baseline.innerHTML,/答えを先に確認/)
- assert.match(baseline.innerHTML,/B　立方体/)
+ const baseline=boot('?mode=baseline')
+ click(baseline.el,'start')
+ assert.match(baseline.el.innerHTML,/答えを先に確認/)
+ const first=baseline.api.newState('baseline',()=>0.99999)
+ const answer=baseline.api.match(baseline.api.rounds[0],first.decks[0])[0]
+ assert.ok(baseline.el.innerHTML.includes(answer.id+'　'+answer.name))
 })
 test('the study distinguishes observation, hypotheses and unmeasured effects',()=>{
  assert.equal(study.effect,'unmeasured')
@@ -67,4 +71,14 @@ test('the study distinguishes observation, hypotheses and unmeasured effects',()
  assert.ok(study.references.some(r=>r.role==='ordinary_reference'&&r.limits))
  assert.ok(study.test.includes('分母')&&study.test.includes('未測定'))
  assert.doesNotMatch(html,/https?:\/\//)
+})
+
+test('each round changes every exhibit ID, so the observer needs fresh clues',()=>{
+ const {api}=boot()
+ const state=api.newState('game',()=>0.99999)
+ for(let i=0;i<state.decks.length;i++){
+  assert.equal(new Set(state.decks[i].map(p=>p.name)).size,4)
+  assert.equal(api.match(api.rounds[i],state.decks[i]).length,1)
+  if(i>0)for(let j=0;j<4;j++)assert.notEqual(state.decks[i][j].name,state.decks[i-1][j].name)
+ }
 })
