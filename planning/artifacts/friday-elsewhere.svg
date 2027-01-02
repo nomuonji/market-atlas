@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
 <title id="title">金曜が二回来る｜15秒の絵コンテ</title>
-<desc id="desc">東京とニューヨークの架空の返信依頼。送信時は東京金曜9時、ニューヨーク木曜19時。東京金曜17時の想定に対し、ニューヨーク金曜9時の返信は東京土曜23時にあたる。</desc>
+<desc id="desc">東京とニューヨークの架空の返信依頼。送信時は東京金曜9時、ニューヨーク木曜19時。東京金曜17時の想定に対し、ニューヨーク金曜9時の返信は東京金曜23時にあたる。</desc>
 <style>
 text{font-family:system-ui,"Noto Sans JP",sans-serif;fill:#202b3b}
 .bg{fill:#f4f0e7}.panel{fill:#fffdf8;stroke:#b7b1a5;stroke-width:1.5}
@@ -57,7 +57,7 @@ text{font-family:system-ui,"Noto Sans JP",sans-serif;fill:#202b3b}
 <text x="18" y="60" class="scene">金曜 09:00</text>
 <g transform="translate(65 116)"><use href="#clock"/><path d="M0 0H-23 M0 0V-27" class="hand"/></g>
 <g transform="translate(130 89)"><use href="#laptop"/><text x="66" y="35" text-anchor="middle" class="small">返信を</text><text x="66" y="57" text-anchor="middle" class="small">書き始める</text></g>
-<text x="288" y="110" class="warn" font-size="18">東京は土曜 23:00</text>
+<text x="288" y="110" class="warn" font-size="18">東京は金曜 23:00</text>
 <text x="18" y="218" class="small">最後に「金曜 17:00 東京時間」を表示する。</text>
 </g>
 <text x="24" y="640" class="label accent">伝えるもの　都市・日付・時刻・タイムゾーン</text>
