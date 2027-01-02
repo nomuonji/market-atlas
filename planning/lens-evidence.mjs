@@ -11,7 +11,8 @@ const routes={
  'jp/name':['social-wordplay','second-chair','一つの席や名前を誰に渡すか。先に決めたルールを後から明かす。'],
  'jp/nori':['cooking-demo','missing-half','日々の作業が消えた瞬間から、普段は数えない負担へ目を移す。'],
  'jp/letter-memory':['social-wordplay','mute','会釈の繰り返しを、退室後にも続く仕事の身振りへ移す。'],
- 'jp/metro-time-gate':['design-observer','missing-half','紙片を重ねる操作を、当番表と実負担を照合する場面へ移す。']
+ 'jp/metro-time-gate':['design-observer','missing-half','紙片を重ねる操作を、当番表と実負担を照合する場面へ移す。'],
+ 'jp/fish-observation':['desk-layout','one-word','短い英文だけで判断した後に参照条文を開き、同意書の有無で結果を変える。']
 }
 export function evidence(rows,solo){
  const jp=read('data/japan.json')
