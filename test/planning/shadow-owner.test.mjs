@@ -8,7 +8,7 @@ const code=html.match(/<script id="game-code">([\s\S]*?)<\/script>/)?.[1]
 assert.ok(code)
 const study=JSON.parse(readFileSync('planning/data/shadow-owner-study.json','utf8'))
 function boot(search=''){
- const el={innerHTML:'',addEventListener(_type,fn){this.click=fn}}
+ const el={innerHTML:'',focused:false,querySelector(){return {setAttribute(){},focus:()=>{this.focused=true}}},addEventListener(_type,fn){this.click=fn}}
  const api=runInNewContext(code+'\n;({pieces,rounds,match,newState,step})',
   {document:{getElementById(){return el}},location:{search},URLSearchParams})
  return {api,el}
@@ -30,6 +30,7 @@ test('handoff hides the catalog and only an actual choice reveals the solution',
  const {el}=boot()
  click(el,'start')
  assert.match(el.innerHTML,/案内係だけが読む/)
+ assert.equal(el.focused,true)
  click(el,'pass')
  assert.match(el.innerHTML,/一覧は隠れています/)
  assert.doesNotMatch(el.innerHTML,/立方体/)
