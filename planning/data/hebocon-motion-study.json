@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "jp/hebocon-penalty-motion",
+  "title": "動くと点が減るロボット",
+  "checked": "2027-01-02",
+  "artifact": "planning/artifacts/hebocon-penalty-motion.html",
+  "format": "24秒無音モーショングラフィックと同内容の説明カード",
+  "sources": [
+    {
+      "url": "https://hebocon.org/ja/rules",
+      "kind": "主催者の公式ルール",
+      "observed": "1勝10点。自作の高度な機能を作動させた試合では1機能につき6点減点。完全に機能しなかった場合は対象外。",
+      "rights": "CC BY 4.0。本文は要約、図と対戦は独自。",
+      "scope": "公式ルール本文、取得日2027-01-02"
+    },
+    {
+      "url": "https://hebocon.org/ja/archives/376",
+      "kind": "主催者の開催報告",
+      "observed": "2025年名古屋の開催報告では、未完成の機構を持つ機体が賞の対象になったと説明。",
+      "rights": "本文・写真の再利用許諾は未確認。事実を要約し画像は不使用。",
+      "scope": "記事本文のみ。映像未視聴。視聴数・参加者数・反応分母は未取得。"
+    }
+  ],
+  "audience": {
+    "hypothesis": "ロボット競技を知らない視聴者が、得点の逆転を数字で追える。",
+    "model": "culture-nerd-consumer@0.2",
+    "modelLimit": "対照用の仮説モデル。実際の観客属性・人口比・嗜好は未測定。",
+    "counterexample": "競技経験者にはルールの厳密な条件を先に示した方が理解しやすい可能性。"
+  },
+  "comparison": {
+    "control": "同じ24秒、同じ4場面の説明カード。要点を順に読む。",
+    "proposal": "得点板と架空の機体を動かし、作動時と完全故障時の2例を並べる。",
+    "judgments": [
+      {
+        "axis": "冒頭",
+        "control": "勝利点を説明する",
+        "proposal": "動作と減点の食い違いを画面で提示",
+        "reason": "初見でも数字を追える可能性。測定なし。"
+      },
+      {
+        "axis": "具体性",
+        "control": "条件を文章で列挙",
+        "proposal": "10−6と10−0を別場面で表示",
+        "reason": "減点条件の違いを一目で比較できる。"
+      },
+      {
+        "axis": "対象適合",
+        "control": "ルールを文章で確認できる",
+        "proposal": "競技を知らない人向けに土俵と点数を併記",
+        "reason": "専門知識を前提にしない。観客評価は未取得。"
+      },
+      {
+        "axis": "独自性",
+        "control": "通常の説明カード",
+        "proposal": "故障しても勝利点が残る比較",
+        "reason": "公式の事例や実機映像を模倣しない。"
+      },
+      {
+        "axis": "制作可能性",
+        "control": "静的な表示",
+        "proposal": "単一HTMLのSVGと時間制御",
+        "reason": "外部素材・音声・費用なし。"
+      }
+    ],
+    "revision": "当初の『動くと負ける』という表現は誤りなので、勝敗と得点を分けた。"
+  },
+  "measurement": {
+    "status": "unmeasured",
+    "reach": null,
+    "conversion": null,
+    "plan": "公開許可と実施環境が得られた場合に、同じ提示条件で初見理解と続きを見たい割合を比較。実際の閲覧・購買は別測定。"
+  },
+  "rights": "公開・投稿・イベント参加・支出は行わない。"
+}
