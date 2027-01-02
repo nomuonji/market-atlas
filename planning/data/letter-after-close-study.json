@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "jp/letter-after-close",
+  "title": "閉店後の呼び鈴",
+  "format": "オフライン音響推理・文字対照",
+  "status": "prototype",
+  "checked": "2027-01-02",
+  "artifact": "planning/artifacts/letter-after-close.html",
+  "references": [
+    {
+      "role": "worked_example",
+      "url": "https://takarush.co.jp/case/23552/",
+      "basis": "organizer",
+      "observed": "江の島の企画では音声ARの地点を巡り、音声で手がかりを得る設計。案内は41地点、掲載上の配信期間は2025-03-10から2026-03-31。",
+      "limits": "主催者の事例紹介。参加数・完了率・購入率は記載を確認できず、現行開催を示さない。音声本編は未聴取。作品の物語・音声・画像は使用しない。"
+    },
+    {
+      "role": "ordinary_reference",
+      "url": "https://huntersvillage.jp/quest/4d-answersheet",
+      "basis": "organizer",
+      "observed": "Answersheetは自宅向けの用紙と答えの対応を考えるキット。",
+      "limits": "別作品・別形式。売上と参加者数が不明なため効果比較はできない。"
+    }
+  ],
+  "audience": "短時間に一人で謎を解きたい人を仮定。音声利用の可否は別に確認する。",
+  "sourceInfluence": "音を手がかりとして使う仕組みを参考に、独自の閉店時刻の推理を合成効果音で実装。地域移動や既存作品の設定は用いない。",
+  "baseline": "同じ出来事を文字で時系列表示する対照を mode=text で用意。人手で制作した対照で、一般的なAIの出力測定ではない。",
+  "comparison": "音版は順序を聞き直す行動、文字版は順序を視認する行動が必要。答えと提示内容は共通。音版の引きやすさは未検証。",
+  "evaluationPlan": {
+    "measure": [
+      "初回正答",
+      "再生回数または再読回数",
+      "解答時間",
+      "他者と共有したい理由"
+    ],
+    "method": "同意した参加者に音版と文字版を無作為に割り当てる。order=ba で正解の位置を入れ替え、順序も均等に割り当てる。条件と回答を別途記録。",
+    "limitations": "未実施。音環境・聴覚・端末差が残る。提示順と再生・再読回数の記録方法を統一する。"
+  }
+}
