@@ -97,6 +97,8 @@ for uid,source,group in pairs:
  linked=row['linkedSource']
  url=linked['record']['source_url']
  assert linked['record']['id']==source and linked['group']==group,uid
+ assert linked['record']['source_check']['status'] in ('read','unavailable'),uid
+ assert linked['record']['source_check']['scope'],uid
  assert row['record']['eval_status']=='owner_eval_and_live_metrics_unmeasured',uid
  for excluded in (source,url):
   rows=find(dict(q,exclude=[excluded]),norm,set(),set())['drafts']
