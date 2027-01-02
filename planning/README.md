@@ -258,3 +258,9 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 [デイリーポータルZの逆再生クイズ](https://dailyportalz.jp/b/2008/07/05/a/) は本文で仕掛けを確認した。埋め込み映像と音声は未確認。二つの出来事を見比べる着想を、架空の誘いと予定変更を追う [参加型クイズ](artifacts/which-invitation-first.html) に転用した。リンク先に `?mode=baseline` を付けると同じ記録を全文表示する。
 
 [市場調査](https://pile-up.jp/report/010.php) は恋愛リアリティーショー視聴経験者600人への自己申告。切り抜き24.8%は視聴きっかけの複数回答で、試作の利用や購買は未測定。時刻から心情は推定しない。出典と比較条件は `data/jp_expansion_r37.json` に保存した。検証は `node --test test/planning/invitation-timeline.test.mjs`。
+
+## 第38周 商店街の窓に紙片を重ねる
+
+[メトロタイムゲートの公開資料](https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2) の2ページ目の4コマ図を確認した。[地下謎への招待状2025](https://www.tokyometro.jp/news/2025/221616.html) は街歩き企画の比較資料。両者の効果比較は未実施。
+
+[窓に戻す一枚](artifacts/shop-window-page.html) は架空の店先で紙片を動かす独自の絵合わせ。答えを先に読む版は `?mode=baseline`。元作品の絵や問題は使用しない。[総務省調査](https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30) の2021年のマンガ行動者率36.8%は、謎解きとの共同分布や購入意向を示さない。反応は未測定。出典と比較条件は `data/jp_expansion_r38.json` に記録した。検証は `node --test test/planning/shop-window-page.test.mjs`。
