@@ -11,7 +11,7 @@ echo '{"schema":1,"mode":"create","goal":"婚活の集客動画","purpose":"acqu
 2. 作品の仕掛けを移植する。冒頭で何が起こるか、観客が何を予想するか、何を見れば答えがわかるかを先に作る。解説、比較表、整理シート、感傷的な一言を外しても見届けたい出来事が残るかを確認。消える場合は再制作。企画ごとに異なる原作を使う。
 3. 同じ依頼に draft を添えて再実行。case は参照ID、opening は最初の絵、choice は観客の予想、payoff は答えが出る瞬間、action は参加行動、test は比較する版と指標、change は実例を読んで変えた箇所。audit.revise は差戻し。structure_only は記入確認に限る。観客に答えが最初から見える、結末に裏付けがない、前回のボツと同じ場合は人かエージェントが落とす。
 4. 追加調査は research と purpose=acquisition。下記 append の records に作品を入れる。各作品に creative オブジェクトを付け、title、opening、payoff、move、limits を文字列、tags を文字列配列、control を任意の通常作IDとする。原典の箇所は locator に書く。市場リンクは後付けできる。実例はテスト末尾。取得証跡のない buzz は企画候補にならない。
-5. 両作品に creator, platform, format, metric, unit, window と非負の value を入れる。同じ転載系列を除き、同条件かつ通常作が正値の場合のみ ratio を返す。単一対照比であり異常値の統計判定ではない。広告・配信母数・時期の違いは limits に残す。原典と証跡の真正性は取込担当が確認する。
+5. 両作品に creator, platform, format, metric, unit, window と非負の value を入れる。同じ転載系列を除き、同条件かつ通常作が正値の場合のみ ratio を返す。単一対照比であり異常値の統計判定ではない。観測と本人報告を混ぜず、割合は両方の分母を返す。広告・配信母数・時期の違いは limits に残す。原典と証跡の真正性は取込担当が確認する。
 
 
 [統合仕様](../docs/market-planning/README.md) のローカル版。Node 20+ と Python 3.10+ の標準ライブラリを使用。リポジトリのルートから実行する。

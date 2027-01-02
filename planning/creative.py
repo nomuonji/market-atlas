@@ -90,11 +90,15 @@ def archive(q, rows, norm):
                   comparison='unverified')
         b=rows.get(c.get('control'))
         if eligible(b) and b is not r and b['family']!=r['family'] and all(
-                r.get(k) and r[k]==b.get(k) for k in ('metric','window','unit','creator','format','platform')
+                r.get(k) and r[k]==b.get(k) for k in ('metric','window','unit','creator','format','platform','basis')
                 ) and all(type(x.get('value')) in (int,float) and x['value']>=0 for x in (r,b)):
             item.update(comparison='paired',control=b['id'],controlLocator=b['locator'],
                         controlRev=b['rev'],controlNote=b['note'],value=r['value'],baseline=b['value'],
-                        metric=r['metric'],unit=r['unit'],window=r['window'])
+                        metric=r['metric'],unit=r['unit'],window=r['window'],sourceBasis=r['basis'],
+                        controlBasis=b['basis'],controlAt=b['at'],
+                        comparisonLimit='単一対照比。広告・露出・因果の一致はこの比較では確認しない')
+            if r['unit'] in ('%','rate'):
+                item.update(denominator=r['denominator'],controlDenominator=b['denominator'])
             if b['value']>0: item['ratio']=round(r['value']/b['value'],2)
         found.append(item)
     used=set()
