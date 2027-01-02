@@ -22,6 +22,8 @@ jobs:
           testdir=$(mktemp -d)
           cp -R dist/. "$testdir/"
           cp tests/taste-browser.html "$testdir/taste-browser-test.html"
+          cp planning/artifacts/last-reservation.html "$testdir/last-reservation.html"
+          cp tests/last-reservation-browser.html "$testdir/last-reservation-browser.html"
           python3 -m http.server 8000 --directory "$testdir" > /tmp/atlas-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true; rm -rf "$testdir"' EXIT
@@ -33,4 +35,6 @@ jobs:
             grep -q '恋愛を観察する読み物' "/tmp/atlas-${width}.html"
             google-chrome --headless --no-sandbox --disable-gpu --window-size=${width},900 --virtual-time-budget=8500 --dump-dom http://localhost:8000/taste-browser-test.html > "/tmp/taste-${width}.html"
             grep -q '<pre id="result">TASTE_BROWSER_PASS</pre>' "/tmp/taste-${width}.html" || { cat "/tmp/taste-${width}.html"; exit 1; }
+            google-chrome --headless --no-sandbox --disable-gpu --window-size=${width},900 --virtual-time-budget=5000 --dump-dom http://localhost:8000/last-reservation-browser.html > "/tmp/reservation-${width}.html"
+            grep -q '<pre id="result">RESERVATION_BROWSER_PASS</pre>' "/tmp/reservation-${width}.html" || { cat "/tmp/reservation-${width}.html"; exit 1; }
           done
