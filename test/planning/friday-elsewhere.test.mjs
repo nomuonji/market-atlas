@@ -14,11 +14,11 @@ test('the same instant crosses the calendar day, and the reply misses the fictio
  assert.equal(local(study.instants.sent,'America/New_York'),'2027-01-07-19-00')
  assert.equal(local(study.instants.expected,'Asia/Tokyo'),'2027-01-08-17-00')
  assert.equal(local(study.instants.reply,'America/New_York'),'2027-01-08-09-00')
- assert.equal(local(study.instants.reply,'Asia/Tokyo'),'2027-01-09-23-00')
+ assert.equal(local(study.instants.reply,'Asia/Tokyo'),'2027-01-08-23-00')
  assert.ok(Date.parse(study.instants.reply)>Date.parse(study.instants.expected))
 })
 test('storyboard exposes the dates, assumptions and unmeasured outcome',()=>{
- for(const text of ['金曜 09:00','木曜 19:00','金曜 17:00','土曜 23:00','視聴効果は未測定'])assert.ok(svg.includes(text),text)
+ for(const text of ['金曜 09:00','木曜 19:00','金曜 17:00','金曜 23:00','視聴効果は未測定'])assert.ok(svg.includes(text),text)
  assert.equal(study.status,'storyboard')
  assert.equal(study.videoStatus,'unproduced')
  assert.deepEqual(study.baseline.frames.map(x=>x.seconds),study.frames.map(x=>x.seconds))
