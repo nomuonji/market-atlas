@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>窓に戻す一枚｜商店街の絵合わせ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2ece1;color:#252d32;font:1rem/1.65 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:clamp(1rem,4vw,2.8rem)}article{background:#fffaf1;border:1px solid #d5c8b3;border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:.3rem 0}h2{font-size:1.2rem}
+.eyebrow{color:#73513b;font-weight:700}.picture{border:1px solid #b4aa97;border-radius:.7rem;overflow:hidden;background:#f6d9a7}
+svg{display:block;width:100%;height:auto}.controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+button{font:inherit;font-weight:700;background:#fffaf1;color:#37433f;border:1px solid #8c8070;border-radius:.5rem;padding:.5rem .9rem;cursor:pointer}
+button[aria-pressed="true"],#check{background:#295c56;color:white;border-color:#295c56}
+button:focus-visible,a:focus-visible{outline:3px solid #ba572b;outline-offset:3px}
+#feedback{background:#e6efde;padding:.7rem 1rem;border-radius:.5rem}a{color:#295c56}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><article>
+<p class="eyebrow">創作 · 商店街の絵合わせ</p>
+<h1>窓に戻す一枚</h1>
+<p>店先の絵から、右半分だけ紙がはがれました。紙片を動かして、ひとつの物の輪郭がつながる窓を探してください。</p>
+<div class="picture">
+<svg viewBox="0 0 660 308" role="img" aria-labelledby="art-title art-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="art-title">三つの店先と動かせる紙片</title>
+<desc id="art-desc">左から窓 A、B、C。各窓の中央に物の左半分があります。選んだ窓へ右半分の紙片を重ねられます。</desc>
+<defs>
+<pattern id="brick" width="30" height="14" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 14H30M15 0V7M0 7H30M5 7V14" stroke="#a67f62" stroke-width="1" opacity=".36"/></pattern>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#d5e9e3"/><stop offset="1" stop-color="#f3e3bb"/></linearGradient>
+<g id="window"><rect x="0" y="91" width="162" height="139" rx="3" fill="#60483b"/><rect x="6" y="97" width="150" height="126" fill="url(#glass)"/><path d="M10 215H152" stroke="#a4876e" stroke-width="3"/><path d="M12 103L47 103 12 151Z" fill="#fff" opacity=".35"/></g>
+</defs>
+<path d="M0 0H660V255H0Z" fill="#e8c49a"/>
+<path d="M0 0H660V255H0Z" fill="url(#brick)"/>
+<path d="M0 0H660V28H0Z" fill="#665146"/>
+<path d="M0 24H660" stroke="#463d35" stroke-width="5"/>
+<g stroke="#826247" stroke-width="2">
+<rect x="28" y="39" width="184" height="32" rx="3" fill="#b7cfbe"/>
+<rect x="238" y="39" width="184" height="32" rx="3" fill="#e2a971"/>
+<rect x="448" y="39" width="184" height="32" rx="3" fill="#abc4d0"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#293c39">
+<text x="120" y="61">窓 A</text><text x="330" y="61">窓 B</text><text x="540" y="61">窓 C</text>
+</g>
+<g transform="translate(39 0)"><use href="#window"/></g>
+<g transform="translate(249 0)"><use href="#window"/></g>
+<g transform="translate(459 0)"><use href="#window"/></g>
+<g stroke="#775741" stroke-width="2.5" stroke-linejoin="round">
+<path d="M120 159Q105 155 92 161L97 196Q108 205 120 204Z" fill="#d68a64"/>
+<path d="M93 161Q106 169 120 162" fill="none"/>
+<path d="M94 171Q80 170 86 184Q90 189 97 188" fill="none"/>
+<path d="M330 156Q317 147 300 150L300 196Q317 194 330 205Z" fill="#e2a979"/>
+<path d="M326 163Q316 155 306 157M326 177Q316 169 306 170M326 190Q316 183 306 184" fill="none" stroke="#956645" stroke-width="1.8"/>
+<path d="M540 152L526 164 523 198 540 206Z" fill="#89a7ad"/>
+<path d="M526 164L540 169M527 190L540 195" fill="none"/>
+</g>
+<path d="M0 245H660V308H0Z" fill="#c4b49e"/>
+<path d="M0 249H660M0 280H660M110 249L93 308M330 249V308M550 249L567 308" stroke="#9d8c76" stroke-width="2"/>
+<g id="piece" transform="translate(120 0)">
+<rect x="-5" y="136" width="43" height="80" rx="3" fill="#ffe291" fill-opacity=".39" stroke="#a45425" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M0 156Q13 147 30 150L30 196Q13 194 0 205Z" fill="#f0b77c" stroke="#754831" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M4 163Q14 155 24 157M4 177Q14 169 24 170M4 190Q14 183 24 184" fill="none" stroke="#956645" stroke-width="1.8"/>
+</g>
+</svg>
+</div>
+<p id="mode-label"></p>
+<div id="controls">
+<div class="controls" aria-label="紙片を置く窓">
+<button type="button" data-window="A">窓 A</button><button type="button" data-window="B">窓 B</button><button type="button" data-window="C">窓 C</button>
+<button type="button" id="check">この窓で確かめる</button>
+</div>
+</div>
+<p id="feedback" role="status" hidden></p>
+<p><button type="button" id="reset">最初に戻す</button></p>
+<details><summary>絵の説明</summary><p>A の左半分は取っ手付きのカップ、B は線が入った開いた本の左半分、C は角ばった箱です。紙片には本の右ページと三本の線が描かれています。</p></details>
+<p><a href="?mode=guided">絵合わせ版</a> · <a href="?mode=baseline">答えを先に読む版</a></p>
+<noscript><p>答えは B です。本の中央と紙片の線がつながります。</p></noscript>
+</article></main>
+<script>
+(function(){
+  "use strict";
+  const byId=id=>document.getElementById(id);
+  const buttons=Array.from(document.querySelectorAll("[data-window]"));
+  const centers={A:120,B:330,C:540};
+  const baseline=new URLSearchParams(location.search).get("mode")==="baseline";
+  let selected=baseline?"B":"A", checked=baseline;
+  function render(){
+    byId("piece").setAttribute("transform","translate("+centers[selected]+" 0)");
+    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.window===selected)));
+    byId("controls").hidden=baseline;
+    byId("reset").hidden=baseline;
+    byId("mode-label").textContent=baseline?"答えを先に読む版":"紙片を置く窓を選んでください。";
+    byId("feedback").hidden=!checked;
+    if(checked) byId("feedback").textContent=selected==="B"
+      ?"B です。左右のページと三本の線がつながり、開いた本になります。"
+      :"この窓では輪郭が合いません。紙片の中央の線と、窓の左半分を比べてください。";
+  }
+  buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.window;checked=false;render();}));
+  byId("check").addEventListener("click",()=>{checked=true;render();});
+  byId("reset").addEventListener("click",()=>{selected="A";checked=false;render();});
+  render();
+})();
+</script>
+</body>
+</html>
