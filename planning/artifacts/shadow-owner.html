@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影の持ち主｜二人で遊ぶ展示室</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f0e9;--ink:#202620;--card:#fffdf7;--line:#a6aca0;--accent:#245a48;--soft:#dce9df}
+@media(prefers-color-scheme:dark){:root{--bg:#161c19;--ink:#e7ede5;--card:#222b25;--line:#627066;--accent:#9ad8b5;--soft:#30473a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans JP",sans-serif;line-height:1.65}
+main{max-width:850px;margin:auto;padding:24px 18px 60px}header{border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+small,.muted{color:var(--ink);opacity:.8}h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.2}h2{font-size:1.5rem}button,a{font:inherit}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:10px;padding:12px}
+.views{display:flex;gap:8px;justify-content:space-around}.view{text-align:center;min-width:65px}.view svg{display:block;width:64px;height:64px;margin:auto;color:var(--accent)}
+.tag{display:inline-block;background:var(--soft);padding:3px 10px;border-radius:20px;font-size:.85rem;font-weight:700}
+.hidden{visibility:hidden}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices button{min-width:65px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">架空の展示室</span><h1>影の持ち主</h1><p class="muted">二人で手がかりを持ち寄る、小さな展示ゲーム</p></header>
+<section id="game" aria-live="polite"></section>
+</main>
+<script id="game-code">
+const pieces=[
+ {id:"A",name:"円柱",front:"square",top:"circle"},
+ {id:"B",name:"立方体",front:"square",top:"square"},
+ {id:"C",name:"円錐",front:"triangle",top:"circle"},
+ {id:"D",name:"四角錐",front:"triangle",top:"square"}
+];
+const rounds=[
+ {front:"square",top:"square"},
+ {front:"triangle",top:"circle"},
+ {front:"square",top:"circle"},
+ {front:"triangle",top:"square"}
+];
+const labels={square:"四角",circle:"円",triangle:"三角"};
+function match(r){return pieces.filter(p=>p.front===r.front&&p.top===r.top)}
+function newState(mode){return {mode:mode==="baseline"?"baseline":"game",stage:"intro",round:0,answers:[]}}
+function step(s,a){
+ if(a.type==="reset")return newState(s.mode);
+ if(a.type==="mode"&&s.stage==="intro")return newState(a.mode);
+ if(s.stage==="intro"&&a.type==="start")return {...s,stage:s.mode==="baseline"?"observe":"catalog"};
+ if(s.stage==="catalog"&&a.type==="pass")return {...s,stage:"pass"};
+ if(s.stage==="pass"&&a.type==="ready")return {...s,stage:"observe"};
+ if(s.stage==="observe"&&a.type==="choose"&&pieces.some(p=>p.id===a.id)){
+  const correct=match(rounds[s.round])[0].id;
+  return {...s,stage:"answer",answers:s.answers.concat([{chosen:a.id,correct:a.id===correct}])};
+ }
+ if(s.stage==="answer"&&a.type==="next"){
+  return s.round===rounds.length-1?{...s,stage:"transfer"}:{...s,round:s.round+1,stage:s.mode==="baseline"?"observe":"catalog"};
+ }
+ if(s.stage==="transfer"&&a.type==="transfer"&&["yes","no"].includes(a.id))return {...s,stage:"done",transferCorrect:a.id==="no"};
+ return s;
+}
+function shape(k){
+ const d={square:'<rect x="12" y="12" width="40" height="40"/>',circle:'<circle cx="32" cy="32" r="21"/>',triangle:'<path d="M32 9 L56 53 H8 Z"/>'};
+ return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">'+d[k]+'</svg>';
+}
+function view(k,name){return '<div class="view">'+shape(k)+'<span>'+name+' · '+labels[k]+'</span></div>'}
+function catalog(){return '<div class="grid">'+pieces.map(p=>'<div class="tile"><h3>'+p.id+'　'+p.name+'</h3><div class="views">'+view(p.front,"正面")+view(p.top,"上面")+'</div></div>').join("")+'</div>'}
+function shadows(r){return '<div class="views panel">'+view(r.front,"正面の影")+view(r.top,"上面の影")+'</div>'}
+function button(text,action,extra="",primary=false){return '<button '+(primary?'class="primary" ':'')+'data-action="'+action+'" '+extra+'>'+text+'</button>'}
+function render(s){
+ const el=document.getElementById("game");
+ const progress=s.stage==="intro"?"準備":s.stage==="done"?"終了":s.stage==="transfer"?"最後の問題":"第 "+(s.round+1)+" / "+rounds.length+" 問";
+ let h='<p class="muted">'+(s.mode==="baseline"?"説明先行版":"協力版")+'　·　'+progress+'</p>';
+ if(s.stage==="intro"){
+  h+='<div class="panel"><h2>同じ展示を、違う角度から見る</h2><p>案内係は展示の一覧を覚えます。観測係は影だけを見て、二人で展示番号を当てます。正面だけが同じ展示もあります。</p><p>端末を一台渡して遊びます。各問で役割を交代できます。実在の施設や移動は必要ありません。</p>'+
+   button("開始","start","",true)+button(s.mode==="game"?"説明先行版を見る":"協力版を見る","mode",'data-mode="'+(s.mode==="game"?"baseline":"game")+'"')+'</div>';
+ }else if(s.stage==="catalog"){
+  h+='<div class="panel"><h2>案内係だけが読む</h2><p>四つの展示の正面と上面を確認してください。観測係にはまだ見せません。</p>'+catalog()+button("隠して端末を渡す","pass","",true)+'</div>';
+ }else if(s.stage==="pass"){
+  h+='<div class="panel"><h2>端末を観測係に渡す</h2><p>一覧は隠れています。受け取った人が次へ進んでください。</p>'+button("影を見る","ready","",true)+'</div>';
+ }else if(s.stage==="observe"){
+  const r=rounds[s.round];
+  if(s.mode==="baseline")h+='<div class="panel"><h2>答えを先に確認</h2><p>この影に対応するのは '+match(r)[0].id+'　'+match(r)[0].name+' です。一覧で照合します。</p>'+catalog()+'</div>';
+  h+='<div class="panel"><h2>観測係の影</h2>'+shadows(r)+'<p>'+(s.mode==="baseline"?"一覧と照合して展示番号を選んでください。":"案内係に二つの形を伝え、展示番号を選んでください。")+'</p><div class="choices">'+pieces.map(p=>button(p.id,"choose",'data-id="'+p.id+'"')).join("")+'</div></div>';
+ }else if(s.stage==="answer"){
+  const p=match(rounds[s.round])[0], a=s.answers[s.answers.length-1];
+  h+='<div class="panel"><h2>'+(a.correct?"一致しました":"影が違います")+'</h2><p>正解は '+p.id+'　'+p.name+' です。正面は'+labels[p.front]+'、上面は'+labels[p.top]+'です。</p>'+shadows(rounds[s.round])+catalog()+button(s.round===rounds.length-1?"結果へ":"次の問へ","next","",true)+'</div>';
+ }else if(s.stage==="transfer"){
+  h+='<div class="panel"><h2>もう一つ考える</h2><p>正面も上面もまったく同じ形に見える別の展示が増えました。今の二つの影だけで、二つの展示を特定できますか？</p><div class="choices">'+button("特定できる","transfer",'data-id="yes"')+button("特定できない","transfer",'data-id="no"')+'</div></div>';
+ }else if(s.stage==="done"){
+  const n=s.answers.filter(a=>a.correct).length;
+  h+='<div class="panel"><h2>終了</h2><p>'+n+' / '+rounds.length+' 問が一致しました。</p><p>最後の問題は'+(s.transferCorrect?"正解":"不正解")+'です。二つの影が同じなら区別できず、別の角度などの情報が必要です。</p><p>比較する場合は、同じ条件の別の二人組で説明先行版を試し、完了数と印象に残った場面を記録してください。結果は送信されません。</p>'+button("最初から","reset","",true)+'</div>';
+ }
+ el.innerHTML=h;
+}
+if(typeof document!=="undefined"){
+ let state=newState(new URLSearchParams(location.search).get("mode"));
+ render(state);
+ document.getElementById("game").addEventListener("click",function(e){
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  state=step(state,{type:b.dataset.action,id:b.dataset.id,mode:b.dataset.mode});render(state);
+ });
+}
+</script>
+</body>
+</html>
