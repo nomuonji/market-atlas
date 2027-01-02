@@ -3,6 +3,7 @@ import {sources,rowsFor} from '../public/observed-search-model.mjs'
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'))
 const publicData=file=>read('../public/data/'+file)
 const routes={
+ 'jp/one-bowl-dinner':['cooking-demo','missing-half','同じ夕食の調理時間と洗い物を並べ、見えにくい片付け負担を選択後に確認する。'],
  'jp/cafe':['social-wordplay','last-train','メッセージと対面、笑顔と手元。二つの合図が食い違う瞬間を見せる。'],
  'jp/kind':['design-observer','mute','写真を撮る人と議事録を書く人。参加者の記録から、記録係自身が消える。'],
  'jp/keys':['desk-layout','one-word','刻印や一語だけで答えを決めさせ、配列や直前の問いで判断を変える。'],

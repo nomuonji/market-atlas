@@ -93,6 +93,18 @@
         "url": "https://www.ritsumei.ac.jp/cias/exhibition2025/",
         "note": "同じ展覧会の『おなじどうし』は同音異義語と動作のずれを扱う。別作品の紹介で、同条件の反応比較ではない。"
       }
+    },
+    {
+      "id": "jp/one-bowl-dinner",
+      "title": "電子レンジで１人分 鶏だし・うま塩鍋の献立",
+      "format": "献立レシピ",
+      "url": "https://park.ajinomoto.co.jp/recipe/menu/card/?main=709405&sub1=704914&sub2=702409",
+      "observed": "味の素パークの献立ページは主菜と副菜2品を掲載し、献立全体を28分と表示。主菜は1人分、副菜は各2人分。",
+      "checked": "2027-01-02",
+      "contrast": {
+        "url": "https://netasia.co.jp/report/8027/",
+        "note": "調査で示された負担は別の対象者の自己申告。献立ページの効果や洗い物の実測値は不明。"
+      }
     }
   ],
   "evidence": [
@@ -181,6 +193,15 @@
       "work": "jp/fish-observation",
       "source": "https://www.ritsumei.ac.jp/cias/exhibition2025/",
       "note": "立命館大学の作品紹介の記述を確認。映像本編、来場者の行動、反応値は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/one-bowl-dinner",
+      "source": "https://park.ajinomoto.co.jp/recipe/menu/card/?main=709405&sub1=704914&sub2=702409",
+      "note": "献立ページの表示内容を確認。調理の実測、洗い物の数、利用者の反応は未確認。",
       "metric": null,
       "value": null,
       "relation": null,
@@ -407,6 +428,30 @@
         "参加型",
         "学習"
       ]
+    },
+    {
+      "id": "link/one-bowl-dinner",
+      "work": "jp/one-bowl-dinner",
+      "file": "jp-home-cooking-stress-2026-v0.1.json",
+      "release": "0.1.0",
+      "section": "friction",
+      "rowId": "cleanup",
+      "relation": "analogy",
+      "audience": "平日に自宅で一人分の夕食を用意する人",
+      "scene": "同じ丼を作る二通りの方法から選ぶ",
+      "tension": "調理時間を短くする方法と洗い物を少なくする方法のどちらを選ぶか",
+      "rationale": "後片付けの負担は調査に現れる。一人分の夕食を用意する人の選好や、提案による行動変化は未確認。",
+      "tags": [
+        "自炊",
+        "夕飯",
+        "夕食",
+        "料理",
+        "献立",
+        "片付け",
+        "洗い物",
+        "一人分",
+        "参加型"
+      ]
     }
   ],
   "patterns": [
@@ -468,6 +513,12 @@
       "id": "pattern/fish-observation",
       "method": "観察してから条件を開く",
       "cue": "参照先の条文と同意書",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/one-bowl-dinner",
+      "method": "同じ食事の時間と片付けの負担を選び比べる",
+      "cue": "先に見せる負担を変え、選択後に両方を開示",
       "basis": "hypothesis"
     }
   ],
@@ -617,6 +668,22 @@
       "kpi": "回答",
       "artifact": "planning/artifacts/termination-clause.html",
       "baseline": "?mode=baseline"
+    },
+    {
+      "id": "trial/one-bowl-dinner/1",
+      "link": "link/one-bowl-dinner",
+      "pattern": "pattern/one-bowl-dinner",
+      "basis": "fiction",
+      "kind": "participation",
+      "assets": "独自の夕食選択HTMLと図形",
+      "opening": "同じ丼の作り方を、調理時間または洗い物の数から選ぶ。",
+      "choice": "12分・洗い物3点と16分・1点のどちらにするか。",
+      "payoff": "選択後に両方の条件を開き、次の夕食でも選び比べる。",
+      "test": "提示順を均等にした通常版と片付け先行版で、未出題の選択まで完了した人数/開始人数を比較。",
+      "counter": "数値と料理は架空。片付けの優先度は人によって異なる。行動や収益の効果は未測定。",
+      "kpi": "次行動完了",
+      "artifact": "planning/artifacts/meal-cleanup.html",
+      "baseline": "?variant=baseline&order=ab"
     }
   ]
 }

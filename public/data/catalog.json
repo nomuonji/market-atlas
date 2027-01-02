@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.1.6",
+  "release": "0.1.7",
   "status": "research_prototype",
   "description": "公開資料から独自整理した限定比較。内部モデル・個人事例・購買予測は含まない。",
   "datasets": [
@@ -303,6 +303,16 @@
       "evidence": "editorial_hypothesis",
       "limitations": "公開調査と事業者表示を背景にした編集仮説。記事需要・購入・収益の実績は未測定。",
       "usage": "場面ごとに読者の問い、代替説明、次の行動と検証方法を選ぶ。"
+    },
+    {
+      "id": "jp-home-cooking-stress",
+      "version": "0.1.0",
+      "title": "自宅調理で感じる負担",
+      "path": "jp-home-cooking-stress-2026-v0.1.json",
+      "page": "../#home-cooking",
+      "evidence": "interested_company_report",
+      "limitations": "週1回以上自宅で料理する調査モニターの複数回答。一人分の夕食や企画の反応に限定した結果ではない。",
+      "usage": "献立・調理時間・片付けの負担を企画の仮説に接続し、別途検証する。"
     }
   ]
 }

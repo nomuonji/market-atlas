@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夕飯の片付け</title>
+<style>
+:root{font:16px/1.6 system-ui,sans-serif;color:#233331;background:#f4f1e8;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:24px 16px 40px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2}
+.small{font-size:14px;color:#465a55}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#fff;border:2px solid #80948c;border-radius:16px;padding:14px;text-align:left;color:inherit;font:inherit;min-width:0}
+.card:hover,.card:focus-visible{border-color:#00614e;background:#e2f2e9}
+button{cursor:pointer;font:inherit;border:2px solid #00614e;border-radius:12px;background:#00614e;color:#fff;padding:10px 16px}
+button:focus-visible,textarea:focus-visible{outline:3px solid #7b3d06;outline-offset:3px}
+.visual{display:block;width:100%;height:82px;color:#00614e;margin:5px 0}
+.big{display:block;font-size:clamp(22px,4vw,32px);font-weight:750;color:#00513f;line-height:1.25}
+.secondary{display:block;color:#465a55;font-size:14px;margin:6px 0}
+.panel{padding:16px;background:#fff;border:1px solid #80948c;border-radius:14px;margin:14px 0}
+textarea{width:100%;min-height:90px;font:14px/1.4 monospace;border:1px solid #80948c;border-radius:8px;padding:8px}
+[hidden]{display:none!important} @media(max-width:420px){.cards{grid-template-columns:1fr}.visual{height:60px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="spoon" viewBox="0 0 50 50"><path d="M29 25c-6 5-13 4-17 0s-3-10 3-15 13-5 17 0 3 10-3 15Zm-2 1L11 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="pan" viewBox="0 0 50 50"><path d="M4 26h31c-1 10-7 14-15 14S5 36 4 26Zm31 1 11-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 24h26" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="board" viewBox="0 0 50 50"><rect x="6" y="9" width="38" height="33" rx="5" fill="currentColor" opacity=".15"/><rect x="6" y="9" width="38" height="33" rx="5" stroke="currentColor" stroke-width="2.4" fill="none"/><circle cx="13" cy="16" r="2" fill="currentColor"/></symbol>
+<symbol id="pot" viewBox="0 0 50 50"><path d="M9 19h32v18q-2 5-16 5T9 37ZM4 23h5m32 0h5M7 17h36M21 13h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<main>
+<p class="small">一人分の夕食 · 選択体験</p>
+<h1 id="heading" tabindex="-1">夕飯の片付け</h1>
+<div id="content" aria-live="polite"></div>
+<p class="small">条件と料理は架空です。洗い物は調理に使う器具のみを数え、食器は共通として除きます。</p>
+</main>
+<script>
+// BEGIN CORE
+const scenes = {
+  first: [
+    {id:'a',time:12,wash:3,items:['pan','board','spoon']},
+    {id:'b',time:16,wash:1,items:['pot']}
+  ],
+  transfer: [
+    {id:'a',time:10,wash:4,items:['pan','board','spoon','pot']},
+    {id:'b',time:14,wash:2,items:['pot','board']}
+  ]
+};
+function createSession(variant, order) {
+  return {variant:variant==='cleanup'?'cleanup':'baseline',order:order==='ba'?'ba':'ab',
+    phase:'intro',first:null,transfer:null,startedAt:null,elapsed:null};
+}
+function transition(s, action, now) {
+  if(!Number.isFinite(now)) throw Error('時刻が必要です');
+  if(s.phase==='intro'&&action.type==='start')return {...s,phase:'first',startedAt:now};
+  if(s.phase==='reveal'&&action.type==='continue')return {...s,phase:'transfer'};
+  if((s.phase==='first'||s.phase==='transfer')&&action.type==='choose'&&
+      scenes[s.phase].some(o=>o.id===action.id)){
+    return s.phase==='first'?{...s,first:action.id,phase:'reveal'}:
+      {...s,transfer:action.id,phase:'done',elapsed:Math.max(0,now-s.startedAt)};
+  }
+  throw Error('無効な操作です');
+}
+function presentation(scene, variant, order) {
+  const ids=order==='ba'?['b','a']:['a','b'];
+  return ids.map(id=>{
+    const o=scenes[scene].find(x=>x.id===id);
+    const time=o.time+'分', wash='洗い物 '+o.wash+'点';
+    const cleanupFirst=scene==='first'&&variant==='cleanup';
+    return {...o,primary:cleanupFirst?wash:time,secondary:cleanupFirst?time:wash};
+  });
+}
+// END CORE
+const params=new URLSearchParams(location.search);
+let session=createSession(params.get('variant'),params.get('order'));
+const content=document.getElementById('content');
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function button(label,action){const b=el('button',label);b.type='button';b.onclick=()=>{session=transition(session,action,Date.now());render()};return b}
+function icons(items){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+(items.length*50)+' 50');svg.setAttribute('class','visual');svg.setAttribute('aria-hidden','true');
+  items.forEach((id,i)=>{const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);u.setAttribute('x',String(i*50));u.setAttribute('width','50');u.setAttribute('height','50');svg.append(u)});
+  return svg;
+}
+function render(){
+  content.replaceChildren();
+  const h=document.getElementById('heading');
+  if(session.phase==='intro'){
+    h.textContent='夕飯の片付け';content.append(el('p','同じ丼を作る二つの方法から、今夜選びたい方を決めてください。'),button('始める',{type:'start'}));
+  }else if(session.phase==='first'||session.phase==='transfer'){
+    const phase=session.phase;h.textContent=phase==='first'?'今夜の丼を選ぶ':'別の夕食でも選ぶ';
+    content.append(el('p',phase==='first'?'味と量は同じとします。今夜ならどちらを選びますか。':'翌日は違う丼を作ります。味と量は同じとします。'));
+    const cards=el('div',null,'cards');
+    presentation(phase,session.variant,session.order).forEach(o=>{
+      const b=el('button',null,'card');b.type='button';b.append(el('span','方法 '+o.id.toUpperCase(),'small'),icons(o.items),el('span',o.primary,'big'),el('span',o.secondary,'secondary'));
+      b.onclick=()=>{session=transition(session,{type:'choose',id:o.id},Date.now());render()};
+      cards.append(b);
+    });content.append(cards);
+  }else if(session.phase==='reveal'){
+    h.textContent='両方の条件を見る';
+    const chosen=scenes.first.find(o=>o.id===session.first);
+    content.append(el('p','選んだ方法 '+chosen.id.toUpperCase()+' の条件を確認します。'));
+    const box=el('div',null,'panel');
+    scenes.first.forEach(o=>box.append(el('p','方法 '+o.id.toUpperCase()+'　'+o.time+'分・洗い物 '+o.wash+'点')));
+    content.append(box,button('次の場面へ',{type:'continue'}));
+  }else{
+    h.textContent='選択完了';
+    content.append(el('p','最初は方法 '+session.first.toUpperCase()+'、次は方法 '+session.transfer.toUpperCase()+' を選びました。'));
+    const out=el('textarea');out.readOnly=true;out.setAttribute('aria-label','手動記録用の結果');
+    out.value=JSON.stringify({variant:session.variant,order:session.order,first:session.first,transfer:session.transfer,elapsedMs:session.elapsed},null,2);
+    const box=el('div',null,'panel');box.append(el('p','必要なら結果を手動でコピーできます。自動送信や保存は行いません。','small'),out);content.append(box);
+    const reset=el('button','最初から');reset.type='button';reset.onclick=()=>{session=createSession(session.variant,session.order);render()};content.append(reset);
+  }
+  h.focus();
+}
+render();
+</script>
+</body>
+</html>
