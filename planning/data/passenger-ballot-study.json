@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "jp/passenger-ballot",
+  "title": "次の車内展示、どれを残す？",
+  "format": "一票を選び、別場面へ転用する参加型ブラウザ試作",
+  "status": "prototype",
+  "checked": "2027-01-03",
+  "artifact": "planning/artifacts/passenger-ballot.html",
+  "references": [
+    {
+      "role": "public_reference",
+      "title": "JR西日本コミュニケーションズ いい人すぎるよトレイン",
+      "url": "https://www.jcomm.co.jp/wp/wp-content/uploads/2026/01/20241011_02.pdf",
+      "basis": "主催側発表",
+      "observed": "2024年の案内は車内QRで作品応募・投票を受け、選ばれた作品を展示する予定を記載。",
+      "limits": "実際の応募数・投票数・採用への影響はこの資料では不明。既存シリーズの認知や広告枠があり個人の集客実績に転用できない。"
+    }
+  ],
+  "audience": "車内展示の候補を短時間で選ぶ架空の乗客。展示制作者の評価は未取得。",
+  "sourceInfluence": "応募・投票と展示の接続を、一駅で一票を選ぶ場面に転用。実在作品や人物の行動は複製していない。",
+  "baseline": "label版は候補を抽象的な見出しと分類で提示。scene版は行動の具体を提示。",
+  "change": "親切という評価語を、傘を畳むまで一歩待つ動きに置換。別の返却口の設問で転用を確認する。",
+  "evaluationPlan": {
+    "method": "同意した参加者を scene と label に無作為割付し、同じ転用問題を提示する。",
+    "metric": "正答数／開始数、完了数／開始数",
+    "limits": "開始数は観察者が別途記録。自己選択や候補の提示順による偏りを分ける。実参加者の反応・集客・収益は未測定。"
+  },
+  "baselineComparison": "同一担当の設計比較。独立AIによる盲検比較は未実施。",
+  "rights": "本文と場面は新規創作。原典の画像・文章・キャラクターは使用しない。",
+  "effect": "unmeasured"
+}

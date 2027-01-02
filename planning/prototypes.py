@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STUDIES = (
+    ("passenger-ballot-study.json", "participation",
+     ("次の車内展示、どれを残す", "passenger-ballot"),
+     ("車内展示", "車内"), ("投票", "参加型")),
     ("last-reservation-study.json", "image",
      ("金曜19時の予約", "last-reservation"),
      ("飲食店", "予約", "キャンセル"), ("4コマ", "漫画", "マンガ")), 
