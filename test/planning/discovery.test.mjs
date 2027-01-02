@@ -75,3 +75,39 @@ test('the comparison has a reproducible baseline under the same four-panel forma
  assert.equal(study.record.baseline_artifact,'planning/artifacts/tomorrow-baseline.svg')
  assert.match(study.record.evaluation.comparison_type,/未検証/)
 })
+
+test('rounds 26–30 connect each draft to its own source and respect exclusions',()=>{
+ const pairs=[
+  ['concept-12-5chars-morning','jp-childcare-morning-5chars-2026','scenes'],
+  ['concept-13-low-energy-3tier','jp-cooking-decision-fatigue-pr-2026','promotions'],
+  ['concept-14-lost-baggage-filter','jp-travel-lost-baggage-2026','scenes']
+ ]
+ const script=`
+import json,sys
+sys.path.insert(0,'planning')
+from discovery import find
+from plan import norm
+pairs=json.load(sys.stdin)
+out=[]
+for uid,source,group in pairs:
+ q=dict(goal=uid,limit=20)
+ rows=find(q,norm,set(),set())['drafts']
+ row=next((r for r in rows if r['record']['id']==uid),None)
+ assert row and row.get('linkedSource'),uid
+ linked=row['linkedSource']
+ url=linked['record']['source_url']
+ assert linked['record']['id']==source and linked['group']==group,uid
+ assert linked['record']['source_check']['status'] in ('read','unavailable'),uid
+ assert linked['record']['source_check']['scope'],uid
+ assert row['record']['eval_status']=='owner_eval_and_live_metrics_unmeasured',uid
+ for excluded in (source,url):
+  rows=find(dict(q,exclude=[excluded]),norm,set(),set())['drafts']
+  assert not any(r['record']['id']==uid for r in rows),(uid,excluded)
+ out.append(uid)
+print(json.dumps(out))
+`
+ const checked=JSON.parse(execFileSync('python3',['-B','-c',script],{input:JSON.stringify(pairs),encoding:'utf8'}))
+ assert.deepEqual(checked,pairs.map(([id])=>id))
+ const published=query(pairs[2][0]).discovery.drafts.find(x=>x.record.id===pairs[2][0])
+ assert.equal(published.linkedSource.record.id,pairs[2][1])
+})
