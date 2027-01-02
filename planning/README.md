@@ -272,3 +272,9 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 [最後の退出者](artifacts/last-to-leave-call.md) と [通常案](artifacts/last-to-leave-call-baseline.md) は、会議の終了、二人の会釈、退出の譲り合い、翌朝の連絡を共有する。試作は会釈と矢印の動き、通常案は説明を中心にした。原典の文章や人物は使っていない。
 
 [読書の調査](https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30) の31.6%は2021年の全国10歳以上の読書行動者率。会議経験者との重なりや購買意向は不明。本人評価と読者反応は未取得。調査条件と比較は `data/jp_expansion_r39.json` に記録した。検証は `node --test test/planning/last-to-leave-call.test.mjs`。
+
+## 第40周 国内の短編と参加型試作を検索に接続
+
+第35〜39周の成果は個別ファイルから読める一方、国内事例を返すCLIの `japan` からは第38・39周の試作に到達できなかった。両周の原典と試作を `data/japan.json` に追加し、既存の読書・漫画の観測行に接続した。
+
+`echo '{"schema":1,"mode":"create","market":"JP","purpose":"acquisition","goal":"オンライン会議の掌編小説"}' | node planning/cli/main.mjs` で短編を検索できる。`jpFilter` の `rowId` で読書と漫画を絞れる。原典と対照作品の反応、試作の読了・回答は未測定。試作と通常案の優劣は未確定。検証は `node --test test/planning/japan-text-and-participation.test.mjs`。
