@@ -61,7 +61,7 @@ def select(q,norm,used):
     for item in catalog():
         l,p,t=item['link'],item['pattern'],item['trial']
         uid=item['id']
-        ids={uid,l['id'],l['rowId'],p['id'],t['id']}
+        ids={uid,l['id'],l['rowId'],p['id'],t['id'],item['url']}
         if ids.intersection(q.get('exclude',[])): continue
         if q.get('mediaKind') and item['kind']!=q['mediaKind']: continue
         fields=dict(audience=l['audience'],scene=l['scene'],tension=l['tension'],method=p['method'],
