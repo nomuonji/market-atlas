@@ -276,3 +276,7 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 ## 国内事例から作る案の確認
 
 `japan` の作品IDを `draft.case` に指定する。試作の `test` に比較方法と測定指標がない場合は `audit.status=revise` を返す。形式の確認後も場面と結末の妥当性、権利、本人評価は個別に確認する。原典URLを `exclude` に指定すると国内候補から外れる。
+
+## 金曜が二回来る
+
+[4場面の絵コンテ](artifacts/friday-elsewhere.svg) は、東京とニューヨークで曜日がずれる瞬間から、期限の行き違いを描く。15秒の説明先行版、確認した公開事例の範囲、未測定の比較条件は `data/friday-elsewhere-study.json`。原投稿・配信効果は未検証。日時の照合は `node --test test/planning/friday-elsewhere.test.mjs`。
