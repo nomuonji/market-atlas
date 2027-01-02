@@ -24,6 +24,14 @@ test('offline map keeps extra ratings on drafts only and links each draft to evi
    assert.equal(p.trial.basis,'fiction')
   }
   assert.ok(records[paths.find(p=>p.l.work==='jp/voice').index].names.includes('Facebook'))
+  for(const [work,label] of [['jp/letter-memory','読書（マンガ除く）'],['jp/metro-time-gate','マンガ']]){
+   const path=paths.find(p=>p.l.work===work)
+   assert.ok(path)
+   const record=records[path.index]
+   assert.equal(record.base,'全国の10歳以上人口')
+   assert.ok(record.names.includes(label))
+   assert.equal(path.report.status,'unmeasured')
+  }
   assert.equal(solo.find(r=>r.id==='solo/bookfair-return').metrics.newBuyers,0)
   const plans=data.rows.filter(r=>r.source)
   assert.ok(plans.length>=5)
