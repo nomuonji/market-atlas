@@ -59,6 +59,11 @@ def audit(draft, cards):
         if len(set(values))!=len(values): issues.append('duplicate_fields')
         if values[0].endswith(('解説します','比較します','まとめました','を整理します')):
             issues.append('generic_opening')
+        if card.get('trial',{}).get('id','').startswith('trial/'):
+            if not any(x in values[4] for x in ('読了','回答','人数','件数','率','クリック','再生','視聴','到達','保存','完了')):
+                issues.append('missing_metric')
+            if not any(x in values[4] for x in ('比較','比べ','対照','対比','A/B')):
+                issues.append('missing_control')
         if card.get('id','').startswith('transfer/'):
             if not any(x in values[4] for x in ('率','人数','件数','回数','クリック','再生','遷移','到達','完了','完視聴')):
                 issues.append('missing_metric')
