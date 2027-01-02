@@ -57,6 +57,30 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000274.000018574.html",
       "observed": "海苔を配役の中心に置いたマンガ動画を8作品公開。",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "jp/letter-memory",
+      "title": "川の字の記憶",
+      "format": "掌編小説",
+      "url": "https://note.com/kijitora50storm/n/n16c022b657e7",
+      "observed": "語り手は帰省の道や家族の姿を文字の形と重ねて描く。",
+      "checked": "2027-01-02",
+      "contrast": {
+        "url": "https://note.com/yuria_0528/n/n633cc92ba98d",
+        "note": "会話で気持ちが変わる掌編。作者・題材・公開時期が異なり反応の優劣は不明。"
+      }
+    },
+    {
+      "id": "jp/metro-time-gate",
+      "title": "メトロタイムゲート",
+      "format": "漫画・街歩き",
+      "url": "https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2",
+      "observed": "公式資料の下段に購入から駅の探索、解読までを四つの絵で示す。",
+      "checked": "2027-01-02",
+      "contrast": {
+        "url": "https://www.tokyometro.jp/news/2025/221616.html",
+        "note": "別企画の街歩きとキットの公式告知。参加者を同条件で比較していない。"
+      }
     }
   ],
   "evidence": [
@@ -118,6 +142,24 @@
       "work": "jp/nori",
       "source": "https://prtimes.jp/main/html/rd/p/000000274.000018574.html",
       "note": "佐賀県の公開本数。視聴効果は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/letter-memory",
+      "source": "https://note.com/kijitora50storm/n/n16c022b657e7",
+      "note": "作者はコングラボード獲得を記載。閲覧数・反応数・比較母数は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/metro-time-gate",
+      "source": "https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2",
+      "note": "公式PDFの2ページ目の図を確認。参加体験・参加者数・反応は未確認。",
       "metric": null,
       "value": null,
       "relation": null,
@@ -283,6 +325,46 @@
         "コーヒー",
         "商品紹介"
       ]
+    },
+    {
+      "id": "link/letter-memory",
+      "work": "jp/letter-memory",
+      "file": "jp-leisure-participation-v0.1.json",
+      "release": "0.1.0",
+      "section": "activities",
+      "rowId": "reading",
+      "relation": "analogy",
+      "audience": "職場の小さなやりとりを掌編で楽しむ読者",
+      "scene": "オンライン会議の最後に退出を譲り合う",
+      "tension": "丁寧な挨拶が終わらない",
+      "rationale": "会釈の往復とカーソルを描き、丁寧さが続く場面を短文で体験させる。読書行動率は職場会議経験との重なりを示さない。",
+      "tags": [
+        "オンライン会議",
+        "職場",
+        "掌編小説",
+        "文章",
+        "短編"
+      ]
+    },
+    {
+      "id": "link/metro-time-gate",
+      "work": "jp/metro-time-gate",
+      "file": "jp-leisure-participation-v0.1.json",
+      "release": "0.1.0",
+      "section": "activities",
+      "rowId": "manga",
+      "relation": "analogy",
+      "audience": "漫画と街歩きの両方に関心がある人",
+      "scene": "商店街の店先で紙片を動かす",
+      "tension": "どの窓に輪郭が合うか",
+      "rationale": "絵で動きを示す方法を、架空の店先の絵合わせに転用。漫画と街歩きの共同分布は不明。",
+      "tags": [
+        "商店街",
+        "街歩き",
+        "絵合わせ",
+        "漫画",
+        "参加型"
+      ]
     }
   ],
   "patterns": [
@@ -326,6 +408,18 @@
       "id": "pattern/nori",
       "method": "視点の入替",
       "cue": "弁当箱から食卓へ",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/letter-memory",
+      "method": "挨拶の反復",
+      "cue": "会釈の順番と退出ボタン",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/metro-time-gate",
+      "method": "紙片の位置を選ぶ",
+      "cue": "店先の輪郭",
       "basis": "hypothesis"
     }
   ],
@@ -427,6 +521,38 @@
       "test": "商品全景で始める版と、同じ尺で保存率を比較。",
       "counter": "卒業の手掛かりが必要。保存は購入と区別。",
       "kpi": "保存"
+    },
+    {
+      "id": "trial/letter-memory/1",
+      "link": "link/letter-memory",
+      "pattern": "pattern/letter-memory",
+      "basis": "fiction",
+      "kind": "text",
+      "assets": "独自の短編と通常案",
+      "opening": "オンライン会議で八人中六人が退出。残る二人が画面越しに交互に頭を下げる。",
+      "choice": "二人はいつ退出できる？",
+      "payoff": "合図で退出した翌朝、互いに先に出たことを詫びる。",
+      "test": "同じ出来事を説明する通常案と、開始人数あたりの読了人数を比較。",
+      "counter": "会釈に慣れていない読者には反復が伝わらない可能性。反応は未測定。",
+      "kpi": "読了",
+      "artifact": "planning/artifacts/last-to-leave-call.md",
+      "baseline": "planning/artifacts/last-to-leave-call-baseline.md"
+    },
+    {
+      "id": "trial/metro-time-gate/1",
+      "link": "link/metro-time-gate",
+      "pattern": "pattern/metro-time-gate",
+      "basis": "fiction",
+      "kind": "participation",
+      "assets": "独自のHTMLとSVG",
+      "opening": "三つの店先の絵に、動かせる紙片の右半分が一枚。",
+      "choice": "A・B・Cのどの窓で輪郭がつながる？",
+      "payoff": "Bに動かすと開いた本の線がつながる。",
+      "test": "同じ絵と答えを最初から表示する版と回答人数/開始人数を比較。",
+      "counter": "答えを先に知ると選択の意味が薄れる。反応は未測定。",
+      "kpi": "回答",
+      "artifact": "planning/artifacts/shop-window-page.html",
+      "baseline": "?mode=baseline"
     }
   ]
 }
