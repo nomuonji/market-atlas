@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    38
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "東京メトロと休日ハックのメトロタイムゲートの公開資料2ページを画像で確認。下段は購入・名前登録・駅の探索・解読を4コマで説明する。実際のゲームや参加者の反応は未確認。",
+    "比較対象の地下謎への招待状2025は東京メトロの公式告知でキットと街歩きを確認。参加者の比較実験、漫画表現の効果は不明。問題・解答は参照しない。",
+    "試作は架空の店先と独自の図形。元作品の絵・キャラクター・問題・文章は使用しない。"
+  ],
+  "cases": [
+    {
+      "id": "jp/experience/metro-time-gate",
+      "domain": "漫画・街歩き・参加型",
+      "source_url": "https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2",
+      "published_at": null,
+      "ad_status": "official_exhibitor",
+      "basis": "official_visual",
+      "media_viewed": true,
+      "media_note": "公開PDFの2ページ目を画像で確認。動画・参加体験は未確認。",
+      "concrete_scene": "下段に漫画風の4コマと矢印で、購入、名前登録、駅の探索、解読を示す。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "宣伝資料。参加者数・反応はこの資料から不明。"
+      },
+      "counterexample_or_boundary": "企画者の説明。絵の因果効果や購入意向を示さない。",
+      "generic_ai_baseline": "漫画で物語を読み、街を歩いて謎を解く体験と文章で説明する。"
+    },
+    {
+      "id": "jp/experience/chikanazo-2025",
+      "domain": "街歩き・謎解き",
+      "source_url": "https://www.tokyometro.jp/news/2025/221616.html",
+      "published_at": "2025-09-26",
+      "ad_status": "official_exhibitor",
+      "basis": "official_text",
+      "media_viewed": false,
+      "media_note": "公式告知本文のみ。問題や解答、参加者映像は未確認。",
+      "concrete_scene": "キットと専用24時間券を使い、街を歩いてゴールを目指す。",
+      "reaction": {
+        "votes": null,
+        "denominator": "UNKNOWN",
+        "selection": "過去8回延べ51万人以上という主催者発表。2025年単独の反応ではない。"
+      },
+      "counterexample_or_boundary": "別企画の説明。同条件の参加者比較はない。",
+      "generic_ai_baseline": "街歩き型謎解きの通常案を文章で説明する。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/visual/shop-window-page",
+      "title": "窓に戻す一枚",
+      "source_case_id": "jp/experience/metro-time-gate",
+      "control_case_id": "jp/experience/chikanazo-2025",
+      "genre": "漫画・街歩きの視覚参加企画",
+      "generic_ai_baseline": "同じ架空の店先と紙片を最初に完成表示し、窓Bで本になると文章で説明する。",
+      "comparison": "三つの窓を選んで紙片を重ねる版と、答えを先に表示する版。画像と答えは共通。",
+      "exception_boundary": "対象への適合・面白さは仮説。読者の実反応、実際の街歩き、購入は未測定。",
+      "artifact": "planning/artifacts/shop-window-page.html",
+      "baseline_artifact": "planning/artifacts/shop-window-page.html",
+      "baseline_mode": "?mode=baseline",
+      "media_adaptations": {
+        "illustration": "三つの窓と動かす紙片を独自の図形で描く。",
+        "manga": "窓の左半分、紙片を動かす手、完成した本の順で描く。",
+        "participatory": "A・B・Cを選び、重なりを見て答え合わせする。"
+      },
+      "audience": {
+        "hypothesis": "漫画を読み、街歩きや図形の謎にも関心がある人を想定。両方への関心は未測定。",
+        "model_ref": "jp-leisure-participation",
+        "model_version": "0.1.0",
+        "relation_ref": "manga",
+        "model_file": "jp-leisure-participation-v0.1.json",
+        "model_source": "https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30",
+        "limits": "2021年の全国10歳以上でマンガを読む行動者率36.8%。街歩き・謎解きとの共同分布や購入意向は不明。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ図を答え付きで最初から表示する版",
+        "metrics": [
+          "回答人数/開始人数",
+          "正答人数/回答人数",
+          "次の問題を開いた人数/開始人数"
+        ],
+        "limits": "HTMLは集計や送信を行わない。実施時は同条件・同期間の重複を除いた人数で比較する。"
+      },
+      "evaluation": {
+        "hook": "紙片が三つの窓を移動する。答え先出し版では選ぶ行動が不要。",
+        "specificity": "カップの取っ手、開いた本の線、箱の角の違いを図示。",
+        "audience_fit": "漫画行動率は対象の大きさの参考。謎解きとの重複は不明。",
+        "originality": "原典の漫画と街の接続を、独自の窓絵を動かす操作へ転用。既存企画の網羅調査は未実施。",
+        "feasibility": "単一HTMLとSVG。選択・回答・リセットを端末内で実行。",
+        "comparison_type": "同一素材の編集比較。実測効果は未確認。"
+      }
+    }
+  ]
+}
