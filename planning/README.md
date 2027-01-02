@@ -1,6 +1,10 @@
 # 市場企画を使う
 
 [閉店後の呼び鈴](artifacts/letter-after-close.html) は合成効果音の順序を推理する試作。`?mode=text` で同じ情報の文字版、`order=ba` で提示順を交換できる。主催者資料と未測定の限界は `data/letter-after-close-study.json` に記録した。検証は `node --test test/planning/letter-after-close.test.mjs`。
+## 既存の試作を探す
+
+通常の create / research で日本向けの依頼を指定すると、関連する既存試作が `prototypes` に返る。例は `goal="音声の謎解き", mediaKind="sound"` と `goal="展示の参加型ゲーム", mediaKind="participation"`。各試作の `artifacts` を開き、`references` と `test` を確認する。試作は創作で、効果は未測定。市場の実測や `primary` の原典の代わりにはしない。不要な試作は `exclude` にIDを渡す。
+
 ## 集客・バズ企画の入口
 
 集客依頼では最初に以下を呼ぶ。DBの有無を問わず creative を読み、items の市場観測とは独立に着想を出す。市場統計や検索需要は対象と制約の確認に使う。

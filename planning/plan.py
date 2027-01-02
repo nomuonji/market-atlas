@@ -148,6 +148,8 @@ def run(q,doc):
             if card['id'] in last: card['decision']=last[card['id']]
         result['project']=project
         result['creative']=cards
+        from prototypes import select as select_prototypes
+        result['prototypes']=select_prototypes(search,norm,used)
         from japan import select as japan_select
         from brief import compose
         local=japan_select(dict(search,limit=1000),norm,used)
