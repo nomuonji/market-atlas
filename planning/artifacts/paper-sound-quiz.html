@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙の音、どっち？</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#242c32;background:#f5f1e9;line-height:1.65}
+main{max-width:660px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.2}
+.card{background:#fffaf2;border:1px solid #a59d90;border-radius:14px;padding:16px;margin:14px 0}
+button{font:inherit;border:1px solid #425e57;background:#294b42;color:white;border-radius:9px;padding:12px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ad482a;outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.note{color:#495650;font-size:.9rem}#result{min-height:2em}
+</style></head><body><main>
+<p class="note">音当て · オリジナル試作</p>
+<h1>紙の音、どっち？</h1>
+<p>見本と同じ手触りの音は A と B のどちらでしょう。音量は変えてあります。</p>
+<section class="card"><h2>聴いて選ぶ</h2><div class="row">
+<button id="sample" type="button">見本を再生</button><button id="a" type="button">A を再生</button><button id="b" type="button">B を再生</button></div>
+<p class="note" id="audio-status" role="status">音量を小さめにして再生してください。</p></section>
+<section class="card"><h2>答えを選ぶ</h2><div class="row"><button id="answer-a">A</button><button id="answer-b">B</button></div>
+<p id="result" role="status" aria-live="polite"></p></section>
+<details><summary>音を使わず文字で比較する</summary><p id="text-clues"></p></details>
+<p class="note">音は端末内で合成した非音楽の効果音です。紙を実録した音ではありません。回答は送信しません。</p>
+</main><script>
+// BEGIN CORE
+const RATE=22050;
+const textures={
+  rub:{label:'細かな擦れが連続する音',kind:'rub'},
+  fold:{label:'短い折れ音が三回鳴る音',kind:'fold'}
+};
+function makeWave(kind,gain=1){
+  if(!Object.hasOwn(textures,kind)||!Number.isFinite(gain)||gain<0||gain>1)throw Error('Invalid sound');
+  const out=new Float32Array(Math.round(RATE*0.85));
+  let seed=8191,last=0,low=0;
+  for(let i=0;i<out.length;i++){
+    const t=i/RATE;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const n=seed/2147483648-1;
+    low=0.72*low+0.28*(n-last);last=n;
+    let v=0;
+    if(kind==='rub'){
+      v=low*0.72*Math.sin(Math.PI*t/0.85)**2*(0.65+0.35*Math.sin(29*t)**2);
+    }else{
+      for(const at of [0.08,0.32,0.57]){
+        const q=t-at;
+        if(q>=0)v+=0.78*low*Math.min(1,q*700)*Math.exp(-q*28);
+      }
+    }
+    out[i]=Math.max(-0.8,Math.min(0.8,v*gain));
+  }
+  return out;
+}
+function choices(reverse=false){
+  return {sample:'rub',a:reverse?'fold':'rub',b:reverse?'rub':'fold'};
+}
+function correctAnswer(set){return set.a===set.sample?'a':'b'}
+// END CORE
+const params=new URLSearchParams(location.search);
+const set=choices(params.get('order')==='ba');
+let ctx=null,playing=null;
+async function play(kind,gain){
+  const status=document.getElementById('audio-status');
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)throw Error('Audio unavailable');
+    if(!ctx)ctx=new Audio();
+    await ctx.resume();
+    if(playing){try{playing.stop()}catch{}}
+    const wave=makeWave(kind,gain);
+    const buffer=ctx.createBuffer(1,wave.length,RATE);
+    buffer.copyToChannel(wave,0);
+    playing=ctx.createBufferSource();playing.buffer=buffer;playing.connect(ctx.destination);playing.start();
+    status.textContent='再生中。もう一度押すと聞き直せます。';
+  }catch{status.textContent='音声を再生できません。下の文字比較を利用できます。'}
+}
+for(const key of ['sample','a','b']){
+  document.getElementById(key).onclick=()=>play(set[key],key==='sample'?0.7:0.9);
+}
+for(const key of ['a','b']){
+  document.getElementById('answer-'+key).onclick=()=>answer(key);
+}
+function answer(key){
+  document.getElementById('result').textContent=key===correctAnswer(set)
+    ?'正解。見本と同じ、連続した擦れの音です。'
+    :'もう一度、音の続き方を聞いてみましょう。';
+}
+document.getElementById('text-clues').textContent=
+  '見本は'+textures[set.sample].label+'。A は'+textures[set.a].label+'。B は'+textures[set.b].label+'。';
+</script></body></html>
