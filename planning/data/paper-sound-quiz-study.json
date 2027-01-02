@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "jp/paper-sound-quiz",
+  "title": "紙の音、どっち？",
+  "status": "prototype",
+  "checked": "2027-01-03",
+  "artifact": "planning/artifacts/paper-sound-quiz.html",
+  "references": [
+    {
+      "role": "format_reference",
+      "url": "https://member.jp.yamaha.com/topics/3166",
+      "basis": "organizer page",
+      "observed": "公式アプリの約10秒の音当て問題。制作者は楽器の役割を想像することを目的として説明。",
+      "limits": "本文公開部分のみ確認。音源未試聴。反応・参加者数・売上は未確認。"
+    }
+  ],
+  "audience": "音を聞き比べる短い遊びを好む人という仮説。",
+  "change": "楽器名を当てる形式から、音量が違っても同じ音の質感を選ぶ非音楽の合成効果音クイズへ転用。元音源・旋律は使用しない。",
+  "baseline": "文字で音の特徴を提示する対照。手作業の対照であり独立した AI 出力ではない。",
+  "test": "音版と文字版を別参加者に割り当て、order=ba で正解位置を交換。正答、再生または再読、共有意向を測る。",
+  "limits": "文字比較は特徴を明示するため難度が異なる。参加者評価、拡散、購入は未測定。合成音は実物の紙の録音ではない。",
+  "sourceInfluence": "短時間の音当てから、音量を変えて質感を当てる独自の課題を制作。元の曲・音源・画像は使わない。"
+}

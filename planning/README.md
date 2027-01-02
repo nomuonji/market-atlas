@@ -1,5 +1,7 @@
 # 市場企画を使う
 
+[紙の音、どっち？](artifacts/paper-sound-quiz.html) は音量を変えて質感を当てる合成効果音の試作。`?order=ba` で回答位置を交換できる。文字対照と出典・未測定条件は `data/paper-sound-quiz-study.json`。検索は `goal=紙の音当てクイズ, mediaKind=sound`。実音源は使用せず、参加者評価は未実施。
+
 [金曜19時の予約](artifacts/last-reservation.html) は同じ4コマを対比先行・時系列で比較する試作。版は `?variant=comic` と `?variant=baseline`。原典・仮説・未測定条件は `data/last-reservation-study.json`。飲食店の予約キャンセルの漫画企画をCLIで指定すると検索できる。比較実験は未実施。
 
 [閉店後の呼び鈴](artifacts/letter-after-close.html) は合成効果音の順序を推理する試作。`?mode=text` で同じ情報の文字版、`order=ba` で提示順を交換できる。主催者資料と未測定の限界は `data/letter-after-close-study.json` に記録した。検証は `node --test test/planning/letter-after-close.test.mjs`。
