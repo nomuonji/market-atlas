@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "market": "JP",
+  "collected_for": "MY-70",
+  "rounds": [
+    39
+  ],
+  "observed_date": "2027-01-02",
+  "notes": [
+    "国内の公開掌編の本文を確認。記事の評判や因果効果は不明。原文・登場人物・言葉遊びは試作に移さない。",
+    "独自のオンライン会議の場面を、同じ事実と分量に近い二つの文章で制作した。実際の読者反応と本人評価は未取得。"
+  ],
+  "cases": [
+    {
+      "id": "jp/text/letter-memory",
+      "domain": "掌編小説・文字の形",
+      "source_url": "https://note.com/kijitora50storm/n/n16c022b657e7",
+      "published_at": "2026-08-31",
+      "basis": "public_text",
+      "media_viewed": true,
+      "media_note": "本文のみ。画像・読者行動は未確認。",
+      "concrete_scene": "帰省した語り手が家や家族の姿を文字の形で見直す。",
+      "reaction": {
+        "count": null,
+        "denominator": "UNKNOWN",
+        "selection": "本文末尾に作者がコングラボード獲得を記載。いいね数・閲覧数・対象母数は未確認。"
+      },
+      "counterexample_or_boundary": "掲載後の自己記載であり、文字の形の使い方が反応を生んだとは言えない。"
+    },
+    {
+      "id": "jp/text/laundromat-story",
+      "domain": "掌編小説・会話",
+      "source_url": "https://note.com/yuria_0528/n/n633cc92ba98d",
+      "published_at": "2026-11-07",
+      "basis": "public_text",
+      "media_viewed": true,
+      "media_note": "本文のみ。画像・読者行動は未確認。",
+      "concrete_scene": "コインランドリーで落とした小物をきっかけに会話が始まり、登場人物の気持ちが変わる。",
+      "reaction": {
+        "count": null,
+        "denominator": "UNKNOWN",
+        "selection": "反応数と閲覧数は取得していない。"
+      },
+      "counterexample_or_boundary": "文体と場面の対照用。作者・公開時期・題材が異なり、反応の優劣は比較できない。"
+    }
+  ],
+  "creative_concepts": [
+    {
+      "id": "concept/text/last-to-leave-call",
+      "title": "最後の退出者",
+      "source_case_id": "jp/text/letter-memory",
+      "control_case_id": "jp/text/laundromat-story",
+      "genre": "短い職場劇",
+      "artifact": "planning/artifacts/last-to-leave-call.md",
+      "baseline_artifact": "planning/artifacts/last-to-leave-call-baseline.md",
+      "comparison": "会議終了、二人の会釈、退出の譲り合い、翌朝の連絡を共通にする。試作は会釈とカーソルの動きで見せ、通常案は出来事と気持ちを説明する。",
+      "media_adaptations": {
+        "text": "会釈の往復と翌朝の短い返信で終える。",
+        "manga": "二つの画面で会釈を交互に描き、翌朝の返信を最後のコマにする。",
+        "audio": "会話とクリック音だけで場面を伝える朗読台本にできる。音声は未制作。"
+      },
+      "audience": {
+        "hypothesis": "オンライン会議を経験し、職場の小さなやりとりを短い文章で楽しむ人。",
+        "model_ref": "jp-leisure-participation",
+        "model_version": "0.1.0",
+        "relation_ref": "reading",
+        "model_file": "jp-leisure-participation-v0.1.json",
+        "model_source": "https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30",
+        "limits": "2021年の全国10歳以上の読書行動者率31.6%は小説読者やオンライン会議経験者との共同分布、購入意向を示さない。"
+      },
+      "eval_status": {
+        "owner_eval": "未取得",
+        "live_metrics": "未測定",
+        "basis": "fiction"
+      },
+      "test": {
+        "control": "同じ場面と結末を説明する通常案",
+        "metrics": [
+          "最後まで読んだ人数/開始人数",
+          "内容を他者に話したいと答えた人数/回答人数"
+        ],
+        "limits": "未公開。読了や共有は測定していない。実施時は同条件で参加者を分け、分母と欠測を残す。"
+      },
+      "evaluation": {
+        "hook": "交互に頭が消える動きが譲り合いを可視化する。通常案は冒頭で状況を説明する。",
+        "specificity": "佐伯さんの発言、右下の矢印、翌朝の返信を両案で保つ。",
+        "audience_fit": "職場会議の経験がある人に伝わるという仮説。対象者の反応は未測定。",
+        "originality": "原典の文字遊びを複製せず、挨拶の反復を会議画面の動きに変えた。類似作品の網羅調査は未実施。",
+        "feasibility": "独立した短文二本。外部素材や音声制作は不要。",
+        "comparison_type": "同一モデルによる編集比較。面白さの優位と効果は未検証。"
+      }
+    }
+  ]
+}

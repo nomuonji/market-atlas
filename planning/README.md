@@ -264,3 +264,11 @@ echo '{"schema":1,"mode":"create","market":"JP","goal":"恋愛の予定","romanc
 [メトロタイムゲートの公開資料](https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2) の2ページ目の4コマ図を確認した。[地下謎への招待状2025](https://www.tokyometro.jp/news/2025/221616.html) は街歩き企画の比較資料。両者の効果比較は未実施。
 
 [窓に戻す一枚](artifacts/shop-window-page.html) は架空の店先で紙片を動かす独自の絵合わせ。答えを先に読む版は `?mode=baseline`。元作品の絵や問題は使用しない。[総務省調査](https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30) の2021年のマンガ行動者率36.8%は、謎解きとの共同分布や購入意向を示さない。反応は未測定。出典と比較条件は `data/jp_expansion_r38.json` に記録した。検証は `node --test test/planning/shop-window-page.test.mjs`。
+
+## 第39周 オンライン会議の最後の退出
+
+[五十嵐雉虎の掌編](https://note.com/kijitora50storm/n/n16c022b657e7) は本文で文字の形と家族の記憶を重ねる。[結愛の掌編](https://note.com/yuria_0528/n/n633cc92ba98d) は会話と気持ちの変化を描く。作者・時期・題材が異なるため、反応の優劣は比較できない。前者のコングラボードは本文中の作者の記載で、閲覧数や母数は不明。
+
+[最後の退出者](artifacts/last-to-leave-call.md) と [通常案](artifacts/last-to-leave-call-baseline.md) は、会議の終了、二人の会釈、退出の譲り合い、翌朝の連絡を共有する。試作は会釈と矢印の動き、通常案は説明を中心にした。原典の文章や人物は使っていない。
+
+[読書の調査](https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf#page=30) の31.6%は2021年の全国10歳以上の読書行動者率。会議経験者との重なりや購買意向は不明。本人評価と読者反応は未取得。調査条件と比較は `data/jp_expansion_r39.json` に記録した。検証は `node --test test/planning/last-to-leave-call.test.mjs`。
