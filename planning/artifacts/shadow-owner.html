@@ -38,8 +38,22 @@ const rounds=[
  {front:"triangle",top:"square"}
 ];
 const labels={square:"四角",circle:"円",triangle:"三角"};
-function match(r){return pieces.filter(p=>p.front===r.front&&p.top===r.top)}
-function newState(mode){return {mode:mode==="baseline"?"baseline":"game",stage:"intro",round:0,answers:[]}}
+function match(r,items=pieces){return items.filter(p=>p.front===r.front&&p.top===r.top)}
+function permutations(items){
+ return items.length===0?[[]]:items.flatMap((p,i)=>permutations(items.filter((_,j)=>i!==j)).map(rest=>[p,...rest]));
+}
+const orders=permutations(pieces);
+function makeDecks(random){
+ const decks=[];
+ for(let i=0;i<rounds.length;i++){
+  const previous=decks[i-1];
+  const options=previous?orders.filter(order=>order.every((p,j)=>p.name!==previous[j].name)):orders;
+  const order=options[Math.floor(random()*options.length)];
+  decks.push(order.map((p,j)=>({...p,id:pieces[j].id})));
+ }
+ return decks;
+}
+function newState(mode,random=Math.random){return {mode:mode==="baseline"?"baseline":"game",stage:"intro",round:0,answers:[],decks:makeDecks(random)}}
 function step(s,a){
  if(a.type==="reset")return newState(s.mode);
  if(a.type==="mode"&&s.stage==="intro")return newState(a.mode);
@@ -47,7 +61,7 @@ function step(s,a){
  if(s.stage==="catalog"&&a.type==="pass")return {...s,stage:"pass"};
  if(s.stage==="pass"&&a.type==="ready")return {...s,stage:"observe"};
  if(s.stage==="observe"&&a.type==="choose"&&pieces.some(p=>p.id===a.id)){
-  const correct=match(rounds[s.round])[0].id;
+  const correct=match(rounds[s.round],s.decks[s.round])[0].id;
   return {...s,stage:"answer",answers:s.answers.concat([{chosen:a.id,correct:a.id===correct}])};
  }
  if(s.stage==="answer"&&a.type==="next"){
@@ -61,7 +75,7 @@ function shape(k){
  return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">'+d[k]+'</svg>';
 }
 function view(k,name){return '<div class="view">'+shape(k)+'<span>'+name+' · '+labels[k]+'</span></div>'}
-function catalog(){return '<div class="grid">'+pieces.map(p=>'<div class="tile"><h3>'+p.id+'　'+p.name+'</h3><div class="views">'+view(p.front,"正面")+view(p.top,"上面")+'</div></div>').join("")+'</div>'}
+function catalog(items){return '<div class="grid">'+items.map(p=>'<div class="tile"><h3>'+p.id+'　'+p.name+'</h3><div class="views">'+view(p.front,"正面")+view(p.top,"上面")+'</div></div>').join("")+'</div>'}
 function shadows(r){return '<div class="views panel">'+view(r.front,"正面の影")+view(r.top,"上面の影")+'</div>'}
 function button(text,action,extra="",primary=false){return '<button '+(primary?'class="primary" ':'')+'data-action="'+action+'" '+extra+'>'+text+'</button>'}
 function render(s,focus=false){
@@ -69,19 +83,19 @@ function render(s,focus=false){
  const progress=s.stage==="intro"?"準備":s.stage==="done"?"終了":s.stage==="transfer"?"最後の問題":"第 "+(s.round+1)+" / "+rounds.length+" 問";
  let h='<p class="muted">'+(s.mode==="baseline"?"説明先行版":"協力版")+'　·　'+progress+'</p>';
  if(s.stage==="intro"){
-  h+='<div class="panel"><h2>同じ展示を、違う角度から見る</h2><p>案内係は展示の一覧を覚えます。観測係は影だけを見て、二人で展示番号を当てます。正面だけが同じ展示もあります。</p><p>端末を一台渡して遊びます。各問で役割を交代できます。実在の施設や移動は必要ありません。</p>'+
+  h+='<div class="panel"><h2>同じ展示を、違う角度から見る</h2><p>案内係は問ごとに変わる展示の一覧を覚えます。観測係は影だけを見て、二人で展示番号を当てます。正面だけが同じ展示もあります。</p><p>端末を一台渡して遊びます。各問で役割を交代できます。実在の施設や移動は必要ありません。</p>'+
    button("開始","start","",true)+button(s.mode==="game"?"説明先行版を見る":"協力版を見る","mode",'data-mode="'+(s.mode==="game"?"baseline":"game")+'"')+'</div>';
  }else if(s.stage==="catalog"){
-  h+='<div class="panel"><h2>案内係だけが読む</h2><p>四つの展示の正面と上面を確認してください。観測係にはまだ見せません。</p>'+catalog()+button("隠して端末を渡す","pass","",true)+'</div>';
+  h+='<div class="panel"><h2>案内係だけが読む</h2><p>四つの展示の正面と上面を確認してください。番号は問ごとに入れ替わります。観測係にはまだ見せません。</p>'+catalog(s.decks[s.round])+button("隠して端末を渡す","pass","",true)+'</div>';
  }else if(s.stage==="pass"){
   h+='<div class="panel"><h2>端末を観測係に渡す</h2><p>一覧は隠れています。受け取った人が次へ進んでください。</p>'+button("影を見る","ready","",true)+'</div>';
  }else if(s.stage==="observe"){
   const r=rounds[s.round];
-  if(s.mode==="baseline")h+='<div class="panel"><h2>答えを先に確認</h2><p>この影に対応するのは '+match(r)[0].id+'　'+match(r)[0].name+' です。一覧で照合します。</p>'+catalog()+'</div>';
+  if(s.mode==="baseline")h+='<div class="panel"><h2>答えを先に確認</h2><p>この影に対応するのは '+match(r,s.decks[s.round])[0].id+'　'+match(r,s.decks[s.round])[0].name+' です。一覧で照合します。</p>'+catalog(s.decks[s.round])+'</div>';
   h+='<div class="panel"><h2>観測係の影</h2>'+shadows(r)+'<p>'+(s.mode==="baseline"?"一覧と照合して展示番号を選んでください。":"案内係に二つの形を伝え、展示番号を選んでください。")+'</p><div class="choices">'+pieces.map(p=>button(p.id,"choose",'data-id="'+p.id+'"')).join("")+'</div></div>';
  }else if(s.stage==="answer"){
-  const p=match(rounds[s.round])[0], a=s.answers[s.answers.length-1];
-  h+='<div class="panel"><h2>'+(a.correct?"一致しました":"影が違います")+'</h2><p>正解は '+p.id+'　'+p.name+' です。正面は'+labels[p.front]+'、上面は'+labels[p.top]+'です。</p>'+shadows(rounds[s.round])+catalog()+button(s.round===rounds.length-1?"結果へ":"次の問へ","next","",true)+'</div>';
+  const p=match(rounds[s.round],s.decks[s.round])[0], a=s.answers[s.answers.length-1];
+  h+='<div class="panel"><h2>'+(a.correct?"一致しました":"影が違います")+'</h2><p>正解は '+p.id+'　'+p.name+' です。正面は'+labels[p.front]+'、上面は'+labels[p.top]+'です。</p>'+shadows(rounds[s.round])+catalog(s.decks[s.round])+button(s.round===rounds.length-1?"結果へ":"次の問へ","next","",true)+'</div>';
  }else if(s.stage==="transfer"){
   h+='<div class="panel"><h2>もう一つ考える</h2><p>正面も上面もまったく同じ形に見える別の展示が増えました。今の二つの影だけで、二つの展示を特定できますか？</p><div class="choices">'+button("特定できる","transfer",'data-id="yes"')+button("特定できない","transfer",'data-id="no"')+'</div></div>';
  }else if(s.stage==="done"){
