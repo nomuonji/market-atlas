@@ -81,6 +81,18 @@
         "url": "https://www.tokyometro.jp/news/2025/221616.html",
         "note": "別企画の街歩きとキットの公式告知。参加者を同条件で比較していない。"
       }
+    },
+    {
+      "id": "jp/fish-observation",
+      "title": "さかなひみつずかん",
+      "format": "参加型展示",
+      "url": "https://www.ritsumei.ac.jp/cias/exhibition2025/",
+      "observed": "大学の作品紹介では、魚の特徴を観察し、ARマーカーやLEDで答え合わせする映像展示。",
+      "checked": "2027-01-02",
+      "contrast": {
+        "url": "https://www.ritsumei.ac.jp/cias/exhibition2025/",
+        "note": "同じ展覧会の『おなじどうし』は同音異義語と動作のずれを扱う。別作品の紹介で、同条件の反応比較ではない。"
+      }
     }
   ],
   "evidence": [
@@ -160,6 +172,15 @@
       "work": "jp/metro-time-gate",
       "source": "https://prtimes.jp/a/?c=20053&f=d20053-1243-56b2aaea6bad0702c3e6bc0ada7af3f3.pdf&r=1243#page=2",
       "note": "公式PDFの2ページ目の図を確認。参加体験・参加者数・反応は未確認。",
+      "metric": null,
+      "value": null,
+      "relation": null,
+      "status": "unmeasured"
+    },
+    {
+      "work": "jp/fish-observation",
+      "source": "https://www.ritsumei.ac.jp/cias/exhibition2025/",
+      "note": "立命館大学の作品紹介の記述を確認。映像本編、来場者の行動、反応値は未確認。",
       "metric": null,
       "value": null,
       "relation": null,
@@ -365,6 +386,27 @@
         "漫画",
         "参加型"
       ]
+    },
+    {
+      "id": "link/fish-observation",
+      "work": "jp/fish-observation",
+      "file": "jp-leisure-participation-v0.1.json",
+      "release": "0.1.0",
+      "section": "activities",
+      "rowId": "reading",
+      "relation": "analogy",
+      "audience": "英文を読んで条件を確かめたい学習者",
+      "scene": "喫茶店が借りたピアノを返す通知を出す",
+      "tension": "通知だけで契約上の条件を満たすか",
+      "rationale": "特徴を観察してから答え合わせする仕掛けを英文読解に転用。読書率は法律英語学習者との重なりを示さない。",
+      "tags": [
+        "法律英語",
+        "英文契約",
+        "subject to",
+        "読解",
+        "参加型",
+        "学習"
+      ]
     }
   ],
   "patterns": [
@@ -420,6 +462,12 @@
       "id": "pattern/metro-time-gate",
       "method": "紙片の位置を選ぶ",
       "cue": "店先の輪郭",
+      "basis": "hypothesis"
+    },
+    {
+      "id": "pattern/fish-observation",
+      "method": "観察してから条件を開く",
+      "cue": "参照先の条文と同意書",
       "basis": "hypothesis"
     }
   ],
@@ -552,6 +600,22 @@
       "counter": "答えを先に知ると選択の意味が薄れる。反応は未測定。",
       "kpi": "回答",
       "artifact": "planning/artifacts/shop-window-page.html",
+      "baseline": "?mode=baseline"
+    },
+    {
+      "id": "trial/fish-observation/1",
+      "link": "link/fish-observation",
+      "pattern": "pattern/fish-observation",
+      "basis": "fiction",
+      "kind": "participation",
+      "assets": "独自の英文契約とHTML",
+      "opening": "閉店する喫茶店がピアノを返すため30日前に書面で通知する。",
+      "choice": "貸主の書面同意がない状況で、示された契約条件を満たすか。",
+      "payoff": "参照先の第8条を開くと、通知に加えて事前の書面同意が必要と分かる。",
+      "test": "同じ英文と答えを先に読む通常版と、読み合わせ後の回答人数を開始人数あたりで比較。",
+      "counter": "既に条文に慣れた読者には先に答えを出す方が速い可能性。反応と学習効果は未測定。",
+      "kpi": "回答",
+      "artifact": "planning/artifacts/termination-clause.html",
       "baseline": "?mode=baseline"
     }
   ]
