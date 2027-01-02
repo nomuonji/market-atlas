@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STUDIES = (
+    ("meal-cleanup-study.json", "participation",
+     ("夕飯の片付け", "meal-cleanup"),
+     ("自炊", "献立", "一人分"), ("片付け", "洗い物", "選択", "参加型")),
     ("shadow-owner-study.json", "participation",
      ("影の持ち主", "shadow-owner"),
      ("展示", "立体", "二人用"), ("参加型", "ゲーム", "協力")),

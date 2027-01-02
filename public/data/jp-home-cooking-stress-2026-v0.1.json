@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "release": "0.1.0",
+  "id": "jp-home-cooking-stress-2026",
+  "evidence": "interested_company_report",
+  "source": {
+    "publisher": "タニタ・ネットエイジア",
+    "title": "おうち料理に関する意識・実態調査2026",
+    "url": "https://netasia.co.jp/report/8027/",
+    "appendix": "https://api-img.tanita.co.jp/files/user/news/pdf/2026/cooking_research_beppyo.pdf",
+    "surveyDate": "2025-12-05/2025-12-08",
+    "checkedAt": "2027-01-02",
+    "population": "全国20〜69歳、週1回以上自宅で料理をするインターネット調査モニター",
+    "n": 1000,
+    "method": "インターネット調査。料理で困っていること・ストレスの複数回答。"
+  },
+  "survey": {
+    "base": "全回答者",
+    "n": 1000,
+    "response": "multiple",
+    "question": "料理について困っていることやストレス",
+    "unit": "percent"
+  },
+  "friction": [
+    {
+      "id": "menu-monotony",
+      "label": "メニューがマンネリ化する",
+      "value": 46
+    },
+    {
+      "id": "cleanup",
+      "label": "後片付けが面倒",
+      "value": 30.8
+    },
+    {
+      "id": "time",
+      "label": "料理に時間がかかる",
+      "value": 26.9
+    },
+    {
+      "id": "decide-menu",
+      "label": "メニューが決まらない",
+      "value": 26.8
+    }
+  ],
+  "limitations": [
+    "調査対象の自己申告。日本の全人口を代表する確率標本とは確認できない。",
+    "複数回答なので合計は100%にならない。一人分の夕食に限定した数字ではない。",
+    "個人の選好、購買、コンテンツの反応や施策の因果効果は示さない。"
+  ],
+  "attribution": "タニタ・ネットエイジアの公表調査を出典として数値を独自整理。原図・本文は転載しない。"
+}

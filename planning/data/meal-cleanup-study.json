@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "jp/meal-cleanup",
+  "title": "夕飯の片付け",
+  "format": "一人分の夕食を選ぶブラウザ体験",
+  "status": "prototype",
+  "checked": "2027-01-02",
+  "artifact": "planning/artifacts/meal-cleanup.html",
+  "references": [
+    {
+      "role": "market_observation",
+      "title": "タニタ・ネットエイジアの料理調査",
+      "url": "https://netasia.co.jp/report/8027/",
+      "detailUrl": "https://api-img.tanita.co.jp/files/user/news/pdf/2026/cooking_research_beppyo.pdf",
+      "basis": "commissioned_survey",
+      "observed": "週1回以上自宅で料理する20〜69歳の調査モニター1,000人。複数回答で後片付け30.8%、時間26.9%、メニューのマンネリ46.0%。",
+      "limits": "自己申告で、一人分の夕食に限定した結果ではない。反応・購入・因果効果は不明。",
+      "atlas": "public/data/jp-home-cooking-stress-2026-v0.1.json",
+      "rowId": "cleanup"
+    },
+    {
+      "role": "ordinary_reference",
+      "title": "味の素パークの献立ページ",
+      "url": "https://park.ajinomoto.co.jp/recipe/menu/card/?main=709405&sub1=704914&sub2=702409",
+      "basis": "publisher_display",
+      "observed": "主菜と副菜2品を掲載し、献立全体を28分と表示。主菜は1人分、副菜は各2人分。",
+      "limits": "表示上の調理時間。片付け負担と利用者反応は未測定。レシピや画像は使用しない。"
+    }
+  ],
+  "audience": "平日に自宅で一人分の夕食を用意する人を想定。調査の集団との重なりや、この体験への需要は未確認。",
+  "sourceInfluence": "時間だけでは見えにくい片付けの負担を、同じ架空の丼を作る二つの方法の選択に置き換えた。元のレシピ・文章・画像は使用しない。",
+  "baseline": "同じ選択肢と情報を時間先行で示す通常版を variant=baseline で用意。人手で作った対照で、別モデルの実出力ではない。",
+  "change": "variant=cleanup は洗い物の図と点数を先に置く。選択後は両版とも同じ全条件と次の未出題場面を示す。",
+  "evaluationPlan": {
+    "method": "同意した参加者を両版と order=ab/ba に均等に割り当てる。観察者が全開始数と未出題場面までの完了数を記録する。",
+    "metric": "次行動完了",
+    "limits": "実験は未実施。途中離脱も開始数に含める。回答の好み・調理実績・購買効果は推定しない。URL指定は手動で、外部送信は行わない。"
+  },
+  "rights": "図形・文章・架空条件は新規制作。外部資料の図表・レシピは転載しない。",
+  "effect": "unmeasured"
+}
